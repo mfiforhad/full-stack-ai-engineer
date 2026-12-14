@@ -8,63 +8,31 @@ business domain and engineering challenge. Build each in three passes:
 (validation/tests/security), and **production version**
 (deployment/observability/performance/recovery).
 
-Projects 11 and 12 are delivered inside the 30-Day Mandatory Extension,
-which is required for completion of the full 330-day curriculum.
+Projects keep stable IDs but are delivered in dependency order, so each
+build produces evidence the next build needs. P-011 (data pipeline) is
+delivered before P-007 (RAG); P-012 (ML serving) before P-010
+(production AI platform). Day-level project mappings are in
+`reference/project-traceability.csv` and `reference/DAY-MAP.csv`.
 
-  --------------------------------------------------------------------------
-                     \# Project          Main learning      Modules
-                                         focus              
-  --------------------- ---------------- ------------------ ----------------
-                      1 Personal Finance Programming and    1--4
-                        Manager          data structures    
+| Seq | Project | Main learning focus | Prerequisites |
+|---|---|---|---|
+| 1 | P-001 Personal Finance Manager | programming and data structures | — |
+| 2 | P-002 E-commerce Platform | full-stack product and relational data | P-001 |
+| 3 | P-003 Booking Management System | transactions and concurrency | P-002 |
+| 4 | P-005 Banking Ledger Simulator | accounting correctness and database internals | P-003 |
+| 5 | P-004 ERP / Multi-tenant SaaS | business workflows, architecture, authorization | P-002, P-003 |
+| 6 | P-006 Realtime Collaboration Platform | async, messaging and realtime | P-002 |
+| 7 | P-011 Data Pipeline and Knowledge Ingestion Lab | data engineering for AI | P-002 |
+| 8 | P-012 ML Experiment and Inference Service | ML foundations and serving | P-011 |
+| 9 | P-007 Document Intelligence / RAG | data ingestion and retrieval | P-011 |
+| 10 | P-008 Multi-Agent Research Assistant | LLM tools and bounded workflows | P-007 |
+| 11 | P-009 AI Customer Support SaaS | integrated AI product engineering | P-007, P-008 |
+| 12 | P-010 Production AI Platform | enterprise operations and system design | P-012, P-009 |
 
-                      2 E-commerce       Full-stack product 6--13
-                        Platform         and relational     
-                                         data               
+The numbered section headings below identify projects by ID, not by
+delivery order; use the table above (and the registry) for sequence.
 
-                      3 Booking          Transactions and   9--14
-                        Management       concurrency        
-                        System                              
-
-                      4 ERP /            Business           10--15, 19
-                        Multi-tenant     workflows,         
-                        SaaS             architecture,      
-                                         authorization      
-
-                      5 Banking Ledger   Accounting         9--14, 19
-                        Simulator        correctness and    
-                                         database internals 
-
-                      6 Realtime         Async, messaging   7--8, 14--15
-                        Collaboration    and realtime       
-                        Platform                            
-
-                      7 Document         Data ingestion and 14--18
-                        Intelligence /   retrieval          
-                        RAG                                 
-
-                      8 Multi-Agent      LLM tools and      16--18
-                        Research         bounded workflows  
-                        Assistant                           
-
-                      9 AI Customer      Integrated AI      8--18, 19
-                        Support SaaS     product            
-                                         engineering        
-
-                     10 Production AI    Enterprise         13--20
-                        Platform         operations and     
-                                         system design      
-
-                     11 Data Pipeline    Data engineering   Mandatory
-                        and Knowledge    for AI             Extension B
-                        Ingestion Lab                       
-
-                     12 ML Experiment    Machine-learning   Mandatory
-                        and Inference    foundations        Extension C
-                        Service                             
-  --------------------------------------------------------------------------
-
-## 1. Personal Finance Manager
+## P-001 Personal Finance Manager
 
 **Problem:** Record income/expenses, categorize transactions and
 summarize spending.\
@@ -75,7 +43,7 @@ unit tests, README and explanation of data structures.\
 **Keep scope:** no web framework at first; the purpose is programming
 fluency.
 
-## 2. E-commerce Platform
+## P-002 E-commerce Platform
 
 **Problem:** Merchant publishes products, manages carts, accepts orders
 and tracks inventory.\
@@ -87,7 +55,7 @@ verification; idempotent order creation; audit logs; deployment.\
 product price snapshots on order; payment webhook idempotency; threat
 model and deployment notes.
 
-## 3. Booking Management System
+## P-003 Booking Management System
 
 **Problem:** Reserve limited-capacity slots without double booking.\
 **Build:** resources/availability/bookings; transaction-safe booking;
@@ -96,7 +64,7 @@ updates; load tests.\
 **Evidence:** concurrent attempts cannot overbook; duplicate requests do
 not duplicate bookings; learner explains isolation/locking choices.
 
-## 4. ERP / Multi-tenant SaaS
+## P-004 ERP / Multi-tenant SaaS
 
 **Problem:** Multiple organizations manage customers, staff, inventory
 or operations in one hosted product.\
@@ -106,7 +74,7 @@ subscription simulation; feature flags; support/admin tooling.\
 **Evidence:** tests prove tenant A cannot access tenant B; server-side
 authorization; ADRs explain boundaries.
 
-## 5. Banking Ledger Simulator
+## P-005 Banking Ledger Simulator
 
 **Problem:** Simulate money movement while preserving accounting
 correctness. Educational simulation only.\
@@ -117,7 +85,7 @@ and immutable audit.\
 creates/destroys money; duplicate requests do not duplicate transfers.
 Never connect to real funds or banking rails.
 
-## 6. Realtime Collaboration Platform
+## P-006 Realtime Collaboration Platform
 
 **Problem:** Users collaborate in shared rooms and receive timely
 updates.\
@@ -126,7 +94,7 @@ background notifications; Redis or broker fan-out; load/failure tests.\
 **Evidence:** reconnect and delivery semantics documented; duplicate
 messages handled safely; learner explains transport guarantees.
 
-## 7. Document Intelligence / RAG
+## P-007 Document Intelligence / RAG
 
 **Problem:** Organization needs permission-aware answers grounded in
 documents.\
@@ -137,7 +105,7 @@ permissions/deletion; evaluation set.\
 not retrieved; updates/deletion propagate; retrieval and answer failure
 report.
 
-## 8. Multi-Agent Research Assistant
+## P-008 Multi-Agent Research Assistant
 
 **Problem:** Research task requires bounded subtasks, tools and
 verification.\
@@ -148,7 +116,7 @@ quality/latency/cost evaluation.\
 limits, failed calls and unsupported claims surfaced. Multiple agents
 are used only if they outperform a simpler workflow.
 
-## 9. AI Customer Support SaaS
+## P-009 AI Customer Support SaaS
 
 **Problem:** Businesses need a knowledge-grounded assistant with safe
 human escalation.\
@@ -158,7 +126,7 @@ provider fallback; deployment.\
 **Evidence:** tenant isolation, low-confidence escalation, measured
 quality/cost/latency, documented PII and retention policy.
 
-## 10. Production AI Platform
+## P-010 Production AI Platform
 
 **Problem:** Product teams need shared reliable model access and AI
 workflows.\
@@ -168,7 +136,7 @@ OpenTelemetry; SLOs; load/failure/recovery drills.\
 **Evidence:** provider outage behavior tested; tenant cost attribution;
 SLOs/alerts documented; recovery procedure exercised.
 
-## 11. Data Pipeline and Knowledge Ingestion Lab
+## P-011 Data Pipeline and Knowledge Ingestion Lab
 
 **Problem:** Inconsistent files and records must become trustworthy
 searchable data.\
@@ -180,7 +148,7 @@ index.\
 duplicate; schema changes handled intentionally; reproducible quality
 report.
 
-## 12. ML Experiment and Inference Service
+## P-012 ML Experiment and Inference Service
 
 **Problem:** Select/train a simple model, measure quality and expose it
 safely.\
@@ -218,18 +186,18 @@ The following assignments make the 25 additional disciplines concrete across the
 
 | Project | Required additions and evidence |
 |---|---|
-| 1. Personal Finance Manager | Product problem statement and user workflow; domain terms for income, expense, category and transfer; decimal-safe amounts, currency and rounding; privacy classification and data export/deletion; tests for business rules. |
-| 2. E-commerce Platform | Product discovery, requirements and MVP; accessible/localized storefront and checkout; domain model for price snapshots, inventory, order/payment states, tax/shipping rules; API contract and consumer tests; feature-flagged checkout rollout; SBOM and secure CI pipeline; cost per order and privacy lifecycle. |
-| 3. Booking Management System | Domain invariants for capacity, reservation, expiry and cancellation; explicit API contracts and consumer-driven tests; chaos scenarios for database/network/queue faults; feature-flagged booking workflow; recovery and cost-per-booking evidence. |
-| 4. ERP / Multi-tenant SaaS | Bounded contexts, aggregates and tenant business rules; accounting-aware workflows where applicable; data ownership/governance; privacy-by-design and tenant data deletion; localization/RTL; feature flags, audit logs and FinOps cost allocation per tenant. |
-| 5. Banking Ledger Simulator | Mandatory accounting fundamentals: chart of accounts, journal entries, double-entry, debit/credit, balanced posting, immutable ledger, reconciliation, reversals, decimal precision and idempotency; never connect to real funds. Add domain invariants and concurrency/property tests. |
-| 6. Realtime Collaboration Platform | Browser/network lifecycle and reconnect behavior; accessible keyboard and screen-reader interaction; API/event contracts; chaos tests for broker/network outage and duplicate delivery; feature flags and tracing across message flow. |
-| 7. Document Intelligence / RAG | Data governance, source ownership, classification, retention, deletion and lineage; labeling/annotation quality for evaluation data; AI data provenance from source/document version to retrieved chunk/citation; privacy-aware retrieval and permission tests. |
-| 8. Multi-Agent Research Assistant | MCP server/client integration with least-privilege tools and authorization; human-in-the-loop approval and escalation; AI tracing across model/tool calls; red-team prompt injection and unsafe tool tests; provenance for claims and sources. |
-| 9. AI Customer Support SaaS | AI governance/risk assessment, human escalation, model/prompt/retrieval provenance, model evaluation and dataset quality; AI observability; privacy controls; feature-flagged model/prompt rollout; FinOps cost per conversation/tenant. |
-| 10. Production AI Platform | MLOps lifecycle and model registry; model serving/inference optimization; MCP interoperability/security; supply-chain security and signed artifacts; chaos experiments; AI tracing/red teaming; FinOps budgets, quotas and cost attribution. |
-| 11. Data Pipeline and Knowledge Ingestion Lab | Data contracts, ownership/stewardship, classification, lineage, provenance, retention/deletion, schema evolution, labeling workflow and dataset quality; idempotent replay and quality/freshness dashboard. |
-| 12. ML Experiment and Inference Service | Annotation guidelines and label quality; dataset versioning and leakage prevention; model evaluation and error analysis; model registry, deployment, drift monitoring and rollback; batching/quantization/throughput and inference cost report. |
+| P-001 Personal Finance Manager | Product problem statement and user workflow; domain terms for income, expense, category and transfer; decimal-safe amounts, currency and rounding; privacy classification and data export/deletion; tests for business rules. |
+| P-002 E-commerce Platform | Product discovery, requirements and MVP; accessible/localized storefront and checkout; domain model for price snapshots, inventory, order/payment states, tax/shipping rules; API contract and consumer tests; feature-flagged checkout rollout; SBOM and secure CI pipeline; cost per order and privacy lifecycle. |
+| P-003 Booking Management System | Domain invariants for capacity, reservation, expiry and cancellation; explicit API contracts and consumer-driven tests; chaos scenarios for database/network/queue faults; feature-flagged booking workflow; recovery and cost-per-booking evidence. |
+| P-004 ERP / Multi-tenant SaaS | Bounded contexts, aggregates and tenant business rules; accounting-aware workflows where applicable; data ownership/governance; privacy-by-design and tenant data deletion; localization/RTL; feature flags, audit logs and FinOps cost allocation per tenant. |
+| P-005 Banking Ledger Simulator | Mandatory accounting fundamentals: chart of accounts, journal entries, double-entry, debit/credit, balanced posting, immutable ledger, reconciliation, reversals, decimal precision and idempotency; never connect to real funds. Add domain invariants and concurrency/property tests. |
+| P-006 Realtime Collaboration Platform | Browser/network lifecycle and reconnect behavior; accessible keyboard and screen-reader interaction; API/event contracts; chaos tests for broker/network outage and duplicate delivery; feature flags and tracing across message flow. |
+| P-007 Document Intelligence / RAG | Data governance, source ownership, classification, retention, deletion and lineage; labeling/annotation quality for evaluation data; AI data provenance from source/document version to retrieved chunk/citation; privacy-aware retrieval and permission tests. |
+| P-008 Multi-Agent Research Assistant | MCP server/client integration with least-privilege tools and authorization; human-in-the-loop approval and escalation; AI tracing across model/tool calls; red-team prompt injection and unsafe tool tests; provenance for claims and sources. |
+| P-009 AI Customer Support SaaS | AI governance/risk assessment, human escalation, model/prompt/retrieval provenance, model evaluation and dataset quality; AI observability; privacy controls; feature-flagged model/prompt rollout; FinOps cost per conversation/tenant. |
+| P-010 Production AI Platform | MLOps lifecycle and model registry; model serving/inference optimization; MCP interoperability/security; supply-chain security and signed artifacts; chaos experiments; AI tracing/red teaming; FinOps budgets, quotas and cost attribution. |
+| P-011 Data Pipeline and Knowledge Ingestion Lab | Data contracts, ownership/stewardship, classification, lineage, provenance, retention/deletion, schema evolution, labeling workflow and dataset quality; idempotent replay and quality/freshness dashboard. |
+| P-012 ML Experiment and Inference Service | Annotation guidelines and label quality; dataset versioning and leakage prevention; model evaluation and error analysis; model registry, deployment, drift monitoring and rollback; batching/quantization/throughput and inference cost report. |
 
 ## Cross-project mandatory engineering evidence
 

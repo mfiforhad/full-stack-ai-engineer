@@ -3,13 +3,14 @@
 ## Phase 0 --- Source audit
 
 Read all eight source files completely. Extract exact module names/day counts,
-topics, 30-Day Mandatory Extension split, project names, prerequisite edges,
-stack decisions and assessment rules.
+topics, the integrated stage/module layout, the 11 AI engineering topics,
+project names, prerequisite edges, stack decisions and assessment rules.
 
 Use `agent-spec/SOURCE-AUDIT-TEMPLATE.md`. Create:
 
 - `reference/SOURCE-AUDIT.md`
 - `reference/topic-traceability.csv` (one row per discipline)
+- `reference/new-topics-traceability.csv` (one row per AI engineering topic)
 - `reference/project-traceability.csv` (one row per project)
 - `reference/requirement-traceability.csv` (one row per requirement)
 - `reference/SOURCE-DECISIONS.md` entries for every conflict or ambiguity
@@ -23,12 +24,15 @@ checked.
 
 ## Phase 1 --- Course blueprint
 
-Create `CURRICULUM-INDEX.md`, `reference/DAY-MAP.csv` and
-`reference/MODULE-ALLOCATION.csv`. Confirm exactly 330
-unique IDs (`DAY-001`...`DAY-330`), 300 core days, 30 extension days, extension
-allocation 6+10+10+4, all 25 disciplines mapped, all 12 projects retained, and
-prerequisites respected. Do not invent day allocations; extract them from the
-master source. IDs and counts are canonical in
+Edit `tools/generate_curriculum_plan.py`, then run
+`python tools/generate_curriculum_plan.py --check` and
+`python tools/generate_curriculum_plan.py` to create
+`CURRICULUM-INDEX.md`, `reference/DAY-MAP.csv`,
+`reference/MODULE-ALLOCATION.csv` and the traceability CSVs. Confirm exactly
+430 unique IDs (`DAY-001`...`DAY-430`), 33 modules across Stages A–I, all 25
+disciplines and all 11 AI topics mapped, all 12 projects retained with the
+required ordering (P-011 before P-007; P-012 before P-010), and prerequisites
+respected. Never hand-edit generated artifacts; IDs and counts are canonical in
 `reference/curriculum-registry.json`.
 
 ## Phase 2 --- Project blueprint
@@ -68,23 +72,24 @@ days so references resolve.
 
 ## Phase 7 --- Integration and validation
 
-1. Run the structural validator after every batch:
+1. Run the planning validator and unit tests after every batch:
 
    ```bash
-   python tools/validate_curriculum.py
+   python tools/validate_curriculum.py --planned
+   python -m unittest tools/test_validate_curriculum.py -v
    ```
 
-2. Before declaring the curriculum complete, run final validation:
+2. Before declaring release completion, run final validation:
 
    ```bash
    python tools/validate_curriculum.py --strict
    ```
 
-   Strict mode requires 330 continuous days, the 6+10+10+4 split, 12 project
-   specifications, complete discipline traceability, resolved references and all
-   manifest deliverables. Set `curriculum_status` to `"complete"` in
-   `reference/curriculum-registry.json` only when that is true; `--auto` then
-   enforces strict mode automatically.
+   Strict mode requires 430 continuous days, 33 module allocations, 12 project
+   specifications, complete discipline and AI-topic traceability, non-empty
+   transfer metadata, resolved references and all manifest deliverables. Set
+   `curriculum_status` to `"complete"` in `reference/curriculum-registry.json`
+   only when that is true; `--auto` then enforces strict mode automatically.
 
 3. Run `agent-spec/QUALITY-GATES.md` and reconcile every warning.
 

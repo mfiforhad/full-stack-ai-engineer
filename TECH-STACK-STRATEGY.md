@@ -98,6 +98,26 @@ versions into long-lived lessons.
                           DeepEval, custom golden quality
                           tests                   
 
+  Model fundamentals      Tokenizer/attention      Model behavior and
+                          inspection, provider     limits before use
+                          model documentation      
+
+  Model selection         Reproducible benchmark   Evidence-based model
+                          harness on a golden set  choice
+
+  Fine-tuning/PEFT        PyTorch ecosystem and    Adaptation only with a
+                          PEFT/LoRA concepts       measured gap
+
+  Multimodal              Provider vision/audio    Cross-modal features
+                          APIs plus preprocessing  
+
+  Serving                 FastAPI, batching,       Latency/throughput/
+                          ONNX/vLLM concepts       cost measurement
+                          where available          
+
+  AI gateway/routing      Application-level        Provider fallback and
+                          provider adapters        cost/quota control
+
   ML experiments          MLflow concepts         Experiment and artifact
                                                   tracking
 
@@ -131,14 +151,27 @@ aggregation and fit.
 
 ### AI
 
-Start with direct provider APIs to understand messages, tokens, tools,
-streaming, errors and cost. Compare providers behind an interface only
-after direct integration works. Teach parsing, chunking, metadata,
-embeddings, retrieval, reranking, citations and evaluation before
-adopting a RAG framework. Add LangGraph/Pydantic AI for stateful
-workflows when their abstractions help. Use LlamaIndex selectively for
-ingestion/retrieval integrations. Agents are a complexity/risk choice,
-not a default.
+Start with transformer/foundation-model fundamentals (tokenization,
+attention, context windows, pretraining vs adaptation) so model
+behavior is understood before it is used. Then use direct provider APIs
+to understand messages, tokens, tools, streaming, errors and cost, and
+establish an early evaluation set immediately. Compare providers behind
+an interface only after direct integration works.
+
+Teach parsing, chunking, metadata, embeddings, retrieval, reranking,
+citations, retrieval evaluation and answer evaluation before adopting a
+RAG framework. Add context/harness engineering before stateful
+orchestration, then LangGraph/Pydantic AI when their abstractions help.
+Use LlamaIndex selectively for ingestion/retrieval integrations.
+
+Teach model selection and benchmarking before any fine-tuning claim.
+Introduce PEFT/LoRA as an evidence-driven adaptation option after
+prompting, RAG and evaluation baselines; full fine-tuning is a
+comparison topic, not a default. Cover multimodal inputs after
+text-only evaluation is solid. Measure serving latency/throughput/cost
+before adding gateways, routing or production AI operations. Close the
+loop with explicit user-feedback capture and dataset/model update
+policy. Agents are a complexity/risk choice, not a default.
 
 ### Infrastructure
 
@@ -269,6 +302,13 @@ These choices extend the primary stack. They are learning tools, not a requireme
 | Data engineering | Python, SQL, PostgreSQL, object storage, Celery; contracts and lineage metadata | Batch/stream processing, idempotency, schema evolution, quality, provenance and replay. |
 | Labeling/dataset quality | Versioned datasets and annotation guidelines; review/QA scripts | Label definitions, sampling, bias, inter-annotator agreement, leakage and versioned splits. |
 | ML/MLOps | scikit-learn, MLflow concepts, model artifact registry and FastAPI serving | Reproducible experiments, evaluation, registry, deployment, drift, rollback and lifecycle governance. |
+| Transformer/foundation models | Tokenizer inspection, attention/context-window exercises, official model documentation | Architecture intuition, tokenization, context limits, pretraining vs adaptation and model limitations. |
+| Model selection/benchmarking | Golden-set harness, contamination checks, baseline comparison | Benchmark design, fair comparison, contamination, cost/quality trade-offs and documented selection. |
+| Fine-tuning/PEFT | PyTorch ecosystem and PEFT/LoRA concepts; dataset curation and regression tests | When adaptation is justified, parameter-efficient methods, overfitting/leakage and rollback. |
+| Multimodal | Provider vision/audio APIs, preprocessing and evaluation fixtures | Cross-modal grounding, modality failure modes, evaluation and cost. |
+| Serving/inference | FastAPI, batching, quantization/ONNX/vLLM concepts where verified | Latency, throughput, memory, batching, quantization trade-offs and fallbacks. |
+| AI gateways/routing | Application-level provider adapters, quotas, fallback logic | Routing policy, provider failure, cost/quality trade-offs and migration. |
+| User feedback | Feedback capture, triage queue, labeled feedback sets, evaluation dashboards | Signal quality, bias, privacy, dataset updates, offline/online validation and reassessment. |
 | Model serving/inference | FastAPI, CPU/GPU profiling, batching and quantization where supported | Throughput, latency, memory, concurrency, batching, quantization trade-offs and safe fallbacks. |
 | MCP | Official MCP SDKs for Python/TypeScript, schema validation and explicit auth boundary | Host/client/server, tools/resources/prompts, transport, capability negotiation, authorization, consent and audit. |
 | AI observability | OpenTelemetry traces and structured events; evaluation dashboards | Correlate model, prompt, retrieval, MCP/tool calls, tokens, latency, cost, failures and quality without leaking sensitive content. |

@@ -16,21 +16,33 @@
     before tuning.
 7.  Security is continuous: teach controls at the point of risk and
     revisit them systematically.
+8.  Model understanding before model use: transformer/foundation-model
+    fundamentals precede LLM API engineering, model selection and
+    fine-tuning.
+9.  Data before retrieval, retrieval before agents: a working data
+    pipeline precedes RAG; retrieval evaluation precedes agent
+    orchestration and production claims.
+10. Measured serving before scale claims: inference optimization and
+    serving come before gateways, routing and production AI operations.
+11. Feedback closes the loop: user-feedback and continuous-improvement
+    design follows evaluation, observability and governance.
 
 ## 2. High-level dependency graph
 
-``` mermaid
+```mermaid
 flowchart TD
  A[Computer literacy, terminal, Git] --> B[Programming logic and math]
  B --> C[Python]
  B --> D[HTML and CSS]
  C --> E[Data structures and algorithms]
+ C --> DISC[Product discovery and domain]
  D --> F[JavaScript and TypeScript]
  F --> G[React and Next.js]
  A --> H[Internet and networking]
  H --> I[HTTP and API concepts]
  C --> I
  I --> J[FastAPI and Pydantic]
+ DISC --> J
  J --> K[SQL and relational modeling]
  K --> L[PostgreSQL and SQLAlchemy]
  L --> M[Transactions and database internals]
@@ -40,15 +52,31 @@ flowchart TD
  P --> Q[Distributed systems]
  J --> R[Docker and deployment]
  R --> S[Cloud, CI/CD and infrastructure]
- C --> T[Direct LLM APIs]
+ K --> DE[Data engineering and pipelines]
+ C --> TR[Transformer and foundation models]
+ TR --> T[Direct LLM APIs]
+ T --> EV[Early LLM evaluation]
  T --> U[Structured outputs and tool calling]
- K --> V[Data engineering]
- V --> W[Embeddings and RAG]
+ T --> CTX[Context and harness engineering]
+ DE --> W[Embeddings and RAG]
  T --> W
- U --> X[Agents and workflow orchestration]
+ W --> REV[Retrieval and answer evaluation]
+ U --> X[Agents, MCP and workflow orchestration]
+ CTX --> X
  W --> X
- X --> Y[AI evaluation and production AI]
+ EV --> X
+ REV --> X
+ TR --> MS[Model selection and benchmarking]
+ MS --> FT[Fine-tuning and PEFT]
+ TR --> MM[Multimodal engineering]
+ FT --> SERVE[Inference optimization and serving]
+ MM --> SERVE
+ SERVE --> GW[AI gateways and routing]
+ X --> Y[Production AI: evaluation, observability, governance and MLOps]
+ GW --> Y
+ EV --> Y
  S --> Y
+ Y --> FB[User feedback and continuous improvement]
  M --> Z[Advanced system design]
  Q --> Z
  Y --> Z
@@ -108,6 +136,42 @@ flowchart TD
                           Python/TypeScript,      output, streaming
                           errors                  
 
+  Transformer and         Linear algebra and      Tokenization, attention,
+  foundation models       probability basics,     pretraining, context
+                          Python                  windows, fine-tuning
+
+  Model selection         ML fundamentals,        Benchmark design,
+                          task metrics            contamination checks,
+                                                  baseline comparison
+
+  Fine-tuning and PEFT    Model evaluation,       Adapters/LoRA, data
+                          dataset quality         curation, regression
+                                                  testing
+
+  Context engineering     LLM APIs, prompting,    Harness design, tool
+                          token limits            state, compaction,
+                                                  retrieval-in-loop
+
+  Retrieval evaluation    RAG, labeled queries,   Recall/faithfulness
+                          metrics                 metrics, failure
+                                                  diagnosis
+
+  Multimodal              Transformers,           Vision/audio inputs,
+                          embeddings, APIs        cross-modal grounding,
+                                                  evaluation
+
+  Inference optimization  Serving basics,         Batching, quantization,
+                          measured latency        caching, throughput
+                                                  and cost
+
+  AI gateways/routing     Serving, cost/latency   Provider adapters,
+                          telemetry               fallback, quotas,
+                                                  migration
+
+  User feedback           Evaluation,             Signal collection,
+                          observability           triage, dataset
+                                                  updates, reassessment
+
   Tool calling            Function schemas,       Safe execution,
                           validation, auth        workflow state,
                                                   approval
@@ -151,11 +215,17 @@ brokers/delivery semantics → outbox/inbox → retries/DLQ →
 consistency/sagas → multi-instance deployment → service boundaries.
 Microservices are not the default.
 
-**AI:** HTTP client/JSON → direct provider API → prompts/context →
-structured output → streaming → tools → evaluation set → embeddings →
+**AI:** HTTP client/JSON → linear algebra/probability intuition →
+transformer and foundation-model fundamentals → direct provider API →
+prompts/context → structured output → streaming → early evaluation set →
+tools → context/harness engineering → embeddings →
 ingestion/chunking → vector retrieval → hybrid/reranking →
-citations/access control → workflow/agent state → human approval →
-monitoring/cost/safety.
+retrieval evaluation → citations/access control → workflow/agent
+state → MCP → human approval → model selection/benchmarking →
+fine-tuning/PEFT → multimodal → inference optimization/serving →
+gateways/routing → monitoring/cost/safety/governance → user feedback
+and continuous improvement. Fine-tuning is taught only after prompting,
+RAG and evaluation, and is chosen on measured evidence.
 
 **Data engineering:** sources/formats/ownership → data contracts → batch
 ingestion → transformation → validation → deduplication/idempotency →
@@ -208,14 +278,43 @@ fine-tuning concepts → inference serving.
   First AI call                       Tokens, context, provider errors,
                                       structured output, cost/latency
 
+  First AI evaluation set             Golden cases, early LLM
+                                      evaluation, regression baseline
+
+  First model comparison              Transformer fundamentals, model
+                                      selection, benchmark and
+                                      contamination checks
+
+  First fine-tuning decision          PEFT/LoRA, dataset curation,
+                                      regression evaluation
+
+  First context harness               Prompt assembly, tool state,
+                                      compaction, retrieval-in-loop
+
   First RAG feature                   Ingestion, chunking, embeddings,
                                       retrieval, citations, permissions
+
+  First retrieval evaluation          Labeled queries, recall and
+                                      faithfulness metrics, failure
+                                      analysis
+
+  First multimodal feature            Vision/audio inputs, cross-modal
+                                      grounding, evaluation
+
+  First served model                  Batching, quantization, latency/
+                                      throughput/cost measurement
+
+  First AI gateway                    Provider adapters, routing,
+                                      fallback, quotas, migration
 
   First agent tool                    Schema, least privilege,
                                       validation, limits, human approval
 
   First production AI release         Golden set, regression evaluation,
                                       traces, fallback, monitoring
+
+  First user-feedback loop            Signal triage, dataset updates,
+                                      re-evaluation, rollout decisions
   -----------------------------------------------------------------------
 
 ## 6. Recurring concepts
@@ -240,9 +339,14 @@ fine-tuning concepts → inference serving.
 -   Before agents: validate tools, handle failures and evaluate outputs.
 -   Before production RAG: prove permissions, deletion, citations,
     freshness and retrieval quality.
+-   Before agents: validate tools, handle failures, evaluate outputs and
+    design the context harness.
+-   Before fine-tuning: establish prompt/RAG baselines, evaluate them and
+    show the measured gap fine-tuning must close.
+-   Before gateways/routing: measure serving latency, throughput and cost.
 -   Before scaling: observe and load-test the current architecture.
 
-## 6. Additional mandatory dependency chains
+## 7. Additional mandatory dependency chains
 
 These chains extend the existing graph; they do not replace or reorder any existing prerequisite.
 
@@ -285,7 +389,25 @@ HTTP/JSON, schemas, auth and tool safety → direct model tool calling → MCP h
 ### AI governance, provenance and human oversight
 Intended use and stakeholders → risk classification and misuse cases → data/model/prompt/source provenance → evaluation and red-team plan → human review thresholds and escalation → release approval → production monitoring/incident response → rollback and periodic reassessment.
 
-## 7. Mandatory topic gates and downstream use
+### Transformer and model knowledge
+Probability/linear-algebra intuition → tokens and embeddings → attention → pretraining vs fine-tuning → context window and positions → model families and capabilities/limits → benchmark design and contamination → model-selection decisions.
+
+### Context and harness engineering
+Prompt templates → conversation and tool state → context budgets and truncation/compaction → retrieval-in-loop → deterministic harness/control flow → failure recovery → evaluation of the harness itself.
+
+### Fine-tuning and adaptation
+Prompt/RAG baselines → dataset curation and licensing → parameter-efficient methods (LoRA/adapters) → training/eval splits → regression and safety evaluation → deployment, versioning and rollback. Full fine-tuning is introduced only after PEFT and only with a measured justification.
+
+### Multimodal engineering
+Unimodal transformers → image/audio input pipelines → cross-modal embeddings → grounding and citations → modality-specific failure modes → evaluation and cost.
+
+### Model serving, inference and routing
+Serving basics (API, batching, concurrency) → measured latency/throughput/memory → quantization/caching → cost per request → gateway/provider adapters → fallback and routing policy → migration and observability.
+
+### User feedback and continuous improvement
+Evaluation metrics → feedback capture (explicit/implicit) → triage and labeling → dataset and prompt/model updates → offline then online validation → rollout, monitoring and reassessment.
+
+## 8. Mandatory topic gates and downstream use
 
 | Topic group | Must be understood before |
 |---|---|
@@ -300,6 +422,15 @@ Intended use and stakeholders → risk classification and misuse cases → data/
 | Chaos engineering | Reliability game days and production resilience claims |
 | FinOps | Cloud/AI capacity and optimization decisions |
 | Data labeling/quality | Valid ML evaluation and model claims |
+| Transformer/foundation models | LLM APIs, model selection, fine-tuning and multimodal claims |
+| Early LLM evaluation | Any LLM feature before refinement; agent and production gates |
+| Context/harness engineering | Agent orchestration and production LLM reliability |
+| Model selection/benchmarking | Model choice, cost decisions and fine-tuning need |
+| Fine-tuning/PEFT | Any adaptation claim; production model changes |
+| Multimodal engineering | Any non-text product feature |
+| Inference optimization/serving | Production serving and latency/throughput/cost claims |
+| AI gateways/routing | Multi-provider production architecture |
+| User feedback loops | Continuous-improvement and retraining claims |
 | MLOps/model serving | Production model deployment |
 | MCP | AI tool interoperability and governed tool execution |
 | AI provenance/observability/red teaming | Production AI release and incident investigation |

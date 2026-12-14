@@ -2,7 +2,7 @@
 
 | Source file | Authority |
 |---|---|
-| `MASTER-CURRICULUM.md` | Required scope, module order, 300 + 30 day allocation, graduate outcomes |
+| `MASTER-CURRICULUM.md` | Required scope, stage/module order, integrated 430-day allocation, graduate outcomes |
 | `PROJECT-MAP.md` | The 12 projects, their purpose, modules and skill mapping |
 | `CONCEPT-DEPENDENCY-MAP.md` | Prerequisite relationships and learning order |
 | `TECH-STACK-STRATEGY.md` | Primary stack, alternatives, technology sequencing and version policy |
@@ -22,11 +22,17 @@ A higher-precedence document governs its own subject area. A conflict between
 documents is never resolved by deleting scope, reducing days, dropping a project
 or downgrading a discipline.
 
+`tools/generate_curriculum_plan.py` is the single source of truth for the
+generated plan (registry, day map, module allocation, index and traceability).
+Never hand-edit its outputs; change the generator, regenerate, and validate.
+
 ## Stable IDs
 
 `reference/curriculum-registry.json` records canonical counts and stable IDs:
 
-- Days: `DAY-001` … `DAY-330`
+- Days: `DAY-001` … `DAY-430`
+- AI engineering topics: `AT-01` … `AT-11`
+- Modules: `M01` … `M33` across stages `A`–`I`
 - Projects: `P-001` … `P-012`
 - Disciplines: `D-001` … `D-025`
 - Lessons may also reference `LAB-NNN` practicals and `A-NNN` assessments.
@@ -47,20 +53,22 @@ Do not silently reconcile conflicts. For each one:
    authorizes an edit.
 5. Reference the decision ID from the audit/traceability row.
 
-`reference/SOURCE-DECISIONS.md` already records `C-001` (the core module table
-sums to 298 while the stated core total is 300). Until the owner resolves it, the
-300-day total remains controlling and no generator may invent the missing days.
+`reference/SOURCE-DECISIONS.md` records `C-001` (the historical core-table
+sum discrepancy), `C-002` (the integrated 330→430 duration decision) and the
+project resequencing rationale. The 430-day integrated total is controlling;
+no generator may invent or drop days without recording a decision.
 
 Do not resolve an unresolved source decision by fabricating content, lowering a
 count, or marking incomplete work as verified.
 
 ## Traceability
 
-Every lesson records its day ID, pathway, module, extension group, learning
-outcomes, prerequisite lesson IDs, mandatory discipline IDs, practical exercise
-IDs, assessment IDs, related project/milestone IDs and status (see
+Every lesson records its day ID, stage, module, learning outcomes, prerequisite
+lesson IDs, mandatory discipline IDs, practical exercise IDs, assessment IDs,
+related project/milestone IDs, status and the seven transfer fields (see
 `LESSON-TEMPLATE.md`). Every project milestone records its source project,
-related course days, prerequisites, disciplines and acceptance evidence.
+delivery sequence, related course days, prerequisites, disciplines and
+acceptance evidence.
 
 The source audit required by `SOURCE-AUDIT-TEMPLATE.md` connects source document
 → section → requirement → discipline → lesson → practical → assessment →

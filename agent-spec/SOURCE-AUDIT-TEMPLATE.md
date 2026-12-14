@@ -10,8 +10,9 @@ silently resolve them.
 | Artifact | Purpose |
 |---|---|
 | `reference/SOURCE-AUDIT.md` | Human-readable audit (this template). |
-| `reference/topic-traceability.csv` | One row per discipline → lessons, labs, assessments, projects. |
-| `reference/project-traceability.csv` | One row per project → source scope, days, milestones, evidence. |
+| `reference/topic-traceability.csv` | One row per discipline → first introduction/practice/project/assessment milestones. |
+| `reference/new-topics-traceability.csv` | One row per AI engineering topic (AT-01–AT-11) → introduction, practice, project, assessment, reinforcement. |
+| `reference/project-traceability.csv` | One row per project → sequence, prerequisites, days, milestones, evidence. |
 | `reference/requirement-traceability.csv` | One row per requirement → source section, IDs and status. |
 | `reference/SOURCE-DECISIONS.md` | Every conflict/ambiguity with an ID and resolution status. |
 
@@ -40,8 +41,8 @@ stable IDs from `reference/curriculum-registry.json`.
 
 | Requirement ID | Source document | Source section | Curriculum requirement | Discipline ID(s) | Planned lesson IDs | Practical exercise IDs | Assessment IDs | Related project IDs | Ambiguity / conflict |
 |---|---|---|---|---|---|---|---|---|---|
-| REQ-001 | MASTER-CURRICULUM.md | Core module 6 | Accessibility requirements | D-004 | DAY-0NN | LAB-0NN | A-0NN | P-002 | none |
-| REQ-002 | MASTER-CURRICULUM.md | Extension B | Data contracts and lineage | D-015 | DAY-2NN | LAB-0NN | A-0NN | P-011 | none |
+| REQ-001 | MASTER-CURRICULUM.md | M07 | Accessibility requirements | D-004 | DAY-0NN | LAB-0NN | A-0NN | P-002 | none |
+| REQ-002 | MASTER-CURRICULUM.md | M17 | Data contracts and lineage | D-015 | DAY-2NN | LAB-0NN | A-0NN | P-011 | none |
 
 Rules:
 
@@ -64,27 +65,35 @@ evidence. Mark first introduction versus later deepening.
 `reference/topic-traceability.csv` must contain a matching row per discipline.
 The validator requires these columns:
 `discipline_id, discipline_name, lesson_ids, practical_ids, assessment_ids,
-project_ids, notes`.
+project_ids, first_mention, first_introduction, first_guided_practice,
+first_independent_practice, first_project_application, first_assessment,
+later_reinforcement, notes`.
 
 ## 4. Project traceability
 
 Use `PROJECT-MAP.md` as the authority for project identity.
 
-| Project ID | Exact source name | Source modules / extension | Learning version milestones | Engineering milestones | Production milestones | Required cross-cutting evidence | Assessment evidence | Status |
-|---|---|---|---|---|---|---|---|---|
-| P-001 | Personal Finance Manager | 1–4 | | | | | | NOT_STARTED |
+| Project ID | Exact source name | Sequence | Prerequisites | Learning milestones | Engineering milestones | Production milestones | Required cross-cutting evidence | Assessment evidence | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| P-001 | Personal Finance Manager | 1 | — | | | | | | NOT_STARTED |
 
 `reference/project-traceability.csv` must contain columns:
-`project_id, project_name, source_modules, related_days, milestones,
-disciplines, assessment_ids, status`.
+`project_id, project_name, sequence, prerequisites, stage, source_modules,
+related_days, milestones, disciplines, assessment_ids, status`. Sequences are
+unique 1–12, prerequisites must have lower sequences, P-011 precedes P-007 and
+P-012 precedes P-010.
 
 ## 5. Prerequisite and sequencing check
 
 - List each prerequisite edge you intend to rely on and confirm it is in
   `CONCEPT-DEPENDENCY-MAP.md`.
-- Confirm the source sequencing rules: SQL before ORM, JavaScript before React,
-  Docker before Kubernetes, modular monolith before microservices, direct LLM
-  APIs before agent frameworks.
+- Confirm the source sequencing rules: product discovery before professional
+  API/architecture, SQL before ORM, JavaScript before React, Docker before
+  Kubernetes, modular monolith before microservices, data pipelines before RAG,
+  ML fundamentals before model selection, transformer fundamentals before LLM
+  APIs, direct LLM APIs and early evaluation before agents, context/harness
+  before agent orchestration, retrieval evaluation/fine-tuning/inference
+  optimization before production AI operations.
 - Flag any planned lesson that depends on a concept not yet introduced.
 
 ## 6. Gaps and conflicts
@@ -106,14 +115,15 @@ For every gap or contradiction:
 The audit is complete only when:
 
 - [ ] All eight source documents are read and cited.
-- [ ] Exactly 300 core + 30 extension days are allocated (or gaps are recorded).
-- [ ] Extension allocation is 6 + 10 + 10 + 4.
-- [ ] All 12 projects are present and mapped.
-- [ ] All 25 disciplines have lesson, practical, assessment and project rows.
+- [ ] Exactly 430 integrated days across 33 modules are allocated (or gaps are recorded); there is no separate extension pathway.
+- [ ] All 12 projects are present, ordered, and mapped with valid prerequisites.
+- [ ] All 25 disciplines have lesson, practical, assessment and project milestones.
+- [ ] All 11 AI engineering topics have introduction, practice, project and assessment milestones.
 - [ ] Prerequisite edges are consistent with the dependency map.
 - [ ] Every conflict is recorded with an ID and status.
 - [ ] No IDs were invented; all IDs resolve in the registry.
 
-Run `python tools/validate_curriculum.py` after producing the audit. In
-structural mode unresolved future content is a warning; in `--strict` mode it is
-an error.
+Run `python tools/validate_curriculum.py --planned` after producing the audit.
+In structural mode unresolved future content is a warning; in `--planned` mode
+planning artifacts must be complete and consistent; in `--strict` mode all
+generated content is required.

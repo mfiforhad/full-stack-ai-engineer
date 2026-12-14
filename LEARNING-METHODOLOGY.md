@@ -7,11 +7,13 @@ assumptions and improving working software.
 
 The recurring cycle is:
 
-**Problem → Learn → Build → Test → Break → Improve → Explain**
+**Problem → Learn → Build → Test → Break → Improve → Explain → Transfer**
 
 Do not study a technology as a list of features detached from a real
 need. Introduce a concept when it helps solve the current problem, then
-revisit it later at greater depth.
+revisit it later at greater depth. Every build ends by stating what it
+transfers into the next build, so learning compounds instead of
+resetting.
 
 ## 2. Who this course is designed for
 
@@ -101,7 +103,11 @@ A strong lesson follows this sequence:
     own words.
 13. **Completion criteria:** Define observable evidence of
     understanding.
-14. **Git checkpoint:** Save the work with a meaningful commit.
+14. **Transfer to the Next Build:** State what was built, which project
+    milestone it feeds, the dependency it relies on (`transfer_from`),
+    what it unlocks (`transfer_to`), recall prompts, an integration
+    checkpoint and one deliberate failure experiment.
+15. **Git checkpoint:** Save the work with a meaningful commit.
 
 Do not provide a complete solution before the learner has had a genuine
 opportunity to attempt the task. Solutions should be available for
@@ -160,13 +166,31 @@ and revisit it later with more demanding examples.
                           provider errors and     governance and cost
                           structured output       controls
 
+  First AI evaluation     Golden cases and a      Retrieval evaluation,
+                          regression baseline     fine-tuning decisions
+                                                  and release gates
+
+  First foundation-model  Tokenization, context   Model selection,
+  study                   windows, attention      fine-tuning and
+                                                  multimodal work
+
   First RAG feature       Ingestion, chunking,    Hybrid search,
                           embeddings and          reranking, access
-                          retrieval               control and evaluation
+                          retrieval               control and retrieval
+                                                  evaluation
 
   First tool-using AI     Schemas, validation and Bounded agents,
-                          least privilege         approval, red teaming
+                          least privilege         context harness,
+                                                  approval, red teaming
                                                   and incident response
+
+  First served model      Latency, throughput and Gateways, routing,
+                          cost measurement        production AI
+                                                  operations
+
+  First user feedback     Signal capture and      Dataset updates,
+                          triage                  re-evaluation and
+                                                  continuous improvement
   -----------------------------------------------------------------------
 
 Do not teach a topic only once. Important concepts should appear in
@@ -207,7 +231,23 @@ diagnosed it. - What I will practise next.
 Maintain an error log. A useful entry records the symptom, root cause,
 fix, prevention and lesson learned.
 
-## 10. Debugging is a core skill
+## 10. Transfer to the Next Build
+
+Each lesson carries machine-readable transfer metadata:
+`build_context`, `project_application`, `transfer_from`, `transfer_to`,
+`recall_prompts`, `integration_checkpoint` and `failure_experiment`.
+Before marking a lesson complete, the learner:
+
+1. States what was built and which project milestone it advances.
+2. Names the earlier capability it depends on and checks it still works.
+3. Answers the recall prompts without notes.
+4. Runs the integration checkpoint (tests plus project connection).
+5. Performs the failure experiment, records the observed failure and the
+   fix.
+
+A lesson with empty or generic transfer fields is incomplete.
+
+## 11. Debugging is a core skill
 
 Teach a repeatable debugging routine:
 
@@ -224,7 +264,7 @@ Teach a repeatable debugging routine:
 Do not teach learners to randomly change code until the error
 disappears.
 
-## 11. Use AI tools responsibly
+## 12. Use AI tools responsibly
 
 AI assistants can explain, suggest tests and help investigate unfamiliar
 errors, but they can also produce incorrect, insecure or outdated code.
@@ -240,7 +280,7 @@ assessment requires disclosure.
 Assessments should include tasks that require independent reasoning and
 small unseen changes.
 
-## 12. Completion means demonstrated ability
+## 13. Completion means demonstrated ability
 
 A lesson or module is complete when the learner can implement the
 required behavior, test normal and failure cases, explain the design and
@@ -249,7 +289,7 @@ identify important risks.
 The assessment standard is defined in `ASSESSMENT-STRATEGY.md`. Calendar
 progress alone is not evidence of competence.
 
-## 11. Teaching the mandatory engineering disciplines
+## 14. Teaching the mandatory engineering disciplines
 
 The existing Problem → Learn → Build → Test → Break → Improve → Explain cycle applies to every new topic. These disciplines are not lecture-only additions. Each must appear at the point where its prerequisite knowledge exists and recur in a later, more realistic project.
 

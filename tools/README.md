@@ -1,21 +1,37 @@
 # Curriculum validation tools
 
-`validate_curriculum.py` checks that generated curriculum content matches the
-repository's source-of-truth documents and stable IDs. It uses only the Python
-standard library, so no dependencies need to be installed.
+`generate_curriculum_plan.py` is the single source of truth for the
+integrated plan. `validate_curriculum.py` checks that the generated
+planning artifacts and any generated content match the repository's
+registry and rules. Both use only the Python standard library.
 
-## Run
+## Generate the plan
 
 ```bash
-# Structural mode: use while the curriculum is being generated (CI default).
+# Check the plan model (counts and integrity) without writing files
+python tools/generate_curriculum_plan.py --check
+
+# Regenerate registry, day map, module allocation, index, traceability CSVs
+python tools/generate_curriculum_plan.py
+```
+
+Never hand-edit generated artifacts. Edit the generator, regenerate, then
+validate.
+
+## Validate
+
+```bash
+# Structural mode: tolerate not-yet-authored planning content
 python tools/validate_curriculum.py
 python tools/validate_curriculum.py --structural   # explicit alias
 
-# Final validation: requires the complete 330-day / 12-project curriculum.
+# Planning gate: require complete, consistent planning artifacts
+python tools/validate_curriculum.py --planned
+
+# Final release validation: require the complete generated curriculum
 python tools/validate_curriculum.py --strict
 
-# Strict only after reference/curriculum-registry.json sets
-# "curriculum_status": "complete".
+# Select strict only when curriculum_status is "complete"
 python tools/validate_curriculum.py --auto
 ```
 
@@ -27,50 +43,54 @@ Exit codes:
 | `1` | One or more validation errors. |
 | `2` | Validator could not run (missing/invalid registry). |
 
-`CURRICULUM_STRICT=1` also forces strict mode, which the GitHub Actions workflow
-can set when the repository reaches the completion stage.
+`CURRICULUM_STRICT=1` also forces strict mode.
 
 ## What it validates
 
-- The registry declares exactly 300 core days, 30 extension days, 330 total,
-  12 projects and 25 disciplines.
-- The planning index is internally consistent: `CURRICULUM-INDEX.md` states the
-  non-negotiable counts; `reference/DAY-MAP.csv` has 330 ordered unique days with
-  the correct 300/30 split and 6+10+10+4 extension groups;
-  `reference/MODULE-ALLOCATION.csv` sums to 300 core and 30 extension.
-- `reference/SOURCE-AUDIT.md`, `reference/project-traceability.csv` and
-  `reference/requirement-traceability.csv` exist and satisfy their column and
-  coverage rules.
-- The extension allocation is exactly A=6, B=10, C=10, D=4.
-- Lessons have all required YAML metadata fields with permitted values
-  (`pathway`, `module`, `extension_group`, `lesson_type`, `status`).
-- No duplicate `DAY-NNN`, `P-NNN`, `A-NNN` or `LAB-NNN` IDs.
-- Prerequisite, project, lab and assessment references resolve.
-- Projects declare all three stages and contain the 11-item cross-cutting
-  engineering checklist.
-- Every discipline row in `reference/topic-traceability.csv` maps to lessons,
-  practical exercises and assessments, and every referenced ID exists.
+- Registry schema version 2, with no legacy `core`/`extension`/
+  `extension_group`/`pathway` keys.
+- Counts derived from the module list: 430 days, 2,150 hours, 33 modules,
+  12 projects, 25 disciplines, 11 AI topics.
+- `reference/DAY-MAP.csv`: 430 ordered unique `DAY-001`…`DAY-430` rows,
+  per-module row counts matching the registry, valid stage/module,
+  positive study hours, and valid discipline/topic/project/assessment
+  references.
+- Non-empty transfer metadata on every day: `build_context`,
+  `project_application`, `transfer_from`, `transfer_to`, `recall_prompts`,
+  `integration_checkpoint`, `failure_experiment`.
+- `reference/MODULE-ALLOCATION.csv`: 33 modules whose day counts,
+  ranges and total match the registry.
+- `CURRICULUM-INDEX.md`: states canonical counts and includes the
+  Transfer to the Next Build section.
+- `reference/topic-traceability.csv`: one row per discipline with
+  non-empty lesson/practical/assessment/project references and ordered
+  introduction→guided→independent milestones.
+- `reference/new-topics-traceability.csv`: one row per AI topic
+  (AT-01–AT-11) whose module and project match the registry, with valid
+  day milestones and an assessment.
+- `reference/project-traceability.csv`: 12 projects with unique
+  contiguous sequences 1–12, valid acyclic prerequisites, valid related
+  days, and the hard order P-011 before P-007 and P-012 before P-010.
+- `reference/requirement-traceability.csv`: non-empty, duplicate-free
+  requirement rows.
+- Generated lessons: required YAML fields plus non-empty transfer
+  metadata and template sections.
+- Generated projects: required metadata, all three stages, the
+  cross-cutting checklist and template sections.
 - Internal Markdown links resolve.
-- Every deliverable listed in `agent-spec/OUTPUT-MANIFEST.md` exists (strict).
-- Strict mode requires all `DAY-001` … `DAY-330` IDs and exactly 12
-  `PROJECT-SPEC.md` files.
+- Every deliverable listed in `agent-spec/OUTPUT-MANIFEST.md` exists
+  (strict only).
 
-Structural mode downgrades not-yet-generated content to warnings so CI does not
-treat an unfinished curriculum as complete. It never invents lessons, projects,
-mappings or evidence.
+No mode invents lessons, projects, mappings or evidence.
 
 ## Where metadata comes from
 
-- Lessons: YAML front matter in `book/**/README.md` (any Markdown file with a
-  `day_id`), using `agent-spec/LESSON-TEMPLATE.md`.
+- Lessons: YAML front matter in any Markdown file under `book/` with a
+  `day_id`, using `agent-spec/LESSON-TEMPLATE.md`.
 - Projects: `projects/**/PROJECT-SPEC.md`, using
   `agent-spec/PROJECT-TEMPLATE.md`.
-- Labs: Markdown under `labs/` with `lab_id`, `title`, `disciplines`.
-- Assessments: Markdown under `assessments/` with `assessment_id`, `title`,
-  `disciplines`, `status`.
-- Canonical IDs and counts: `reference/curriculum-registry.json`.
-- Discipline traceability: `reference/topic-traceability.csv`
-  (separate multiple IDs in a cell with `;` or `,`).
+- Components: `reference/curriculum-registry.json` (canonical IDs,
+  counts, modules, sequencing, project order) and the generated CSVs.
 
 ## Tests
 

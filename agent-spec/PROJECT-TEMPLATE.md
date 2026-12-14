@@ -9,20 +9,24 @@ stages:
   - production
 mandatory_disciplines: []    # list of D-NNN IDs
 related_days: []             # list of DAY-NNN IDs
-extension_group: null        # null | A | B | C | D (projects 11 and 12: B and C)
+sequence: 1                  # delivery order 1-12 from reference/project-traceability.csv
+prerequisites: []            # project IDs that must be delivered first
 ---
 
 # Project NN --- \[Exact source project name\]
 
 > **Metadata is machine-read** by `tools/validate_curriculum.py`. It parses the
 > YAML front matter at the very top of `PROJECT-SPEC.md`. The twelve project IDs
-> are fixed in `reference/curriculum-registry.json`; never renumber them. Exact
-> project scope is governed by `PROJECT-MAP.md`.
+> are fixed in `reference/curriculum-registry.json`; never renumber or reuse
+> them. Delivery order is `sequence` (1–12), not the numeric suffix of the ID:
+> P-011 is delivered before P-007 and P-012 before P-010. Exact project scope is
+> governed by `PROJECT-MAP.md`.
 
 ## 1. Identity and traceability
 
-Project ID, exact source-map entry, related modules/days, prerequisites,
-mandatory disciplines. Must agree with the YAML metadata.
+Project ID, exact source-map entry, delivery sequence, prerequisites, related
+modules/days and mandatory disciplines. Must agree with the YAML metadata and
+`reference/project-traceability.csv`.
 
 ## 2. Problem brief
 

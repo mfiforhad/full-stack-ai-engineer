@@ -27,17 +27,29 @@ proposed interpretation in `reference/SOURCE-DECISIONS.md`.
 
 ## Non-negotiable invariants
 
--   330 study days / 1,650 focused hours.
--   300-day core plus 30-Day Mandatory Extension.
--   Extension allocation remains: product/business engineering 6 days;
-    data engineering for AI 10 days; ML foundations 10 days; AI
-    governance/model operations 4 days.
--   Retain all 12 source-defined projects.
--   All 25 disciplines below are mandatory, not optional.
+-   One integrated journey: 430 study days / 2,150 focused hours
+    (5 hours per day), Stages A–I, 33 modules. There is no separate
+    extension pathway; former extension material is folded into the
+    mainline where its prerequisites live.
+-   The 330-day target was raised to 430 because 11 mandatory AI
+    engineering topics plus the former 30 extension days cannot be added
+    without removing source content. The decision is recorded in
+    `reference/SOURCE-DECISIONS.md`.
+-   Retain all 12 source-defined projects with stable IDs P-001–P-012,
+    delivered in dependency order: P-011 before P-007 and P-012 before
+    P-010.
+-   All 25 disciplines are mandatory, not optional.
+-   All 11 AI engineering topics (AT-01–AT-11) are mandatory, each with
+    introduction, guided and independent practice, project application
+    and assessment.
 -   Follow the source stack and prerequisite order.
 -   Projects progress through learning, engineering and
     production-minded stages.
 -   Completion means demonstrated competency, not calendar completion.
+-   Every lesson ends with Transfer to the Next Build and non-empty
+    transfer metadata: `build_context`, `project_application`,
+    `transfer_from`, `transfer_to`, `recall_prompts`,
+    `integration_checkpoint`, `failure_experiment`.
 
 ## 25 mandatory disciplines
 
@@ -71,11 +83,30 @@ Every discipline must map to a lesson/day, practical lab or project
 milestone, and assessable evidence. Teach it where prerequisites make
 sense; distinguish first introduction from later deepening.
 
+## 11 mandatory AI engineering topics
+
+1.  AT-01 Transformer and foundation-model fundamentals
+2.  AT-02 Model selection and benchmarking
+3.  AT-03 Fine-tuning and PEFT
+4.  AT-04 Retrieval evaluation
+5.  AT-05 Early LLM evaluation
+6.  AT-06 Multimodal engineering
+7.  AT-07 Inference optimization
+8.  AT-08 AI gateways and model routing
+9.  AT-09 Data pipeline operations
+10. AT-10 Context and harness engineering
+11. AT-11 User feedback and continuous improvement
+
+Each topic has an introduction, guided and independent practice, a
+project application and an assessment gate recorded in
+`reference/new-topics-traceability.csv`.
+
 ## Teaching and authoring standards
 
 -   Assume no professional programming background. Define terms and
     explain commands.
--   Use Problem → Learn → Build → Test → Break → Improve → Explain.
+-   Use Problem → Learn → Build → Test → Break → Improve → Explain →
+    Transfer.
 -   Teach small examples before full applications; explain why, how,
     failure modes and trade-offs.
 -   Every lesson uses `agent-spec/LESSON-TEMPLATE.md`.
@@ -112,28 +143,33 @@ sense; distinguish first introduction from later deepening.
 1.  Audit all source documents and record conflicts in
     `reference/SOURCE-DECISIONS.md`; produce the audit and traceability
     files defined in `agent-spec/SOURCE-AUDIT-TEMPLATE.md`.
-2.  Build day-by-day 330-day index and topic traceability using the
-    stable IDs in `reference/curriculum-registry.json`.
-3.  Build project-to-day/prerequisite map.
+2.  Treat `tools/generate_curriculum_plan.py` as the single source of
+    truth for the plan. Edit it, regenerate, and never hand-edit the
+    generated registry, day map, module allocation, index or
+    traceability CSVs.
+3.  Build the day-by-day 430-day index, module allocation and topic,
+    new-topic, project and requirement traceability from the generated
+    artifacts.
 4.  Generate one module at a time, normally 3--6 lessons per batch,
     with the metadata required by `agent-spec/LESSON-TEMPLATE.md`.
 5.  Generate projects one at a time and milestone by milestone, with
     the cross-cutting checklist in `agent-spec/PROJECT-TEMPLATE.md`.
 6.  Create assessments and instructor solutions.
-7.  Run `python tools/validate_curriculum.py` after every batch, then
-    `agent-spec/QUALITY-GATES.md`. Use `--strict` only for final
-    validation of the complete curriculum.
+7.  Run `python tools/validate_curriculum.py --planned` and
+    `python -m unittest tools/test_validate_curriculum.py -v` after
+    every batch, then `agent-spec/QUALITY-GATES.md`. Use `--strict` only
+    for final release validation of the complete curriculum.
 8.  Report files created, scope, checks actually run, validator result,
     issues and next batch.
 
-Do not generate all 330 days or all project code in one unreviewed
+Do not generate all 430 days or all project code in one unreviewed
 response.
 
 ## Completion
 
-A batch is complete only when source traceability, teaching structure,
-practical work, assessment evidence, references, safety checks and
-cross-links pass quality gates and the structural validator. The overall
-job is complete only when all 330 days, all 12 projects and all mandatory
-disciplines are present and `python tools/validate_curriculum.py --strict`
-passes.
+A batch is complete only when source traceability, transfer metadata,
+teaching structure, practical work, assessment evidence, references,
+safety checks and cross-links pass quality gates and the validator. The
+overall job is complete only when all 430 days, all 12 projects, all 25
+disciplines, all 11 AI topics and every lesson/project deliverable are
+present and `python tools/validate_curriculum.py --strict` passes.

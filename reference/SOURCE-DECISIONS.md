@@ -129,6 +129,66 @@ projects, disciplines or evidence to make a count pass.
   `reference/MODULE-ALLOCATION.csv` sum to 300 core + 30 extension = 330;
   `python tools/validate_curriculum.py` reports the structural state; see the
   final report for exact commands and results.
+- **Superseding decision:** The 300+30 structure described here was replaced by
+  the integrated 430-day design in **C-004**. The C-001 arithmetic record is
+  retained for history; the current curriculum has no separate extension.
+
+---
+
+## C-004 — Integrated 430-day duration replaces 300 core + 30 extension
+
+- **Source:** Task brief (authoritative for this change) plus
+  `MASTER-CURRICULUM.md`'s mandatory-topic register and
+  `reference/new-topics-traceability.csv` requirements.
+- **Conflict:** The source curriculum defines 330 days (300 core + 30 extension)
+  but also adds 11 mandatory AI engineering topics (transformer
+  fundamentals, model selection, fine-tuning/PEFT, retrieval evaluation, early
+  LLM evaluation, multimodal, inference optimization, AI gateways, data-pipeline
+  operations, context/harness engineering, user feedback), each requiring an
+  introduction, guided and independent practice, a project application and an
+  assessment. Folding those topics *and* integrating the 30 extension days
+  cannot be done inside 330 days without removing or compressing existing
+  source subjects.
+- **Resolution:** Adopt one integrated journey of **430 study days / 2,150
+  focused hours**, 33 modules across Stages A–I, no separate extension pathway.
+  The former extension material is folded into the mainline where its
+  prerequisites live: product discovery early (M05), data pipelines (M17)
+  before RAG (M23), ML foundations (M18) before model selection (M20) and
+  serving (M28), governance/MLOps with production AI (M30). All 12 projects, 25
+  disciplines and 11 AI topics remain mandatory.
+- **Alternatives considered:** (1) keep 330 days and compress subjects —
+  rejected because it removes source scope; (2) keep a separate extension after
+  a shortened core — rejected because it preserves a disconnected pathway and
+  defers prerequisite-dependent topics; (3) add optional electives — rejected
+  because the topics are mandatory.
+- **Impact:** Registry is schema version 2 with counts derived from the module
+  list; day IDs run continuously `DAY-001`…`DAY-430`; the old `pathway`,
+  `extension_group`, `core`, `extension` and `extension_allocation` concepts are
+  removed. The validator enforces the new structure and rejects legacy keys.
+- **Validator behavior:** Counts, module ranges and sequencing are read from
+  `reference/curriculum-registry.json`; strict mode requires 430 continuous day
+  rows, 33 module allocations, non-empty transfer metadata, 12 project specs and
+  complete discipline/topic traceability.
+- **Status:** RESOLVED — applied in this change.
+
+---
+
+## C-005 — Project delivery order differs from numeric project IDs
+
+- **Source:** `PROJECT-MAP.md`, `CONCEPT-DEPENDENCY-MAP.md` (data before RAG; ML
+  fundamentals before model serving), and the task brief's ordering rules.
+- **Conflict:** The source project IDs are stable (`P-001`…`P-012`), but the
+  skill dependencies require the data pipeline project (`P-011`) before the RAG
+  project (`P-007`) and the ML serving project (`P-012`) before the production AI
+  platform (`P-010`). Numeric ID order would violate the dependency order.
+- **Resolution:** Keep all stable IDs and names unchanged, and add an explicit
+  `sequence` field (1–12) plus `prerequisites` to the registry and project
+  traceability. Delivery order is: P-001, P-002, P-003, P-005, P-004, P-006,
+  P-011, P-012, P-007, P-008, P-009, P-010.
+- **Impact:** No project is added, removed or renamed. The validator checks
+  unique contiguous sequences, acyclic prerequisites, and the two hard
+  constraints (P-011 before P-007; P-012 before P-010).
+- **Status:** RESOLVED — applied in this change.
 
 ---
 
@@ -180,7 +240,8 @@ projects, disciplines or evidence to make a count pass.
 - **Resolution:** Terminology normalized to **30-Day Mandatory Extension** in
   `MASTER-CURRICULUM.md`, `README.md`, `PROJECT-MAP.md`, `AGENTS.md`,
   `CONTRIBUTING.md` and the `agent-spec/` documents. No day counts changed.
-- **Status:** RESOLVED.
+- **Status:** RESOLVED (historical; the extension was later folded into the
+  integrated 430-day mainline by C-004).
 
 ---
 

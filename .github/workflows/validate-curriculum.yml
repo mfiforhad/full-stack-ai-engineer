@@ -44,6 +44,21 @@ jobs:
       - name: Run validator unit tests
         run: python -m unittest tools/test_validate_curriculum.py -v
 
+      - name: Verify plan model
+        run: python tools/generate_curriculum_plan.py --check
+
+      - name: Ensure planning artifacts are in sync with the generator
+        run: |
+          python tools/generate_curriculum_plan.py
+          git diff --exit-code -- reference/curriculum-registry.json \
+            reference/DAY-MAP.csv reference/MODULE-ALLOCATION.csv \
+            CURRICULUM-INDEX.md reference/topic-traceability.csv \
+            reference/new-topics-traceability.csv \
+            reference/project-traceability.csv \
+            reference/requirement-traceability.csv
+        # Fails if a contributor hand-edited generated artifacts instead of
+        # editing tools/generate_curriculum_plan.py and regenerating.
+
       - name: Run curriculum integrity validator
         run: |
           if [ "${{ github.event.inputs.strict }}" = "true" ]; then

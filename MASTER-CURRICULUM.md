@@ -1,383 +1,258 @@
-# Full-Stack AI Engineer --- Master Curriculum
+# Full-Stack AI Engineer — Master Curriculum
 
-**Core pathway:** 300 study days (1,500 hours)\
-**30-Day Mandatory Extension:** 30 study days (150 hours)\
-**Complete pathway:** 330 study days (1,650 hours), at five focused
-hours per study day.
+**Structure:** one integrated journey — Stages A–I, 33 modules, 430 study
+days (2,150 focused hours at five hours per day), 12 projects and 25
+mandatory disciplines.
 
-The 30-Day Mandatory Extension is required to complete the full 330-day
-curriculum. It is not optional and is not an elective.
+**Status:** planning. `reference/curriculum-registry.json` is the
+canonical machine-readable record; `reference/DAY-MAP.csv` is the
+canonical day-by-day map. Both are produced by
+`tools/generate_curriculum_plan.py` and checked by
+`tools/validate_curriculum.py`.
 
 This is a competency-based curriculum, not an employment guarantee.
 Completion means demonstrating the ability to discover a business
 problem, build a full-stack product, engineer its data and APIs,
 secure/test/deploy/observe it, and deliver AI capabilities that are
-evaluated and controlled.
+evaluated, governed and controlled.
+
+## Why an integrated 430-day design
+
+The previous edition kept a 300-day core plus a separate 30-day
+mandatory extension. The source requirements now also mandate 11 AI
+engineering topics (transformers, model selection, fine-tuning/PEFT,
+retrieval evaluation, early LLM evaluation, multimodal, inference
+optimization, AI gateways, data-pipeline operations, context/harness
+engineering, and user-feedback loops), each with a lesson, a lab, and
+assessment evidence.
+
+Compressing those topics into 330 days would have cut existing
+subjects. Instead the extension material is folded into the mainline
+where its prerequisites live (product discovery early, data pipelines
+before RAG, ML foundations before model selection and serving,
+governance with production AI) and 100 additional days are allocated.
+No subject, discipline or project from the source set was removed. The
+full rationale, alternatives and conflict record live in
+`reference/SOURCE-DECISIONS.md`.
 
 ## Graduate competencies
 
-A graduate can: - Build accessible responsive interfaces with HTML, CSS,
-JavaScript, TypeScript, React and Next.js. - Design relational schemas
-and operate PostgreSQL, including SQL, indexes, transactions,
-concurrency, backups and recovery. - Build professional Python/FastAPI
-APIs with Pydantic, SQLAlchemy, Alembic, auth, authorization, tests and
-observability. - Design modular systems and explain distributed-systems
-trade-offs. - Deploy, monitor, load-test and recover applications. -
-Integrate LLMs, tool calling, RAG, agents and evaluations safely. -
-Build reliable data pipelines and understand foundational
-machine-learning concepts. - Translate stakeholder needs into
-requirements, acceptance criteria and measurable outcomes.
+A graduate can:
 
-## Core curriculum --- 300 days
+- Build accessible, localized, responsive interfaces with HTML, CSS,
+  JavaScript, TypeScript, React and Next.js.
+- Design relational schemas and operate PostgreSQL, including SQL,
+  indexes, transactions, concurrency, backups and recovery.
+- Build professional Python/FastAPI APIs with Pydantic, SQLAlchemy,
+  Alembic, auth, authorization, tests and observability.
+- Discover and model a business domain, design API contracts and prove
+  contract compatibility.
+- Engineer privacy, supply-chain security, feature flags, chaos drills
+  and cost models into a running product.
+- Build data pipelines and ML baselines and evaluate datasets, models
+  and retrieval systems honestly.
+- Integrate LLMs, tool calling, RAG, agents, MCP and evaluations
+  safely, with provenance, human approval and observability.
+- Serve and route models with measured latency, throughput and cost.
+- Translate stakeholder needs into requirements, acceptance criteria
+  and measurable outcomes.
 
-  ----------------------------------------------------------------------------------
-                    \# Module                           Days Coverage
-  -------------------- ---------------- -------------------- -----------------------
-                     1 Computer and                        8 Files, processes,
-                       engineering                           memory, terminal,
-                       foundations                           editor, Git, debugging
+## Stages
 
-                     2 Programming                        12 Variables, control
-                       logic and                             flow, functions,
-                       mathematics                           decomposition, logic,
-                                                             basic statistics
+| Stage | Name | Modules | Days |
+|---|---|---|---|
+| A | Foundations and problem understanding | M01–M05 | 65 |
+| B | Web and frontend engineering | M06–M09 | 61 |
+| C | Data, databases, backend and domain engineering | M10–M13 | 68 |
+| D | Professional software and distributed systems | M14–M16 | 48 |
+| E | Data engineering and ML foundations | M17–M20 | 42 |
+| F | LLM application engineering | M21–M22 | 28 |
+| G | RAG and advanced AI systems | M23–M25 | 38 |
+| H | Production AI engineering | M26–M31 | 56 |
+| I | System design and capstones | M32–M33 | 24 |
 
-                     3 Python                             21 Data types,
-                       engineering                           collections, functions,
-                                                             modules, exceptions,
-                                                             typing, packaging,
-                                                             testing
+## Modules — 33 modules, 430 days
 
-                     4 Data structures                    12 Complexity, arrays,
-                       and algorithms                        maps, sets, stacks,
-                                                             queues, trees, sorting,
-                                                             searching
+| # | Module | Days | Day range |
+|---|---|---|---|
+| M01 | Computer and engineering foundations | 8 | DAY-001–008 |
+| M02 | Programming logic and mathematics | 12 | DAY-009–020 |
+| M03 | Python engineering | 21 | DAY-021–041 |
+| M04 | Data structures and algorithms | 12 | DAY-042–053 |
+| M05 | Product discovery, requirements and domain foundations | 12 | DAY-054–065 |
+| M06 | Internet, networking and developer tools | 8 | DAY-066–073 |
+| M07 | HTML, CSS and accessible UI foundations | 12 | DAY-074–085 |
+| M08 | JavaScript and TypeScript | 18 | DAY-086–103 |
+| M09 | React, Next.js and frontend engineering | 23 | DAY-104–126 |
+| M10 | SQL, relational design and data governance | 18 | DAY-127–144 |
+| M11 | PostgreSQL, SQLAlchemy and FastAPI | 22 | DAY-145–166 |
+| M12 | Software architecture and professional API engineering | 14 | DAY-167–180 |
+| M13 | Testing, security and privacy engineering | 14 | DAY-181–194 |
+| M14 | Advanced database and performance engineering | 16 | DAY-195–210 |
+| M15 | Async, messaging and distributed systems | 16 | DAY-211–226 |
+| M16 | Cloud, DevOps and infrastructure engineering | 16 | DAY-227–242 |
+| M17 | Data engineering and pipeline operations | 14 | DAY-243–256 |
+| M18 | ML foundations, evaluation and data quality | 14 | DAY-257–270 |
+| M19 | Transformer and foundation-model fundamentals | 8 | DAY-271–278 |
+| M20 | Model selection and benchmarking | 6 | DAY-279–284 |
+| M21 | LLM and generative AI engineering | 20 | DAY-285–304 |
+| M22 | Context and harness engineering | 8 | DAY-305–312 |
+| M23 | RAG and retrieval engineering | 16 | DAY-313–328 |
+| M24 | Retrieval and answer evaluation | 8 | DAY-329–336 |
+| M25 | Agents, MCP and human-in-the-loop | 14 | DAY-337–350 |
+| M26 | Fine-tuning, PEFT and model adaptation | 8 | DAY-351–358 |
+| M27 | Multimodal AI engineering | 8 | DAY-359–366 |
+| M28 | Inference optimization and model serving | 12 | DAY-367–378 |
+| M29 | AI gateways and model routing | 8 | DAY-379–386 |
+| M30 | Production AI: evaluation, observability, governance and MLOps | 14 | DAY-387–400 |
+| M31 | User feedback and continuous improvement | 6 | DAY-401–406 |
+| M32 | Advanced system design and enterprise architecture | 12 | DAY-407–418 |
+| M33 | Capstone and professional engineering assessment | 12 | DAY-419–430 |
 
-                     5 Internet,                           8 DNS, HTTP, TLS, TCP/IP
-                       networking and                        concepts,
-                       developer tools                       browser/server model,
-                                                             CLI, Git
+**Total: 430 days / 2,150 hours.** Module totals follow the registry;
+the exact per-day plan is `reference/DAY-MAP.csv`.
 
-                     6 HTML, CSS and UI                   12 Semantic HTML, forms,
-                       foundations                           responsive CSS,
-                                                             accessibility, browser
-                                                             rendering
+## Required sequencing (hard prerequisites)
 
-                     7 JavaScript and                     18 Language fundamentals,
-                       TypeScript                            DOM, async/event loop,
-                                                             modules, types,
-                                                             generics
+These are enforced by the registry and the validator, not merely
+suggested in prose:
 
-                     8 React, Next.js                     22 Components, state,
-                       and frontend                          routing, server/client
-                       engineering                           model, forms, caching,
-                                                             UI systems, E2E
+- Product discovery (DAY-054) before professional API/architecture
+  claims (DAY-167).
+- JavaScript/TypeScript (DAY-104) before React/Next.js (DAY-127).
+- SQL and transactions (DAY-127) before ORM-dependent work (DAY-145).
+- API/database fundamentals (DAY-145) before advanced database
+  internals (DAY-195).
+- Docker (DAY-227) before Kubernetes-tier infrastructure (DAY-407).
+- Modular-monolith boundaries (DAY-167) before distributed scaling
+  design (DAY-407).
+- Data-pipeline operations (DAY-243) before RAG (DAY-313).
+- ML fundamentals (DAY-257) before model selection (DAY-279).
+- Transformer/foundation-model fundamentals (DAY-271) before LLM API
+  engineering (DAY-285).
+- Direct LLM APIs and early evaluation (DAY-285) before agents
+  (DAY-337), and context/harness engineering (DAY-305) before agents.
+- Retrieval evaluation (DAY-329), fine-tuning criteria (DAY-351) and
+  measured inference optimization (DAY-367) before production AI
+  operations (DAY-387).
 
-                     9 SQL and                            17 ERD, normalization,
-                       relational                            keys, constraints,
-                       database design                       joins, transactions,
-                                                             e-commerce schema
+## The 25 mandatory disciplines
 
-                    10 PostgreSQL,                        22 PostgreSQL, ORM,
-                       SQLAlchemy and                        sessions, migrations,
-                       FastAPI                               CRUD, validation, DI,
-                                                             API fundamentals
+Every discipline maps to a first introduction, guided practice,
+independent practice, a project application and an assessment. The table shows the module where each discipline is first introduced;
+many are deepened in later modules. Exact per-discipline milestones are in
+`reference/topic-traceability.csv`.
 
-                    11 Software                           14 Modular monolith,
-                       architecture and                      layering, contracts,
-                       professional API                      pagination, versioning,
-                       engineering                           idempotency, ADRs
+| Discipline | Introduced in |
+|---|---|
+| D-001 Product discovery and requirements engineering | M05 |
+| D-002 Domain modeling and business rules | M03 |
+| D-003 Accounting and financial domain fundamentals | M02 |
+| D-004 Accessibility and inclusive design | M07 |
+| D-005 Internationalization and localization | M07 |
+| D-006 Browser rendering and networking internals | M06 |
+| D-007 Data modeling and data governance | M10 |
+| D-008 Privacy engineering | M11 |
+| D-009 API contract design | M11 |
+| D-010 Contract and consumer-driven testing | M13 |
+| D-011 Feature flags | M15 |
+| D-012 Software supply chain security | M01 |
+| D-013 Chaos engineering | M15 |
+| D-014 FinOps and cloud cost optimization | M16 |
+| D-015 Data engineering foundations | M17 |
+| D-016 ML fundamentals and model evaluation | M02 |
+| D-017 AI governance and risk assessment | M30 |
+| D-018 AI data provenance | M15 |
+| D-019 Model serving and inference optimization | M18 |
+| D-020 Human-in-the-loop workflows | M22 |
+| D-021 MLOps fundamentals | M18 |
+| D-022 Model Context Protocol (MCP) | M21 |
+| D-023 AI observability and tracing | M25 |
+| D-024 AI red teaming | M25 |
+| D-025 Data labeling and dataset quality | M17 |
 
-                    12 Testing,                           14 pytest, Testcontainers,
-                       security and                          property/API tests,
-                       quality                               auth, OWASP, threat
-                       engineering                           modeling
+## The 11 mandatory AI engineering topics
 
-                    13 Advanced                           16 B-tree/GIN/BRIN, query
-                       database and                          plans, MVCC, WAL,
-                       performance                           vacuum, locks,
-                       engineering                           isolation, PITR
+| ID | Topic | Primary module | Primary project |
+|---|---|---|---|
+| AT-01 | Transformer and foundation-model fundamentals | M19 | P-012 |
+| AT-02 | Model selection and benchmarking | M20 | P-012 |
+| AT-03 | Fine-tuning and PEFT | M26 | P-012 |
+| AT-04 | Retrieval evaluation | M24 | P-007 |
+| AT-05 | Early LLM evaluation | M21 | P-009 |
+| AT-06 | Multimodal engineering | M27 | P-009 |
+| AT-07 | Inference optimization | M28 | P-010 |
+| AT-08 | AI gateways and model routing | M29 | P-010 |
+| AT-09 | Data pipeline operations | M17 | P-011 |
+| AT-10 | Context and harness engineering | M22 | P-008 |
+| AT-11 | User feedback and continuous improvement | M31 | P-009 |
 
-                    14 Async, messaging                   16 Event loop, async
-                       and distributed                       DB/HTTP, Redis, Celery,
-                       systems                               retries, DLQ,
-                                                             WebSockets, SSE, CAP,
-                                                             sagas
-
-                    15 Cloud, DevOps                      16 Docker, Compose, Nginx,
-                       and                                   HTTPS, CI/CD, cloud,
-                       infrastructure                        secrets, Terraform,
-                       engineering                           Kubernetes
-
-                    16 LLM and                            16 Provider APIs,
-                       generative AI                         prompting, structured
-                       engineering                           outputs, tools,
-                                                             streaming, context,
-                                                             cost
-
-                    17 RAG, agents and                    20 Ingestion, chunking,
-                       advanced AI                           embeddings, pgvector,
-                       systems                               hybrid retrieval,
-                                                             reranking, citations,
-                                                             agents
-
-                    18 Production AI                      12 Golden sets,
-                       engineering and                       quality/cost/latency,
-                       evaluations                           tracing, guardrails,
-                                                             fallback, monitoring
-
-                    19 Advanced system                    12 Capacity, availability,
-                       design and                            multi-tenancy,
-                       enterprise                            replicas, partitioning,
-                       architecture                          sharding, CQRS, DR
-
-                    20 Capstone and                       12 Build, document, test,
-                       professional                          secure, deploy,
-                       engineering                           observe, load-test and
-                       assessment                            defend a product
-
-                       **Total**                     **300** 
-  ----------------------------------------------------------------------------------
-
-### Core allocation note (resolves C-001)
-
-The per-module table sums to the required **300** core days. Modules 3 and 9
-each carry one additional **consolidation and gate day** (Module 3: 20 → 21;
-Module 9: 16 → 17) because those modules absorb the heaviest mandatory
-additions relative to their length and act as prerequisite gates for later
-work. All other module totals are unchanged; no module was shortened and no
-topic was removed. The educational rationale, alternatives considered and
-validation evidence are recorded in `reference/SOURCE-DECISIONS.md` (C-001).
-The 30-Day Mandatory Extension remains exactly 30 days (6 + 10 + 10 + 4), for
-330 total days at 1,650 hours.
-
-### Required topic coverage
-
-**Foundations and programming:** CPU/RAM/storage/processes/filesystems;
-shell and package managers; Git branches/merges/code review; debugging
-and documentation; Python iterators, generators, decorators, context
-managers, dataclasses, typing, protocols, environments and packaging;
-Big-O intuition, recursion, trees, heaps and graphs.
-
-**Frontend:** semantic HTML, CSS cascade/box model/flexbox/grid,
-responsive design, accessibility (keyboard, focus, labels, contrast,
-reduced motion), JavaScript closures/promises/async-await/event
-loop/fetch, TypeScript narrowing/generics, React
-composition/state/effects/forms, Next.js routing and server/client
-components, Tailwind, TanStack Query/Table, React Hook Form, Zod,
-shadcn/ui/Radix, Motion, Recharts, Lucide, Playwright, SEO basics,
-i18n/localization and RTL.
-
-**SQL and PostgreSQL:** ERD, cardinality, normalization, constraints,
-joins, subqueries, CTEs, window functions, views/materialized views,
-triggers, transactions; B-tree, GIN, BRIN, composite/partial/covering
-indexes, EXPLAIN/ANALYZE, planner statistics, MVCC, WAL,
-vacuum/autovacuum, row locks, deadlocks, isolation, roles, RLS, backups,
-restore drills and PITR.
-
-**Backend and security:** SQLAlchemy models/relationships/sessions/unit
-of work/async sessions/pooling; Alembic; FastAPI routing, Pydantic,
-dependency injection, middleware, errors, pagination/filtering/sorting,
-request IDs, structured logs, API versioning/deprecation, idempotency;
-password hashing, cookies/sessions/JWT/refresh, OAuth2/OIDC concepts,
-RBAC/ABAC, CSRF, XSS, SQL injection, SSRF, least privilege,
-audit/privacy, rate limits, payment sandbox and webhook verification.
-
-**Testing and operations:** unit/integration/E2E, pytest,
-Testcontainers, Hypothesis, Schemathesis, contract testing, Playwright;
-Docker, Compose, Nginx, HTTPS, CI/CD, zero-downtime migrations, Dev
-Containers; Redis cache/invalidation/TTL, Celery, RabbitMQ, Kafka
-concepts, retries, DLQs, outbox/inbox, WebSockets, SSE, presence;
-OpenTelemetry logs/metrics/traces, SLOs/SLIs, alerts, Locust/k6,
-profiling, PgBouncer, replicas, partitioning, sharding, WAL archiving,
-RPO/RTO and recovery drills.
-
-**AI and architecture:** direct OpenAI/Anthropic/Google APIs,
-tokens/context, structured output, streaming, tool calling, retries/rate
-limits/cost; RAG
-parsing/OCR/chunking/metadata/embeddings/pgvector/hybrid
-search/reranking/citations/permission-aware retrieval/deletion; agents
-with state, bounded planning, verification, memory, human approval and
-safe tools; evaluation, prompt/model versioning, guardrails, prompt
-injection, red teaming, fallback, model routing, cost controls; Clean
-Architecture, DDD foundations, modular monoliths, ADRs, CAP, sagas,
-CQRS, microservices only when justified, FinOps and DR.
-
-## 30-Day Mandatory Extension
-
-These subjects are mandatory. They receive dedicated time and are not
-compressed into the 300-day core. The 30-Day Mandatory Extension must be
-completed to finish the full 330-day curriculum.
-
-  --------------------------------------------------------------------------
-  Mandatory Extension                           Days Deliverable
-  --------------------- ---------------------------- -----------------------
-  A. Product and                                   6 Product brief, workflow
-  business engineering                               map, user stories,
-                                                     acceptance criteria,
-                                                     prioritised backlog
-
-  B. Data engineering                             10 Ingestion/transform
-  for AI                                             pipeline with data
-                                                     contracts, quality,
-                                                     lineage and replay
-
-  C. Machine-learning                             10 Reproducible ML
-  foundations                                        experiment, evaluation
-                                                     report and inference
-                                                     API
-
-  D. AI governance and                             4 Risk register,
-  model operations                                   provenance/versioning
-                                                     checklist, release and
-                                                     monitoring plan
-
-  **Total**                                   **30** 
-  --------------------------------------------------------------------------
-
-### A. Product and business engineering --- 6 days
-
-1.  Stakeholders, user interviews, observation and problem framing.
-2.  Business processes, workflow diagrams, domain vocabulary and pain
-    points.
-3.  Requirements, user stories, acceptance criteria and non-functional
-    requirements.
-4.  Prioritisation, MVP, scope, roadmap, assumptions and risk.
-5.  Product metrics, analytics events, feedback and experimentation.
-6.  Product review: trace requirements to tests and shipped behavior.
-
-### B. Data engineering for AI --- 10 days
-
-1.  Data lifecycle, source ownership, formats, permissions and
-    contracts.
-2.  Batch ingestion from files, APIs and object storage.
-3.  ETL/ELT, transformation, normalization, deduplication and
-    idempotency.
-4.  Validation, schema evolution, failure handling and quarantine.
-5.  Metadata, lineage, provenance, retention and deletion.
-6.  Orchestration, scheduling, retries, checkpoints and replay.
-7.  Streaming, event time, late events, ordering and delivery semantics.
-8.  Quality, freshness, completeness, drift and anomaly monitoring.
-9.  Build an ingestion pipeline that feeds a knowledge index.
-10. Test, document and report pipeline recovery and data quality.
-
-### C. Machine-learning foundations --- 10 days
-
-1.  Features, labels, examples, training and inference.
-2.  Supervised/unsupervised learning; classification/regression.
-3.  Train/validation/test splits, leakage and reproducibility.
-4.  Baselines, loss and optimization intuition.
-5.  Overfitting, underfitting, regularization and generalization.
-6.  Confusion matrix, precision, recall, F1, ROC-AUC and thresholds.
-7.  Embeddings and similarity: strengths and limitations.
-8.  Fine-tuning vs prompting vs RAG; transfer learning concepts.
-9.  Inference: batching, latency, throughput, GPU/CPU, memory and
-    quantization.
-10. Reproducible experiment, evaluation report and inference API.
-
-### D. AI governance and model operations --- 4 days
-
-1.  Intended use, risk, misuse cases and human accountability.
-2.  Data/model/prompt provenance, versioning, approvals and audit.
-3.  Red-team prompt injection, data leakage, unsafe tools and
-    over-trust.
-4.  Release gates, monitoring, incident response, rollback and
-    re-evaluation.
+Per-topic milestones are in `reference/new-topics-traceability.csv`.
+A topic is introduced, practiced, applied in its project and assessed
+at the module gate; reinforcement modules revisit it later.
 
 ## Multi-project portfolio
 
-1.  Personal Finance Manager --- Python, logic, data structures,
-    persistence and tests.
-2.  E-commerce Platform --- React/Next, FastAPI, PostgreSQL, ERD,
-    orders, inventory and payment sandbox.
-3.  Booking Management System --- transactions, concurrency, conflict
-    prevention, idempotency and realtime.
-4.  ERP / Multi-tenant SaaS --- business workflows, DDD, modular
-    architecture, RBAC/ABAC, tenant isolation and audit.
-5.  Banking Ledger Simulator --- double-entry accounting, ACID, MVCC,
-    locks, idempotency and reconciliation (simulation only).
-6.  Realtime Collaboration Platform --- WebSockets, SSE, Redis, queues,
-    presence and delivery semantics.
-7.  Document Intelligence / RAG --- OCR, ingestion, pgvector, hybrid
-    retrieval, citations, permissions and evaluation.
-8.  Multi-Agent Research Assistant --- LLM tools, bounded workflows,
-    state, verification and human approval.
-9.  AI Customer Support SaaS --- RAG, agents, streaming, multi-tenancy,
-    handoff, evaluation and cost controls.
-10. Production AI Platform --- model gateway, provider routing,
-    Kubernetes, Terraform, OpenTelemetry, SLOs and DR.
-11. Data Pipeline and Knowledge Ingestion Lab --- ETL/ELT, quality,
-    lineage, replay and data contracts.
-12. ML Experiment and Inference Service --- dataset splits, baselines,
-    metrics, model serving and monitoring.
+Projects keep their stable IDs but are delivered in dependency order
+(`reference/project-traceability.csv`):
+
+| Seq | Project | Purpose | Prerequisites |
+|---|---|---|---|
+| 1 | P-001 Personal Finance Manager | Python, logic, data structures, persistence, tests | — |
+| 2 | P-002 E-commerce Platform | React/Next, FastAPI, PostgreSQL, orders, inventory, payment sandbox | P-001 |
+| 3 | P-003 Booking Management System | transactions, concurrency, conflict prevention, idempotency | P-002 |
+| 4 | P-005 Banking Ledger Simulator | double-entry accounting, ACID, MVCC, reconciliation (simulation only) | P-003 |
+| 5 | P-004 ERP / Multi-tenant SaaS | business workflows, DDD, modular architecture, RBAC/ABAC, tenant isolation | P-002, P-003 |
+| 6 | P-006 Realtime Collaboration Platform | WebSockets, SSE, Redis, queues, presence | P-002 |
+| 7 | P-011 Data Pipeline and Knowledge Ingestion Lab | ETL/ELT, quality, lineage, replay, data contracts | P-002 |
+| 8 | P-012 ML Experiment and Inference Service | dataset splits, baselines, metrics, serving, monitoring | P-011 |
+| 9 | P-007 Document Intelligence / RAG | OCR, pgvector, hybrid retrieval, citations, permissions, evaluation | P-011 |
+| 10 | P-008 Multi-Agent Research Assistant | LLM tools, bounded workflows, state, verification, human approval | P-007 |
+| 11 | P-009 AI Customer Support SaaS | RAG, agents, streaming, multi-tenancy, handoff, evaluation | P-007, P-008 |
+| 12 | P-010 Production AI Platform | model gateway, routing, Kubernetes, Terraform, OpenTelemetry, SLOs, DR | P-012, P-009 |
+
+Ordering constraints: P-011 is delivered before P-007 so retrieval is
+built on a working pipeline; P-012 before P-010 so serving and
+inference optimization are measured before production AI operations.
 
 ## Daily teaching pattern
 
-**Problem → Learn → Build → Test → Break → Improve → Explain**
+**Problem → Learn → Build → Test → Break → Improve → Explain → Transfer**
 
-Suggested five-hour day: 45m problem/concept; 90m guided implementation;
-75m independent challenge; 45m tests/debugging; 30m notes/retrieval
-practice; 15m Git checkpoint. Every sixth study day is integration,
-revision, code review and assessment; take a regular rest day.
+Suggested five-hour day: 45m problem/concept; 90m guided
+implementation; 75m independent challenge; 45m tests/debugging; 30m
+notes and retrieval practice; 15m Git checkpoint. Every sixth study day
+is integration, revision, code review and assessment; take a regular
+rest day.
 
-Each lesson states prerequisites, outcomes, why the concept matters,
-plain-language explanation, small examples, guided build, independent
-task, tests, common errors, completion criteria, review questions and
-Git checkpoint.
+Every lesson ends with **Transfer to the Next Build**: an explicit
+statement of what was built, which project milestone it feeds, what it
+depends on (`transfer_from`), what it unlocks (`transfer_to`), recall
+prompts for spaced retrieval, an integration checkpoint, and a
+deliberate failure experiment. These are also machine-readable fields
+in `reference/DAY-MAP.csv` and in each generated lesson's front matter.
 
 Teach just in time: concurrency when bookings collide, security when
-authentication is built, and evaluation when an AI feature can fail.
-Revisit each at greater depth later. Never assume command-line, Git,
-math or programming knowledge. Use concrete examples before equations.
-Teach SQL before ORM, JavaScript before React, Docker before Kubernetes,
-modular monolith before microservices, direct LLM APIs before agent
-frameworks. Use safe sandboxes for payments and banking.
+authentication is built, evaluation when an AI feature can fail — then
+revisit at greater depth. Never assume command-line, Git, math or
+programming knowledge. Teach SQL before ORM, JavaScript before React,
+Docker before Kubernetes, modular monolith before microservices, direct
+LLM APIs before agent frameworks, and evaluation before production
+claims. Use safe sandboxes for payments and banking.
 
 ## Graduation quality gates
 
 A module passes only when the learner can explain concepts, implement
 independently, test edge cases, diagnose a defect, discuss
-security/performance/failure modes and document the work. The assessment
-rubric and portfolio requirements are in `ASSESSMENT-STRATEGY.md`.
+security/performance/failure modes, document the work, and show where
+it transfers to the next build. Each module gate is one assessment
+(A-001–A-033). The rubric and portfolio requirements are in
+`ASSESSMENT-STRATEGY.md`.
 
-## Mandatory integrated-topic register (additive curriculum update)
-
-**Policy:** Every topic below is mandatory. None is an optional extra, elective, or “nice to know” item. The existing 300-day core, its module/day allocations, the 30-Day Mandatory Extension, all existing subjects, and all 12 projects remain in place. The additions below are taught in prerequisite order and assessed through the existing module gates and project milestones. Where a topic is introduced in the core and deepened in the extension, both encounters are required.
-
-### Prerequisite-ordered placement in the existing 300-day core
-
-| Existing module | Mandatory additions and explicit outcomes |
-|---|---|
-| 1. Computer and engineering foundations | Software supply-chain vocabulary: source, dependency, lockfile, build artifact, registry, SBOM and provenance; safe developer workstation and secret-handling foundations. |
-| 2. Programming logic and mathematics | Accounting arithmetic, percentages, rates, rounding, precision and basic probability/statistics needed for financial calculations and ML evaluation. |
-| 3. Python engineering | Data validation, deterministic transformations, structured logging, testable business rules and safe dependency management. |
-| 4. Data structures and algorithms | Domain concepts as entities/value objects; rule evaluation, invariants and state transitions; data structures for ledgers, audit events and workflow state. |
-| 5. Internet, networking and developer tools | Browser/server request lifecycle; DNS, TCP, TLS, HTTP caching, cookies, connection reuse, latency and failure; browser rendering pipeline including parsing, DOM/CSSOM, style, layout, paint, compositing, event loop and critical rendering path. |
-| 6. HTML, CSS and UI foundations | Accessibility and inclusive design as engineering requirements: semantic structure, keyboard-only operation, focus order/visibility, screen-reader names, contrast, error identification, reduced motion, responsive zoom and assistive-technology testing. Internationalization foundations: locale-aware dates/numbers/currency, Unicode, language metadata, translation-ready content and RTL layout. |
-| 7. JavaScript and TypeScript | Browser event loop/rendering interaction, fetch/network failure states, abort/cancellation, cache behavior, locale APIs, Unicode-safe string handling and client-side accessibility behavior. |
-| 8. React, Next.js and frontend engineering | Accessible component and form patterns; localization architecture, translation catalogs, pluralization, locale routing, RTL; performance diagnosis across rendering, hydration, caching and network waterfall. |
-| 9. SQL and relational database design | Domain modeling and business rules: entities, value objects, aggregates, invariants, lifecycle/state transitions, domain events and bounded contexts. Data governance: ownership, stewardship, classification, quality, retention, lineage, provenance and deletion. Financial domain schema: chart of accounts, journal, debit/credit, posting, reconciliation, currency and immutable entries. |
-| 10. PostgreSQL, SQLAlchemy and FastAPI | Accounting-safe decimal/money representation, balanced journal transactions, idempotent posting, auditability and reconciliation; API schema and validation foundations; privacy-aware data access and retention/deletion implementation. |
-| 11. Software architecture and professional API engineering | Product discovery and requirements traceability in a real product brief; OpenAPI-first API contract design, compatibility/versioning, error semantics, pagination, idempotency and schema evolution; domain services and explicit business-rule boundaries. |
-| 12. Testing, security and quality engineering | Contract tests and consumer-driven contract workflow (provider verification, consumer expectations, compatibility); privacy engineering (data minimization, purpose limitation, consent/notice where applicable, access, retention, deletion, export, audit and privacy threat modeling); dependency/SBOM/artifact integrity checks and secure build pipeline. |
-| 13. Advanced database and performance engineering | Governance controls in the database lifecycle; data lineage and change history; financial integrity under concurrency; privacy-preserving logs and analytics; backup, retention and deletion verification. |
-| 14. Async, messaging and distributed systems | Feature flags and progressive delivery for distributed releases; chaos engineering foundations including controlled fault injection, resilience hypotheses, graceful degradation, recovery and rollback; contract compatibility across asynchronous consumers; event/data provenance. |
-| 15. Cloud, DevOps and infrastructure engineering | Software supply-chain security in CI/CD: dependency and secret scanning, SBOM generation, artifact signing/verification, image scanning, build provenance and policy gates. FinOps: tagging, budgets, allocation, unit economics, cost per tenant/request/AI interaction, forecasting and optimization. Feature flag operations, canary/percentage rollout, kill switch and audit. |
-| 16. LLM and generative AI engineering | Model Context Protocol (MCP): host/client/server concepts, tools/resources/prompts, transport and lifecycle, schemas, authorization, trust boundaries and safe server implementation. AI data provenance foundations: model/prompt versions, input sources and permissions. |
-| 17. RAG, agents and advanced AI systems | Dataset and document provenance, source versioning, permission-aware retrieval, deletion propagation, labeling/annotation quality and dataset versioning; human-in-the-loop review, approval, escalation and audit. |
-| 18. Production AI engineering and evaluations | AI governance and risk assessment; AI observability/tracing across model, prompt, retrieval and tool spans; red teaming for prompt injection, leakage, unsafe tool use and misuse; model quality/cost/latency monitoring and escalation. |
-| 19. Advanced system design and enterprise architecture | Chaos/recovery game days, failure-domain analysis, FinOps/capacity trade-offs, data governance operating model, privacy-by-design and AI risk ownership. |
-| 20. Capstone and professional engineering assessment | End-to-end evidence: product discovery → requirements → domain and data model → accessible/localized product → API/consumer contracts → privacy/security → supply-chain controls → feature-flagged rollout → observability/chaos/recovery → cost model → data/AI provenance and governance where AI is used. |
-
-### 30-Day Mandatory Extension: preserve the existing 6 + 10 + 10 + 4 allocation
-
-The extension remains exactly 30 days. Its existing deliverables and day counts are retained; the following required outcomes are added inside those days rather than replacing existing content.
-
-- **A. Product and business engineering (6 days):** add structured discovery methods, stakeholder interview synthesis, assumption mapping, jobs/workflows, functional and non-functional requirements, acceptance criteria, prioritization rationale, MVP boundaries and traceability. Domain vocabulary and business-rule discovery must be included.
-- **B. Data engineering for AI (10 days):** add governance roles/ownership, classification, data contracts, lineage and provenance, retention/deletion propagation, annotation guidelines, label quality, inter-annotator agreement, dataset versioning and quality gates.
-- **C. Machine-learning foundations (10 days):** add dataset quality and labeling bias, representative sampling, leakage controls, model selection and evaluation limitations, calibration/threshold decisions, reproducible model artifacts, serving/inference optimization and measurable latency/throughput/cost.
-- **D. AI governance and model operations (4 days):** expand to documented AI risk assessment, intended-use boundaries, provenance/model cards, MLOps lifecycle (experiment tracking, registry, deployment, monitoring, drift, rollback), AI tracing/observability, red-team report, human oversight and MCP security review.
-
-### Required completion rule
-
-A topic is not complete because it appears in a reading list. Each mandatory topic needs: (1) a plain-language explanation, (2) a prerequisite-aware implementation or analysis lab, (3) tests or verifiable evidence, (4) a failure/abuse/edge-case discussion, and (5) an assessment mapped in `ASSESSMENT-STRATEGY.md`. A learner may not mark the pathway complete while any mandatory-topic assessment is missing or below its pass criterion.
+A topic is not complete because it appears in a reading list. Each
+mandatory topic needs: (1) a plain-language explanation, (2) a
+prerequisite-aware implementation or analysis lab, (3) tests or
+verifiable evidence, (4) a failure/abuse/edge-case discussion, and
+(5) an assessment mapped in `ASSESSMENT-STRATEGY.md`. The pathway is
+not complete while any mandatory-topic assessment is missing or below
+its pass criterion.

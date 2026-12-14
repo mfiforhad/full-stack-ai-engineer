@@ -45,6 +45,9 @@ trade-offs and document.
 -   [ ] Test normal and edge cases.
 -   [ ] Debug a defect or inspect a failure mode.
 -   [ ] Explain a design trade-off.
+-   [ ] Complete the Transfer to the Next Build step: state what this
+      build unlocks, answer the recall prompts and record the integration
+      checkpoint and failure experiment.
 -   [ ] Commit work and write a short learning note.
 
 If the learner cannot explain or reproduce the result, revisit it before
@@ -121,6 +124,19 @@ validation and provider failure handling; least-privilege tool; RAG
 citations and permission-aware retrieval; golden evaluation set;
 prompt-injection defenses and human approval; quality/latency/cost
 measurement.
+
+**Model and adaptation engineering:** explain transformer/attention and
+context-window limits; design a fair benchmark and detect contamination;
+justify model selection; build a retrieval evaluation with labeled
+queries; decide against or for fine-tuning using measured baselines;
+evaluate a multimodal feature; measure serving latency/throughput/cost;
+design gateway routing/fallback; and run a feedback-to-reassessment
+loop.
+
+Each of the 33 modules ends with one assessment gate (A-001–A-033).
+Gates combine implementation, explanation and transfer evidence; they
+are listed in `reference/DAY-MAP.csv` and summarized in
+`ASSESSMENT-STRATEGY.md`.
 
 ## 7. Project rubric
 
@@ -227,6 +243,16 @@ All rows are required graduation evidence. A topic may be assessed inside an exi
 | AI observability and tracing | Trace spanning request, model, retrieval and tool calls with latency/token/cost/error metadata | A failed or costly AI request can be diagnosed end-to-end without logging secrets or unnecessary PII. |
 | AI red teaming | Prompt-injection, data-leakage, unsafe-tool and misuse test suite with findings | Critical cases are mitigated or explicitly blocked by release gate; residual risks and retests are recorded. |
 | Data labeling and dataset quality | Annotation guide, sampled QA, disagreement analysis, versioned dataset and bias/coverage checks | Labels are operationally defined; quality is measured; dataset version and known limitations are documented. |
+| Transformer and foundation-model fundamentals | Tokenizer walkthrough, attention/context-window exercise and model-limits report | Explains tokenization, attention and context limits; predictions about model behavior match observed results. |
+| Model selection and benchmarking | Reproducible benchmark on a golden set, baseline comparison and contamination check | Selection is evidence-based; benchmarks are fair and contamination is addressed; trade-offs are explicit. |
+| Fine-tuning and PEFT | Decision memo, PEFT/LoRA experiment, split discipline and regression evaluation | Baselines are established first; adaptation improves measured quality without regressions; rollback is defined. |
+| Retrieval evaluation | Labeled query set, recall/faithfulness metrics and failure diagnosis | Retrieval quality is measured, not assumed; failures are classified and tied to fixes. |
+| Early LLM evaluation | Golden cases and regression baseline established at first LLM integration | Quality/cost/latency are measured before feature refinement and re-run on change. |
+| Multimodal engineering | Image/audio input feature with grounding and failure analysis | Modality handling is validated; cross-modal failures are identified and evaluated. |
+| Inference optimization | Benchmark comparing baseline and optimized inference (batching/quantization) | Optimization shows measured benefit without unacceptable quality loss; cost is reported. |
+| AI gateways and model routing | Provider adapter with routing, quotas, fallback and migration exercise | Failover works; cost/quota policy is enforced; routing decisions are observable. |
+| Context and harness engineering | Harness design with context budget, tool state and recovery | Context limits are handled deliberately; harness behavior is tested, not implicit. |
+| User feedback and continuous improvement | Feedback capture, triage, dataset update and re-evaluation cycle | Feedback is ethically sourced and triaged; updates are validated offline before rollout and re-monitored. |
 
 ## 12. Mandatory topic completion gate
 

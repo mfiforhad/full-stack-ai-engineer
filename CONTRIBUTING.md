@@ -51,8 +51,17 @@ Every day-level lesson should include:
 -   Common mistakes and how to diagnose them.
 -   Completion criteria based on observable evidence.
 -   Review questions or active-recall prompts.
+-   **Transfer to the Next Build**: what was built, the project
+    milestone it feeds, `transfer_from`, `transfer_to`, recall prompts,
+    an integration checkpoint and a deliberate failure experiment.
 -   Git checkpoint and links to relevant project milestones.
 -   Sources and a verification date for version-sensitive material.
+
+Generated lessons carry these as front-matter fields required by
+`agent-spec/LESSON-TEMPLATE.md` and the validator: `build_context`,
+`project_application`, `transfer_from`, `transfer_to`, `recall_prompts`,
+`integration_checkpoint` and `failure_experiment`. A lesson with empty
+or generic transfer fields is invalid.
 
 Use the following folder pattern:
 
@@ -146,8 +155,10 @@ Before submitting a change, check the applicable items:
 -   [ ] Curriculum, project and assessment documents remain consistent.
 -   [ ] Lesson and project metadata use the required templates and stable
     IDs from `reference/curriculum-registry.json`.
--   [ ] `python tools/validate_curriculum.py` passes (use `--strict` for
-    final validation of the complete curriculum).
+-   [ ] `python tools/validate_curriculum.py --planned` passes for
+    planning artifacts; use `--strict` only for final release validation
+    of the complete curriculum.
+-   [ ] `python -m unittest tools/test_validate_curriculum.py -v` passes.
 -   [ ] No secrets, private data or generated build artifacts were
     added.
 
@@ -194,9 +205,13 @@ drift. A short `CURRICULUM.md`, if maintained, should be an
 overview/index only and should link to `MASTER-CURRICULUM.md`.
 
 Generation rules live in `agent-spec/`, stable IDs and counts live in
-`reference/curriculum-registry.json`, source conflicts are recorded in
-`reference/SOURCE-DECISIONS.md`, and automated checks live in `tools/`.
-Change these together with any affected foundational document.
+`reference/curriculum-registry.json`, the day plan lives in
+`reference/DAY-MAP.csv`, and both are produced by
+`tools/generate_curriculum_plan.py`. Do not hand-edit generated
+artifacts: edit the generator and regenerate. Source conflicts are
+recorded in `reference/SOURCE-DECISIONS.md`, and automated checks live
+in `tools/`. Change these together with any affected foundational
+document.
 
 ## 11. Suggested commit messages
 
@@ -220,9 +235,10 @@ Relevant error output with secrets and personal data removed.
 Be respectful and assume good intent. The goal is to build a rigorous,
 welcoming resource that helps learners become independent engineers.
 
-## 11. Mandatory-topic preservation policy
+## 13. Mandatory-topic preservation policy
 
-The following disciplines are mandatory curriculum requirements, not optional extras:
+The following 25 disciplines and 11 AI engineering topics are mandatory
+curriculum requirements, not optional extras:
 
 1. Product discovery and requirements engineering.
 2. Domain modeling and business rules.
@@ -250,13 +266,36 @@ The following disciplines are mandatory curriculum requirements, not optional ex
 24. AI red teaming.
 25. Data labeling and dataset quality.
 
-A contribution must not delete, downgrade, defer indefinitely, or relabel any of these as optional. If a topic is moved, the contributor must preserve its prerequisites, project/lab assignment, assessment evidence and position in the learning sequence.
+Mandatory AI engineering topics:
 
-## 12. Required consistency updates
+- AT-01 Transformer and foundation-model fundamentals.
+- AT-02 Model selection and benchmarking.
+- AT-03 Fine-tuning and PEFT.
+- AT-04 Retrieval evaluation.
+- AT-05 Early LLM evaluation.
+- AT-06 Multimodal engineering.
+- AT-07 Inference optimization.
+- AT-08 AI gateways and model routing.
+- AT-09 Data pipeline operations.
+- AT-10 Context and harness engineering.
+- AT-11 User feedback and continuous improvement.
 
-Any change affecting one of the mandatory topics must update all impacted source-of-truth documents in the same contribution:
+A contribution must not delete, downgrade, defer indefinitely, or
+relabel any of these as optional. If a topic is moved, the contributor
+must preserve its prerequisites, project/lab assignment, assessment
+evidence and position in the learning sequence.
 
-- `MASTER-CURRICULUM.md`: mandatory scope, sequence and day/module placement.
+## 14. Required consistency updates
+
+Any change affecting one of the mandatory topics must update all
+impacted source-of-truth documents in the same contribution:
+
+- `tools/generate_curriculum_plan.py` and the regenerated
+  `reference/curriculum-registry.json`, `reference/DAY-MAP.csv`,
+  `reference/MODULE-ALLOCATION.csv`, `CURRICULUM-INDEX.md` and
+  traceability CSVs: scope, sequence and day/module placement.
+- `MASTER-CURRICULUM.md`: mandatory scope, stages and day/module
+  placement.
 - `CONCEPT-DEPENDENCY-MAP.md`: prerequisite and downstream dependencies.
 - `PROJECT-MAP.md`: project deliverable and evidence ownership.
 - `TECH-STACK-STRATEGY.md`: tool choice, boundaries and version policy.
@@ -264,4 +303,9 @@ Any change affecting one of the mandatory topics must update all impacted source
 - `LEARNING-METHODOLOGY.md`: teaching sequence and lesson expectations.
 - `README.md`: learner-facing mandatory-topic policy and navigation.
 
-Do not silently solve a day-allocation conflict by removing an existing subject. Preserve existing days and topics; propose an explicit, reviewed allocation change only if the curriculum owner requests one. The 300-day core and 30-Day Mandatory Extension must remain intact unless explicitly authorized.
+Do not silently solve a day-allocation conflict by removing an existing
+subject. The integrated 430-day plan is one continuous journey: all
+source-defined subjects, 25 disciplines, 11 AI topics and 12 projects
+must remain present. Propose an explicit, reviewed allocation change in
+`reference/SOURCE-DECISIONS.md` only when the curriculum owner requests
+one.

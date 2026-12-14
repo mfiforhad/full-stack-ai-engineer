@@ -3,7 +3,7 @@
 ## Portfolio lock
 
 Preserve all 12 source projects, with stable IDs from
-`reference/curriculum-registry.json`:
+`reference/curriculum-registry.json`, delivered in dependency order:
 
 1. Personal Finance Manager (`P-001`)
 2. E-commerce Platform (`P-002`)
@@ -15,11 +15,14 @@ Preserve all 12 source projects, with stable IDs from
 8. Multi-Agent Research Assistant (`P-008`)
 9. AI Customer Support SaaS (`P-009`)
 10. Production AI Platform (`P-010`)
-11. Data Pipeline and Knowledge Ingestion Lab (`P-011`, 30-Day Mandatory Extension B)
-12. ML Experiment and Inference Service (`P-012`, 30-Day Mandatory Extension C)
+11. Data Pipeline and Knowledge Ingestion Lab (`P-011`, sequence 7)
+12. ML Experiment and Inference Service (`P-012`, sequence 8)
 
-Do not renumber, merge, drop or replace a project. The source `PROJECT-MAP.md`
-governs each project's detailed scope and skill mapping.
+Delivery sequence is data, not the numeric ID: P-011 precedes P-007 (sequence
+9) so retrieval is built on a working pipeline, and P-012 precedes P-010
+(sequence 12) so serving is measured before production AI operations. Do not
+renumber, merge, drop or replace a project. The source `PROJECT-MAP.md` governs
+each project's detailed scope and skill mapping.
 
 ## Three stages for every project
 
@@ -35,8 +38,9 @@ performance/load, failure/recovery, cost visibility and runbooks only where
 justified.
 
 `PROJECT-TEMPLATE.md` requires the metadata fields `project_id`, `title`,
-`status`, `stages`, `mandatory_disciplines`, `related_days` and
-`extension_group`.
+`status`, `stages`, `mandatory_disciplines`, `related_days`, `sequence` and
+`prerequisites`. Sequence must be unique 1–12 and prerequisites must have lower
+sequences.
 
 ## Cross-cutting engineering checklist
 
@@ -89,7 +93,8 @@ limitations.
 
 ## Validation
 
-Run `python tools/validate_curriculum.py` after generating a project. Strict mode
-requires exactly 12 `PROJECT-SPEC.md` files and resolved references. A project
-marked `VERIFIED` must have application checklist rows marked `verified` with
-evidence.
+Run `python tools/validate_curriculum.py --planned` after generating a project
+and `--strict` for release validation. Strict mode requires exactly 12
+`PROJECT-SPEC.md` files, resolved references and the correct delivery order. A
+project marked `VERIFIED` must have application checklist rows marked
+`verified` with evidence.

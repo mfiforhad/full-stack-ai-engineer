@@ -42,7 +42,7 @@ requirements, acceptance criteria and measurable outcomes.
                        mathematics                           decomposition, logic,
                                                              basic statistics
 
-                     3 Python                             20 Data types,
+                     3 Python                             21 Data types,
                        engineering                           collections, functions,
                                                              modules, exceptions,
                                                              typing, packaging,
@@ -73,7 +73,7 @@ requirements, acceptance criteria and measurable outcomes.
                        engineering                           model, forms, caching,
                                                              UI systems, E2E
 
-                     9 SQL and                            16 ERD, normalization,
+                     9 SQL and                            17 ERD, normalization,
                        relational                            keys, constraints,
                        database design                       joins, transactions,
                                                              e-commerce schema
@@ -138,6 +138,18 @@ requirements, acceptance criteria and measurable outcomes.
 
                        **Total**                     **300** 
   ----------------------------------------------------------------------------------
+
+### Core allocation note (resolves C-001)
+
+The per-module table sums to the required **300** core days. Modules 3 and 9
+each carry one additional **consolidation and gate day** (Module 3: 20 → 21;
+Module 9: 16 → 17) because those modules absorb the heaviest mandatory
+additions relative to their length and act as prerequisite gates for later
+work. All other module totals are unchanged; no module was shortened and no
+topic was removed. The educational rationale, alternatives considered and
+validation evidence are recorded in `reference/SOURCE-DECISIONS.md` (C-001).
+The 30-Day Mandatory Extension remains exactly 30 days (6 + 10 + 10 + 4), for
+330 total days at 1,650 hours.
 
 ### Required topic coverage
 

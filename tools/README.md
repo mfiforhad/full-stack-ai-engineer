@@ -9,6 +9,7 @@ standard library, so no dependencies need to be installed.
 ```bash
 # Structural mode: use while the curriculum is being generated (CI default).
 python tools/validate_curriculum.py
+python tools/validate_curriculum.py --structural   # explicit alias
 
 # Final validation: requires the complete 330-day / 12-project curriculum.
 python tools/validate_curriculum.py --strict
@@ -33,6 +34,13 @@ can set when the repository reaches the completion stage.
 
 - The registry declares exactly 300 core days, 30 extension days, 330 total,
   12 projects and 25 disciplines.
+- The planning index is internally consistent: `CURRICULUM-INDEX.md` states the
+  non-negotiable counts; `reference/DAY-MAP.csv` has 330 ordered unique days with
+  the correct 300/30 split and 6+10+10+4 extension groups;
+  `reference/MODULE-ALLOCATION.csv` sums to 300 core and 30 extension.
+- `reference/SOURCE-AUDIT.md`, `reference/project-traceability.csv` and
+  `reference/requirement-traceability.csv` exist and satisfy their column and
+  coverage rules.
 - The extension allocation is exactly A=6, B=10, C=10, D=4.
 - Lessons have all required YAML metadata fields with permitted values
   (`pathway`, `module`, `extension_group`, `lesson_type`, `status`).

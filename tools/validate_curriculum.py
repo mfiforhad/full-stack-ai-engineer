@@ -8,17 +8,21 @@ curriculum invariants defined in ``reference/curriculum-registry.json``.
 
 Modes
 -----
-Default (structural):
-    Validates registry integrity, well-formed metadata, duplicate IDs, template
-    conformance for anything already generated, and internal links. References
-    to not-yet-generated lessons/projects/assessments are warnings, so CI can
-    run while the curriculum is still being authored.
+Default / --structural:
+    Validates registry integrity, the authoritative planning index
+    (``CURRICULUM-INDEX.md``, ``reference/DAY-MAP.csv``,
+    ``reference/MODULE-ALLOCATION.csv``), the traceability CSVs, well-formed
+    metadata, duplicate IDs, template conformance for anything already generated,
+    and internal links. References to not-yet-generated lessons/projects/
+    assessments are warnings, so CI can run while the curriculum is still being
+    authored. ``--structural`` is an explicit alias for this default mode.
 
 --strict:
     Final validation. Requires exactly 330 continuous lesson IDs (300 core +
     30 extension), the 6+10+10+4 extension split, exactly 12 project
-    specifications, complete 25-discipline traceability, resolved references
-    and all manifest deliverables. Unfinished curriculum fails.
+    specifications, complete 25-discipline traceability, resolved references,
+    complete planning artifacts and all manifest deliverables. Unfinished
+    curriculum fails.
 
 --auto:
     Strict only when ``curriculum_status`` in the registry is ``"complete"``.
@@ -26,8 +30,9 @@ Default (structural):
 Exit codes: 0 = no errors (warnings allowed), 1 = one or more errors,
 2 = validator could not run (for example, missing/invalid registry).
 
-Run:  python tools/validate_curriculum.py            (structural)
-      python tools/validate_curriculum.py --strict   (final)
+Run:  python tools/validate_curriculum.py             (structural)
+      python tools/validate_curriculum.py --structural (explicit structural)
+      python tools/validate_curriculum.py --strict    (final)
       python tools/validate_curriculum.py --auto
 """
 
@@ -51,7 +56,16 @@ ASSESSMENT_RE = re.compile(r"^A-(\d{3})$")
 PROJECT_REF_RE = re.compile(r"^(P-\d{3})(?::(M-\d{2,3}))?$")
 
 ALLOWED_PATHWAYS = {"core", "extension"}
-ALLOWED_LESSON_TYPES = {"introduction", "revisit", "review", "capstone"}
+ALLOWED_LESSON_TYPES = {
+    "introduction",
+    "practice",
+    "integration",
+    "review",
+    "assessment",
+    # Accepted legacy aliases documented in LESSON-TEMPLATE.md history.
+    "revisit",
+    "capstone",
+}
 ALLOWED_STATUSES = {
     "NOT_STARTED",
     "PLANNED",
@@ -147,11 +161,13 @@ INFRASTRUCTURE_PREFIXES = ("tools/", ".github/")
 # Fallback used only if OUTPUT-MANIFEST.md cannot be parsed.
 MANIFEST_FILES = [
     "reference/curriculum-registry.json",
-    "reference/source-audit.md",
+    "CURRICULUM-INDEX.md",
+    "reference/DAY-MAP.csv",
+    "reference/MODULE-ALLOCATION.csv",
+    "reference/SOURCE-AUDIT.md",
     "reference/topic-traceability.csv",
     "reference/project-traceability.csv",
-    "book/CURRICULUM-INDEX.md",
-    "book/DAY-MAP.csv",
+    "reference/requirement-traceability.csv",
     "projects/PROJECT-INDEX.md",
     "projects/PROJECT-DAY-TRACEABILITY.csv",
     "reference/SOURCE-DECISIONS.md",
@@ -589,6 +605,59 @@ def validate_registry(registry: dict[str, Any], root: Path, report: Report) -> N
     modules = registry.get("core_modules", [])
     if not isinstance(modules, list) or len(modules) != 20:
         report.error("REGISTRY_MODULES", path, "exactly 20 core modules are required")
+    elif all(isinstance(m.get("days"), int) for m in modules):
+        core_total = sum(int(m["days"]) for m in modules)
+        if core_total != counts.get("core_days", 300):
+            report.error(
+                "REGISTRY_MODULES",
+                path,
+                f"core module days sum to {core_total}, expected {counts.get('core_days', 300)}",
+            )
+        declared = registry.get("core_module_days_total")
+        if declared is not None and declared != core_total:
+            report.error(
+                "REGISTRY_MODULES",
+                path,
+                f"core_module_days_total is {declared}, but module days sum to {core_total}",
+            )
+        next_day = 1
+        for m in modules:
+            start = m.get("start_day")
+            end = m.get("end_day")
+            if start is not None and start != f"DAY-{next_day:03d}":
+                report.error(
+                    "REGISTRY_MODULES",
+                    path,
+                    f"module {m.get('id')} start_day {start!r} breaks continuity at DAY-{next_day:03d}",
+                )
+            if end is not None and end != f"DAY-{next_day + int(m['days']) - 1:03d}":
+                report.error(
+                    "REGISTRY_MODULES",
+                    path,
+                    f"module {m.get('id')} end_day {end!r} disagrees with day count",
+                )
+            next_day += int(m["days"])
+
+    ext_modules = registry.get("extension_modules", [])
+    if ext_modules is not None and not isinstance(ext_modules, list):
+        report.error("REGISTRY_EXTENSION", path, "extension_modules must be a list")
+    elif ext_modules:
+        seen_groups = {}
+        for entry in ext_modules:
+            group = entry.get("group")
+            seen_groups[group] = entry.get("days")
+            if group in ("A", "B", "C", "D") and entry.get("days") != ({"A": 6, "B": 10, "C": 10, "D": 4}[group]):
+                report.error(
+                    "REGISTRY_EXTENSION",
+                    path,
+                    f"extension_modules group {group} has wrong day count {entry.get('days')!r}",
+                )
+        if set(seen_groups) != {"A", "B", "C", "D"}:
+            report.error(
+                "REGISTRY_EXTENSION",
+                path,
+                "extension_modules must define groups A, B, C and D exactly once",
+            )
 
 
 def validate_lessons(
@@ -1101,6 +1170,296 @@ def validate_traceability(
                 )
 
 
+def validate_planning_artifacts(
+    root: Path, registry: dict[str, Any], report: Report
+) -> None:
+    """Validate the authoritative planning index and traceability files.
+
+    Missing planning artifacts are warnings in structural mode (so authoring can
+    proceed) and errors in strict mode. Content defects in an artifact that does
+    exist are always errors, because these files are the machine-readable source
+    of truth for the 330-day index.
+    """
+    validate_day_map(root, registry, report)
+    validate_module_allocation(root, registry, report)
+    validate_index_document(root, report)
+    validate_project_traceability(root, registry, report)
+    validate_requirement_traceability(root, report)
+
+
+def _read_csv(path: Path, report: Report, code: str) -> tuple[list[str], list[dict[str, str]]] | None:
+    try:
+        with path.open(encoding="utf-8", newline="") as handle:
+            reader = csv.DictReader(handle)
+            rows = list(reader)
+            return reader.fieldnames or [], rows
+    except OSError as exc:
+        report.error(code, path, f"cannot read CSV: {exc}")
+        return None
+
+
+def validate_day_map(root: Path, registry: dict[str, Any], report: Report) -> None:
+    path = root / "reference" / "DAY-MAP.csv"
+    if not path.is_file():
+        report.ref("PLANNING_MISSING", "reference/DAY-MAP.csv", "day map CSV is required")
+        return
+    parsed = _read_csv(path, report, "DAY_MAP_READ")
+    if parsed is None:
+        return
+    fieldnames, rows = parsed
+    required = {
+        "day_id",
+        "pathway",
+        "module_id",
+        "lesson_type",
+        "study_hours",
+        "assessment_id",
+        "project_ids",
+        "mandatory_discipline_ids",
+    }
+    missing = required - set(fieldnames)
+    if missing:
+        report.error("DAY_MAP_COLUMNS", path, f"missing required columns {sorted(missing)}")
+        return
+    if not rows:
+        report.ref("DAY_MAP_EMPTY", path, "day map has no rows yet")
+        return
+
+    known_disciplines = {str(d["id"]) for d in registry.get("disciplines", [])}
+    known_projects = {str(p["id"]) for p in registry.get("projects", [])}
+    expected_days = [f"DAY-{i:03d}" for i in range(1, 331)]
+    seen_days: list[str] = []
+    core = extension = 0
+    groups = {"A": 0, "B": 0, "C": 0, "D": 0}
+    for index, row in enumerate(rows, start=2):
+        day_id = (row.get("day_id") or "").strip()
+        if not DAY_RE.match(day_id):
+            report.error("DAY_MAP_ID", path, f"line {index}: invalid day_id {day_id!r}")
+            continue
+        if day_id in seen_days:
+            report.error("DAY_MAP_DUPLICATE", path, f"line {index}: duplicate day_id {day_id}")
+        seen_days.append(day_id)
+        pathway = (row.get("pathway") or "").strip().lower()
+        if pathway == "core":
+            core += 1
+        elif pathway == "extension":
+            extension += 1
+            module_id = (row.get("module_id") or "").strip()
+            group = module_id[-1] if module_id.startswith("EXT-") else ""
+            if group in groups:
+                groups[group] += 1
+            else:
+                report.error(
+                    "DAY_MAP_MODULE", path, f"line {index}: extension module {module_id!r} unknown"
+                )
+        else:
+            report.error("DAY_MAP_PATHWAY", path, f"line {index}: invalid pathway {pathway!r}")
+        lesson_type = (row.get("lesson_type") or "").strip().lower()
+        if lesson_type not in ALLOWED_LESSON_TYPES:
+            report.error(
+                "DAY_MAP_LESSON_TYPE", path, f"line {index}: invalid lesson_type {lesson_type!r}"
+            )
+        assessment = (row.get("assessment_id") or "").strip()
+        if not ASSESSMENT_RE.match(assessment):
+            report.error(
+                "DAY_MAP_ASSESSMENT", path, f"line {index}: invalid assessment_id {assessment!r}"
+            )
+        hours = (row.get("study_hours") or "").strip()
+        try:
+            if float(hours) <= 0:
+                raise ValueError
+        except ValueError:
+            report.error("DAY_MAP_HOURS", path, f"line {index}: study_hours must be positive")
+        for disc in _split_ids(row.get("mandatory_discipline_ids")):
+            if disc not in known_disciplines:
+                report.error("DAY_MAP_DISCIPLINE", path, f"line {index}: unknown discipline {disc}")
+        for project in _split_ids(row.get("project_ids")):
+            base = project.split(":", 1)[0]
+            if base not in known_projects:
+                report.error("DAY_MAP_PROJECT", path, f"line {index}: unknown project {base}")
+
+    if seen_days != expected_days:
+        report.error(
+            "DAY_MAP_SEQUENCE", path, "day_id column must be exactly DAY-001..DAY-330 in order"
+        )
+    if core != 300:
+        report.error("DAY_MAP_CORE", path, f"expected 300 core rows, found {core}")
+    if extension != 30:
+        report.error("DAY_MAP_EXTENSION", path, f"expected 30 extension rows, found {extension}")
+    for group, count in (("A", 6), ("B", 10), ("C", 10), ("D", 4)):
+        if groups[group] != count:
+            report.error(
+                "DAY_MAP_ALLOCATION", path, f"extension group {group} expected {count}, found {groups[group]}"
+            )
+
+
+def _split_ids(value: str | None) -> list[str]:
+    if not value:
+        return []
+    return [part.strip() for part in re.split(r"[;,]", value) if part.strip()]
+
+
+def validate_module_allocation(
+    root: Path, registry: dict[str, Any], report: Report
+) -> None:
+    path = root / "reference" / "MODULE-ALLOCATION.csv"
+    if not path.is_file():
+        report.ref(
+            "PLANNING_MISSING", "reference/MODULE-ALLOCATION.csv", "module allocation is required"
+        )
+        return
+    parsed = _read_csv(path, report, "MODULE_ALLOCATION_READ")
+    if parsed is None:
+        return
+    fieldnames, rows = parsed
+    required = {"module_id", "pathway", "day_count"}
+    missing = required - set(fieldnames)
+    if missing:
+        report.error("MODULE_ALLOCATION_COLUMNS", path, f"missing columns {sorted(missing)}")
+        return
+    if not rows:
+        report.ref("MODULE_ALLOCATION_EMPTY", path, "module allocation has no rows yet")
+        return
+    core = extension = 0
+    core_modules = extension_modules = 0
+    for index, row in enumerate(rows, start=2):
+        module_id = (row.get("module_id") or "").strip()
+        if module_id.upper() == "TOTAL":
+            continue
+        try:
+            count = int(str(row.get("day_count") or "").strip())
+        except ValueError:
+            report.error(
+                "MODULE_ALLOCATION_COUNT", path, f"line {index}: day_count must be an integer"
+            )
+            continue
+        pathway = (row.get("pathway") or "").strip().lower()
+        if pathway == "core":
+            core += count
+            core_modules += 1
+        elif pathway == "extension":
+            extension += count
+            extension_modules += 1
+        else:
+            report.error(
+                "MODULE_ALLOCATION_PATHWAY", path, f"line {index}: invalid pathway {pathway!r}"
+            )
+    if core != 300:
+        report.error("MODULE_ALLOCATION_CORE", path, f"core modules must sum to 300, found {core}")
+    if extension != 30:
+        report.error(
+            "MODULE_ALLOCATION_EXTENSION", path, f"extension must sum to 30, found {extension}"
+        )
+    if core_modules != 20:
+        report.error(
+            "MODULE_ALLOCATION_MODULES", path, f"expected 20 core modules, found {core_modules}"
+        )
+    if extension_modules != 4:
+        report.error(
+            "MODULE_ALLOCATION_MODULES",
+            path,
+            f"expected 4 extension modules, found {extension_modules}",
+        )
+
+
+def validate_index_document(root: Path, report: Report) -> None:
+    path = root / "CURRICULUM-INDEX.md"
+    if not path.is_file():
+        report.ref("PLANNING_MISSING", "CURRICULUM-INDEX.md", "curriculum index is required")
+        return
+    text = read_text(path)
+    if not text.strip():
+        report.ref("PLANNING_EMPTY", "CURRICULUM-INDEX.md", "curriculum index is empty")
+        return
+    for token in ("330", "300", "30", "1,650"):
+        if token not in text:
+            report.warning(
+                "INDEX_CONTENT",
+                "CURRICULUM-INDEX.md",
+                f"index should state the non-negotiable count '{token}'",
+            )
+
+
+def validate_project_traceability(
+    root: Path, registry: dict[str, Any], report: Report
+) -> None:
+    path = root / "reference" / "project-traceability.csv"
+    if not path.is_file():
+        report.ref(
+            "PLANNING_MISSING",
+            "reference/project-traceability.csv",
+            "project traceability is required",
+        )
+        return
+    parsed = _read_csv(path, report, "PROJECT_TRACEABILITY_READ")
+    if parsed is None:
+        return
+    fieldnames, rows = parsed
+    required = {"project_id", "project_name", "status"}
+    missing = required - set(fieldnames)
+    if missing:
+        report.error("PROJECT_TRACEABILITY_COLUMNS", path, f"missing columns {sorted(missing)}")
+        return
+    if not rows:
+        report.ref("PROJECT_TRACEABILITY_EMPTY", path, "project traceability has no rows yet")
+        return
+    known_projects = {str(p["id"]) for p in registry.get("projects", [])}
+    seen = set()
+    for index, row in enumerate(rows, start=2):
+        project_id = (row.get("project_id") or "").strip()
+        if project_id not in known_projects:
+            report.error(
+                "PROJECT_TRACEABILITY_ID", path, f"line {index}: unknown project {project_id!r}"
+            )
+        if project_id in seen:
+            report.error(
+                "PROJECT_TRACEABILITY_DUPLICATE", path, f"line {index}: duplicate {project_id}"
+            )
+        seen.add(project_id)
+    missing_projects = known_projects - seen
+    if missing_projects:
+        report.error(
+            "PROJECT_TRACEABILITY_MISSING",
+            path,
+            f"missing project rows {sorted(missing_projects)}",
+        )
+
+
+def validate_requirement_traceability(root: Path, report: Report) -> None:
+    path = root / "reference" / "requirement-traceability.csv"
+    if not path.is_file():
+        report.ref(
+            "PLANNING_MISSING",
+            "reference/requirement-traceability.csv",
+            "requirement traceability is required",
+        )
+        return
+    parsed = _read_csv(path, report, "REQUIREMENT_TRACEABILITY_READ")
+    if parsed is None:
+        return
+    fieldnames, rows = parsed
+    required = {"requirement_id", "source_document", "curriculum_requirement", "status"}
+    missing = required - set(fieldnames)
+    if missing:
+        report.error(
+            "REQUIREMENT_TRACEABILITY_COLUMNS", path, f"missing columns {sorted(missing)}"
+        )
+        return
+    if not rows:
+        report.ref("REQUIREMENT_TRACEABILITY_EMPTY", path, "no requirement rows yet")
+        return
+    seen = set()
+    for index, row in enumerate(rows, start=2):
+        req_id = (row.get("requirement_id") or "").strip()
+        if not req_id:
+            report.error("REQUIREMENT_TRACEABILITY_ID", path, f"line {index}: empty requirement_id")
+        elif req_id in seen:
+            report.error(
+                "REQUIREMENT_TRACEABILITY_DUPLICATE", path, f"line {index}: duplicate {req_id}"
+            )
+        seen.add(req_id)
+
+
 def manifest_files(root: Path) -> list[str]:
     """Extract required file deliverables from OUTPUT-MANIFEST.md.
 
@@ -1167,6 +1526,8 @@ def validate_links(root: Path, report: Report) -> None:
 
 
 def determine_strict(args: argparse.Namespace, registry: dict[str, Any]) -> bool:
+    if getattr(args, "structural", False):
+        return False
     if args.strict:
         return True
     if os.environ.get("CURRICULUM_STRICT", "").strip() == "1":
@@ -1183,7 +1544,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=str(Path(__file__).resolve().parent.parent),
         help="Repository root (defaults to the parent of tools/).",
     )
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--structural",
+        action="store_true",
+        help="Structural validation (default): tolerate not-yet-generated content.",
+    )
+    mode.add_argument(
         "--strict",
         action="store_true",
         help="Final validation: require the complete 330-day / 12-project curriculum.",
@@ -1220,6 +1587,7 @@ def main(argv: list[str] | None = None) -> int:
     validate_assessments_and_labs(content, registry, report)
     validate_strict_counts(content, registry, report, core, extension, group_counts)
     validate_traceability(root, content, registry, report)
+    validate_planning_artifacts(root, registry, report)
     validate_manifest(root, report)
     validate_links(root, report)
 

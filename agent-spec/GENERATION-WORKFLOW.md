@@ -8,9 +8,10 @@ stack decisions and assessment rules.
 
 Use `agent-spec/SOURCE-AUDIT-TEMPLATE.md`. Create:
 
-- `reference/source-audit.md`
+- `reference/SOURCE-AUDIT.md`
 - `reference/topic-traceability.csv` (one row per discipline)
 - `reference/project-traceability.csv` (one row per project)
+- `reference/requirement-traceability.csv` (one row per requirement)
 - `reference/SOURCE-DECISIONS.md` entries for every conflict or ambiguity
 
 The audit must connect source document → source section → curriculum requirement
@@ -22,7 +23,8 @@ checked.
 
 ## Phase 1 --- Course blueprint
 
-Create `book/CURRICULUM-INDEX.md` and `book/DAY-MAP.csv`. Confirm exactly 330
+Create `CURRICULUM-INDEX.md`, `reference/DAY-MAP.csv` and
+`reference/MODULE-ALLOCATION.csv`. Confirm exactly 330
 unique IDs (`DAY-001`...`DAY-330`), 300 core days, 30 extension days, extension
 allocation 6+10+10+4, all 25 disciplines mapped, all 12 projects retained, and
 prerequisites respected. Do not invent day allocations; extract them from the

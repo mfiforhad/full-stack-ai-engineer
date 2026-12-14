@@ -1,0 +1,26 @@
+module_id,module_number,pathway,extension_group,module_name,day_count,start_day,end_day,primary_disciplines,primary_projects
+M01,1,core,,Computer and engineering foundations,8,DAY-001,DAY-008,D-012,P-001
+M02,2,core,,Programming logic and mathematics,12,DAY-009,DAY-020,D-003;D-016,P-001
+M03,3,core,,Python engineering,21,DAY-021,DAY-041,D-002;D-012,P-001
+M04,4,core,,Data structures and algorithms,12,DAY-042,DAY-053,D-002,P-001
+M05,5,core,,"Internet, networking and developer tools",8,DAY-054,DAY-061,D-006,P-001;P-002
+M06,6,core,,"HTML, CSS and UI foundations",12,DAY-062,DAY-073,D-004;D-005,P-002
+M07,7,core,,JavaScript and TypeScript,18,DAY-074,DAY-091,D-004;D-005;D-006,P-002;P-006
+M08,8,core,,"React, Next.js and frontend engineering",22,DAY-092,DAY-113,D-004;D-005;D-006,P-002;P-006;P-009
+M09,9,core,,SQL and relational database design,17,DAY-114,DAY-130,D-002;D-003;D-007,P-002;P-003;P-005
+M10,10,core,,"PostgreSQL, SQLAlchemy and FastAPI",22,DAY-131,DAY-152,D-003;D-008;D-009,P-002;P-003;P-004;P-005
+M11,11,core,,Software architecture and professional API engineering,14,DAY-153,DAY-166,D-001;D-002;D-009,P-002;P-003;P-004
+M12,12,core,,"Testing, security and quality engineering",14,DAY-167,DAY-180,D-008;D-010;D-012,P-002;P-003;P-004;P-005;P-009
+M13,13,core,,Advanced database and performance engineering,16,DAY-181,DAY-196,D-003;D-007;D-008,P-002;P-003;P-004;P-005;P-010
+M14,14,core,,"Async, messaging and distributed systems",16,DAY-197,DAY-212,D-010;D-011;D-013;D-018,P-003;P-005;P-006;P-007
+M15,15,core,,"Cloud, DevOps and infrastructure engineering",16,DAY-213,DAY-228,D-011;D-012;D-014,P-002;P-004;P-006;P-007;P-009;P-010
+M16,16,core,,LLM and generative AI engineering,16,DAY-229,DAY-244,D-018;D-022,P-007;P-008;P-009;P-010
+M17,17,core,,"RAG, agents and advanced AI systems",20,DAY-245,DAY-264,D-018;D-020;D-025,P-007;P-008;P-009
+M18,18,core,,Production AI engineering and evaluations,12,DAY-265,DAY-276,D-017;D-023;D-024,P-007;P-008;P-009;P-010
+M19,19,core,,Advanced system design and enterprise architecture,12,DAY-277,DAY-288,D-007;D-008;D-013;D-014;D-017,P-004;P-005;P-009;P-010
+M20,20,core,,Capstone and professional engineering assessment,12,DAY-289,DAY-300,D-001;D-002;D-003;D-004;D-005;D-006;D-007;D-008;D-009;D-010;D-011;D-012;D-013;D-014;D-015;D-016;D-017;D-018;D-019;D-020;D-021;D-022;D-023;D-024;D-025,P-002;P-003;P-004;P-007;P-009;P-010
+EXT-A,0,extension,A,Product and business engineering,6,DAY-301,DAY-306,D-001;D-002,P-004;P-009
+EXT-B,0,extension,B,Data engineering for AI,10,DAY-307,DAY-316,D-007;D-015;D-018;D-025,P-011
+EXT-C,0,extension,C,Machine-learning foundations,10,DAY-317,DAY-326,D-016;D-019;D-021;D-025,P-012
+EXT-D,0,extension,D,AI governance and model operations,4,DAY-327,DAY-330,D-017;D-018;D-020;D-021;D-022;D-023;D-024,P-009;P-010
+TOTAL,,,,All modules,330,DAY-001,DAY-330,,

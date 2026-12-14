@@ -275,6 +275,33 @@ class EndToEndTests(unittest.TestCase):
         finally:
             shutil.rmtree(empty, ignore_errors=True)
 
+    def test_structural_alias_flag_is_accepted(self) -> None:
+        self.assertEqual(vc.main(["--root", str(self.root), "--structural"]), 0)
+
+    def test_invalid_day_map_lesson_type_is_an_error(self) -> None:
+        self._write(
+            "reference/DAY-MAP.csv",
+            "day_id,pathway,module_id,lesson_type,study_hours,assessment_id,"
+            "project_ids,mandatory_discipline_ids\n"
+            "DAY-001,core,M01,bogus,5,A-001,P-001,D-001\n",
+        )
+        registry = vc.load_registry(self.root)
+        self.assertIsNotNone(registry)
+        report = vc.Report(strict=False)
+        vc.validate_planning_artifacts(self.root, registry, report)  # type: ignore[arg-type]
+        self.assertTrue(any(i.code == "DAY_MAP_LESSON_TYPE" for i in report.issues))
+
+    def test_module_allocation_wrong_sum_is_an_error(self) -> None:
+        self._write(
+            "reference/MODULE-ALLOCATION.csv",
+            "module_id,pathway,day_count\nM01,core,8\nEXT-A,extension,6\n",
+        )
+        registry = vc.load_registry(self.root)
+        self.assertIsNotNone(registry)
+        report = vc.Report(strict=False)
+        vc.validate_planning_artifacts(self.root, registry, report)  # type: ignore[arg-type]
+        self.assertTrue(any(i.code == "MODULE_ALLOCATION_CORE" for i in report.issues))
+
 
 class StrictCompleteFixtureTests(unittest.TestCase):
     """Prove strict mode can pass when the fixture is genuinely complete.
@@ -325,11 +352,8 @@ status: PLANNED
     ]
 
     MANIFEST = [
-        "reference/source-audit.md",
-        "reference/project-traceability.csv",
+        "reference/SOURCE-AUDIT.md",
         "reference/SOURCE-DECISIONS.md",
-        "book/CURRICULUM-INDEX.md",
-        "book/DAY-MAP.csv",
         "projects/PROJECT-INDEX.md",
         "projects/PROJECT-DAY-TRACEABILITY.csv",
         "book/00-start-here/README.md",
@@ -424,6 +448,46 @@ extension_group: null
         ]
         rows += [f"D-{i:03d},Name,DAY-001,LAB-001,A-001,P-001," for i in range(1, 26)]
         self._write("reference/topic-traceability.csv", "\n".join(rows) + "\n")
+
+        self._write(
+            "CURRICULUM-INDEX.md",
+            "# Index\n\nCore 300 days, extension 30 days, total 330 days, 1,650 hours.\n",
+        )
+        day_rows = [
+            "day_id,pathway,module_id,lesson_type,study_hours,assessment_id,"
+            "project_ids,mandatory_discipline_ids"
+        ]
+        for day in range(1, 301):
+            day_rows.append(
+                f"DAY-{day:03d},core,M01,introduction,5,A-001,P-001,D-001"
+            )
+        for offset, group in enumerate(groups, start=301):
+            day_rows.append(
+                f"DAY-{offset:03d},extension,EXT-{group},introduction,5,A-001,P-001,D-001"
+            )
+        self._write("reference/DAY-MAP.csv", "\n".join(day_rows) + "\n")
+
+        module_rows = ["module_id,pathway,day_count"]
+        module_rows += [f"M{i:02d},core,15" for i in range(1, 21)]
+        module_rows += [
+            "EXT-A,extension,6",
+            "EXT-B,extension,10",
+            "EXT-C,extension,10",
+            "EXT-D,extension,4",
+            "TOTAL,,330",
+        ]
+        self._write("reference/MODULE-ALLOCATION.csv", "\n".join(module_rows) + "\n")
+
+        project_rows = ["project_id,project_name,status"]
+        project_rows += [f"P-{i:03d},Synthetic {i},PLANNED" for i in range(1, 13)]
+        self._write("reference/project-traceability.csv", "\n".join(project_rows) + "\n")
+
+        self._write(
+            "reference/requirement-traceability.csv",
+            "requirement_id,source_document,curriculum_requirement,status\n"
+            "REQ-001,MASTER-CURRICULUM.md,Synthetic requirement,PLANNED\n",
+        )
+
         for relative in self.MANIFEST:
             self._write(relative, "")
 

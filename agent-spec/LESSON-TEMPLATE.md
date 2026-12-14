@@ -6,7 +6,7 @@ module: 1                    # core: 1-20 | extension: 0
 extension_group: null        # core: null | extension: A | B | C | D
 mandatory_disciplines: []    # list of D-NNN IDs (may be empty, but see traceability)
 prerequisites: []            # list of DAY-NNN IDs that must already exist
-lesson_type: introduction    # introduction | revisit | review | capstone
+lesson_type: introduction    # introduction | practice | integration | review | assessment
 related_projects: []         # P-NNN or P-NNN:M-NN milestone references
 practical_exercises: []      # LAB-NNN IDs
 assessment_ids: []           # A-NNN IDs
@@ -34,7 +34,7 @@ status: PLANNED              # NOT_STARTED | PLANNED | DRAFTED | REVIEWED | VERI
 | `extension_group` | yes | `null`, `A`, `B`, `C`, `D` | `null` for core; one of A–D for extension. |
 | `mandatory_disciplines` | yes | list of `D-001` … `D-025` | IDs must exist in the registry; no duplicates. |
 | `prerequisites` | yes | list of `DAY-NNN` | Each must resolve to an existing lesson in strict mode. |
-| `lesson_type` | yes | `introduction`, `revisit`, `review`, `capstone` | Distinguishes first introduction from later deepening. |
+| `lesson_type` | yes | `introduction`, `practice`, `integration`, `review`, `assessment` | Distinguishes first introduction, guided practice and integration from review and gate assessment. |
 | `related_projects` | yes | `P-001` … `P-012`, optionally `P-NNN:M-NN` | Project IDs must exist in the registry. |
 | `practical_exercises` | yes | list of `LAB-NNN` | Each must resolve to a discovered lab in strict mode. |
 | `assessment_ids` | yes | list of `A-NNN` | Each must resolve to a discovered assessment in strict mode. |

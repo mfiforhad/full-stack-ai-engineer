@@ -3,11 +3,13 @@
 ## Planning and traceability
 
 -   `reference/curriculum-registry.json` (canonical IDs and counts)
--   `reference/source-audit.md`
+-   `CURRICULUM-INDEX.md` (authoritative 330-day index at repository root)
+-   `reference/DAY-MAP.csv`
+-   `reference/MODULE-ALLOCATION.csv`
+-   `reference/SOURCE-AUDIT.md`
 -   `reference/topic-traceability.csv`
 -   `reference/project-traceability.csv`
--   `book/CURRICULUM-INDEX.md`
--   `book/DAY-MAP.csv`
+-   `reference/requirement-traceability.csv`
 -   `projects/PROJECT-INDEX.md`
 -   `projects/PROJECT-DAY-TRACEABILITY.csv`
 -   `reference/SOURCE-DECISIONS.md` (one entry per conflict/ambiguity)

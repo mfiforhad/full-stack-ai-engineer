@@ -25,8 +25,9 @@ the templates; never renumber an ID after publication.
 ## Workflow
 
 1. **Source audit** — read all eight sources and produce
-   `reference/source-audit.md`, `reference/topic-traceability.csv`,
-   `reference/project-traceability.csv`, and any conflict entries in
+   `reference/SOURCE-AUDIT.md`, `reference/topic-traceability.csv`,
+   `reference/project-traceability.csv`,
+   `reference/requirement-traceability.csv`, and any conflict entries in
    `reference/SOURCE-DECISIONS.md`. Use
    `agent-spec/SOURCE-AUDIT-TEMPLATE.md`.
 2. **Course and project blueprints** — build the 330-day index and the 12-project

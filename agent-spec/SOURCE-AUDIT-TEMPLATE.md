@@ -9,9 +9,10 @@ silently resolve them.
 
 | Artifact | Purpose |
 |---|---|
-| `reference/source-audit.md` | Human-readable audit (this template). |
+| `reference/SOURCE-AUDIT.md` | Human-readable audit (this template). |
 | `reference/topic-traceability.csv` | One row per discipline → lessons, labs, assessments, projects. |
 | `reference/project-traceability.csv` | One row per project → source scope, days, milestones, evidence. |
+| `reference/requirement-traceability.csv` | One row per requirement → source section, IDs and status. |
 | `reference/SOURCE-DECISIONS.md` | Every conflict/ambiguity with an ID and resolution status. |
 
 ## 1. Audit metadata

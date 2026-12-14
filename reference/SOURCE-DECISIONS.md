@@ -74,7 +74,100 @@ projects, disciplines or evidence to make a count pass.
   (for example, a module review/integration allocation) and update
   `MASTER-CURRICULUM.md` in a dedicated, reviewed change. Until then, treat the
   300-day total as the target and keep this entry open.
-- **Status:** OPEN — awaiting curriculum-owner decision.
+- **Status (original):** OPEN — awaiting curriculum-owner decision. Retained for
+  historical traceability; see the resolution below.
+
+### C-001 resolution (2026-12-14)
+
+- **Decision status:** RESOLVED — allocation corrected in this change; the
+  original discrepancy text above is preserved unchanged.
+- **Root cause:** The original 20-module table was authored before the additive
+  mandatory-topic register was merged. The register added substantial required
+  outcomes (domain modeling, data governance, accounting, privacy, supply-chain,
+  feature flags, chaos, FinOps) into existing modules without re-checking that
+  the per-module day arithmetic still summed to the stated 300. Modules 3 and 9
+  absorbed the densest prerequisite-critical additions while remaining among the
+  tightest allocations, creating beginner-overload risk and weakening the
+  Python→data-structures and SQL→ORM readiness gates.
+- **Alternatives considered:**
+  1. Spread one day into two arbitrary large modules (e.g., 8 and 17) — rejected
+     because it would satisfy arithmetic without a learning purpose.
+  2. Add both days to Module 20 (capstone) — rejected because it does not fix
+     any prerequisite or beginner-readiness gap.
+  3. Add one new standalone module — rejected because it would break the
+     20-module structure and the registry/template contract without need.
+  4. Reduce or compress another module to fund the days — rejected because the
+     task forbids removing or weakening scope.
+- **Educational reasoning:** The task requires two educationally justified days.
+  Both selected modules are prerequisite gates explicitly named in
+  `CONCEPT-DEPENDENCY-MAP.md` ("Before frameworks: build/debug small programs
+  independently"; "Before ORM: write joins, constraints and transactions in
+  SQL"). Module 3 is the beginner's first large programming module (20 days) and
+  absorbs testable business rules, validation, structured logging and safe
+  dependency management. Module 9 (16 days) absorbs three mandatory disciplines
+  at once (D-002 domain modeling, D-007 data governance, D-003 financial schema)
+  on top of SQL mechanics, and it gates the ORM/FastAPI module. One additional
+  integration/consolidation day in each module provides spaced review, an
+  integrated mini-build, seeded-defect debugging and a module gate without
+  introducing new terminology or moving advanced material earlier.
+- **Final allocation:**
+  - Module 3 Python engineering: 20 → **21** days (adds one consolidation and
+    gate day before data structures).
+  - Module 9 SQL and relational database design: 16 → **17** days (adds one
+    integration and gate day before PostgreSQL/ORM).
+  - All other core modules unchanged. Core total remains **300**.
+  - Extension unchanged at 6 + 10 + 10 + 4 = **30**; grand total **330**.
+- **Affected modules:** 3 and 9. Downstream ranges shift automatically because
+  day numbers are contiguous (`DAY-001`…`DAY-300`); no IDs are renumbered and no
+  topic is removed.
+- **Consequences for prerequisites/projects/assessments:** Module 4 now starts at
+  `DAY-042`; Module 10 now starts at `DAY-131`; all later module ranges shift by
+  two days in total. Project milestone days and assessment evidence are resolved
+  against the corrected 330-day index (`CURRICULUM-INDEX.md`). No prerequisite
+  edge changes direction; no project is added or removed.
+- **Validation evidence:** `CURRICULUM-INDEX.md`, `reference/DAY-MAP.csv` and
+  `reference/MODULE-ALLOCATION.csv` sum to 300 core + 30 extension = 330;
+  `python tools/validate_curriculum.py` reports the structural state; see the
+  final report for exact commands and results.
+
+---
+
+## C-002 — Planning artifact paths differ between task brief and agent-spec
+
+- **Sources:** Task brief (authoritative for this change) vs
+  `agent-spec/OUTPUT-MANIFEST.md`, `agent-spec/GENERATION-WORKFLOW.md`,
+  `agent-spec/SOURCE-AUDIT-TEMPLATE.md`, `agent-spec/README.md`.
+- **Conflict:** The agent-spec documents place the planning index under `book/`
+  (`book/CURRICULUM-INDEX.md`, `book/DAY-MAP.csv`) and use lowercase
+  `reference/source-audit.md`. The task requires root `CURRICULUM-INDEX.md`,
+  `reference/DAY-MAP.csv`, `reference/MODULE-ALLOCATION.csv`,
+  `reference/SOURCE-AUDIT.md` and three traceability CSVs at `reference/`.
+- **Resolution:** Adopt the task paths as canonical: `CURRICULUM-INDEX.md` at the
+  repository root and all machine-readable planning/traceability files under
+  `reference/` with the task's exact names and casing. `book/` is reserved for
+  generated lesson and course material. Update `agent-spec/OUTPUT-MANIFEST.md`,
+  `GENERATION-WORKFLOW.md`, `SOURCE-AUDIT-TEMPLATE.md`, `README.md`, the validator
+  manifest fallback and its tests so there is one source of truth.
+- **Impact:** No day, project, discipline or assessment count changes. This is a
+  path/naming decision only.
+- **Status:** RESOLVED — applied in the same change that adds the planning index.
+
+---
+
+## C-003 — Lesson-type vocabulary differs between task brief and validator
+
+- **Sources:** Task brief vs `agent-spec/LESSON-TEMPLATE.md` and
+  `tools/validate_curriculum.py`.
+- **Conflict:** The task names five lesson types
+  (`introduction`, `practice`, `integration`, `review`, `assessment`). The
+  template/validator previously allowed `introduction`, `revisit`, `review`,
+  `capstone`, and the generated index uses `practice` and `integration`.
+- **Resolution:** Adopt the task's five values as canonical and document them in
+  `LESSON-TEMPLATE.md`. Retain `revisit` and `capstone` as accepted legacy aliases
+  in the validator so older fixtures remain valid, but new lessons must use the
+  canonical five. `assessment` replaces `capstone` as the gate-day type.
+- **Impact:** Metadata vocabulary only; no scheduling or count change.
+- **Status:** RESOLVED — applied in the same change.
 
 ---
 

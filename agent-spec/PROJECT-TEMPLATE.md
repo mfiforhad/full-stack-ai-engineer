@@ -1,9 +1,28 @@
+---
+project_id: P-NNN
+title: "[Exact source project name]"
+status: PLANNED              # NOT_STARTED | PLANNED | DRAFTED | REVIEWED | VERIFIED | BLOCKED
+# all three stages are required by PROJECT-MAP.md
+stages:
+  - learning
+  - engineering
+  - production
+mandatory_disciplines: []    # list of D-NNN IDs
+related_days: []             # list of DAY-NNN IDs
+extension_group: null        # null | A | B | C | D (projects 11 and 12: B and C)
+---
+
 # Project NN --- \[Exact source project name\]
+
+> **Metadata is machine-read** by `tools/validate_curriculum.py`. It parses the
+> YAML front matter at the very top of `PROJECT-SPEC.md`. The twelve project IDs
+> are fixed in `reference/curriculum-registry.json`; never renumber them. Exact
+> project scope is governed by `PROJECT-MAP.md`.
 
 ## 1. Identity and traceability
 
 Project ID, exact source-map entry, related modules/days, prerequisites,
-mandatory disciplines.
+mandatory disciplines. Must agree with the YAML metadata.
 
 ## 2. Problem brief
 
@@ -19,42 +38,72 @@ In-scope, explicit exclusions, assumptions and constraints.
 
 ## 5. Requirements
 
-Functional requirements with stable `FR-NNN` IDs; non-functional
-requirements with `NFR-NNN` IDs and testable acceptance criteria.
+Functional requirements with stable `FR-NNN` IDs; non-functional requirements
+with `NFR-NNN` IDs and testable acceptance criteria.
 
 ## 6. Domain model
 
-Glossary, entities/value objects/aggregates where appropriate, business
-rules, invariants, state transitions and rejection behavior. Include
-accounting rules where relevant.
+Glossary, entities/value objects/aggregates where appropriate, business rules,
+invariants, state transitions and rejection behavior. Include accounting rules
+where relevant.
 
 ## 7. Data design
 
 ERD/model, keys, constraints, relationships, indexes, ownership,
-retention/deletion, lineage, synthetic/licensed datasets and migration
-strategy.
+retention/deletion, lineage, synthetic/licensed datasets and migration strategy.
 
 ## 8. Architecture and technology
 
-Architecture diagram and stack rationale following
-`TECH-STACK-STRATEGY.md`; ADRs for consequential choices.
+Architecture diagram and stack rationale following `TECH-STACK-STRATEGY.md`;
+ADRs for consequential choices.
 
 ## 9. API/event contracts
 
-Schemas, errors, versioning, idempotency, authorization and
-compatibility tests where applicable.
+Schemas, errors, versioning, idempotency, authorization and compatibility tests
+where applicable.
 
 ## 10. Security, privacy and responsible AI
 
-Threats, trust boundaries, permissions, secrets, privacy, audit, misuse
-and human approval.
+Threats, trust boundaries, permissions, secrets, privacy, audit, misuse and
+human approval.
 
-## 11. Three stages
+## 11. Cross-cutting engineering checklist
+
+Every applicable project must consider each concern below. Mark the row
+honestly; a project is not required to implement a concern that is not
+technically justified, but it must justify exclusion. Do not force a technology
+into a project merely to tick a box.
+
+- **Applies:** `yes` or `no`.
+- **Status:** `planned`, `implemented`, `verified`, or `not_applicable`.
+- **Evidence / justification:** for `implemented` and `verified`, give a concrete
+  artifact, test name/command and result. For `not_applicable`, state why the
+  concern does not apply. "N/A" alone is not sufficient.
+
+| # | Concern | Discipline ID(s) | Applies | Status | Evidence / justification |
+|---|---|---|---|---|---|
+| 1 | Accessibility and inclusive design | D-004 | yes/no | planned | |
+| 2 | Internationalization and localization | D-005 | yes/no | planned | |
+| 3 | Feature flags and rollback | D-011 | yes/no | planned | |
+| 4 | Software supply-chain security and SBOM | D-012 | yes/no | planned | |
+| 5 | Chaos engineering and recovery | D-013 | yes/no | planned | |
+| 6 | FinOps and cost optimization | D-014 | yes/no | planned | |
+| 7 | Data governance and provenance | D-007, D-018 | yes/no | planned | |
+| 8 | Privacy engineering | D-008 | yes/no | planned | |
+| 9 | AI risk assessment and red teaming | D-017, D-024 | yes/no | planned | |
+| 10 | Human-in-the-loop approval | D-020 | yes/no | planned | |
+| 11 | AI observability and tracing | D-023 | yes/no | planned | |
+
+A `verified` row requires reproducible evidence, not a claim. The strict
+validator reports checklist rows that are still `planned` when the project is
+marked `VERIFIED`.
+
+## 12. Three stages
 
 ### A --- Learning version
 
-Goal, included features, excluded complexity, milestones, acceptance
-criteria and tests.
+Goal, included features, excluded complexity, milestones, acceptance criteria
+and tests.
 
 ### B --- Engineering version
 
@@ -66,35 +115,32 @@ milestones.
 Justified deployment, CI/CD, observability/SLOs, load/performance,
 failure/recovery, cost and runbooks.
 
-## 12. Milestone plan
+## 13. Milestone plan
 
-  -------------------------------------------------------------------------------
-  Milestone   Name        Prerequisites   Outcomes    Deliverables   Acceptance
-  ID                                                                 evidence
-  ----------- ----------- --------------- ----------- -------------- ------------
+| Milestone ID | Name | Prerequisites | Outcomes | Deliverables | Acceptance evidence |
+|---|---|---|---|---|---|
+| | | | | | |
 
-  -------------------------------------------------------------------------------
+## 14. Test strategy
 
-## 13. Test strategy
+Unit, integration, contract, E2E, security, performance and resilience tests as
+appropriate.
 
-Unit, integration, contract, E2E, security, performance and resilience
-tests as appropriate.
-
-## 14. Repository deliverables
+## 15. Repository deliverables
 
 Expected files; separate starter code, tests, fixtures and instructor
 solutions.
 
-## 15. Assessment
+## 16. Assessment
 
 Map source project rubric and pass rules; include demo and an unseen
 change/defense.
 
-## 16. Defense questions
+## 17. Defense questions
 
 Business value, invariants, architecture, failure, security/privacy,
 performance/cost and trade-offs.
 
-## 17. References
+## 18. References
 
 Official sources with version/date verification.

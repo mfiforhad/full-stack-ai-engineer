@@ -212,11 +212,13 @@ full-stack-ai-engineer/
 ├── CONCEPT-DEPENDENCY-MAP.md
 ├── TECH-STACK-STRATEGY.md
 ├── ASSESSMENT-STRATEGY.md
+├── agent-spec/            # generation and validation specifications
 ├── book/                 # module and day lessons
 ├── projects/              # project milestones
 ├── labs/
 ├── assessments/
-├── reference/
+├── reference/             # registry, decisions, audit and traceability
+├── tools/                 # dependency-free curriculum validator
 └── .github/workflows/
 ```
 

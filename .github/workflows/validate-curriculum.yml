@@ -1,0 +1,55 @@
+name: Validate Curriculum
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      strict:
+        description: "Run final strict validation (requires the complete curriculum)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-curriculum-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Curriculum integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Show repository status
+        run: |
+          python --version
+          if [ -f reference/curriculum-registry.json ]; then
+            echo "Registry found."
+          else
+            echo "::error file=reference/curriculum-registry.json::Curriculum registry is missing."
+            exit 1
+          fi
+
+      - name: Run validator unit tests
+        run: python -m unittest tools/test_validate_curriculum.py -v
+
+      - name: Run curriculum integrity validator
+        run: |
+          if [ "${{ github.event.inputs.strict }}" = "true" ]; then
+            echo "Running final strict validation."
+            python tools/validate_curriculum.py --strict
+          else
+            echo "Running automatic validation (strict only when curriculum_status=complete)."
+            python tools/validate_curriculum.py --auto
+          fi

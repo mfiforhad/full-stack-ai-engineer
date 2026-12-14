@@ -10,9 +10,11 @@
     assessment.
 -   [ ] Prerequisite order and source stack respected.
 -   [ ] No silent source changes or scope loss.
+-   [ ] Every source conflict recorded in `reference/SOURCE-DECISIONS.md`.
 
 ## Lessons
 
+-   [ ] Required YAML metadata present and valid (see `LESSON-TEMPLATE.md`).
 -   [ ] Context, measurable outcomes and prerequisites.
 -   [ ] Beginner-accessible, technically accurate explanation and
     vocabulary.
@@ -31,6 +33,8 @@
 -   [ ] Testable requirements, domain rules and data invariants.
 -   [ ] Stack strategy, tests, security/privacy and justified
     complexity.
+-   [ ] Cross-cutting engineering checklist completed with concrete evidence
+    or a justified `not_applicable`.
 -   [ ] Dataset provenance/licensing and assessment evidence.
 
 ## Code and safety
@@ -42,6 +46,37 @@
 -   [ ] No secrets, private data or unsafe defaults.
 -   [ ] AI tools bounded, validated and least-privileged.
 -   [ ] Consequential AI actions require human approval.
+
+## Automated integrity checks
+
+Run after every batch:
+
+```bash
+python tools/validate_curriculum.py
+```
+
+Before declaring completion, run:
+
+```bash
+python tools/validate_curriculum.py --strict
+python -m unittest tools/test_validate_curriculum.py -v
+```
+
+The validator must confirm:
+
+-   [ ] Exactly 330 unique, continuous day IDs; 300 core and 30 extension.
+-   [ ] Extension allocation is exactly 6 + 10 + 10 + 4.
+-   [ ] Exactly 12 `PROJECT-SPEC.md` files for `P-001`…`P-012`.
+-   [ ] All 25 disciplines mapped to lessons, practicals and assessments.
+-   [ ] Prerequisite, project, lab and assessment references resolve.
+-   [ ] All required metadata fields are present.
+-   [ ] No duplicate stable IDs.
+-   [ ] Internal Markdown links resolve.
+-   [ ] Generated documents follow the templates.
+-   [ ] No deliverable in `OUTPUT-MANIFEST.md` is silently missing.
+
+Strict mode may only pass when `curriculum_status` is `"complete"` in
+`reference/curriculum-registry.json`. Do not set it early to silence warnings.
 
 ## Final integrity
 

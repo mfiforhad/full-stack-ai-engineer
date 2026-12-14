@@ -11,7 +11,8 @@ applications.
 ## At a glance
 
 -   **Core curriculum:** 300 study days / 1,500 focused hours.
--   **Independent extensions:** 30 study days / 150 focused hours.
+-   **30-Day Mandatory Extension:** 30 study days / 150 focused hours
+    (required; not optional).
 -   **Complete pathway:** 330 study days / 1,650 focused hours.
 -   **Study rhythm:** approximately five focused hours per study day,
     with regular review and rest.
@@ -126,6 +127,13 @@ full-stack-ai-engineer/
 ├── labs/
 ├── assessments/
 ├── reference/
+│   ├── curriculum-registry.json
+│   ├── SOURCE-DECISIONS.md
+│   └── [audit and traceability outputs]
+├── agent-spec/
+├── tools/
+│   ├── validate_curriculum.py
+│   └── test_validate_curriculum.py
 └── .github/workflows/
 ```
 
@@ -146,8 +154,9 @@ exact project milestone used by a lesson.
 
 ## How to use the course
 
-1.  Follow the module order unless a lesson explicitly identifies an
-    optional branch.
+1.  Follow the module order and complete the 30-Day Mandatory Extension;
+    deviate only through a documented remediation or alternative route
+    defined by a lesson.
 2.  Complete the guided work, then attempt the independent challenge
     without copying the solution.
 3.  Run tests, inspect failures and explain what happened.
@@ -176,6 +185,30 @@ are essential.
 -   Protect personal data and enforce authorization at the server and
     data layers.
 
+## Validating the curriculum
+
+Generated lessons and projects are checked against the source-of-truth
+documents with a dependency-free Python validator. Stable IDs and the
+non-negotiable counts (300 core + 30 mandatory extension, 12 projects,
+25 disciplines) live in `reference/curriculum-registry.json`.
+
+```bash
+# Structural checks while content is being generated
+python tools/validate_curriculum.py
+
+# Final validation once the full 330-day curriculum exists
+python tools/validate_curriculum.py --strict
+
+# Validator tests
+python -m unittest tools/test_validate_curriculum.py -v
+```
+
+`--auto` becomes strict only when the registry's `curriculum_status` is
+`"complete"`. The GitHub Actions workflow runs the structural checks on
+pull requests and pushes to `main`. See `tools/README.md` and
+`agent-spec/QUALITY-GATES.md`. Known source contradictions are recorded in
+`reference/SOURCE-DECISIONS.md` rather than silently resolved.
+
 ## Status
 
 This repository is intended to be a maintained learning resource.
@@ -185,7 +218,7 @@ individual libraries and provider APIs change.
 
 ## Mandatory engineering disciplines
 
-The pathway explicitly requires all 25 disciplines below. They are integrated into the existing modules, all 12 projects and the mandatory 30-day extension; none is an optional extra:
+The pathway explicitly requires all 25 disciplines below. They are integrated into the existing modules, all 12 projects and the 30-Day Mandatory Extension; none is an optional extra:
 
 - Product discovery and requirements engineering; domain modeling and business rules.
 - Accounting and financial domain fundamentals.

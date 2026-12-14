@@ -144,11 +144,17 @@ Before submitting a change, check the applicable items:
 -   [ ] Links and references work.
 -   [ ] The lesson follows the learning methodology.
 -   [ ] Curriculum, project and assessment documents remain consistent.
+-   [ ] Lesson and project metadata use the required templates and stable
+    IDs from `reference/curriculum-registry.json`.
+-   [ ] `python tools/validate_curriculum.py` passes (use `--strict` for
+    final validation of the complete curriculum).
 -   [ ] No secrets, private data or generated build artifacts were
     added.
 
 For code changes, include the commands used to test and the result. If a
 test cannot be run, state why and describe the remaining uncertainty.
+Do not mark a lesson, project or discipline complete merely to make the
+validator pass.
 
 ## 9. Pull request guidance
 
@@ -186,6 +192,11 @@ If a change creates a conflict, resolve it explicitly in the
 authoritative document rather than allowing duplicate descriptions to
 drift. A short `CURRICULUM.md`, if maintained, should be an
 overview/index only and should link to `MASTER-CURRICULUM.md`.
+
+Generation rules live in `agent-spec/`, stable IDs and counts live in
+`reference/curriculum-registry.json`, source conflicts are recorded in
+`reference/SOURCE-DECISIONS.md`, and automated checks live in `tools/`.
+Change these together with any affected foundational document.
 
 ## 11. Suggested commit messages
 
@@ -253,4 +264,4 @@ Any change affecting one of the mandatory topics must update all impacted source
 - `LEARNING-METHODOLOGY.md`: teaching sequence and lesson expectations.
 - `README.md`: learner-facing mandatory-topic policy and navigation.
 
-Do not silently solve a day-allocation conflict by removing an existing subject. Preserve existing days and topics; propose an explicit, reviewed allocation change only if the curriculum owner requests one. The 300-day core and mandatory 30-day extension must remain intact unless explicitly authorized.
+Do not silently solve a day-allocation conflict by removing an existing subject. Preserve existing days and topics; propose an explicit, reviewed allocation change only if the curriculum owner requests one. The 300-day core and 30-Day Mandatory Extension must remain intact unless explicitly authorized.

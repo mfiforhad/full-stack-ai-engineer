@@ -28,7 +28,7 @@ proposed interpretation in `reference/SOURCE-DECISIONS.md`.
 ## Non-negotiable invariants
 
 -   330 study days / 1,650 focused hours.
--   300-day core plus mandatory 30-day extension.
+-   300-day core plus 30-Day Mandatory Extension.
 -   Extension allocation remains: product/business engineering 6 days;
     data engineering for AI 10 days; ML foundations 10 days; AI
     governance/model operations 4 days.
@@ -109,15 +109,22 @@ sense; distinguish first introduction from later deepening.
 
 ## Controlled workflow
 
-1.  Audit all source documents.
-2.  Build day-by-day 330-day index and topic traceability.
+1.  Audit all source documents and record conflicts in
+    `reference/SOURCE-DECISIONS.md`; produce the audit and traceability
+    files defined in `agent-spec/SOURCE-AUDIT-TEMPLATE.md`.
+2.  Build day-by-day 330-day index and topic traceability using the
+    stable IDs in `reference/curriculum-registry.json`.
 3.  Build project-to-day/prerequisite map.
-4.  Generate one module at a time, normally 3--6 lessons per batch.
-5.  Generate projects one at a time and milestone by milestone.
+4.  Generate one module at a time, normally 3--6 lessons per batch,
+    with the metadata required by `agent-spec/LESSON-TEMPLATE.md`.
+5.  Generate projects one at a time and milestone by milestone, with
+    the cross-cutting checklist in `agent-spec/PROJECT-TEMPLATE.md`.
 6.  Create assessments and instructor solutions.
-7.  Run `agent-spec/QUALITY-GATES.md` after every batch.
-8.  Report files created, scope, checks actually run, issues and next
-    batch.
+7.  Run `python tools/validate_curriculum.py` after every batch, then
+    `agent-spec/QUALITY-GATES.md`. Use `--strict` only for final
+    validation of the complete curriculum.
+8.  Report files created, scope, checks actually run, validator result,
+    issues and next batch.
 
 Do not generate all 330 days or all project code in one unreviewed
 response.
@@ -126,6 +133,7 @@ response.
 
 A batch is complete only when source traceability, teaching structure,
 practical work, assessment evidence, references, safety checks and
-cross-links pass quality gates. The overall job is complete only when
-all 330 days, all 12 projects and all mandatory disciplines are present
-and verified.
+cross-links pass quality gates and the structural validator. The overall
+job is complete only when all 330 days, all 12 projects and all mandatory
+disciplines are present and `python tools/validate_curriculum.py --strict`
+passes.

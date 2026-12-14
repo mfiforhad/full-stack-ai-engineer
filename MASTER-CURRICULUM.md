@@ -1,9 +1,12 @@
 # Full-Stack AI Engineer --- Master Curriculum
 
 **Core pathway:** 300 study days (1,500 hours)\
-**Independent extension:** 30 study days (150 hours)\
+**30-Day Mandatory Extension:** 30 study days (150 hours)\
 **Complete pathway:** 330 study days (1,650 hours), at five focused
 hours per study day.
+
+The 30-Day Mandatory Extension is required to complete the full 330-day
+curriculum. It is not optional and is not an elective.
 
 This is a competency-based curriculum, not an employment guarantee.
 Completion means demonstrating the ability to discover a business
@@ -188,13 +191,14 @@ injection, red teaming, fallback, model routing, cost controls; Clean
 Architecture, DDD foundations, modular monoliths, ADRs, CAP, sagas,
 CQRS, microservices only when justified, FinOps and DR.
 
-## Independent 30-day extension
+## 30-Day Mandatory Extension
 
-These subjects deserve dedicated time and are not compressed into the
-300-day core.
+These subjects are mandatory. They receive dedicated time and are not
+compressed into the 300-day core. The 30-Day Mandatory Extension must be
+completed to finish the full 330-day curriculum.
 
   --------------------------------------------------------------------------
-  Extension                                     Days Deliverable
+  Mandatory Extension                           Days Deliverable
   --------------------- ---------------------------- -----------------------
   A. Product and                                   6 Product brief, workflow
   business engineering                               map, user stories,
@@ -326,7 +330,7 @@ rubric and portfolio requirements are in `ASSESSMENT-STRATEGY.md`.
 
 ## Mandatory integrated-topic register (additive curriculum update)
 
-**Policy:** Every topic below is mandatory. None is an optional extra, elective, or “nice to know” item. The existing 300-day core, its module/day allocations, the 30-day extension, all existing subjects, and all 12 projects remain in place. The additions below are taught in prerequisite order and assessed through the existing module gates and project milestones. Where a topic is introduced in the core and deepened in the extension, both encounters are required.
+**Policy:** Every topic below is mandatory. None is an optional extra, elective, or “nice to know” item. The existing 300-day core, its module/day allocations, the 30-Day Mandatory Extension, all existing subjects, and all 12 projects remain in place. The additions below are taught in prerequisite order and assessed through the existing module gates and project milestones. Where a topic is introduced in the core and deepened in the extension, both encounters are required.
 
 ### Prerequisite-ordered placement in the existing 300-day core
 
@@ -353,7 +357,7 @@ rubric and portfolio requirements are in `ASSESSMENT-STRATEGY.md`.
 | 19. Advanced system design and enterprise architecture | Chaos/recovery game days, failure-domain analysis, FinOps/capacity trade-offs, data governance operating model, privacy-by-design and AI risk ownership. |
 | 20. Capstone and professional engineering assessment | End-to-end evidence: product discovery → requirements → domain and data model → accessible/localized product → API/consumer contracts → privacy/security → supply-chain controls → feature-flagged rollout → observability/chaos/recovery → cost model → data/AI provenance and governance where AI is used. |
 
-### Mandatory 30-day extension: preserve the existing 6 + 10 + 10 + 4 allocation
+### 30-Day Mandatory Extension: preserve the existing 6 + 10 + 10 + 4 allocation
 
 The extension remains exactly 30 days. Its existing deliverables and day counts are retained; the following required outcomes are added inside those days rather than replacing existing content.
 

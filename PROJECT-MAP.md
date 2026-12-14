@@ -8,6 +8,9 @@ business domain and engineering challenge. Build each in three passes:
 (validation/tests/security), and **production version**
 (deployment/observability/performance/recovery).
 
+Projects 11 and 12 are delivered inside the 30-Day Mandatory Extension,
+which is required for completion of the full 330-day curriculum.
+
   --------------------------------------------------------------------------
                      \# Project          Main learning      Modules
                                          focus              
@@ -52,12 +55,12 @@ business domain and engineering challenge. Build each in three passes:
                         Platform         operations and     
                                          system design      
 
-                     11 Data Pipeline    Data engineering   Extension B
-                        and Knowledge    for AI             
+                     11 Data Pipeline    Data engineering   Mandatory
+                        and Knowledge    for AI             Extension B
                         Ingestion Lab                       
 
-                     12 ML Experiment    Machine-learning   Extension C
-                        and Inference    foundations        
+                     12 ML Experiment    Machine-learning   Mandatory
+                        and Inference    foundations        Extension C
                         Service                             
   --------------------------------------------------------------------------
 

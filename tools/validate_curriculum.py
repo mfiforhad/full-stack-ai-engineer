@@ -792,6 +792,14 @@ def validate_new_topics(root: Path, registry: dict[str, Any], report: Report,
         if (row.get("first_project_application") or "").split(":")[0].strip() != str(entry.get("primary_project")):
             report.error("NEW_TOPICS_PROJECT", path,
                          f"{tid}: first_project_application must use {entry.get('primary_project')}")
+        milestone_id = (row.get("first_project_application") or "").strip()
+        known_milestones = {
+            str(m.get("id")) for m in registry.get("project_milestones", []) or []
+            if isinstance(m, dict)
+        }
+        if known_milestones and milestone_id and milestone_id not in known_milestones:
+            report.error("NEW_TOPICS_MILESTONE", path,
+                         f"{tid}: unknown project milestone {milestone_id}")
         for column in ("first_mention", "first_introduction", "first_guided_practice",
                        "first_independent_practice"):
             value = (row.get(column) or "").strip()
@@ -839,6 +847,10 @@ def validate_project_traceability(root: Path, registry: dict[str, Any], report: 
         report.error("PROJECT_TRACEABILITY_COLUMNS", path, f"missing columns {sorted(missing)}")
         return
     known_projects = {str(p.get("id")): p for p in registry.get("projects", [])}
+    known_milestones = {
+        str(m.get("id")) for m in registry.get("project_milestones", []) or []
+        if isinstance(m, dict)
+    }
     sequence: dict[str, int] = {}
     seen: set[str] = set()
     for index, row in enumerate(rows, start=2):
@@ -849,6 +861,10 @@ def validate_project_traceability(root: Path, registry: dict[str, Any], report: 
         if pid in seen:
             report.error("PROJECT_TRACEABILITY_DUPLICATE", path, f"line {index}: duplicate {pid}")
         seen.add(pid)
+        for milestone_id in split_ids(row.get("milestones")):
+            if known_milestones and milestone_id not in known_milestones:
+                report.error("PROJECT_TRACEABILITY_MILESTONE", path,
+                             f"{pid}: unknown milestone {milestone_id}")
         try:
             seq = int(str(row.get("sequence") or "").strip())
         except ValueError:
@@ -898,6 +914,7 @@ def validate_requirement_traceability(root: Path, report: Report) -> None:
         report.error("REQUIREMENT_TRACEABILITY_COLUMNS", path, f"missing columns {sorted(missing)}")
         return
     seen: set[str] = set()
+    sources: set[str] = set()
     for index, row in enumerate(rows, start=2):
         req_id = (row.get("requirement_id") or "").strip()
         if not req_id:
@@ -905,8 +922,180 @@ def validate_requirement_traceability(root: Path, report: Report) -> None:
         elif req_id in seen:
             report.error("REQUIREMENT_TRACEABILITY_DUPLICATE", path, f"line {index}: duplicate {req_id}")
         seen.add(req_id)
+        source = (row.get("source_document") or "").strip()
+        if source:
+            sources.add(source)
+    required_sources = {
+        "MASTER-CURRICULUM.md", "PROJECT-MAP.md", "CONCEPT-DEPENDENCY-MAP.md",
+        "TECH-STACK-STRATEGY.md", "ASSESSMENT-STRATEGY.md", "LEARNING-METHODOLOGY.md",
+        "CONTRIBUTING.md", "README.md",
+    }
+    for source in sorted(required_sources - sources):
+        report.error("REQUIREMENT_SOURCE", path,
+                     f"no requirement rows trace {source}")
     if not rows:
         report.planning("REQUIREMENT_TRACEABILITY_EMPTY", path, "no requirement rows")
+
+
+def validate_milestones(registry: dict[str, Any], root: Path, report: Report) -> None:
+    path = root / "reference" / "curriculum-registry.json"
+    milestones = registry.get("project_milestones")
+    if not isinstance(milestones, list) or not milestones:
+        report.error("MILESTONES_MISSING", path, "project_milestones must be a non-empty list")
+        return
+    modules = {str(m.get("id")): m for m in registry.get("modules", []) if isinstance(m, dict)}
+    module_order: dict[str, int] = {}
+    for position, entry in enumerate(registry.get("modules", [])):
+        if isinstance(entry, dict):
+            module_order[str(entry.get("id"))] = position
+    projects = {str(p.get("id")) for p in registry.get("projects", [])}
+    disciplines = {str(d.get("id")) for d in registry.get("disciplines", [])}
+    allowed_phases = {"learning", "engineering", "production"}
+    seen: set[str] = set()
+    by_id: dict[str, dict[str, Any]] = {}
+    project_coverage: dict[str, int] = {}
+    for index, milestone in enumerate(milestones):
+        if not isinstance(milestone, dict):
+            report.error("MILESTONE_SHAPE", path, f"entry {index}: milestone must be an object")
+            continue
+        mid = str(milestone.get("id", "")).strip()
+        if not mid:
+            report.error("MILESTONE_ID", path, f"entry {index}: milestone has no id")
+            continue
+        if mid in seen:
+            report.error("MILESTONE_DUPLICATE", path, f"duplicate milestone id {mid}")
+        seen.add(mid)
+        by_id[mid] = milestone
+        project = str(milestone.get("project", ""))
+        if project not in projects:
+            report.error("MILESTONE_PROJECT", path, f"{mid}: unknown project {project!r}")
+        else:
+            project_coverage[project] = project_coverage.get(project, 0) + 1
+        phase = str(milestone.get("phase", ""))
+        if phase not in allowed_phases:
+            report.error("MILESTONE_PHASE", path,
+                         f"{mid}: phase {phase!r} must be one of {sorted(allowed_phases)}")
+        module_id = str(milestone.get("module", ""))
+        module = modules.get(module_id)
+        if module is None:
+            report.error("MILESTONE_MODULE", path, f"{mid}: unknown module {module_id!r}")
+            continue
+        start = milestone.get("start")
+        end = milestone.get("end")
+        if not isinstance(start, int) or not isinstance(end, int) or start < 0 or end < start:
+            report.error("MILESTONE_RANGE", path,
+                         f"{mid}: start/end must be integers with 0 <= start <= end")
+        elif end >= int(module.get("days", 0)):
+            report.error("MILESTONE_RANGE", path,
+                         f"{mid}: end {end} exceeds module {module_id} day count {module.get('days')}")
+        for disc in as_str_list(milestone.get("disciplines")):
+            if disc not in disciplines:
+                report.error("MILESTONE_DISCIPLINE", path, f"{mid}: unknown discipline {disc}")
+        for prereq in as_str_list(milestone.get("prerequisites")):
+            if prereq not in by_id and prereq not in {str(m.get("id")) for m in milestones if isinstance(m, dict)}:
+                report.error("MILESTONE_PREREQ", path, f"{mid}: unknown prerequisite milestone {prereq}")
+            else:
+                dependency = by_id.get(prereq)
+                if dependency is not None:
+                    dep_module = str(dependency.get("module"))
+                    if module_order.get(dep_module, 0) > module_order.get(module_id, 0):
+                        report.error("MILESTONE_PREREQ", path,
+                                     f"{mid}: prerequisite {prereq} starts in a later module")
+    for project in sorted(projects - set(project_coverage)):
+        report.error("MILESTONE_COVERAGE", path, f"project {project} has no milestone")
+
+
+def validate_conservation(root: Path, registry: dict[str, Any], report: Report) -> None:
+    path = root / "reference" / "content-conservation.csv"
+    if not path.is_file():
+        report.planning("CONSERVATION_MISSING", "reference/content-conservation.csv",
+                        "content conservation CSV is required")
+        return
+    parsed = read_csv(path)
+    if parsed is None:
+        report.error("CONSERVATION_READ", path, "cannot read CSV")
+        return
+    fieldnames, rows = parsed
+    required = {"old_pathway", "old_module_id", "old_days", "new_home_modules",
+                "new_days", "retained"}
+    missing = required - set(fieldnames)
+    if missing:
+        report.error("CONSERVATION_COLUMNS", path, f"missing columns {sorted(missing)}")
+        return
+    old_total = 0
+    new_total_row = None
+    for index, row in enumerate(rows, start=2):
+        module_id = (row.get("old_module_id") or "").strip()
+        try:
+            old_days = int(str(row.get("old_days") or "0").strip())
+        except ValueError:
+            report.error("CONSERVATION_COUNT", path, f"line {index}: old_days must be an integer")
+            continue
+        if module_id.upper() == "TOTAL":
+            new_total_row = row
+            continue
+        old_total += old_days
+        if (row.get("retained") or "").strip().lower() != "yes":
+            report.error("CONSERVATION_DROP", path,
+                         f"line {index}: original block {module_id} is not retained")
+        if not (row.get("new_home_modules") or "").strip():
+            report.error("CONSERVATION_HOME", path,
+                         f"line {index}: original block {module_id} has no new home")
+    baseline_total = 330
+    if old_total != baseline_total:
+        report.error("CONSERVATION_TOTAL", path,
+                     f"original day total {old_total} != baseline {baseline_total}")
+    total_days = registry.get("counts", {}).get("total_days")
+    if new_total_row is None:
+        report.error("CONSERVATION_TOTAL_ROW", path, "missing TOTAL row")
+    else:
+        try:
+            new_days = int(str(new_total_row.get("new_days") or "").strip())
+        except ValueError:
+            new_days = -1
+        if new_days != total_days:
+            report.error("CONSERVATION_TOTAL", path,
+                         f"TOTAL new_days {new_days} != registry total_days {total_days}")
+
+
+def validate_duration_justification(root: Path, registry: dict[str, Any], report: Report) -> None:
+    path = root / "reference" / "duration-justification.csv"
+    if not path.is_file():
+        report.planning("DURATION_MISSING", "reference/duration-justification.csv",
+                        "duration justification CSV is required")
+        return
+    parsed = read_csv(path)
+    if parsed is None:
+        report.error("DURATION_READ", path, "cannot read CSV")
+        return
+    fieldnames, rows = parsed
+    required = {"block", "days", "reason"}
+    missing = required - set(fieldnames)
+    if missing:
+        report.error("DURATION_COLUMNS", path, f"missing columns {sorted(missing)}")
+        return
+    total_days = registry.get("counts", {}).get("total_days")
+    allocated = 0
+    total_row = None
+    for index, row in enumerate(rows, start=2):
+        try:
+            days = int(str(row.get("days") or "0").strip())
+        except ValueError:
+            report.error("DURATION_COUNT", path, f"line {index}: days must be an integer")
+            continue
+        if (row.get("block") or "").strip().upper() == "TOTAL":
+            total_row = days
+            continue
+        allocated += days
+        if not (row.get("reason") or "").strip():
+            report.error("DURATION_REASON", path, f"line {index}: block needs a reason")
+    if allocated != total_days:
+        report.error("DURATION_TOTAL", path,
+                     f"allocated blocks sum to {allocated}, expected total_days {total_days}")
+    if total_row is not None and total_row != total_days:
+        report.error("DURATION_TOTAL", path,
+                     f"TOTAL row {total_row} != total_days {total_days}")
+
 
 
 # ---------------------------------------------------------------------------
@@ -1098,6 +1287,9 @@ def main(argv: list[str] | None = None) -> int:
     validate_new_topics(root, registry, report, day_ids)
     validate_project_traceability(root, registry, report, day_ids)
     validate_requirement_traceability(root, report)
+    validate_milestones(registry, root, report)
+    validate_conservation(root, registry, report)
+    validate_duration_justification(root, registry, report)
 
     lessons = validate_generated_lessons(root, registry, report, day_ids)
     projects = validate_generated_projects(root, registry, report)

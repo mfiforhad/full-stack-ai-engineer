@@ -168,7 +168,10 @@ projects, disciplines or evidence to make a count pass.
 - **Validator behavior:** Counts, module ranges and sequencing are read from
   `reference/curriculum-registry.json`; strict mode requires 430 continuous day
   rows, 33 module allocations, non-empty transfer metadata, 12 project specs and
-  complete discipline/topic traceability.
+  complete discipline/topic traceability. Planned mode additionally requires
+  `reference/content-conservation.csv` (all 330 original days retained) and
+  `reference/duration-justification.csv` (blocks summing to 430) to match the
+  registry totals, so the duration cannot silently drift.
 - **Status:** RESOLVED — applied in this change.
 
 ---

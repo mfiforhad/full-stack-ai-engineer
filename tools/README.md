@@ -8,12 +8,17 @@ registry and rules. Both use only the Python standard library.
 ## Generate the plan
 
 ```bash
-# Check the plan model (counts and integrity) without writing files
+# Check the plan model and detect drift against committed artifacts (no writes)
 python tools/generate_curriculum_plan.py --check
 
-# Regenerate registry, day map, module allocation, index, traceability CSVs
+# Regenerate registry, day map, module allocation, index, traceability CSVs,
+# content-conservation, duration justification, defect register and source audit
 python tools/generate_curriculum_plan.py
 ```
+
+`--check` builds the model in a temporary directory, compares every generated
+artifact byte-for-byte with the committed copy, and exits `1` on any missing or
+stale file. It never writes, so CI can run it safely on a clean checkout.
 
 Never hand-edit generated artifacts. Edit the generator, regenerate, then
 validate.
@@ -50,11 +55,12 @@ Exit codes:
 - Registry schema version 2, with no legacy `core`/`extension`/
   `extension_group`/`pathway` keys.
 - Counts derived from the module list: 430 days, 2,150 hours, 33 modules,
-  12 projects, 25 disciplines, 11 AI topics.
+  12 projects, 55 milestones, 25 disciplines, 11 AI topics.
 - `reference/DAY-MAP.csv`: 430 ordered unique `DAY-001`…`DAY-430` rows,
   per-module row counts matching the registry, valid stage/module,
   positive study hours, and valid discipline/topic/project/assessment
-  references.
+  references. Day disciplines are per-day (not copied from the module),
+  and prerequisites may not point forward.
 - Non-empty transfer metadata on every day: `build_context`,
   `project_application`, `transfer_from`, `transfer_to`, `recall_prompts`,
   `integration_checkpoint`, `failure_experiment`.
@@ -71,8 +77,17 @@ Exit codes:
 - `reference/project-traceability.csv`: 12 projects with unique
   contiguous sequences 1–12, valid acyclic prerequisites, valid related
   days, and the hard order P-011 before P-007 and P-012 before P-010.
+- Registry `project_milestones`: unique IDs, valid project/module/
+  discipline references, day ranges inside the owning module, phases in
+  learning/engineering/production, prerequisite milestones in no later
+  module, and at least one milestone per project.
+- `reference/content-conservation.csv`: every original 330-day block is
+  retained, and the TOTAL new-days value equals the registry total.
+- `reference/duration-justification.csv`: allocated blocks sum to the
+  registry total, with a reason per block.
 - `reference/requirement-traceability.csv`: non-empty, duplicate-free
-  requirement rows.
+  rows that cover every authoritative source document (README counted as
+  navigation).
 - Generated lessons: required YAML fields plus non-empty transfer
   metadata and template sections.
 - Generated projects: required metadata, all three stages, the

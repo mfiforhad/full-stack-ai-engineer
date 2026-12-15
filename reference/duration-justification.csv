@@ -1,0 +1,8 @@
+block,days,reason
+Original core curriculum,300,All 20 core modules from the previous curriculum are conserved (see content-conservation.csv).
+Former 30-day mandatory extension,30,"Folded into the mainline: discovery (M05), data engineering (M17), ML foundations (M18), governance/MLOps (M30)."
+Eleven new AI engineering topics,40,"First-class introduction, guided and independent practice, project application and assessment across M17–M31."
+Additional prerequisite teaching,24,"Transformer/foundation-model fundamentals, model-selection foundations, retrieval evaluation and context/harness engineering get prerequisite-aware days."
+Guided and independent practice,30,"Evaluation, retrieval evaluation, inference measurement, gateway routing and feedback loops need practice days, not reading only."
+"Review, integration and assessment",6,Extra review/integration days protect module gates after the increased scope.
+TOTAL,430,Sum of the allocated blocks; matched against the generated day plan by the validator.

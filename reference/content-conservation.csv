@@ -1,0 +1,26 @@
+old_pathway,old_module_id,old_module_name,old_days,new_home_modules,new_days,retained,evidence
+core,M01,Computer and engineering foundations,8,M01,8,yes,"Foundations taught first, now with early problem framing."
+core,M02,Programming logic and mathematics,12,M02,12,yes,"Logic, money precision and statistics conserved."
+core,M03,Python engineering,21,M03,21,yes,"Python, testing and packaging conserved."
+core,M04,Data structures and algorithms,12,M04,12,yes,Data structures and complexity conserved.
+core,M05,"Internet, networking and developer tools",8,M06,8,yes,Networking and developer tools moved to M06 to make room for discovery.
+core,M06,"HTML, CSS and UI foundations",12,M07,12,yes,Accessible UI foundations conserved.
+core,M07,JavaScript and TypeScript,18,M08,18,yes,JavaScript/TypeScript conserved.
+core,M08,"React, Next.js and frontend engineering",22,M09,23,yes,Plus one day for production frontend integration.
+core,M09,SQL and relational database design,17,M10,18,yes,Plus one day for data governance.
+core,M10,"PostgreSQL, SQLAlchemy and FastAPI",22,M11,22,yes,Backend and ORM engineering conserved.
+core,M11,Software architecture and professional API engineering,14,M12,14,yes,Architecture and API contracts conserved.
+core,M12,"Testing, security and quality engineering",14,M13,14,yes,"Testing, security and privacy conserved."
+core,M13,Advanced database and performance engineering,16,M14,16,yes,Concurrency and performance conserved.
+core,M14,"Async, messaging and distributed systems",16,M15,16,yes,Async and messaging conserved.
+core,M15,"Cloud, DevOps and infrastructure engineering",16,M16,16,yes,"Cloud, DevOps and cost engineering conserved."
+core,M16,LLM and generative AI engineering,16,M21,20,yes,Plus four days for early evaluation and model comparison.
+core,M17,"RAG, agents and advanced AI systems",20,"M23, M24, M25",38,yes,"Split into retrieval, retrieval evaluation and agents/MCP with practice days."
+core,M18,Production AI engineering and evaluations,12,"M28, M29, M30, M31",40,yes,"Serving, gateways, governance/MLOps and feedback made first-class."
+core,M19,Advanced system design and enterprise architecture,12,M32,12,yes,System design and DR conserved.
+core,M20,Capstone and professional engineering assessment,12,M33,12,yes,Capstone conserved.
+extension,EXT-A,Product and business engineering,6,M05,12,yes,Product discovery folded into the mainline before any build project.
+extension,EXT-B,Data engineering for AI,10,M17,14,yes,Data engineering moved before dependent RAG.
+extension,EXT-C,Machine-learning foundations,10,"M18, M19, M20",28,yes,"ML foundations expanded into fundamentals, selection and benchmarking."
+extension,EXT-D,AI governance and model operations,4,M30,14,yes,Governance and MLOps folded into production AI.
+ALL,TOTAL,Original curriculum,330,Integrated M01-M33,430,yes,Original objectives retained and extended; see duration-justification.csv for the 430-day budget.

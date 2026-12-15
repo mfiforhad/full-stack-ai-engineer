@@ -9,7 +9,8 @@
     "modules": 33,
     "projects": 12,
     "disciplines": 25,
-    "mandatory_ai_topics": 11
+    "mandatory_ai_topics": 11,
+    "project_milestones": 55
   },
   "stages": {
     "A": "Foundations and problem understanding",
@@ -34,9 +35,7 @@
       "disciplines": [
         "D-012"
       ],
-      "projects": [
-        "P-001"
-      ],
+      "projects": [],
       "assessment_id": "A-001"
     },
     {
@@ -65,8 +64,9 @@
       "start_day": "DAY-021",
       "end_day": "DAY-041",
       "disciplines": [
-        "D-002",
-        "D-012"
+        "D-005",
+        "D-012",
+        "D-002"
       ],
       "projects": [
         "P-001"
@@ -118,9 +118,7 @@
       "disciplines": [
         "D-006"
       ],
-      "projects": [
-        "P-002"
-      ],
+      "projects": [],
       "assessment_id": "A-006"
     },
     {
@@ -133,8 +131,8 @@
       "end_day": "DAY-085",
       "disciplines": [
         "D-004",
-        "D-005",
-        "D-006"
+        "D-006",
+        "D-005"
       ],
       "projects": [
         "P-002"
@@ -150,12 +148,11 @@
       "start_day": "DAY-086",
       "end_day": "DAY-103",
       "disciplines": [
-        "D-004",
+        "D-006",
         "D-005",
-        "D-006"
+        "D-004"
       ],
       "projects": [
-        "P-002",
         "P-006"
       ],
       "assessment_id": "A-008"
@@ -169,14 +166,13 @@
       "start_day": "DAY-104",
       "end_day": "DAY-126",
       "disciplines": [
+        "D-006",
         "D-004",
-        "D-005",
-        "D-006"
+        "D-005"
       ],
       "projects": [
         "P-002",
-        "P-006",
-        "P-009"
+        "P-006"
       ],
       "assessment_id": "A-009"
     },
@@ -189,14 +185,15 @@
       "start_day": "DAY-127",
       "end_day": "DAY-144",
       "disciplines": [
+        "D-007",
         "D-002",
         "D-003",
-        "D-007"
+        "D-008"
       ],
       "projects": [
-        "P-002",
         "P-003",
-        "P-005"
+        "P-005",
+        "P-002"
       ],
       "assessment_id": "A-010"
     },
@@ -209,14 +206,13 @@
       "start_day": "DAY-145",
       "end_day": "DAY-166",
       "disciplines": [
-        "D-003",
+        "D-009",
         "D-008",
-        "D-009"
+        "D-003"
       ],
       "projects": [
         "P-002",
         "P-003",
-        "P-004",
         "P-005"
       ],
       "assessment_id": "A-011"
@@ -230,13 +226,12 @@
       "start_day": "DAY-167",
       "end_day": "DAY-180",
       "disciplines": [
-        "D-001",
         "D-002",
-        "D-009"
+        "D-009",
+        "D-001"
       ],
       "projects": [
         "P-002",
-        "P-003",
         "P-004"
       ],
       "assessment_id": "A-012"
@@ -250,15 +245,12 @@
       "start_day": "DAY-181",
       "end_day": "DAY-194",
       "disciplines": [
-        "D-008",
         "D-010",
+        "D-008",
         "D-012"
       ],
       "projects": [
-        "P-002",
-        "P-003",
-        "P-005",
-        "P-009"
+        "P-002"
       ],
       "assessment_id": "A-013"
     },
@@ -271,8 +263,9 @@
       "start_day": "DAY-195",
       "end_day": "DAY-210",
       "disciplines": [
-        "D-003",
         "D-007",
+        "D-018",
+        "D-003",
         "D-008"
       ],
       "projects": [
@@ -290,14 +283,11 @@
       "start_day": "DAY-211",
       "end_day": "DAY-226",
       "disciplines": [
-        "D-010",
-        "D-011",
         "D-013",
-        "D-018"
+        "D-010"
       ],
       "projects": [
         "P-003",
-        "P-005",
         "P-006"
       ],
       "assessment_id": "A-015"
@@ -311,16 +301,15 @@
       "start_day": "DAY-227",
       "end_day": "DAY-242",
       "disciplines": [
-        "D-011",
         "D-012",
-        "D-014"
+        "D-014",
+        "D-011",
+        "D-013"
       ],
       "projects": [
         "P-002",
         "P-004",
-        "P-006",
-        "P-009",
-        "P-010"
+        "P-006"
       ],
       "assessment_id": "A-016"
     },
@@ -335,8 +324,7 @@
       "disciplines": [
         "D-007",
         "D-015",
-        "D-018",
-        "D-025"
+        "D-018"
       ],
       "projects": [
         "P-011"
@@ -353,9 +341,9 @@
       "end_day": "DAY-270",
       "disciplines": [
         "D-016",
-        "D-019",
+        "D-025",
         "D-021",
-        "D-025"
+        "D-019"
       ],
       "projects": [
         "P-012"
@@ -375,8 +363,7 @@
         "D-019"
       ],
       "projects": [
-        "P-012",
-        "P-010"
+        "P-012"
       ],
       "assessment_id": "A-019"
     },
@@ -390,11 +377,10 @@
       "end_day": "DAY-284",
       "disciplines": [
         "D-016",
-        "D-019"
+        "D-014"
       ],
       "projects": [
-        "P-012",
-        "P-010"
+        "P-012"
       ],
       "assessment_id": "A-020"
     },
@@ -408,11 +394,13 @@
       "end_day": "DAY-304",
       "disciplines": [
         "D-016",
+        "D-025",
+        "D-014",
         "D-018",
-        "D-022"
+        "D-024",
+        "D-023"
       ],
       "projects": [
-        "P-007",
         "P-008",
         "P-009"
       ],
@@ -427,9 +415,8 @@
       "start_day": "DAY-305",
       "end_day": "DAY-312",
       "disciplines": [
-        "D-018",
         "D-020",
-        "D-022"
+        "D-018"
       ],
       "projects": [
         "P-008",
@@ -446,9 +433,9 @@
       "start_day": "DAY-313",
       "end_day": "DAY-328",
       "disciplines": [
+        "D-015",
         "D-007",
-        "D-018",
-        "D-025"
+        "D-018"
       ],
       "projects": [
         "P-007",
@@ -466,8 +453,8 @@
       "end_day": "DAY-336",
       "disciplines": [
         "D-016",
-        "D-018",
-        "D-025"
+        "D-025",
+        "D-018"
       ],
       "projects": [
         "P-007",
@@ -505,12 +492,12 @@
       "end_day": "DAY-358",
       "disciplines": [
         "D-016",
+        "D-025",
         "D-019",
         "D-021"
       ],
       "projects": [
-        "P-012",
-        "P-010"
+        "P-012"
       ],
       "assessment_id": "A-026"
     },
@@ -528,8 +515,7 @@
         "D-019"
       ],
       "projects": [
-        "P-009",
-        "P-010"
+        "P-009"
       ],
       "assessment_id": "A-027"
     },
@@ -542,12 +528,12 @@
       "start_day": "DAY-367",
       "end_day": "DAY-378",
       "disciplines": [
-        "D-014",
-        "D-019"
+        "D-019",
+        "D-014"
       ],
       "projects": [
-        "P-010",
-        "P-012"
+        "P-012",
+        "P-010"
       ],
       "assessment_id": "A-028"
     },
@@ -560,8 +546,8 @@
       "start_day": "DAY-379",
       "end_day": "DAY-386",
       "disciplines": [
-        "D-014",
         "D-019",
+        "D-014",
         "D-023"
       ],
       "projects": [
@@ -579,15 +565,17 @@
       "start_day": "DAY-387",
       "end_day": "DAY-400",
       "disciplines": [
+        "D-016",
+        "D-025",
+        "D-023",
+        "D-024",
         "D-017",
         "D-018",
         "D-021",
-        "D-023",
-        "D-024"
+        "D-008",
+        "D-020"
       ],
       "projects": [
-        "P-007",
-        "P-008",
         "P-009",
         "P-010"
       ],
@@ -602,8 +590,8 @@
       "start_day": "DAY-401",
       "end_day": "DAY-406",
       "disciplines": [
-        "D-017",
         "D-020",
+        "D-017",
         "D-025"
       ],
       "projects": [
@@ -621,16 +609,15 @@
       "start_day": "DAY-407",
       "end_day": "DAY-418",
       "disciplines": [
-        "D-007",
-        "D-008",
-        "D-013",
         "D-014",
+        "D-008",
+        "D-007",
+        "D-013",
         "D-017"
       ],
       "projects": [
-        "P-004",
         "P-005",
-        "P-009",
+        "P-004",
         "P-010"
       ],
       "assessment_id": "A-032"
@@ -646,37 +633,24 @@
       "disciplines": [
         "D-001",
         "D-002",
-        "D-003",
-        "D-004",
-        "D-005",
-        "D-006",
         "D-007",
         "D-008",
         "D-009",
         "D-010",
-        "D-011",
-        "D-012",
-        "D-013",
-        "D-014",
         "D-015",
         "D-016",
-        "D-017",
-        "D-018",
-        "D-019",
-        "D-020",
+        "D-025",
+        "D-011",
+        "D-013",
+        "D-012",
+        "D-014",
         "D-021",
-        "D-022",
         "D-023",
+        "D-020",
         "D-024",
-        "D-025"
+        "D-017"
       ],
-      "projects": [
-        "P-002",
-        "P-004",
-        "P-007",
-        "P-009",
-        "P-010"
-      ],
+      "projects": [],
       "assessment_id": "A-033"
     }
   ],
@@ -813,7 +787,8 @@
       "name": "Banking Ledger Simulator",
       "sequence": 4,
       "prerequisites": [
-        "P-003"
+        "P-001",
+        "P-002"
       ],
       "stage": "C"
     },
@@ -893,12 +868,1012 @@
       "stage": "H"
     }
   ],
+  "project_milestones": [
+    {
+      "id": "P-001:M-01",
+      "project": "P-001",
+      "name": "Finance logic and decimal money",
+      "phase": "learning",
+      "module": "M02",
+      "start": 0,
+      "end": 11,
+      "prerequisites": [],
+      "disciplines": [
+        "D-003",
+        "D-016"
+      ],
+      "deliverable": "CLI finance logic with decimal money and summary math",
+      "acceptance": "Totals are correct; money never uses binary float; boundary tests pass"
+    },
+    {
+      "id": "P-001:M-02",
+      "project": "P-001",
+      "name": "Tested Python module",
+      "phase": "engineering",
+      "module": "M03",
+      "start": 0,
+      "end": 20,
+      "prerequisites": [
+        "P-001:M-01"
+      ],
+      "disciplines": [
+        "D-002",
+        "D-012"
+      ],
+      "deliverable": "Validated, tested, packaged Python module",
+      "acceptance": "pytest covers business rules; package installs from lockfile"
+    },
+    {
+      "id": "P-001:M-03",
+      "project": "P-001",
+      "name": "Persistence and documentation",
+      "phase": "production",
+      "module": "M04",
+      "start": 0,
+      "end": 11,
+      "prerequisites": [
+        "P-001:M-02"
+      ],
+      "disciplines": [
+        "D-002"
+      ],
+      "deliverable": "Persistence, import/export and documented data structures",
+      "acceptance": "Round-trip import/export preserves data; README explains structures"
+    },
+    {
+      "id": "P-002:M-01",
+      "project": "P-002",
+      "name": "Product brief and domain model",
+      "phase": "learning",
+      "module": "M05",
+      "start": 0,
+      "end": 11,
+      "prerequisites": [],
+      "disciplines": [
+        "D-001",
+        "D-002"
+      ],
+      "deliverable": "Brief, requirements and domain model",
+      "acceptance": "Every prioritized requirement maps to an acceptance test"
+    },
+    {
+      "id": "P-002:M-02",
+      "project": "P-002",
+      "name": "Accessible localized storefront",
+      "phase": "engineering",
+      "module": "M07",
+      "start": 0,
+      "end": 11,
+      "prerequisites": [
+        "P-002:M-01"
+      ],
+      "disciplines": [
+        "D-004",
+        "D-005",
+        "D-006"
+      ],
+      "deliverable": "Semantic, accessible, localized storefront",
+      "acceptance": "Keyboard and screen-reader checks pass; locale formats verified"
+    },
+    {
+      "id": "P-002:M-03",
+      "project": "P-002",
+      "name": "React storefront journey",
+      "phase": "engineering",
+      "module": "M09",
+      "start": 0,
+      "end": 15,
+      "prerequisites": [
+        "P-002:M-02"
+      ],
+      "disciplines": [
+        "D-004",
+        "D-005",
+        "D-006"
+      ],
+      "deliverable": "React storefront with data fetching and E2E journey",
+      "acceptance": "Playwright browse-to-order journey passes"
+    },
+    {
+      "id": "P-002:M-04",
+      "project": "P-002",
+      "name": "Commerce schema",
+      "phase": "engineering",
+      "module": "M10",
+      "start": 15,
+      "end": 17,
+      "prerequisites": [
+        "P-002:M-01"
+      ],
+      "disciplines": [
+        "D-007"
+      ],
+      "deliverable": "Commerce schema with price snapshots and constraints",
+      "acceptance": "Price snapshots and inventory constraints enforced in SQL"
+    },
+    {
+      "id": "P-002:M-05",
+      "project": "P-002",
+      "name": "Order and catalog APIs",
+      "phase": "engineering",
+      "module": "M11",
+      "start": 0,
+      "end": 21,
+      "prerequisites": [
+        "P-002:M-04"
+      ],
+      "disciplines": [
+        "D-009"
+      ],
+      "deliverable": "FastAPI catalog and order APIs",
+      "acceptance": "Idempotent order creation; stable error schema"
+    },
+    {
+      "id": "P-002:M-06",
+      "project": "P-002",
+      "name": "Published contracts",
+      "phase": "production",
+      "module": "M12",
+      "start": 0,
+      "end": 13,
+      "prerequisites": [
+        "P-002:M-05"
+      ],
+      "disciplines": [
+        "D-009"
+      ],
+      "deliverable": "OpenAPI contracts and compatibility policy",
+      "acceptance": "Breaking changes detected before merge"
+    },
+    {
+      "id": "P-002:M-07",
+      "project": "P-002",
+      "name": "Secure, tested release",
+      "phase": "production",
+      "module": "M13",
+      "start": 0,
+      "end": 13,
+      "prerequisites": [
+        "P-002:M-05"
+      ],
+      "disciplines": [
+        "D-008",
+        "D-010",
+        "D-012"
+      ],
+      "deliverable": "Contract tests, threat model and secure supply chain",
+      "acceptance": "Threat mitigations tested; dependency and secret scans clean"
+    },
+    {
+      "id": "P-002:M-08",
+      "project": "P-002",
+      "name": "Deployed storefront",
+      "phase": "production",
+      "module": "M16",
+      "start": 0,
+      "end": 5,
+      "prerequisites": [
+        "P-002:M-07"
+      ],
+      "disciplines": [
+        "D-011",
+        "D-012",
+        "D-014"
+      ],
+      "deliverable": "Deployed storefront with flags, SBOM and cost note",
+      "acceptance": "CI/CD deploy works; rollout can be reversed"
+    },
+    {
+      "id": "P-003:M-01",
+      "project": "P-003",
+      "name": "Booking schema and availability",
+      "phase": "learning",
+      "module": "M10",
+      "start": 0,
+      "end": 9,
+      "prerequisites": [],
+      "disciplines": [
+        "D-007"
+      ],
+      "deliverable": "Booking schema and availability model",
+      "acceptance": "Availability invariants enforced by constraints"
+    },
+    {
+      "id": "P-003:M-02",
+      "project": "P-003",
+      "name": "Transactional booking API",
+      "phase": "engineering",
+      "module": "M11",
+      "start": 3,
+      "end": 15,
+      "prerequisites": [
+        "P-003:M-01"
+      ],
+      "disciplines": [
+        "D-009"
+      ],
+      "deliverable": "Transactional booking API with idempotency",
+      "acceptance": "Duplicate requests do not duplicate bookings"
+    },
+    {
+      "id": "P-003:M-03",
+      "project": "P-003",
+      "name": "Concurrency-safe booking",
+      "phase": "engineering",
+      "module": "M14",
+      "start": 5,
+      "end": 15,
+      "prerequisites": [
+        "P-003:M-02"
+      ],
+      "disciplines": [
+        "D-003",
+        "D-007"
+      ],
+      "deliverable": "Concurrency harness and lock/isolation decisions",
+      "acceptance": "Concurrent attempts cannot overbook"
+    },
+    {
+      "id": "P-003:M-04",
+      "project": "P-003",
+      "name": "Realtime updates and recovery",
+      "phase": "production",
+      "module": "M15",
+      "start": 0,
+      "end": 15,
+      "prerequisites": [
+        "P-003:M-03"
+      ],
+      "disciplines": [
+        "D-010",
+        "D-013"
+      ],
+      "deliverable": "SSE/WebSocket updates and failure recovery",
+      "acceptance": "Reconnect and duplicate delivery handled safely"
+    },
+    {
+      "id": "P-005:M-01",
+      "project": "P-005",
+      "name": "Chart of accounts and journal",
+      "phase": "learning",
+      "module": "M10",
+      "start": 10,
+      "end": 12,
+      "prerequisites": [],
+      "disciplines": [
+        "D-003",
+        "D-007"
+      ],
+      "deliverable": "Chart of accounts and journal schema",
+      "acceptance": "Debit/credit structure enforces double entry"
+    },
+    {
+      "id": "P-005:M-02",
+      "project": "P-005",
+      "name": "Balanced journal posting",
+      "phase": "engineering",
+      "module": "M11",
+      "start": 15,
+      "end": 17,
+      "prerequisites": [
+        "P-005:M-01"
+      ],
+      "disciplines": [
+        "D-003",
+        "D-009"
+      ],
+      "deliverable": "Balanced journal posting API with Decimal money",
+      "acceptance": "No posting creates or destroys money"
+    },
+    {
+      "id": "P-005:M-03",
+      "project": "P-005",
+      "name": "Financial integrity under concurrency",
+      "phase": "engineering",
+      "module": "M14",
+      "start": 11,
+      "end": 13,
+      "prerequisites": [
+        "P-005:M-02"
+      ],
+      "disciplines": [
+        "D-003",
+        "D-007"
+      ],
+      "deliverable": "Concurrent transfer, reconciliation and reversal",
+      "acceptance": "Every transaction balances; duplicates are idempotent"
+    },
+    {
+      "id": "P-005:M-04",
+      "project": "P-005",
+      "name": "Ledger design defense",
+      "phase": "production",
+      "module": "M32",
+      "start": 0,
+      "end": 11,
+      "prerequisites": [
+        "P-005:M-03"
+      ],
+      "disciplines": [
+        "D-003",
+        "D-013"
+      ],
+      "deliverable": "Capacity, isolation, DR and integrity defense",
+      "acceptance": "Restore drill recovers a balanced ledger"
+    },
+    {
+      "id": "P-004:M-01",
+      "project": "P-004",
+      "name": "Tenant domain model",
+      "phase": "learning",
+      "module": "M05",
+      "start": 8,
+      "end": 11,
+      "prerequisites": [],
+      "disciplines": [
+        "D-001",
+        "D-002"
+      ],
+      "deliverable": "Tenant domain model and business rules",
+      "acceptance": "Multi-tenant rules and invalid transitions are explicit"
+    },
+    {
+      "id": "P-004:M-02",
+      "project": "P-004",
+      "name": "Modular monolith",
+      "phase": "engineering",
+      "module": "M12",
+      "start": 0,
+      "end": 11,
+      "prerequisites": [
+        "P-004:M-01"
+      ],
+      "disciplines": [
+        "D-002",
+        "D-009"
+      ],
+      "deliverable": "Modular monolith with bounded contexts and contracts",
+      "acceptance": "Module boundaries and APIs are documented in ADRs"
+    },
+    {
+      "id": "P-004:M-03",
+      "project": "P-004",
+      "name": "Deployed multi-tenant stack",
+      "phase": "engineering",
+      "module": "M16",
+      "start": 0,
+      "end": 15,
+      "prerequisites": [
+        "P-004:M-02"
+      ],
+      "disciplines": [
+        "D-011",
+        "D-012",
+        "D-014"
+      ],
+      "deliverable": "Deployed stack with flags and cost allocation",
+      "acceptance": "Tenant cost attribution and kill switch demonstrated"
+    },
+    {
+      "id": "P-004:M-04",
+      "project": "P-004",
+      "name": "Tenant isolation review",
+      "phase": "production",
+      "module": "M32",
+      "start": 0,
+      "end": 11,
+      "prerequisites": [
+        "P-004:M-03"
+      ],
+      "disciplines": [
+        "D-007",
+        "D-008"
+      ],
+      "deliverable": "Tenant isolation, governance and privacy review",
+      "acceptance": "Tests prove tenant A cannot access tenant B data"
+    },
+    {
+      "id": "P-006:M-01",
+      "project": "P-006",
+      "name": "Browser client and reconnect",
+      "phase": "learning",
+      "module": "M08",
+      "start": 0,
+      "end": 15,
+      "prerequisites": [],
+      "disciplines": [
+        "D-004",
+        "D-005",
+        "D-006"
+      ],
+      "deliverable": "Browser client with events and reconnect handling",
+      "acceptance": "Async state and cancellation handled without leaks"
+    },
+    {
+      "id": "P-006:M-02",
+      "project": "P-006",
+      "name": "Collaborative React UI",
+      "phase": "engineering",
+      "module": "M09",
+      "start": 0,
+      "end": 15,
+      "prerequisites": [
+        "P-006:M-01"
+      ],
+      "disciplines": [
+        "D-004",
+        "D-006"
+      ],
+      "deliverable": "Accessible collaborative React UI",
+      "acceptance": "Keyboard and live-region behavior verified"
+    },
+    {
+      "id": "P-006:M-03",
+      "project": "P-006",
+      "name": "Realtime delivery semantics",
+      "phase": "engineering",
+      "module": "M15",
+      "start": 11,
+      "end": 15,
+      "prerequisites": [
+        "P-006:M-02"
+      ],
+      "disciplines": [
+        "D-010",
+        "D-013"
+      ],
+      "deliverable": "WebSocket/SSE presence and duplicate handling",
+      "acceptance": "Delivery guarantees documented and failure-tested"
+    },
+    {
+      "id": "P-006:M-04",
+      "project": "P-006",
+      "name": "Deployed realtime stack",
+      "phase": "production",
+      "module": "M16",
+      "start": 0,
+      "end": 5,
+      "prerequisites": [
+        "P-006:M-03"
+      ],
+      "disciplines": [
+        "D-012"
+      ],
+      "deliverable": "Deployed realtime stack",
+      "acceptance": "Health checks and rollback proven"
+    },
+    {
+      "id": "P-011:M-01",
+      "project": "P-011",
+      "name": "Ingestion and validation slice",
+      "phase": "learning",
+      "module": "M17",
+      "start": 0,
+      "end": 5,
+      "prerequisites": [],
+      "disciplines": [
+        "D-007",
+        "D-015"
+      ],
+      "deliverable": "Source contracts, ingestion and validation slice",
+      "acceptance": "Invalid rows quarantined with reasons"
+    },
+    {
+      "id": "P-011:M-02",
+      "project": "P-011",
+      "name": "Recoverable pipeline",
+      "phase": "engineering",
+      "module": "M17",
+      "start": 6,
+      "end": 9,
+      "prerequisites": [
+        "P-011:M-01"
+      ],
+      "disciplines": [
+        "D-015"
+      ],
+      "deliverable": "Idempotent, checkpointed, recoverable pipeline",
+      "acceptance": "Reruns do not duplicate; backfill recovers"
+    },
+    {
+      "id": "P-011:M-03",
+      "project": "P-011",
+      "name": "Lineage and quality report",
+      "phase": "production",
+      "module": "M17",
+      "start": 10,
+      "end": 13,
+      "prerequisites": [
+        "P-011:M-02"
+      ],
+      "disciplines": [
+        "D-015",
+        "D-018",
+        "D-025"
+      ],
+      "deliverable": "Lineage, quality report and index feed",
+      "acceptance": "Lineage and freshness inspectable; index feed reproducible"
+    },
+    {
+      "id": "P-012:M-01",
+      "project": "P-012",
+      "name": "Reproducible ML experiment",
+      "phase": "learning",
+      "module": "M18",
+      "start": 0,
+      "end": 13,
+      "prerequisites": [],
+      "disciplines": [
+        "D-016",
+        "D-019",
+        "D-021",
+        "D-025"
+      ],
+      "deliverable": "Reproducible ML experiment and served baseline",
+      "acceptance": "Splits, metrics and results reproduce from versioned inputs"
+    },
+    {
+      "id": "P-012:M-02",
+      "project": "P-012",
+      "name": "Model behavior report",
+      "phase": "engineering",
+      "module": "M19",
+      "start": 0,
+      "end": 7,
+      "prerequisites": [
+        "P-012:M-01"
+      ],
+      "disciplines": [
+        "D-016",
+        "D-019"
+      ],
+      "deliverable": "Model-behavior report grounded in transformer fundamentals",
+      "acceptance": "Token, attention and sampling claims are accurate"
+    },
+    {
+      "id": "P-012:M-03",
+      "project": "P-012",
+      "name": "Model-selection plan",
+      "phase": "engineering",
+      "module": "M20",
+      "start": 0,
+      "end": 5,
+      "prerequisites": [
+        "P-012:M-02"
+      ],
+      "disciplines": [
+        "D-014",
+        "D-016"
+      ],
+      "deliverable": "Model-selection criteria and comparison plan",
+      "acceptance": "Criteria cover quality, cost, latency, privacy and reliability"
+    },
+    {
+      "id": "P-012:M-04",
+      "project": "P-012",
+      "name": "PEFT adaptation",
+      "phase": "production",
+      "module": "M26",
+      "start": 0,
+      "end": 7,
+      "prerequisites": [
+        "P-012:M-03"
+      ],
+      "disciplines": [
+        "D-016",
+        "D-019",
+        "D-021",
+        "D-025"
+      ],
+      "deliverable": "PEFT adaptation with before/after evaluation",
+      "acceptance": "Adaptation decision is evidence-based and reproducible"
+    },
+    {
+      "id": "P-012:M-05",
+      "project": "P-012",
+      "name": "Measured inference service",
+      "phase": "production",
+      "module": "M28",
+      "start": 0,
+      "end": 11,
+      "prerequisites": [
+        "P-012:M-01"
+      ],
+      "disciplines": [
+        "D-014",
+        "D-019"
+      ],
+      "deliverable": "Measured inference service",
+      "acceptance": "Latency, throughput and cost per task reported"
+    },
+    {
+      "id": "P-007:M-01",
+      "project": "P-007",
+      "name": "Ingestion and hybrid retrieval",
+      "phase": "learning",
+      "module": "M23",
+      "start": 0,
+      "end": 11,
+      "prerequisites": [
+        "P-011:M-03"
+      ],
+      "disciplines": [
+        "D-007",
+        "D-015",
+        "D-018"
+      ],
+      "deliverable": "Ingestion, chunking, embeddings and hybrid retrieval",
+      "acceptance": "Citations point to the correct source passage"
+    },
+    {
+      "id": "P-007:M-02",
+      "project": "P-007",
+      "name": "Permission-aware RAG",
+      "phase": "engineering",
+      "module": "M23",
+      "start": 12,
+      "end": 15,
+      "prerequisites": [
+        "P-007:M-01"
+      ],
+      "disciplines": [
+        "D-007",
+        "D-018"
+      ],
+      "deliverable": "Permission-aware, cited, deletion-aware RAG",
+      "acceptance": "Unauthorized content never retrieved; deletion propagates"
+    },
+    {
+      "id": "P-007:M-03",
+      "project": "P-007",
+      "name": "Retrieval evaluation report",
+      "phase": "production",
+      "module": "M24",
+      "start": 0,
+      "end": 7,
+      "prerequisites": [
+        "P-007:M-02"
+      ],
+      "disciplines": [
+        "D-016",
+        "D-018",
+        "D-025"
+      ],
+      "deliverable": "Retrieval evaluation report with regression tests",
+      "acceptance": "Recall@k, NDCG and failure analysis reported"
+    },
+    {
+      "id": "P-008:M-01",
+      "project": "P-008",
+      "name": "Evaluated LLM baseline",
+      "phase": "learning",
+      "module": "M21",
+      "start": 0,
+      "end": 7,
+      "prerequisites": [],
+      "disciplines": [
+        "D-016",
+        "D-018"
+      ],
+      "deliverable": "Evaluated LLM baseline with tools and streaming",
+      "acceptance": "Golden set and baseline recorded before refinement"
+    },
+    {
+      "id": "P-008:M-02",
+      "project": "P-008",
+      "name": "Context and harness",
+      "phase": "engineering",
+      "module": "M22",
+      "start": 0,
+      "end": 7,
+      "prerequisites": [
+        "P-008:M-01"
+      ],
+      "disciplines": [
+        "D-018",
+        "D-020"
+      ],
+      "deliverable": "Context and harness with bounded state",
+      "acceptance": "Token budget and execution limits enforced"
+    },
+    {
+      "id": "P-008:M-03",
+      "project": "P-008",
+      "name": "Bounded agent with MCP",
+      "phase": "production",
+      "module": "M25",
+      "start": 0,
+      "end": 13,
+      "prerequisites": [
+        "P-008:M-02"
+      ],
+      "disciplines": [
+        "D-020",
+        "D-022",
+        "D-023",
+        "D-024"
+      ],
+      "deliverable": "Bounded agent with MCP tools, approval and red-team",
+      "acceptance": "Unsafe tool calls blocked; red-team cases recorded"
+    },
+    {
+      "id": "P-009:M-01",
+      "project": "P-009",
+      "name": "Early-evaluated support baseline",
+      "phase": "learning",
+      "module": "M21",
+      "start": 1,
+      "end": 19,
+      "prerequisites": [
+        "P-008:M-01"
+      ],
+      "disciplines": [
+        "D-016"
+      ],
+      "deliverable": "Early-evaluated support assistant baseline",
+      "acceptance": "Baseline quality, cost and latency recorded"
+    },
+    {
+      "id": "P-009:M-02",
+      "project": "P-009",
+      "name": "Support harness",
+      "phase": "engineering",
+      "module": "M22",
+      "start": 0,
+      "end": 7,
+      "prerequisites": [
+        "P-009:M-01"
+      ],
+      "disciplines": [
+        "D-018",
+        "D-020"
+      ],
+      "deliverable": "Support harness and escalation state",
+      "acceptance": "Escalation triggers and state boundaries tested"
+    },
+    {
+      "id": "P-009:M-03",
+      "project": "P-009",
+      "name": "Support RAG",
+      "phase": "engineering",
+      "module": "M23",
+      "start": 0,
+      "end": 15,
+      "prerequisites": [
+        "P-007:M-01"
+      ],
+      "disciplines": [
+        "D-007",
+        "D-015",
+        "D-018"
+      ],
+      "deliverable": "Permission-aware support RAG",
+      "acceptance": "Tenant and permission isolation proven"
+    },
+    {
+      "id": "P-009:M-04",
+      "project": "P-009",
+      "name": "Support evaluation",
+      "phase": "engineering",
+      "module": "M24",
+      "start": 0,
+      "end": 7,
+      "prerequisites": [
+        "P-009:M-03"
+      ],
+      "disciplines": [
+        "D-016",
+        "D-018",
+        "D-025"
+      ],
+      "deliverable": "Retrieval and answer evaluation for support",
+      "acceptance": "Retrieval and answer metrics reported separately"
+    },
+    {
+      "id": "P-009:M-05",
+      "project": "P-009",
+      "name": "Safe tools and escalation",
+      "phase": "engineering",
+      "module": "M25",
+      "start": 0,
+      "end": 13,
+      "prerequisites": [
+        "P-009:M-02"
+      ],
+      "disciplines": [
+        "D-020",
+        "D-022",
+        "D-023",
+        "D-024"
+      ],
+      "deliverable": "Safe tools, MCP and human escalation",
+      "acceptance": "Low-confidence escalation and approval audited"
+    },
+    {
+      "id": "P-009:M-06",
+      "project": "P-009",
+      "name": "Multimodal support intake",
+      "phase": "engineering",
+      "module": "M27",
+      "start": 0,
+      "end": 7,
+      "prerequisites": [
+        "P-009:M-03"
+      ],
+      "disciplines": [
+        "D-016",
+        "D-018",
+        "D-019"
+      ],
+      "deliverable": "Multimodal support intake",
+      "acceptance": "Image/audio inputs validated and evaluated"
+    },
+    {
+      "id": "P-009:M-07",
+      "project": "P-009",
+      "name": "Provider routing",
+      "phase": "production",
+      "module": "M29",
+      "start": 0,
+      "end": 7,
+      "prerequisites": [
+        "P-009:M-05"
+      ],
+      "disciplines": [
+        "D-014",
+        "D-019",
+        "D-023"
+      ],
+      "deliverable": "Provider routing and fallback for support",
+      "acceptance": "Fallback and quota behavior tested"
+    },
+    {
+      "id": "P-009:M-08",
+      "project": "P-009",
+      "name": "Governed production release",
+      "phase": "production",
+      "module": "M30",
+      "start": 0,
+      "end": 13,
+      "prerequisites": [
+        "P-009:M-07"
+      ],
+      "disciplines": [
+        "D-017",
+        "D-018",
+        "D-021",
+        "D-023",
+        "D-024"
+      ],
+      "deliverable": "Governed release with tracing",
+      "acceptance": "Eval gate, trace and rollback exercised"
+    },
+    {
+      "id": "P-009:M-09",
+      "project": "P-009",
+      "name": "Feedback improvement loop",
+      "phase": "production",
+      "module": "M31",
+      "start": 0,
+      "end": 5,
+      "prerequisites": [
+        "P-009:M-08"
+      ],
+      "disciplines": [
+        "D-017",
+        "D-020",
+        "D-025"
+      ],
+      "deliverable": "Feedback-to-evaluation improvement loop",
+      "acceptance": "Feedback changes a dataset and a regression test"
+    },
+    {
+      "id": "P-010:M-01",
+      "project": "P-010",
+      "name": "Optimized inference",
+      "phase": "engineering",
+      "module": "M28",
+      "start": 0,
+      "end": 11,
+      "prerequisites": [
+        "P-012:M-05"
+      ],
+      "disciplines": [
+        "D-014",
+        "D-019"
+      ],
+      "deliverable": "Optimized inference service",
+      "acceptance": "Measured trade-offs documented"
+    },
+    {
+      "id": "P-010:M-02",
+      "project": "P-010",
+      "name": "AI gateway",
+      "phase": "engineering",
+      "module": "M29",
+      "start": 0,
+      "end": 7,
+      "prerequisites": [
+        "P-010:M-01"
+      ],
+      "disciplines": [
+        "D-014",
+        "D-019",
+        "D-023"
+      ],
+      "deliverable": "Gateway with routing, fallback and usage tracking",
+      "acceptance": "Provider outage handled; usage attributable"
+    },
+    {
+      "id": "P-010:M-03",
+      "project": "P-010",
+      "name": "Governed platform",
+      "phase": "production",
+      "module": "M30",
+      "start": 0,
+      "end": 13,
+      "prerequisites": [
+        "P-010:M-02"
+      ],
+      "disciplines": [
+        "D-017",
+        "D-018",
+        "D-021",
+        "D-023",
+        "D-024"
+      ],
+      "deliverable": "Governed platform release and incident drill",
+      "acceptance": "SLOs, incident response and rollback proven"
+    },
+    {
+      "id": "P-010:M-04",
+      "project": "P-010",
+      "name": "Improvement lifecycle",
+      "phase": "production",
+      "module": "M31",
+      "start": 0,
+      "end": 5,
+      "prerequisites": [
+        "P-010:M-03"
+      ],
+      "disciplines": [
+        "D-017",
+        "D-020",
+        "D-025"
+      ],
+      "deliverable": "Controlled improvement lifecycle",
+      "acceptance": "Feedback updates evaluation and release"
+    },
+    {
+      "id": "P-010:M-05",
+      "project": "P-010",
+      "name": "Platform design defense",
+      "phase": "production",
+      "module": "M32",
+      "start": 0,
+      "end": 11,
+      "prerequisites": [
+        "P-010:M-03"
+      ],
+      "disciplines": [
+        "D-007",
+        "D-008",
+        "D-013",
+        "D-014",
+        "D-017"
+      ],
+      "deliverable": "System design defense, DR and FinOps",
+      "acceptance": "Capacity, DR and cost model defended"
+    }
+  ],
   "mandatory_ai_topics": [
     {
       "id": "AT-01",
       "name": "Transformer and foundation-model fundamentals",
       "primary_module": "M19",
       "primary_project": "P-012",
+      "primary_milestone": "P-012:M-02",
+      "intro_day": "DAY-271",
       "rationale": "Practical model understanding before selection and adaptation."
     },
     {
@@ -906,13 +1881,17 @@
       "name": "Model selection and benchmarking",
       "primary_module": "M20",
       "primary_project": "P-012",
-      "rationale": "Evidence-based choices instead of marketing claims."
+      "primary_milestone": "P-012:M-03",
+      "intro_day": "DAY-279",
+      "rationale": "Fundamentals precede the empirical comparison; the reproducible comparison runs after direct API access and a golden set exist."
     },
     {
       "id": "AT-03",
       "name": "Fine-tuning and PEFT",
       "primary_module": "M26",
       "primary_project": "P-012",
+      "primary_milestone": "P-012:M-04",
+      "intro_day": "DAY-351",
       "rationale": "Adapt only after comparing prompting, retrieval and fine-tuning."
     },
     {
@@ -920,6 +1899,8 @@
       "name": "Retrieval evaluation",
       "primary_module": "M24",
       "primary_project": "P-007",
+      "primary_milestone": "P-007:M-03",
+      "intro_day": "DAY-329",
       "rationale": "Measure retrieval quality separately from generated-answer quality."
     },
     {
@@ -927,20 +1908,26 @@
       "name": "Early LLM evaluation",
       "primary_module": "M21",
       "primary_project": "P-009",
-      "rationale": "Evaluation must start with the first LLM API work."
+      "primary_milestone": "P-009:M-01",
+      "intro_day": "DAY-286",
+      "rationale": "Evaluation begins in the immediate follow-up to the first direct LLM call."
     },
     {
       "id": "AT-06",
       "name": "Multimodal engineering",
       "primary_module": "M27",
       "primary_project": "P-009",
-      "rationale": "Practical image, document, audio and video handling."
+      "primary_milestone": "P-009:M-06",
+      "intro_day": "DAY-359",
+      "rationale": "Practical image, document, audio and video handling with evaluation."
     },
     {
       "id": "AT-07",
       "name": "Inference optimization",
       "primary_module": "M28",
       "primary_project": "P-010",
+      "primary_milestone": "P-010:M-01",
+      "intro_day": "DAY-367",
       "rationale": "Measured latency, throughput, memory and cost trade-offs."
     },
     {
@@ -948,13 +1935,17 @@
       "name": "AI gateways and model routing",
       "primary_module": "M29",
       "primary_project": "P-010",
-      "rationale": "Provider abstraction, routing, fallback and budgets."
+      "primary_milestone": "P-010:M-02",
+      "intro_day": "DAY-379",
+      "rationale": "Provider abstraction, routing, fallback and budgets after direct provider experience."
     },
     {
       "id": "AT-09",
       "name": "Data pipeline operations",
       "primary_module": "M17",
       "primary_project": "P-011",
+      "primary_milestone": "P-011:M-01",
+      "intro_day": "DAY-243",
       "rationale": "Reliable, monitored pipelines before dependent RAG."
     },
     {
@@ -962,6 +1953,8 @@
       "name": "Context and harness engineering",
       "primary_module": "M22",
       "primary_project": "P-008",
+      "primary_milestone": "P-008:M-02",
+      "intro_day": "DAY-305",
       "rationale": "Context, state and tool boundaries before complex agents."
     },
     {
@@ -969,6 +1962,8 @@
       "name": "User feedback and continuous improvement",
       "primary_module": "M31",
       "primary_project": "P-009",
+      "primary_milestone": "P-009:M-09",
+      "intro_day": "DAY-401",
       "rationale": "Turn production feedback into controlled improvement."
     }
   ],

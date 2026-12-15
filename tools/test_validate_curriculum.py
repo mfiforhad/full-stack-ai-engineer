@@ -35,6 +35,8 @@ COPY_FILES = [
     "reference/new-topics-traceability.csv",
     "reference/project-traceability.csv",
     "reference/requirement-traceability.csv",
+    "reference/content-conservation.csv",
+    "reference/duration-justification.csv",
     "CURRICULUM-INDEX.md",
     "agent-spec/OUTPUT-MANIFEST.md",
 ]
@@ -209,6 +211,51 @@ class CurriculumValidatorTests(unittest.TestCase):
         code, output = self.run_validator("--planned")
         self.assertEqual(code, 1)
         self.assert_error(output, "PROJECT_ORDER")
+
+    # -- milestones, conservation, duration ------------------------------
+    def test_rejects_milestone_range_beyond_module(self) -> None:
+        registry = self.read_registry()
+        registry["project_milestones"][0]["end"] = 999
+        self.write_registry(registry)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "MILESTONE_RANGE")
+
+    def test_rejects_project_without_milestone(self) -> None:
+        registry = self.read_registry()
+        registry["project_milestones"] = [
+            m for m in registry["project_milestones"] if m["project"] != "P-006"
+        ]
+        self.write_registry(registry)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "MILESTONE_COVERAGE")
+
+    def test_rejects_conservation_total_mismatch(self) -> None:
+        fields, rows = self.read_csv("reference/content-conservation.csv")
+        for row in rows:
+            if row.get("old_module_id") == "TOTAL":
+                row["new_days"] = "999"
+        self.write_csv("reference/content-conservation.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "CONSERVATION_TOTAL")
+
+    def test_rejects_duration_total_mismatch(self) -> None:
+        fields, rows = self.read_csv("reference/duration-justification.csv")
+        rows[0]["days"] = str(int(rows[0]["days"]) + 1)
+        self.write_csv("reference/duration-justification.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DURATION_TOTAL")
+
+    def test_rejects_missing_requirement_source(self) -> None:
+        fields, rows = self.read_csv("reference/requirement-traceability.csv")
+        rows = [row for row in rows if row.get("source_document") != "CONTRIBUTING.md"]
+        self.write_csv("reference/requirement-traceability.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_SOURCE")
 
     # -- index / lessons -------------------------------------------------
     def test_rejects_index_missing_transfer_section(self) -> None:

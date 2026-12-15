@@ -55,7 +55,10 @@ jobs:
             CURRICULUM-INDEX.md reference/topic-traceability.csv \
             reference/new-topics-traceability.csv \
             reference/project-traceability.csv \
-            reference/requirement-traceability.csv
+            reference/requirement-traceability.csv \
+            reference/content-conservation.csv \
+            reference/duration-justification.csv \
+            reference/DEFECT-REGISTER.md reference/SOURCE-AUDIT.md
         # Fails if a contributor hand-edited generated artifacts instead of
         # editing tools/generate_curriculum_plan.py and regenerating.
 

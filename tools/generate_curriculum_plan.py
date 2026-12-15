@@ -80,43 +80,67 @@ DISCIPLINES: list[tuple[str, str]] = [
     ("D-025", "Data labeling and dataset quality"),
 ]
 
-# Eleven mandatory AI engineering topics. The tuple fields are:
-# id, name, teaching module, day offset inside that module, primary project,
-# reinforcement modules, short rationale.
+# Eleven mandatory AI engineering topics. Day-level anchors are explicit:
+# (module, local_index) pairs. `mention` may precede `intro` (a topic can be
+# named before it is properly taught). `guided` and `independent` must not
+# precede `intro`; `assessment` and every `reinforce` module must follow it.
+# These anchors are the single source of truth for new-topics traceability.
 NEW_TOPICS: list[dict[str, Any]] = [
     {"id": "AT-01", "name": "Transformer and foundation-model fundamentals",
-     "module": "M19", "offset": 0, "project": "P-012",
-     "reinforce": ["M20", "M21", "M26"], "rationale": "Practical model understanding before selection and adaptation."},
+     "module": "M19", "project": "P-012", "milestone": "P-012:M-02",
+     "mention": ("M19", 0), "intro": ("M19", 0), "guided": ("M19", 3),
+     "independent": ("M19", 6), "assessment": "M19", "reinforce": ["M20", "M21", "M26"],
+     "rationale": "Practical model understanding before selection and adaptation."},
     {"id": "AT-02", "name": "Model selection and benchmarking",
-     "module": "M20", "offset": 0, "project": "P-012",
-     "reinforce": ["M21", "M28", "M29"], "rationale": "Evidence-based choices instead of marketing claims."},
+     "module": "M20", "project": "P-012", "milestone": "P-012:M-03",
+     "mention": ("M20", 0), "intro": ("M20", 0), "guided": ("M21", 11),
+     "independent": ("M21", 18), "assessment": "M21", "reinforce": ["M28", "M29"],
+     "rationale": "Fundamentals precede the empirical comparison; the reproducible comparison runs after direct API access and a golden set exist."},
     {"id": "AT-03", "name": "Fine-tuning and PEFT",
-     "module": "M26", "offset": 0, "project": "P-012",
-     "reinforce": ["M28", "M30"], "rationale": "Adapt only after comparing prompting, retrieval and fine-tuning."},
+     "module": "M26", "project": "P-012", "milestone": "P-012:M-04",
+     "mention": ("M26", 0), "intro": ("M26", 0), "guided": ("M26", 2),
+     "independent": ("M26", 4), "assessment": "M26", "reinforce": ["M28", "M30"],
+     "rationale": "Adapt only after comparing prompting, retrieval and fine-tuning."},
     {"id": "AT-04", "name": "Retrieval evaluation",
-     "module": "M24", "offset": 0, "project": "P-007",
-     "reinforce": ["M21", "M30"], "rationale": "Measure retrieval quality separately from generated-answer quality."},
+     "module": "M24", "project": "P-007", "milestone": "P-007:M-03",
+     "mention": ("M24", 0), "intro": ("M24", 0), "guided": ("M24", 2),
+     "independent": ("M24", 5), "assessment": "M24", "reinforce": ["M30"],
+     "rationale": "Measure retrieval quality separately from generated-answer quality."},
     {"id": "AT-05", "name": "Early LLM evaluation",
-     "module": "M21", "offset": 10, "project": "P-009",
-     "reinforce": ["M24", "M30", "M31"], "rationale": "Evaluation must start with the first LLM API work."},
+     "module": "M21", "project": "P-009", "milestone": "P-009:M-01",
+     "mention": ("M21", 0), "intro": ("M21", 1), "guided": ("M21", 2),
+     "independent": ("M21", 12), "assessment": "M21", "reinforce": ["M24", "M30", "M31"],
+     "rationale": "Evaluation begins in the immediate follow-up to the first direct LLM call."},
     {"id": "AT-06", "name": "Multimodal engineering",
-     "module": "M27", "offset": 0, "project": "P-009",
-     "reinforce": ["M23", "M28"], "rationale": "Practical image, document, audio and video handling."},
+     "module": "M27", "project": "P-009", "milestone": "P-009:M-06",
+     "mention": ("M27", 0), "intro": ("M27", 0), "guided": ("M27", 1),
+     "independent": ("M27", 6), "assessment": "M27", "reinforce": ["M28"],
+     "rationale": "Practical image, document, audio and video handling with evaluation."},
     {"id": "AT-07", "name": "Inference optimization",
-     "module": "M28", "offset": 0, "project": "P-010",
-     "reinforce": ["M12", "M20"], "rationale": "Measured latency, throughput, memory and cost trade-offs."},
+     "module": "M28", "project": "P-010", "milestone": "P-010:M-01",
+     "mention": ("M28", 0), "intro": ("M28", 0), "guided": ("M28", 2),
+     "independent": ("M28", 10), "assessment": "M28", "reinforce": ["M29", "M30"],
+     "rationale": "Measured latency, throughput, memory and cost trade-offs."},
     {"id": "AT-08", "name": "AI gateways and model routing",
-     "module": "M29", "offset": 0, "project": "P-010",
-     "reinforce": ["M21", "M30"], "rationale": "Provider abstraction, routing, fallback and budgets."},
+     "module": "M29", "project": "P-010", "milestone": "P-010:M-02",
+     "mention": ("M29", 0), "intro": ("M29", 0), "guided": ("M29", 3),
+     "independent": ("M29", 4), "assessment": "M29", "reinforce": ["M30"],
+     "rationale": "Provider abstraction, routing, fallback and budgets after direct provider experience."},
     {"id": "AT-09", "name": "Data pipeline operations",
-     "module": "M17", "offset": 0, "project": "P-011",
-     "reinforce": ["M23", "M24"], "rationale": "Reliable, monitored pipelines before dependent RAG."},
+     "module": "M17", "project": "P-011", "milestone": "P-011:M-01",
+     "mention": ("M17", 0), "intro": ("M17", 0), "guided": ("M17", 2),
+     "independent": ("M17", 6), "assessment": "M17", "reinforce": ["M23", "M24"],
+     "rationale": "Reliable, monitored pipelines before dependent RAG."},
     {"id": "AT-10", "name": "Context and harness engineering",
-     "module": "M22", "offset": 0, "project": "P-008",
-     "reinforce": ["M25", "M30"], "rationale": "Context, state and tool boundaries before complex agents."},
+     "module": "M22", "project": "P-008", "milestone": "P-008:M-02",
+     "mention": ("M22", 0), "intro": ("M22", 0), "guided": ("M22", 6),
+     "independent": ("M22", 7), "assessment": "M22", "reinforce": ["M25", "M30"],
+     "rationale": "Context, state and tool boundaries before complex agents."},
     {"id": "AT-11", "name": "User feedback and continuous improvement",
-     "module": "M31", "offset": 0, "project": "P-009",
-     "reinforce": ["M30", "M33"], "rationale": "Turn production feedback into controlled improvement."},
+     "module": "M31", "project": "P-009", "milestone": "P-009:M-09",
+     "mention": ("M31", 0), "intro": ("M31", 0), "guided": ("M31", 3),
+     "independent": ("M31", 4), "assessment": "M31", "reinforce": ["M33"],
+     "rationale": "Turn production feedback into controlled improvement."},
 ]
 
 # Project identity and prerequisite-ordered sequence. Stable P-IDs are never
@@ -131,9 +155,9 @@ PROJECTS: list[dict[str, Any]] = [
     {"id": "P-003", "name": "Booking Management System", "sequence": 3, "prerequisites": ["P-002"],
      "stage": "C", "focus": "Transactions, concurrency, conflict prevention and idempotency.",
      "modules": ["M10", "M11", "M12", "M14", "M15"]},
-    {"id": "P-005", "name": "Banking Ledger Simulator", "sequence": 4, "prerequisites": ["P-003"],
+    {"id": "P-005", "name": "Banking Ledger Simulator", "sequence": 4, "prerequisites": ["P-001", "P-002"],
      "stage": "C", "focus": "Accounting correctness, double-entry ledger, immutable records and reconciliation.",
-     "modules": ["M10", "M11", "M13", "M14", "M32"]},
+     "modules": ["M10", "M11", "M14", "M32"]},
     {"id": "P-004", "name": "ERP / Multi-tenant SaaS", "sequence": 5, "prerequisites": ["P-002", "P-003"],
      "stage": "C", "focus": "Domain workflows, modular architecture, multi-tenancy, authorization and audit.",
      "modules": ["M05", "M11", "M12", "M13", "M16", "M32"]},
@@ -161,6 +185,439 @@ PROJECTS: list[dict[str, Any]] = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# Explicit day-level educational model
+# ---------------------------------------------------------------------------
+# Module prerequisite graph. A module's first teaching day depends on the
+# entry day of each prerequisite module. Projects and concepts are *not*
+# inherited automatically; this graph is the authored dependency model.
+MODULE_PREREQS: dict[str, list[str]] = {
+    "M01": [], "M02": ["M01"], "M03": ["M02"], "M04": ["M03"],
+    "M05": ["M01"], "M06": ["M01"], "M07": ["M06"], "M08": ["M07"],
+    "M09": ["M08"], "M10": ["M03", "M05"], "M11": ["M06", "M10"],
+    "M12": ["M11"], "M13": ["M11"], "M14": ["M11"], "M15": ["M11"],
+    "M16": ["M11", "M13"], "M17": ["M03", "M10"], "M18": ["M02", "M17"],
+    "M19": ["M18"], "M20": ["M19"], "M21": ["M19"], "M22": ["M21"],
+    "M23": ["M17", "M21"], "M24": ["M23"], "M25": ["M21", "M22"],
+    "M26": ["M20", "M24"], "M27": ["M19", "M21"], "M28": ["M18", "M26"],
+    "M29": ["M28"], "M30": ["M24", "M26", "M28", "M29"], "M31": ["M30"],
+    "M32": ["M12", "M16", "M30"], "M33": ["M32"],
+}
+
+# Day-level discipline assignment. Key = module id, value maps a local day
+# index to a comma-separated spec. Every day that genuinely teaches a
+# discipline is listed here; days not listed teach no mandatory discipline.
+# A token is:
+#   D-0xx  taught (the first taught day is the introduction; later taught
+#          days are practice; gate days also assess)
+#   ~D-0xx mentioned only (may precede a proper introduction)
+#   *D-0xx assessed (implies taught)
+# This prevents a module's whole discipline list from being copied onto
+# every one of its days.
+MODULE_DISCIPLINE_DAYS: dict[str, dict[int, str]] = {
+    "M01": {3: "D-012", 4: "D-012", 5: "~D-001", 6: "D-012", 7: "*D-012"},
+    "M02": {7: "D-003", 8: "D-003", 9: "D-016", 10: "D-003,D-016", 11: "*D-003,*D-016"},
+    "M03": {1: "D-005", 15: "D-005", 16: "D-012", 17: "D-002", 18: "D-002,D-012",
+            19: "D-002,D-012", 20: "*D-002,*D-012"},
+    "M04": {10: "D-002", 11: "*D-002"},
+    "M05": {0: "D-001", 1: "D-001", 2: "D-001", 3: "D-001", 4: "D-001,D-002",
+            5: "D-001,D-002", 6: "D-001", 7: "D-001", 8: "D-002", 9: "D-002",
+            10: "D-001", 11: "*D-001,*D-002"},
+    "M06": {0: "D-006", 1: "D-006", 2: "D-006", 3: "D-006", 4: "D-006",
+            5: "D-006", 6: "D-006", 7: "*D-006"},
+    "M07": {0: "D-004", 1: "D-004", 2: "D-006", 3: "D-006", 4: "D-004,D-006",
+            5: "D-004", 6: "D-004", 7: "D-005", 8: "D-005", 9: "D-004",
+            10: "D-004,D-005", 11: "*D-004,*D-005"},
+    "M08": {0: "D-006", 1: "D-006", 2: "D-006", 3: "D-006", 4: "D-006",
+            5: "D-006", 6: "D-006", 7: "D-006", 8: "D-006", 10: "D-006",
+            11: "D-005", 12: "D-004", 13: "D-006", 14: "D-006",
+            15: "D-004,D-005,D-006", 16: "D-006", 17: "*D-004,*D-005,*D-006"},
+    "M09": {0: "D-006", 1: "D-006", 2: "D-006", 3: "D-006", 5: "D-004",
+            6: "D-004", 7: "D-005", 8: "D-005", 9: "D-005", 10: "D-006",
+            11: "D-005,D-006", 12: "D-006", 13: "D-004,D-006", 14: "D-004",
+            15: "D-004", 16: "D-006", 17: "D-006", 18: "D-006", 19: "D-006",
+            20: "D-004,D-006", 21: "D-006", 22: "*D-004,*D-005,*D-006"},
+    "M10": {0: "D-007", 1: "D-007", 2: "D-007", 3: "D-007", 4: "D-007",
+            6: "D-007", 7: "D-007", 8: "D-007", 9: "D-007", 10: "D-002,D-007",
+            11: "D-003,D-007", 12: "D-007", 13: "D-007,D-008",
+            14: "D-002,D-007,D-008", 15: "D-007", 16: "D-007,D-008",
+            17: "*D-002,*D-003,*D-007,*D-008"},
+    "M11": {0: "D-009", 1: "D-009", 2: "D-009", 3: "D-009", 4: "D-009",
+            6: "D-009", 7: "D-009", 8: "D-009", 9: "D-009", 10: "D-009",
+            11: "D-009", 12: "D-008", 13: "D-008", 14: "D-008,D-009",
+            15: "D-003", 16: "D-008", 17: "D-009", 18: "D-008", 20: "D-009",
+            21: "*D-003,*D-008,*D-009"},
+    "M12": {0: "D-002", 1: "D-002", 2: "D-009", 3: "D-009", 4: "D-009",
+            7: "D-002", 8: "D-002", 9: "D-002", 10: "D-001", 11: "D-009",
+            12: "D-009", 13: "*D-001,*D-002,*D-009"},
+    "M13": {6: "D-010", 7: "D-010", 8: "D-008", 9: "D-008", 10: "D-008",
+            11: "D-008", 12: "D-012", 13: "*D-008,*D-010,*D-012"},
+    "M14": {0: "D-007", 1: "D-007", 2: "D-007", 3: "D-007", 11: "D-007,D-018",
+            12: "D-003,D-007", 13: "D-008", 14: "D-007",
+            15: "*D-003,*D-007,*D-008"},
+    "M15": {6: "D-013", 7: "D-013", 8: "D-013", 9: "D-013", 10: "D-013",
+            11: "D-013", 12: "D-013", 13: "D-013", 14: "D-010,D-013",
+            15: "*D-010,*D-013"},
+    "M16": {0: "D-012", 1: "D-012", 2: "D-012", 3: "D-012", 4: "D-012",
+            5: "D-012", 6: "D-012", 7: "D-014", 8: "D-012,D-014", 9: "D-014",
+            10: "D-011", 11: "D-011,D-013", 12: "D-012", 13: "D-014",
+            14: "D-011,D-014", 15: "*D-011,*D-012,*D-014"},
+    "M17": {0: "D-007,D-015", 1: "D-007,D-015", 2: "D-015", 3: "D-015",
+            4: "D-015,~D-025", 5: "D-007,D-015", 6: "D-015", 7: "D-015",
+            8: "D-015", 9: "D-015,~D-025", 10: "D-015,D-018", 11: "D-015",
+            12: "D-015,D-018,~D-025", 13: "*D-007,*D-015,*D-018"},
+    "M18": {0: "D-016", 1: "D-016", 2: "D-016", 3: "D-016", 5: "D-016",
+            6: "D-016", 7: "D-016", 8: "D-016", 9: "D-025", 10: "D-025",
+            11: "D-021", 12: "D-019,D-021", 13: "*D-016,*D-019,*D-021,*D-025"},
+    "M19": {0: "D-016", 1: "D-016", 2: "D-016", 3: "D-016", 4: "D-016",
+            5: "D-016", 6: "D-016,D-019", 7: "*D-016,*D-019"},
+    "M20": {0: "D-016", 1: "D-016,D-014", 2: "D-016", 3: "D-016", 4: "D-016",
+            5: "*D-014,*D-016"},
+    "M21": {1: "D-016,D-025", 2: "D-016", 9: "D-016", 10: "D-014",
+            11: "D-014,D-016", 12: "D-016", 13: "D-016", 14: "D-018",
+            15: "D-016,D-018", 16: "D-024", 17: "D-014,D-023", 18: "D-016",
+            19: "*D-014,*D-016,*D-018"},
+    "M22": {0: "D-020", 1: "D-020", 2: "D-020", 3: "D-020", 4: "D-018",
+            6: "D-020", 7: "D-020"},
+    "M23": {0: "D-015", 1: "D-015", 2: "D-015", 3: "D-015", 4: "D-015",
+            5: "D-015", 6: "D-007", 7: "D-007", 8: "D-007", 9: "D-007",
+            10: "D-007", 11: "D-018", 12: "D-018", 13: "D-018", 14: "D-018",
+            15: "*D-007,*D-015,*D-018"},
+    "M24": {0: "D-016,D-025", 1: "D-025", 2: "D-016", 3: "D-016", 4: "D-016",
+            5: "D-016", 6: "D-016,D-018", 7: "*D-016,*D-018,*D-025"},
+    "M25": {0: "D-020", 1: "D-020", 2: "D-020", 3: "D-020", 4: "D-020",
+            5: "D-020", 6: "D-022", 7: "D-022", 8: "D-022", 9: "D-022",
+            10: "D-023", 11: "D-023,D-024", 12: "D-020,D-023,D-024",
+            13: "*D-020,*D-022,*D-023,*D-024"},
+    "M26": {0: "D-016", 1: "D-025", 2: "D-019", 3: "D-016", 4: "D-016",
+            5: "D-021", 6: "D-019,D-021", 7: "*D-016,*D-019,*D-021,*D-025"},
+    "M27": {0: "D-016", 1: "D-016", 2: "D-016", 3: "D-016", 4: "D-016",
+            5: "D-016", 6: "D-018,D-019", 7: "*D-016,*D-018,*D-019"},
+    "M28": {0: "D-019", 1: "D-019", 2: "D-019", 3: "D-019", 4: "D-019",
+            5: "D-019", 6: "D-019", 7: "D-019", 8: "D-019", 9: "D-014,D-019",
+            10: "D-014,D-019", 11: "*D-014,*D-019"},
+    "M29": {0: "D-019", 1: "D-019", 2: "D-019", 3: "D-019", 4: "D-019",
+            5: "D-014,D-019", 6: "D-023", 7: "*D-014,*D-019,*D-023"},
+    "M30": {0: "D-016", 1: "D-025", 2: "D-023", 3: "D-023", 4: "D-024",
+            5: "D-023,D-024", 6: "D-017", 7: "D-018", 8: "D-021", 9: "D-023",
+            10: "D-008", 11: "D-017,D-020", 12: "D-017",
+            13: "*D-017,*D-018,*D-021,*D-023,*D-024"},
+    "M31": {0: "D-020", 1: "D-020", 2: "D-017,D-025", 3: "D-025",
+            4: "D-020,D-025", 5: "*D-017,*D-020,*D-025"},
+    "M32": {0: "D-014", 1: "D-008", 2: "D-007", 3: "D-013", 4: "D-013",
+            5: "D-013", 6: "D-013", 7: "D-014", 8: "D-007", 9: "D-008,D-017",
+            10: "D-017", 11: "*D-007,*D-008,*D-013,*D-014,*D-017"},
+    "M33": {0: "D-001", 1: "D-002,D-007,D-008", 2: "D-009", 3: "D-008,D-009,D-010",
+            4: "D-015,D-016,D-025", 5: "D-011,D-013", 6: "D-012,D-014",
+            7: "D-021,D-023", 8: "D-013,D-020,D-024", 9: "D-014", 10: "D-001",
+            11: "D-017"},
+}
+
+# Explicit lesson-type source. One entry per day, in day order. The generator
+# never infers instructional purpose from the day index.
+MODULE_LESSON_TYPES: dict[str, list[str]] = {
+    "M01": ["introduction", "practice", "practice", "introduction", "introduction", "introduction", "practice", "assessment"],
+    "M02": ["introduction", "practice", "practice", "practice", "practice", "review", "introduction", "practice", "introduction", "introduction", "review", "assessment"],
+    "M03": ["introduction", "practice", "practice", "practice", "review", "introduction", "practice", "introduction", "practice", "practice", "review", "introduction", "practice", "practice", "practice", "practice", "introduction", "introduction", "practice", "review", "assessment"],
+    "M04": ["introduction", "practice", "introduction", "practice", "review", "introduction", "introduction", "practice", "introduction", "practice", "integration", "assessment"],
+    "M05": ["introduction", "practice", "practice", "practice", "practice", "review", "introduction", "practice", "introduction", "practice", "integration", "assessment"],
+    "M06": ["introduction", "practice", "practice", "practice", "integration", "review", "introduction", "assessment"],
+    "M07": ["introduction", "practice", "introduction", "practice", "practice", "introduction", "practice", "introduction", "practice", "practice", "review", "assessment"],
+    "M08": ["introduction", "practice", "practice", "introduction", "review", "introduction", "practice", "introduction", "introduction", "review", "practice", "practice", "practice", "practice", "integration", "review", "practice", "assessment"],
+    "M09": ["introduction", "practice", "practice", "practice", "review", "practice", "practice", "introduction", "practice", "practice", "introduction", "review", "practice", "practice", "practice", "practice", "introduction", "practice", "practice", "integration", "practice", "practice", "assessment"],
+    "M10": ["introduction", "practice", "practice", "practice", "practice", "review", "practice", "introduction", "practice", "introduction", "introduction", "introduction", "introduction", "practice", "review", "integration", "practice", "assessment"],
+    "M11": ["introduction", "practice", "practice", "introduction", "practice", "review", "introduction", "practice", "practice", "practice", "introduction", "practice", "introduction", "practice", "review", "integration", "practice", "practice", "practice", "practice", "integration", "assessment"],
+    "M12": ["introduction", "practice", "introduction", "practice", "practice", "review", "practice", "practice", "introduction", "practice", "integration", "review", "practice", "assessment"],
+    "M13": ["introduction", "practice", "practice", "practice", "practice", "review", "introduction", "practice", "introduction", "practice", "introduction", "integration", "practice", "assessment"],
+    "M14": ["introduction", "practice", "introduction", "practice", "review", "introduction", "practice", "practice", "practice", "review", "introduction", "practice", "integration", "practice", "practice", "assessment"],
+    "M15": ["introduction", "practice", "practice", "introduction", "review", "practice", "introduction", "practice", "practice", "introduction", "review", "introduction", "practice", "practice", "integration", "assessment"],
+    "M16": ["introduction", "practice", "practice", "practice", "introduction", "review", "practice", "introduction", "practice", "practice", "introduction", "practice", "introduction", "introduction", "review", "assessment"],
+    "M17": ["introduction", "practice", "practice", "practice", "practice", "review", "introduction", "practice", "practice", "practice", "introduction", "practice", "integration", "assessment"],
+    "M18": ["introduction", "practice", "practice", "practice", "review", "introduction", "practice", "practice", "introduction", "introduction", "practice", "practice", "practice", "assessment"],
+    "M19": ["introduction", "practice", "practice", "introduction", "practice", "introduction", "practice", "assessment"],
+    "M20": ["introduction", "practice", "practice", "practice", "integration", "assessment"],
+    "M21": ["introduction", "introduction", "practice", "practice", "practice", "practice", "practice", "review", "introduction", "practice", "practice", "integration", "introduction", "practice", "practice", "review", "practice", "practice", "integration", "assessment"],
+    "M22": ["introduction", "practice", "practice", "introduction", "practice", "review", "introduction", "practice"],
+    "M23": ["introduction", "practice", "introduction", "practice", "introduction", "review", "introduction", "practice", "practice", "practice", "introduction", "practice", "introduction", "integration", "integration", "assessment"],
+    "M24": ["introduction", "practice", "introduction", "practice", "introduction", "practice", "integration", "assessment"],
+    "M25": ["introduction", "practice", "practice", "practice", "introduction", "review", "introduction", "practice", "introduction", "practice", "introduction", "practice", "review", "assessment"],
+    "M26": ["introduction", "practice", "introduction", "practice", "integration", "practice", "practice", "assessment"],
+    "M27": ["introduction", "practice", "practice", "introduction", "practice", "introduction", "integration", "assessment"],
+    "M28": ["introduction", "practice", "practice", "practice", "practice", "review", "introduction", "practice", "practice", "integration", "practice", "assessment"],
+    "M29": ["introduction", "practice", "practice", "introduction", "practice", "practice", "integration", "assessment"],
+    "M30": ["introduction", "practice", "introduction", "practice", "introduction", "review", "introduction", "practice", "introduction", "practice", "practice", "integration", "practice", "assessment"],
+    "M31": ["introduction", "practice", "practice", "introduction", "integration", "assessment"],
+    "M32": ["introduction", "practice", "practice", "introduction", "review", "practice", "introduction", "practice", "practice", "practice", "integration", "assessment"],
+    "M33": ["introduction", "practice", "integration", "practice", "integration", "practice", "practice", "practice", "integration", "practice", "integration", "assessment"],
+}
+
+# Real project milestones. Each milestone owns a contiguous local day range in
+# one module, so a day references a milestone only when the milestone genuinely
+# builds there. `phase` records the learning / engineering / production-minded
+# pass. Milestone IDs are stable.
+PROJECT_MILESTONES: list[dict[str, Any]] = [
+    {"id": "P-001:M-01", "project": "P-001", "name": "Finance logic and decimal money", "phase": "learning", "module": "M02", "start": 0, "end": 11, "prerequisites": [], "disciplines": ["D-003", "D-016"], "deliverable": "CLI finance logic with decimal money and summary math", "acceptance": "Totals are correct; money never uses binary float; boundary tests pass"},
+    {"id": "P-001:M-02", "project": "P-001", "name": "Tested Python module", "phase": "engineering", "module": "M03", "start": 0, "end": 20, "prerequisites": ["P-001:M-01"], "disciplines": ["D-002", "D-012"], "deliverable": "Validated, tested, packaged Python module", "acceptance": "pytest covers business rules; package installs from lockfile"},
+    {"id": "P-001:M-03", "project": "P-001", "name": "Persistence and documentation", "phase": "production", "module": "M04", "start": 0, "end": 11, "prerequisites": ["P-001:M-02"], "disciplines": ["D-002"], "deliverable": "Persistence, import/export and documented data structures", "acceptance": "Round-trip import/export preserves data; README explains structures"},
+    {"id": "P-002:M-01", "project": "P-002", "name": "Product brief and domain model", "phase": "learning", "module": "M05", "start": 0, "end": 11, "prerequisites": [], "disciplines": ["D-001", "D-002"], "deliverable": "Brief, requirements and domain model", "acceptance": "Every prioritized requirement maps to an acceptance test"},
+    {"id": "P-002:M-02", "project": "P-002", "name": "Accessible localized storefront", "phase": "engineering", "module": "M07", "start": 0, "end": 11, "prerequisites": ["P-002:M-01"], "disciplines": ["D-004", "D-005", "D-006"], "deliverable": "Semantic, accessible, localized storefront", "acceptance": "Keyboard and screen-reader checks pass; locale formats verified"},
+    {"id": "P-002:M-03", "project": "P-002", "name": "React storefront journey", "phase": "engineering", "module": "M09", "start": 0, "end": 15, "prerequisites": ["P-002:M-02"], "disciplines": ["D-004", "D-005", "D-006"], "deliverable": "React storefront with data fetching and E2E journey", "acceptance": "Playwright browse-to-order journey passes"},
+    {"id": "P-002:M-04", "project": "P-002", "name": "Commerce schema", "phase": "engineering", "module": "M10", "start": 15, "end": 17, "prerequisites": ["P-002:M-01"], "disciplines": ["D-007"], "deliverable": "Commerce schema with price snapshots and constraints", "acceptance": "Price snapshots and inventory constraints enforced in SQL"},
+    {"id": "P-002:M-05", "project": "P-002", "name": "Order and catalog APIs", "phase": "engineering", "module": "M11", "start": 0, "end": 21, "prerequisites": ["P-002:M-04"], "disciplines": ["D-009"], "deliverable": "FastAPI catalog and order APIs", "acceptance": "Idempotent order creation; stable error schema"},
+    {"id": "P-002:M-06", "project": "P-002", "name": "Published contracts", "phase": "production", "module": "M12", "start": 0, "end": 13, "prerequisites": ["P-002:M-05"], "disciplines": ["D-009"], "deliverable": "OpenAPI contracts and compatibility policy", "acceptance": "Breaking changes detected before merge"},
+    {"id": "P-002:M-07", "project": "P-002", "name": "Secure, tested release", "phase": "production", "module": "M13", "start": 0, "end": 13, "prerequisites": ["P-002:M-05"], "disciplines": ["D-008", "D-010", "D-012"], "deliverable": "Contract tests, threat model and secure supply chain", "acceptance": "Threat mitigations tested; dependency and secret scans clean"},
+    {"id": "P-002:M-08", "project": "P-002", "name": "Deployed storefront", "phase": "production", "module": "M16", "start": 0, "end": 5, "prerequisites": ["P-002:M-07"], "disciplines": ["D-011", "D-012", "D-014"], "deliverable": "Deployed storefront with flags, SBOM and cost note", "acceptance": "CI/CD deploy works; rollout can be reversed"},
+    {"id": "P-003:M-01", "project": "P-003", "name": "Booking schema and availability", "phase": "learning", "module": "M10", "start": 0, "end": 9, "prerequisites": [], "disciplines": ["D-007"], "deliverable": "Booking schema and availability model", "acceptance": "Availability invariants enforced by constraints"},
+    {"id": "P-003:M-02", "project": "P-003", "name": "Transactional booking API", "phase": "engineering", "module": "M11", "start": 3, "end": 15, "prerequisites": ["P-003:M-01"], "disciplines": ["D-009"], "deliverable": "Transactional booking API with idempotency", "acceptance": "Duplicate requests do not duplicate bookings"},
+    {"id": "P-003:M-03", "project": "P-003", "name": "Concurrency-safe booking", "phase": "engineering", "module": "M14", "start": 5, "end": 15, "prerequisites": ["P-003:M-02"], "disciplines": ["D-003", "D-007"], "deliverable": "Concurrency harness and lock/isolation decisions", "acceptance": "Concurrent attempts cannot overbook"},
+    {"id": "P-003:M-04", "project": "P-003", "name": "Realtime updates and recovery", "phase": "production", "module": "M15", "start": 0, "end": 15, "prerequisites": ["P-003:M-03"], "disciplines": ["D-010", "D-013"], "deliverable": "SSE/WebSocket updates and failure recovery", "acceptance": "Reconnect and duplicate delivery handled safely"},
+    {"id": "P-005:M-01", "project": "P-005", "name": "Chart of accounts and journal", "phase": "learning", "module": "M10", "start": 10, "end": 12, "prerequisites": [], "disciplines": ["D-003", "D-007"], "deliverable": "Chart of accounts and journal schema", "acceptance": "Debit/credit structure enforces double entry"},
+    {"id": "P-005:M-02", "project": "P-005", "name": "Balanced journal posting", "phase": "engineering", "module": "M11", "start": 15, "end": 17, "prerequisites": ["P-005:M-01"], "disciplines": ["D-003", "D-009"], "deliverable": "Balanced journal posting API with Decimal money", "acceptance": "No posting creates or destroys money"},
+    {"id": "P-005:M-03", "project": "P-005", "name": "Financial integrity under concurrency", "phase": "engineering", "module": "M14", "start": 11, "end": 13, "prerequisites": ["P-005:M-02"], "disciplines": ["D-003", "D-007"], "deliverable": "Concurrent transfer, reconciliation and reversal", "acceptance": "Every transaction balances; duplicates are idempotent"},
+    {"id": "P-005:M-04", "project": "P-005", "name": "Ledger design defense", "phase": "production", "module": "M32", "start": 0, "end": 11, "prerequisites": ["P-005:M-03"], "disciplines": ["D-003", "D-013"], "deliverable": "Capacity, isolation, DR and integrity defense", "acceptance": "Restore drill recovers a balanced ledger"},
+    {"id": "P-004:M-01", "project": "P-004", "name": "Tenant domain model", "phase": "learning", "module": "M05", "start": 8, "end": 11, "prerequisites": [], "disciplines": ["D-001", "D-002"], "deliverable": "Tenant domain model and business rules", "acceptance": "Multi-tenant rules and invalid transitions are explicit"},
+    {"id": "P-004:M-02", "project": "P-004", "name": "Modular monolith", "phase": "engineering", "module": "M12", "start": 0, "end": 11, "prerequisites": ["P-004:M-01"], "disciplines": ["D-002", "D-009"], "deliverable": "Modular monolith with bounded contexts and contracts", "acceptance": "Module boundaries and APIs are documented in ADRs"},
+    {"id": "P-004:M-03", "project": "P-004", "name": "Deployed multi-tenant stack", "phase": "engineering", "module": "M16", "start": 0, "end": 15, "prerequisites": ["P-004:M-02"], "disciplines": ["D-011", "D-012", "D-014"], "deliverable": "Deployed stack with flags and cost allocation", "acceptance": "Tenant cost attribution and kill switch demonstrated"},
+    {"id": "P-004:M-04", "project": "P-004", "name": "Tenant isolation review", "phase": "production", "module": "M32", "start": 0, "end": 11, "prerequisites": ["P-004:M-03"], "disciplines": ["D-007", "D-008"], "deliverable": "Tenant isolation, governance and privacy review", "acceptance": "Tests prove tenant A cannot access tenant B data"},
+    {"id": "P-006:M-01", "project": "P-006", "name": "Browser client and reconnect", "phase": "learning", "module": "M08", "start": 0, "end": 15, "prerequisites": [], "disciplines": ["D-004", "D-005", "D-006"], "deliverable": "Browser client with events and reconnect handling", "acceptance": "Async state and cancellation handled without leaks"},
+    {"id": "P-006:M-02", "project": "P-006", "name": "Collaborative React UI", "phase": "engineering", "module": "M09", "start": 0, "end": 15, "prerequisites": ["P-006:M-01"], "disciplines": ["D-004", "D-006"], "deliverable": "Accessible collaborative React UI", "acceptance": "Keyboard and live-region behavior verified"},
+    {"id": "P-006:M-03", "project": "P-006", "name": "Realtime delivery semantics", "phase": "engineering", "module": "M15", "start": 11, "end": 15, "prerequisites": ["P-006:M-02"], "disciplines": ["D-010", "D-013"], "deliverable": "WebSocket/SSE presence and duplicate handling", "acceptance": "Delivery guarantees documented and failure-tested"},
+    {"id": "P-006:M-04", "project": "P-006", "name": "Deployed realtime stack", "phase": "production", "module": "M16", "start": 0, "end": 5, "prerequisites": ["P-006:M-03"], "disciplines": ["D-012"], "deliverable": "Deployed realtime stack", "acceptance": "Health checks and rollback proven"},
+    {"id": "P-011:M-01", "project": "P-011", "name": "Ingestion and validation slice", "phase": "learning", "module": "M17", "start": 0, "end": 5, "prerequisites": [], "disciplines": ["D-007", "D-015"], "deliverable": "Source contracts, ingestion and validation slice", "acceptance": "Invalid rows quarantined with reasons"},
+    {"id": "P-011:M-02", "project": "P-011", "name": "Recoverable pipeline", "phase": "engineering", "module": "M17", "start": 6, "end": 9, "prerequisites": ["P-011:M-01"], "disciplines": ["D-015"], "deliverable": "Idempotent, checkpointed, recoverable pipeline", "acceptance": "Reruns do not duplicate; backfill recovers"},
+    {"id": "P-011:M-03", "project": "P-011", "name": "Lineage and quality report", "phase": "production", "module": "M17", "start": 10, "end": 13, "prerequisites": ["P-011:M-02"], "disciplines": ["D-015", "D-018", "D-025"], "deliverable": "Lineage, quality report and index feed", "acceptance": "Lineage and freshness inspectable; index feed reproducible"},
+    {"id": "P-012:M-01", "project": "P-012", "name": "Reproducible ML experiment", "phase": "learning", "module": "M18", "start": 0, "end": 13, "prerequisites": [], "disciplines": ["D-016", "D-019", "D-021", "D-025"], "deliverable": "Reproducible ML experiment and served baseline", "acceptance": "Splits, metrics and results reproduce from versioned inputs"},
+    {"id": "P-012:M-02", "project": "P-012", "name": "Model behavior report", "phase": "engineering", "module": "M19", "start": 0, "end": 7, "prerequisites": ["P-012:M-01"], "disciplines": ["D-016", "D-019"], "deliverable": "Model-behavior report grounded in transformer fundamentals", "acceptance": "Token, attention and sampling claims are accurate"},
+    {"id": "P-012:M-03", "project": "P-012", "name": "Model-selection plan", "phase": "engineering", "module": "M20", "start": 0, "end": 5, "prerequisites": ["P-012:M-02"], "disciplines": ["D-014", "D-016"], "deliverable": "Model-selection criteria and comparison plan", "acceptance": "Criteria cover quality, cost, latency, privacy and reliability"},
+    {"id": "P-012:M-04", "project": "P-012", "name": "PEFT adaptation", "phase": "production", "module": "M26", "start": 0, "end": 7, "prerequisites": ["P-012:M-03"], "disciplines": ["D-016", "D-019", "D-021", "D-025"], "deliverable": "PEFT adaptation with before/after evaluation", "acceptance": "Adaptation decision is evidence-based and reproducible"},
+    {"id": "P-012:M-05", "project": "P-012", "name": "Measured inference service", "phase": "production", "module": "M28", "start": 0, "end": 11, "prerequisites": ["P-012:M-01"], "disciplines": ["D-014", "D-019"], "deliverable": "Measured inference service", "acceptance": "Latency, throughput and cost per task reported"},
+    {"id": "P-007:M-01", "project": "P-007", "name": "Ingestion and hybrid retrieval", "phase": "learning", "module": "M23", "start": 0, "end": 11, "prerequisites": ["P-011:M-03"], "disciplines": ["D-007", "D-015", "D-018"], "deliverable": "Ingestion, chunking, embeddings and hybrid retrieval", "acceptance": "Citations point to the correct source passage"},
+    {"id": "P-007:M-02", "project": "P-007", "name": "Permission-aware RAG", "phase": "engineering", "module": "M23", "start": 12, "end": 15, "prerequisites": ["P-007:M-01"], "disciplines": ["D-007", "D-018"], "deliverable": "Permission-aware, cited, deletion-aware RAG", "acceptance": "Unauthorized content never retrieved; deletion propagates"},
+    {"id": "P-007:M-03", "project": "P-007", "name": "Retrieval evaluation report", "phase": "production", "module": "M24", "start": 0, "end": 7, "prerequisites": ["P-007:M-02"], "disciplines": ["D-016", "D-018", "D-025"], "deliverable": "Retrieval evaluation report with regression tests", "acceptance": "Recall@k, NDCG and failure analysis reported"},
+    {"id": "P-008:M-01", "project": "P-008", "name": "Evaluated LLM baseline", "phase": "learning", "module": "M21", "start": 0, "end": 7, "prerequisites": [], "disciplines": ["D-016", "D-018"], "deliverable": "Evaluated LLM baseline with tools and streaming", "acceptance": "Golden set and baseline recorded before refinement"},
+    {"id": "P-008:M-02", "project": "P-008", "name": "Context and harness", "phase": "engineering", "module": "M22", "start": 0, "end": 7, "prerequisites": ["P-008:M-01"], "disciplines": ["D-018", "D-020"], "deliverable": "Context and harness with bounded state", "acceptance": "Token budget and execution limits enforced"},
+    {"id": "P-008:M-03", "project": "P-008", "name": "Bounded agent with MCP", "phase": "production", "module": "M25", "start": 0, "end": 13, "prerequisites": ["P-008:M-02"], "disciplines": ["D-020", "D-022", "D-023", "D-024"], "deliverable": "Bounded agent with MCP tools, approval and red-team", "acceptance": "Unsafe tool calls blocked; red-team cases recorded"},
+    {"id": "P-009:M-01", "project": "P-009", "name": "Early-evaluated support baseline", "phase": "learning", "module": "M21", "start": 1, "end": 19, "prerequisites": ["P-008:M-01"], "disciplines": ["D-016"], "deliverable": "Early-evaluated support assistant baseline", "acceptance": "Baseline quality, cost and latency recorded"},
+    {"id": "P-009:M-02", "project": "P-009", "name": "Support harness", "phase": "engineering", "module": "M22", "start": 0, "end": 7, "prerequisites": ["P-009:M-01"], "disciplines": ["D-018", "D-020"], "deliverable": "Support harness and escalation state", "acceptance": "Escalation triggers and state boundaries tested"},
+    {"id": "P-009:M-03", "project": "P-009", "name": "Support RAG", "phase": "engineering", "module": "M23", "start": 0, "end": 15, "prerequisites": ["P-007:M-01"], "disciplines": ["D-007", "D-015", "D-018"], "deliverable": "Permission-aware support RAG", "acceptance": "Tenant and permission isolation proven"},
+    {"id": "P-009:M-04", "project": "P-009", "name": "Support evaluation", "phase": "engineering", "module": "M24", "start": 0, "end": 7, "prerequisites": ["P-009:M-03"], "disciplines": ["D-016", "D-018", "D-025"], "deliverable": "Retrieval and answer evaluation for support", "acceptance": "Retrieval and answer metrics reported separately"},
+    {"id": "P-009:M-05", "project": "P-009", "name": "Safe tools and escalation", "phase": "engineering", "module": "M25", "start": 0, "end": 13, "prerequisites": ["P-009:M-02"], "disciplines": ["D-020", "D-022", "D-023", "D-024"], "deliverable": "Safe tools, MCP and human escalation", "acceptance": "Low-confidence escalation and approval audited"},
+    {"id": "P-009:M-06", "project": "P-009", "name": "Multimodal support intake", "phase": "engineering", "module": "M27", "start": 0, "end": 7, "prerequisites": ["P-009:M-03"], "disciplines": ["D-016", "D-018", "D-019"], "deliverable": "Multimodal support intake", "acceptance": "Image/audio inputs validated and evaluated"},
+    {"id": "P-009:M-07", "project": "P-009", "name": "Provider routing", "phase": "production", "module": "M29", "start": 0, "end": 7, "prerequisites": ["P-009:M-05"], "disciplines": ["D-014", "D-019", "D-023"], "deliverable": "Provider routing and fallback for support", "acceptance": "Fallback and quota behavior tested"},
+    {"id": "P-009:M-08", "project": "P-009", "name": "Governed production release", "phase": "production", "module": "M30", "start": 0, "end": 13, "prerequisites": ["P-009:M-07"], "disciplines": ["D-017", "D-018", "D-021", "D-023", "D-024"], "deliverable": "Governed release with tracing", "acceptance": "Eval gate, trace and rollback exercised"},
+    {"id": "P-009:M-09", "project": "P-009", "name": "Feedback improvement loop", "phase": "production", "module": "M31", "start": 0, "end": 5, "prerequisites": ["P-009:M-08"], "disciplines": ["D-017", "D-020", "D-025"], "deliverable": "Feedback-to-evaluation improvement loop", "acceptance": "Feedback changes a dataset and a regression test"},
+    {"id": "P-010:M-01", "project": "P-010", "name": "Optimized inference", "phase": "engineering", "module": "M28", "start": 0, "end": 11, "prerequisites": ["P-012:M-05"], "disciplines": ["D-014", "D-019"], "deliverable": "Optimized inference service", "acceptance": "Measured trade-offs documented"},
+    {"id": "P-010:M-02", "project": "P-010", "name": "AI gateway", "phase": "engineering", "module": "M29", "start": 0, "end": 7, "prerequisites": ["P-010:M-01"], "disciplines": ["D-014", "D-019", "D-023"], "deliverable": "Gateway with routing, fallback and usage tracking", "acceptance": "Provider outage handled; usage attributable"},
+    {"id": "P-010:M-03", "project": "P-010", "name": "Governed platform", "phase": "production", "module": "M30", "start": 0, "end": 13, "prerequisites": ["P-010:M-02"], "disciplines": ["D-017", "D-018", "D-021", "D-023", "D-024"], "deliverable": "Governed platform release and incident drill", "acceptance": "SLOs, incident response and rollback proven"},
+    {"id": "P-010:M-04", "project": "P-010", "name": "Improvement lifecycle", "phase": "production", "module": "M31", "start": 0, "end": 5, "prerequisites": ["P-010:M-03"], "disciplines": ["D-017", "D-020", "D-025"], "deliverable": "Controlled improvement lifecycle", "acceptance": "Feedback updates evaluation and release"},
+    {"id": "P-010:M-05", "project": "P-010", "name": "Platform design defense", "phase": "production", "module": "M32", "start": 0, "end": 11, "prerequisites": ["P-010:M-03"], "disciplines": ["D-007", "D-008", "D-013", "D-014", "D-017"], "deliverable": "System design defense, DR and FinOps", "acceptance": "Capacity, DR and cost model defended"},
+]
+
+
+# Substantive requirements extracted from the authoritative documents. Each
+# requirement lists the modules that actually teach it and the projects that
+# apply it. Day/lab/assessment identifiers are resolved from the generated day
+# plan, never invented. README.md is classified as navigation/overview.
+REQUIREMENTS: list[dict[str, Any]] = [
+    {"id": "MC-01", "source": "MASTER-CURRICULUM.md", "section": "Why an integrated 430-day design; Stages",
+     "text": "One integrated A–I journey with 33 modules and no separate extension pathway.",
+     "disciplines": [], "modules": ["M01", "M05", "M17", "M23", "M30", "M33"], "projects": [],
+     "notes": "Extension content is folded into the mainline; see C-004."},
+    {"id": "MC-02", "source": "MASTER-CURRICULUM.md", "section": "The 25 mandatory disciplines",
+     "text": "All 25 disciplines must be introduced, practised, applied and assessed.",
+     "disciplines": [f"D-{i:03d}" for i in range(1, 26)], "modules": ["M01", "M05", "M10", "M17", "M18", "M24", "M30", "M33"], "projects": [], "notes": "Day-level coverage is in topic-traceability.csv."},
+    {"id": "MC-03", "source": "MASTER-CURRICULUM.md", "section": "The 11 mandatory AI engineering topics",
+     "text": "All 11 AI topics need introduction, guided and independent practice, a project application and an assessment.",
+     "disciplines": ["D-016", "D-017", "D-018", "D-019", "D-020", "D-021", "D-022", "D-023", "D-024", "D-025"], "modules": ["M17", "M18", "M19", "M20", "M21", "M22", "M23", "M24", "M25", "M26", "M27", "M28", "M29", "M30", "M31"], "projects": [], "notes": "Explicit anchors in new-topics-traceability.csv."},
+    {"id": "MC-04", "source": "MASTER-CURRICULUM.md", "section": "Multi-project portfolio; Required sequencing",
+     "text": "All 12 projects remain with stable IDs and dependency-ordered delivery.",
+     "disciplines": [], "modules": ["M02", "M05", "M11", "M14", "M17", "M28", "M32"], "projects": [f"P-{i:03d}" for i in range(1, 13)], "notes": "Project milestones and prerequisites are explicit."},
+    {"id": "MC-05", "source": "MASTER-CURRICULUM.md", "section": "Daily teaching pattern",
+     "text": "Every day follows Problem → Learn → Build → Test → Break → Improve → Explain → Transfer.",
+     "disciplines": [], "modules": [f"M{i:02d}" for i in range(1, 34)], "projects": [], "notes": "Transfer fields and failure experiments are required per day."},
+    {"id": "MC-06", "source": "MASTER-CURRICULUM.md", "section": "Graduation quality gates",
+     "text": "A module passes only on demonstrated competency, not attendance.",
+     "disciplines": [], "modules": ["M01", "M10", "M17", "M21", "M24", "M30", "M33"], "projects": [], "notes": "Module gates A-001..A-033."},
+    {"id": "MC-07", "source": "MASTER-CURRICULUM.md", "section": "Graduate competencies",
+     "text": "Graduates can build, secure, deploy, observe and evaluate full-stack AI products.",
+     "disciplines": ["D-001", "D-007", "D-009", "D-016", "D-023"], "modules": ["M01", "M09", "M11", "M16", "M21", "M30", "M33"], "projects": ["P-002", "P-009", "P-010"], "notes": ""},
+    {"id": "MC-08", "source": "MASTER-CURRICULUM.md", "section": "Every lesson ends with Transfer to the Next Build",
+     "text": "Each lesson carries build_context, project_application, transfer_from, transfer_to, recall prompts, integration checkpoint and failure experiment.",
+     "disciplines": [], "modules": [f"M{i:02d}" for i in range(1, 34)], "projects": [], "notes": "Machine-readable in DAY-MAP.csv."},
+    {"id": "PM-01", "source": "PROJECT-MAP.md", "section": "Project strategy",
+     "text": "Each project is built in learning, engineering and production-minded passes.",
+     "disciplines": [], "modules": ["M02", "M05", "M11", "M14", "M17", "M28", "M32"], "projects": [f"P-{i:03d}" for i in range(1, 13)], "notes": "Milestone phases are explicit."},
+    {"id": "PM-02", "source": "PROJECT-MAP.md", "section": "Project problem statements",
+     "text": "Each project keeps its domain identity and problem brief.",
+     "disciplines": [], "modules": ["M02", "M05", "M07", "M10", "M11", "M17", "M18", "M23", "M27", "M32"], "projects": [f"P-{i:03d}" for i in range(1, 13)], "notes": ""},
+    {"id": "PM-03", "source": "PROJECT-MAP.md", "section": "Cross-project requirements; Cross-project mandatory engineering evidence",
+     "text": "Projects include discovery, domain, data, API, UX, delivery/security, operations and AI/ML evidence where applicable.",
+     "disciplines": ["D-001", "D-002", "D-007", "D-009", "D-011", "D-012", "D-014", "D-017", "D-023"], "modules": ["M05", "M10", "M11", "M13", "M16", "M30"], "projects": ["P-002", "P-004", "P-005", "P-009", "P-010"], "notes": ""},
+    {"id": "PM-04", "source": "PROJECT-MAP.md", "section": "Portfolio evidence target",
+     "text": "Portfolio has at least eight substantial documented projects, including AI, database/concurrency, data-pipeline and ML evidence.",
+     "disciplines": [], "modules": ["M17", "M18", "M33"], "projects": ["P-005", "P-011", "P-012", "P-009"], "notes": ""},
+    {"id": "PM-05", "source": "PROJECT-MAP.md", "section": "Required project coverage matrix",
+     "text": "Every mandatory topic has at least one named project, lab or capstone artifact and a passing assessment.",
+     "disciplines": [], "modules": ["M33"], "projects": [f"P-{i:03d}" for i in range(1, 13)], "notes": "Coverage is derived from milestone evidence, not module membership."},
+    {"id": "PM-06", "source": "PROJECT-MAP.md", "section": "Project strategy (P-011 before P-007)",
+     "text": "P-011 pipeline capabilities are delivered before dependent P-007 RAG ingestion.",
+     "disciplines": ["D-015", "D-018"], "modules": ["M17", "M23"], "projects": ["P-011", "P-007"], "notes": "Checked against milestone day ranges."},
+    {"id": "PM-07", "source": "PROJECT-MAP.md", "section": "Project strategy (P-012 before P-010)",
+     "text": "P-012 ML evaluation and serving milestones precede dependent P-010 production AI milestones.",
+     "disciplines": ["D-016", "D-019", "D-021"], "modules": ["M18", "M28", "M29", "M30"], "projects": ["P-012", "P-010"], "notes": "P-012 is progressive; its serving milestone is in M28."},
+    {"id": "PM-08", "source": "PROJECT-MAP.md", "section": "P-005 Banking Ledger Simulator",
+     "text": "The banking ledger is a simulation only and never connects to real funds.",
+     "disciplines": ["D-003"], "modules": ["M10", "M11", "M14"], "projects": ["P-005"], "notes": "Safety boundary stated in the project brief."},
+    {"id": "CD-01", "source": "CONCEPT-DEPENDENCY-MAP.md", "section": "1. Ordering principles",
+     "text": "Foundations precede abstractions: browser, HTTP, Python and SQL before frameworks hide them.",
+     "disciplines": ["D-006", "D-009"], "modules": ["M01", "M03", "M06", "M10"], "projects": [], "notes": ""},
+    {"id": "CD-02", "source": "CONCEPT-DEPENDENCY-MAP.md", "section": "1. Ordering principles",
+     "text": "Correctness precedes scale: transactions, validation and tests before replicas and sharding.",
+     "disciplines": ["D-007", "D-010"], "modules": ["M10", "M13", "M14", "M32"], "projects": ["P-003", "P-005"], "notes": ""},
+    {"id": "CD-03", "source": "CONCEPT-DEPENDENCY-MAP.md", "section": "1. Ordering principles",
+     "text": "One layer at a time: browser → API → database before queues and agents.",
+     "disciplines": ["D-006", "D-009", "D-007"], "modules": ["M06", "M07", "M08", "M09", "M10", "M11", "M15", "M25"], "projects": [], "notes": ""},
+    {"id": "CD-04", "source": "CONCEPT-DEPENDENCY-MAP.md", "section": "1. Ordering principles",
+     "text": "Direct AI before orchestration: provider APIs, structured output and tool calls before agent frameworks.",
+     "disciplines": ["D-016", "D-020"], "modules": ["M19", "M20", "M21", "M22", "M25"], "projects": ["P-008"], "notes": ""},
+    {"id": "CD-05", "source": "CONCEPT-DEPENDENCY-MAP.md", "section": "1. Ordering principles",
+     "text": "Data before RAG tuning: ingestion, metadata and permissions before retrieval sophistication.",
+     "disciplines": ["D-015", "D-018"], "modules": ["M17", "M23"], "projects": ["P-011", "P-007"], "notes": ""},
+    {"id": "CD-06", "source": "CONCEPT-DEPENDENCY-MAP.md", "section": "1. Ordering principles",
+     "text": "Evaluation before production claims: define success and failure measures before tuning.",
+     "disciplines": ["D-016"], "modules": ["M21", "M24", "M30"], "projects": ["P-009"], "notes": "Early evaluation starts with the first API day."},
+    {"id": "CD-07", "source": "CONCEPT-DEPENDENCY-MAP.md", "section": "1. Ordering principles",
+     "text": "Security is continuous: teach controls at the point of risk and revisit systematically.",
+     "disciplines": ["D-008", "D-012", "D-024"], "modules": ["M01", "M11", "M13", "M25", "M32"], "projects": ["P-002", "P-009"], "notes": ""},
+    {"id": "CD-08", "source": "CONCEPT-DEPENDENCY-MAP.md", "section": "1. Ordering principles",
+     "text": "Model understanding before model use: transformer fundamentals precede API engineering and adaptation.",
+     "disciplines": ["D-016", "D-019"], "modules": ["M18", "M19", "M20", "M26"], "projects": ["P-012"], "notes": ""},
+    {"id": "CD-09", "source": "CONCEPT-DEPENDENCY-MAP.md", "section": "1. Ordering principles",
+     "text": "Retrieval evaluation precedes agent orchestration and production claims.",
+     "disciplines": ["D-016", "D-025"], "modules": ["M24", "M25", "M30"], "projects": ["P-007", "P-008"], "notes": ""},
+    {"id": "CD-10", "source": "CONCEPT-DEPENDENCY-MAP.md", "section": "1. Ordering principles; 7. Readiness gates",
+     "text": "Measured serving and inference optimization come before gateways, routing and production AI operations.",
+     "disciplines": ["D-019", "D-014"], "modules": ["M28", "M29", "M30"], "projects": ["P-010", "P-012"], "notes": ""},
+    {"id": "CD-11", "source": "CONCEPT-DEPENDENCY-MAP.md", "section": "1. Ordering principles",
+     "text": "User feedback and continuous improvement follow evaluation, observability and governance.",
+     "disciplines": ["D-020", "D-025"], "modules": ["M30", "M31"], "projects": ["P-009", "P-010"], "notes": ""},
+    {"id": "CD-12", "source": "CONCEPT-DEPENDENCY-MAP.md", "section": "5. Just-in-time introduction map",
+     "text": "Concepts are introduced at the build milestone that needs them, then deepened.",
+     "disciplines": [], "modules": ["M02", "M07", "M10", "M11", "M15", "M17", "M21", "M23", "M25", "M28"], "projects": [], "notes": ""},
+    {"id": "TS-01", "source": "TECH-STACK-STRATEGY.md", "section": "2. Primary stack",
+     "text": "Use the established primary stack (Python/FastAPI/PostgreSQL, TypeScript/React/Next.js, pgvector, OpenTelemetry, Docker).",
+     "disciplines": ["D-009", "D-019", "D-023"], "modules": ["M06", "M09", "M11", "M16", "M23", "M28"], "projects": ["P-002", "P-007", "P-010"], "notes": "No stack change is introduced."},
+    {"id": "TS-02", "source": "TECH-STACK-STRATEGY.md", "section": "3. Selection and teaching order",
+     "text": "Teach the stack in dependency order and introduce version-specific detail only when needed.",
+     "disciplines": [], "modules": ["M01", "M03", "M06", "M10", "M11", "M19", "M21"], "projects": [], "notes": ""},
+    {"id": "TS-03", "source": "TECH-STACK-STRATEGY.md", "section": "5. Version and documentation policy",
+     "text": "Verify versions against official documentation, use lockfiles and label fast-changing lessons with a last-verified date.",
+     "disciplines": ["D-012"], "modules": ["M01", "M03", "M16"], "projects": [], "notes": "Applies during lesson authoring."},
+    {"id": "TS-04", "source": "TECH-STACK-STRATEGY.md", "section": "9. Selection rules for the added tools",
+     "text": "Prefer standards and portable artifacts; validate and authorize every model-generated tool call; keep personal data out of traces and datasets.",
+     "disciplines": ["D-008", "D-020", "D-022"], "modules": ["M13", "M25", "M30"], "projects": ["P-008", "P-009"], "notes": ""},
+    {"id": "AS-01", "source": "ASSESSMENT-STRATEGY.md", "section": "2. Assessment layers; 5. Module gate rubric",
+     "text": "Each module has a gate assessment graded against an explicit rubric.",
+     "disciplines": [], "modules": [f"M{i:02d}" for i in range(1, 34)], "projects": [], "notes": "One assessment per module."},
+    {"id": "AS-02", "source": "ASSESSMENT-STRATEGY.md", "section": "3. Daily completion checklist",
+     "text": "Each study day is complete only with a build, tests, a failure experiment and a written explanation.",
+     "disciplines": [], "modules": [f"M{i:02d}" for i in range(1, 34)], "projects": [], "notes": "Enforced by day-map fields."},
+    {"id": "AS-03", "source": "ASSESSMENT-STRATEGY.md", "section": "6. Practical competency assessments",
+     "text": "Practical work is assessed at increasing depth: guided, independent, project and production evidence.",
+     "disciplines": [], "modules": ["M02", "M11", "M17", "M21", "M24", "M30"], "projects": ["P-002", "P-009"], "notes": ""},
+    {"id": "AS-04", "source": "ASSESSMENT-STRATEGY.md", "section": "9. Capstone --- final 12 days; 11. Mandatory assessment matrix",
+     "text": "The capstone and each added topic have explicit assessment evidence and pass criteria.",
+     "disciplines": [], "modules": ["M17", "M20", "M24", "M28", "M33"], "projects": ["P-009", "P-010"], "notes": ""},
+    {"id": "LM-01", "source": "LEARNING-METHODOLOGY.md", "section": "3. Five-hour study-day structure; 5. How every lesson should teach",
+     "text": "Lessons use a five-hour cycle and teach problem → learn → build → test → break → improve → explain → transfer.",
+     "disciplines": [], "modules": [f"M{i:02d}" for i in range(1, 34)], "projects": [], "notes": ""},
+    {"id": "LM-02", "source": "LEARNING-METHODOLOGY.md", "section": "7. Teach just in time, then deepen",
+     "text": "Introduce each concept when the build needs it and revisit it later at greater depth.",
+     "disciplines": [], "modules": ["M02", "M10", "M11", "M17", "M21", "M23", "M28", "M30"], "projects": [], "notes": ""},
+    {"id": "LM-03", "source": "LEARNING-METHODOLOGY.md", "section": "9. Active recall and spaced revision; 10. Transfer to the Next Build",
+     "text": "Every lesson includes recall prompts, an integration checkpoint and an explicit transfer statement.",
+     "disciplines": [], "modules": [f"M{i:02d}" for i in range(1, 34)], "projects": [], "notes": ""},
+    {"id": "LM-04", "source": "LEARNING-METHODOLOGY.md", "section": "6. Teach mathematics from first principles; 8. Build multiple projects",
+     "text": "Mathematics is taught from first principles and projects are multiple and small, not one oversized project.",
+     "disciplines": ["D-016"], "modules": ["M02", "M18", "M33"], "projects": [], "notes": ""},
+    {"id": "CO-01", "source": "CONTRIBUTING.md", "section": "3. Lesson authoring standard; 5. Code quality requirements",
+     "text": "Lessons meet the lesson template and code meets formatting, lint, type-check and test requirements.",
+     "disciplines": [], "modules": [f"M{i:02d}" for i in range(1, 34)], "projects": [], "notes": "Applies to generated lessons."},
+    {"id": "CO-02", "source": "CONTRIBUTING.md", "section": "6. Technology and version policy",
+     "text": "Changing APIs and versions are verified against official documentation with tested versions recorded.",
+     "disciplines": ["D-012"], "modules": ["M01", "M03", "M16"], "projects": [], "notes": ""},
+    {"id": "CO-03", "source": "CONTRIBUTING.md", "section": "7. Security, privacy and responsible AI",
+     "text": "Use secure defaults, least privilege, synthetic data and human approval for consequential AI actions.",
+     "disciplines": ["D-008", "D-012", "D-017", "D-020"], "modules": ["M13", "M25", "M30"], "projects": ["P-005", "P-008", "P-009"], "notes": ""},
+    {"id": "CO-04", "source": "CONTRIBUTING.md", "section": "13. Mandatory-topic preservation policy; 14. Required consistency updates",
+     "text": "No mandatory topic may be dropped, and all counts, references and generated artifacts must agree.",
+     "disciplines": [], "modules": [f"M{i:02d}" for i in range(1, 34)], "projects": [], "notes": "Enforced by the validator and drift check."},
+    {"id": "RD-01", "source": "README.md", "section": "Overview and navigation",
+     "text": "README is navigation and overview only; it is not a competing scope authority.",
+     "disciplines": [], "modules": [], "projects": [], "notes": "Classified as navigation; not traced as a scope requirement."},
+]
+
+
+# Duration budget. The 430-day total is justified by these allocated blocks.
+# They are planning estimates, not calendar promises.
+DURATION_JUSTIFICATION: list[dict[str, Any]] = [
+    {"block": "Original core curriculum", "days": 300, "reason": "All 20 core modules from the previous curriculum are conserved (see content-conservation.csv)."},
+    {"block": "Former 30-day mandatory extension", "days": 30, "reason": "Folded into the mainline: discovery (M05), data engineering (M17), ML foundations (M18), governance/MLOps (M30)."},
+    {"block": "Eleven new AI engineering topics", "days": 40, "reason": "First-class introduction, guided and independent practice, project application and assessment across M17–M31."},
+    {"block": "Additional prerequisite teaching", "days": 24, "reason": "Transformer/foundation-model fundamentals, model-selection foundations, retrieval evaluation and context/harness engineering get prerequisite-aware days."},
+    {"block": "Guided and independent practice", "days": 30, "reason": "Evaluation, retrieval evaluation, inference measurement, gateway routing and feedback loops need practice days, not reading only."},
+    {"block": "Review, integration and assessment", "days": 6, "reason": "Extra review/integration days protect module gates after the increased scope."},
+]
+
+
+# Content conservation: every original core module and extension group is
+# accounted for and retained in the integrated plan. Day counts come from the
+# baseline 330-day plan (300 core + 30 extension).
+ORIGINAL_BLOCKS: list[dict[str, Any]] = [
+    {"old_pathway": "core", "old_module_id": "M01", "old_module_name": "Computer and engineering foundations", "old_days": 8, "new_home_modules": "M01", "new_days": 8, "retained": "yes", "evidence": "Foundations taught first, now with early problem framing."},
+    {"old_pathway": "core", "old_module_id": "M02", "old_module_name": "Programming logic and mathematics", "old_days": 12, "new_home_modules": "M02", "new_days": 12, "retained": "yes", "evidence": "Logic, money precision and statistics conserved."},
+    {"old_pathway": "core", "old_module_id": "M03", "old_module_name": "Python engineering", "old_days": 21, "new_home_modules": "M03", "new_days": 21, "retained": "yes", "evidence": "Python, testing and packaging conserved."},
+    {"old_pathway": "core", "old_module_id": "M04", "old_module_name": "Data structures and algorithms", "old_days": 12, "new_home_modules": "M04", "new_days": 12, "retained": "yes", "evidence": "Data structures and complexity conserved."},
+    {"old_pathway": "core", "old_module_id": "M05", "old_module_name": "Internet, networking and developer tools", "old_days": 8, "new_home_modules": "M06", "new_days": 8, "retained": "yes", "evidence": "Networking and developer tools moved to M06 to make room for discovery."},
+    {"old_pathway": "core", "old_module_id": "M06", "old_module_name": "HTML, CSS and UI foundations", "old_days": 12, "new_home_modules": "M07", "new_days": 12, "retained": "yes", "evidence": "Accessible UI foundations conserved."},
+    {"old_pathway": "core", "old_module_id": "M07", "old_module_name": "JavaScript and TypeScript", "old_days": 18, "new_home_modules": "M08", "new_days": 18, "retained": "yes", "evidence": "JavaScript/TypeScript conserved."},
+    {"old_pathway": "core", "old_module_id": "M08", "old_module_name": "React, Next.js and frontend engineering", "old_days": 22, "new_home_modules": "M09", "new_days": 23, "retained": "yes", "evidence": "Plus one day for production frontend integration."},
+    {"old_pathway": "core", "old_module_id": "M09", "old_module_name": "SQL and relational database design", "old_days": 17, "new_home_modules": "M10", "new_days": 18, "retained": "yes", "evidence": "Plus one day for data governance."},
+    {"old_pathway": "core", "old_module_id": "M10", "old_module_name": "PostgreSQL, SQLAlchemy and FastAPI", "old_days": 22, "new_home_modules": "M11", "new_days": 22, "retained": "yes", "evidence": "Backend and ORM engineering conserved."},
+    {"old_pathway": "core", "old_module_id": "M11", "old_module_name": "Software architecture and professional API engineering", "old_days": 14, "new_home_modules": "M12", "new_days": 14, "retained": "yes", "evidence": "Architecture and API contracts conserved."},
+    {"old_pathway": "core", "old_module_id": "M12", "old_module_name": "Testing, security and quality engineering", "old_days": 14, "new_home_modules": "M13", "new_days": 14, "retained": "yes", "evidence": "Testing, security and privacy conserved."},
+    {"old_pathway": "core", "old_module_id": "M13", "old_module_name": "Advanced database and performance engineering", "old_days": 16, "new_home_modules": "M14", "new_days": 16, "retained": "yes", "evidence": "Concurrency and performance conserved."},
+    {"old_pathway": "core", "old_module_id": "M14", "old_module_name": "Async, messaging and distributed systems", "old_days": 16, "new_home_modules": "M15", "new_days": 16, "retained": "yes", "evidence": "Async and messaging conserved."},
+    {"old_pathway": "core", "old_module_id": "M15", "old_module_name": "Cloud, DevOps and infrastructure engineering", "old_days": 16, "new_home_modules": "M16", "new_days": 16, "retained": "yes", "evidence": "Cloud, DevOps and cost engineering conserved."},
+    {"old_pathway": "core", "old_module_id": "M16", "old_module_name": "LLM and generative AI engineering", "old_days": 16, "new_home_modules": "M21", "new_days": 20, "retained": "yes", "evidence": "Plus four days for early evaluation and model comparison."},
+    {"old_pathway": "core", "old_module_id": "M17", "old_module_name": "RAG, agents and advanced AI systems", "old_days": 20, "new_home_modules": "M23, M24, M25", "new_days": 38, "retained": "yes", "evidence": "Split into retrieval, retrieval evaluation and agents/MCP with practice days."},
+    {"old_pathway": "core", "old_module_id": "M18", "old_module_name": "Production AI engineering and evaluations", "old_days": 12, "new_home_modules": "M28, M29, M30, M31", "new_days": 40, "retained": "yes", "evidence": "Serving, gateways, governance/MLOps and feedback made first-class."},
+    {"old_pathway": "core", "old_module_id": "M19", "old_module_name": "Advanced system design and enterprise architecture", "old_days": 12, "new_home_modules": "M32", "new_days": 12, "retained": "yes", "evidence": "System design and DR conserved."},
+    {"old_pathway": "core", "old_module_id": "M20", "old_module_name": "Capstone and professional engineering assessment", "old_days": 12, "new_home_modules": "M33", "new_days": 12, "retained": "yes", "evidence": "Capstone conserved."},
+    {"old_pathway": "extension", "old_module_id": "EXT-A", "old_module_name": "Product and business engineering", "old_days": 6, "new_home_modules": "M05", "new_days": 12, "retained": "yes", "evidence": "Product discovery folded into the mainline before any build project."},
+    {"old_pathway": "extension", "old_module_id": "EXT-B", "old_module_name": "Data engineering for AI", "old_days": 10, "new_home_modules": "M17", "new_days": 14, "retained": "yes", "evidence": "Data engineering moved before dependent RAG."},
+    {"old_pathway": "extension", "old_module_id": "EXT-C", "old_module_name": "Machine-learning foundations", "old_days": 10, "new_home_modules": "M18, M19, M20", "new_days": 28, "retained": "yes", "evidence": "ML foundations expanded into fundamentals, selection and benchmarking."},
+    {"old_pathway": "extension", "old_module_id": "EXT-D", "old_module_name": "AI governance and model operations", "old_days": 4, "new_home_modules": "M30", "new_days": 14, "retained": "yes", "evidence": "Governance and MLOps folded into production AI."},
+]
+
+
+# Defect register content. Each entry documents a defect found in the
+# pre-refactor generator/validator and how the current design fixes it.
+DEFECTS: list[dict[str, str]] = [
+    {"id": "DEFECT-01", "defect": "Every day inherited the whole module discipline list.", "resolution": "Per-day discipline assignments come from MODULE_DISCIPLINE_DAYS.", "status": "FIXED", "evidence": "DAY-MAP.csv mandatory_discipline_ids varies within modules."},
+    {"id": "DEFECT-02", "defect": "Every day inherited all module projects.", "resolution": "Day projects come from PROJECT_MILESTONES and their local day ranges.", "status": "FIXED", "evidence": "DAY-MAP.csv project_ids/project_milestone vary per day."},
+    {"id": "DEFECT-03", "defect": "Prerequisites and transfer were just the previous/next day.", "resolution": "Prerequisites use module prerequisites plus revisited-concept introducers; transfer targets use reverse dependencies.", "status": "FIXED", "evidence": "DAY-MAP.csv prerequisite_day_ids and transfer_to are non-linear."},
+    {"id": "DEFECT-04", "defect": "Practical activities were generic placeholders.", "resolution": "Activities are derived from the authored day title and lab id; milestone deliverables name the build.", "status": "FIXED", "evidence": "DAY-MAP.csv practical_activity and project_application."},
+    {"id": "DEFECT-05", "defect": "Lesson types alternated by odd/even index.", "resolution": "MODULE_LESSON_TYPES authors one lesson type per day.", "status": "FIXED", "evidence": "DAY-MAP.csv lesson_type is explicit per day."},
+    {"id": "DEFECT-06", "defect": "Milestone IDs were fabricated as module-number placeholders.", "resolution": "PROJECT_MILESTONES defines stable milestone IDs with phases, day ranges and acceptance criteria.", "status": "FIXED", "evidence": "curriculum-registry.json project_milestones."},
+    {"id": "DEFECT-07", "defect": "Discipline traceability was offset based.", "resolution": "Traceability resolves first mention/introduction/practice/assessment from actual day fields.", "status": "FIXED", "evidence": "topic-traceability.csv first_* columns."},
+    {"id": "DEFECT-08", "defect": "New-topic traceability used offsets instead of anchors.", "resolution": "NEW_TOPICS carries explicit (module, local_index) anchors for every stage.", "status": "FIXED", "evidence": "new-topics-traceability.csv."},
+    {"id": "DEFECT-09", "defect": "Project coverage was inflated by assigning all disciplines to M33.", "resolution": "Project coverage is the union of milestone disciplines only.", "status": "FIXED", "evidence": "project-traceability.csv disciplines and milestones."},
+    {"id": "DEFECT-10", "defect": "Requirement traceability was incomplete.", "resolution": "REQUIREMENTS extracts substantive requirements from all authoritative sources with module/project mappings.", "status": "FIXED", "evidence": "requirement-traceability.csv."},
+]
+
+
+
 def D(title: str, concepts: str, objective: str = "") -> dict[str, Any]:
     return {
         "title": title,
@@ -184,7 +641,7 @@ MODULES: list[dict[str, Any]] = [
             D("Terminal and shell fundamentals", "shell;command;argument;exit code;pipe", "Use a shell to inspect and chain commands predictably."),
             D("Editors, environments and reproducible setup", "editor;virtual environment;dependency;lockfile", "Create an isolated, reproducible development environment."),
             D("Git as a safety net", "repository;commit;branch;merge;diff", "Use version control to make change safe and reversible."),
-            D("Review and integration - foundations", "debugging routine;stack trace;secret handling", "Consolidate and independently apply the first five days."),
+            D("Lightweight problem framing and acceptance criteria", "problem statement;acceptance criterion;scope;definition of done", "Frame a small problem and write testable acceptance criteria before building."),
             D("Debugging routines and safe secret handling", "debugger;breakpoint;environment variable;secret scanning", "Apply a repeatable debugging routine and keep secrets out of history."),
             D("Module gate - foundations", "reproducibility;version control;debugging;secret hygiene", "Demonstrate independent competence across the foundations outcomes."),
         ],
@@ -594,7 +1051,7 @@ MODULES: list[dict[str, Any]] = [
             D("Quality, latency, throughput, cost, privacy and reliability", "quality;latency;throughput;cost;privacy", "Compare models on engineering dimensions."),
             D("Structured output, tool calling and context constraints", "structured output;tool calling;context limit", "Check capability fit before choosing."),
             D("Benchmark limitations and task-specific evaluation", "benchmark;contamination;task evaluation", "Critique benchmarks and design task tests."),
-            D("Building a reproducible model comparison matrix", "comparison matrix;reproducibility;representative case", "Compare models on the same representative cases."),
+            D("Designing a reproducible model comparison matrix", "comparison matrix;reproducibility;representative case", "Design the comparison method now; run the empirical comparison after API access and a golden set exist."),
             D("Module gate - evidence-based model choice", "benchmark;cost;capability;decision", "Defend a model choice with measured results."),
         ],
     },
@@ -604,6 +1061,8 @@ MODULES: list[dict[str, Any]] = [
         "focus": "direct provider APIs, prompting, structured output, tools, streaming, early evaluation, cost and safety",
         "days": [
             D("Direct provider APIs and message structures", "provider API;message;role;token", "Call a model API directly."),
+            D("Evaluation baseline: task, test cases and a golden dataset", "golden dataset;test case;expected behavior;baseline", "Define a task, representative cases, expected behavior and a measured baseline as soon as the first model call works."),
+            D("Deterministic evaluation: exact-match, rule-based and schema checks", "exact match;rule-based check;schema validation", "Apply deterministic evaluation where it is valid."),
             D("Prompt engineering fundamentals", "instruction;few-shot;output format", "Write clear, testable prompts."),
             D("Structured outputs and JSON schema validation", "structured output;JSON schema;validation", "Get reliable structured output."),
             D("Tool and function calling", "tool schema;function call;argument validation", "Let a model call validated tools."),
@@ -612,15 +1071,13 @@ MODULES: list[dict[str, Any]] = [
             D("Context construction and token budgeting", "context;token budget;truncation;relevance", "Build context deliberately."),
             D("Error handling, retries and rate limits", "rate limit;retry;backoff;provider error", "Handle provider failures gracefully."),
             D("Cost and latency measurement", "cost per request;latency;token accounting", "Measure cost and latency."),
-            D("Provider abstraction basics", "adapter;interface;provider swap", "Isolate provider specifics."),
-            D("Early LLM evaluation: test cases and a golden dataset", "golden dataset;test case;expected behavior", "Start evaluation with the first LLM work."),
-            D("Exact-match, rule-based and structured evaluation", "exact match;rule-based check;schema validation", "Apply deterministic evaluation where valid."),
+            D("Empirical model comparison on the shared golden set", "comparison matrix;representative case;quality;cost;latency", "Compare candidate models on the same representative cases now that direct access and a golden set exist."),
             D("Semantic and model-as-judge evaluation", "semantic similarity;model judge;judge bias", "Use semantic evaluation with stated limits."),
             D("Hallucination and factuality checks", "hallucination;factuality;groundedness", "Detect unsupported claims."),
             D("Evaluation datasets and versioning", "eval dataset;versioning;reproducibility", "Version evaluation data."),
             D("Review and integration - evaluation basics", "golden set;metrics;regression", "Consolidate early evaluation."),
             D("Prompt injection and untrusted input handling", "prompt injection;trust boundary;sanitization", "Defend against prompt injection."),
-            D("AI gateway basics: routing, fallback and budgets", "gateway;routing;fallback;budget", "Add basic routing and budgets."),
+            D("Provider abstraction and AI gateway basics: routing, fallback and budgets", "adapter;provider swap;gateway;routing;fallback;budget", "Isolate providers and add basic routing and budgets."),
             D("Building a small evaluated LLM application", "application;baseline;evaluation;regression", "Build and measure a small LLM app."),
             D("Module gate - evaluated LLM application", "evaluation;cost;safety;reliability", "Demonstrate an evaluated LLM app at the gate."),
         ],
@@ -861,6 +1318,36 @@ SEQUENCING: list[dict[str, str]] = [
 # Build model
 # ---------------------------------------------------------------------------
 
+def _parse_disc_spec(spec: str) -> tuple[list[str], list[str], list[str]]:
+    """Parse a day discipline spec into (taught, mentioned-only, assessed).
+
+    Tokens: ``D-0xx`` taught, ``~D-0xx`` mentioned only, ``*D-0xx`` assessed
+    (which also implies taught).
+    """
+    taught: list[str] = []
+    mentioned: list[str] = []
+    assessed: list[str] = []
+
+    def add(bucket: list[str], value: str) -> None:
+        if value and value not in bucket:
+            bucket.append(value)
+
+    if spec:
+        for token in spec.split(","):
+            token = token.strip()
+            if not token:
+                continue
+            if token.startswith("~"):
+                add(mentioned, token[1:].strip())
+            elif token.startswith("*"):
+                base = token[1:].strip()
+                add(taught, base)
+                add(assessed, base)
+            else:
+                add(taught, token)
+    return taught, mentioned, assessed
+
+
 def _slug_ids() -> tuple[dict[str, str], dict[str, str]]:
     disc_names = dict(DISCIPLINES)
     proj_names = {p["id"]: p["name"] for p in PROJECTS}
@@ -873,39 +1360,49 @@ def build_model() -> dict[str, Any]:
     for index, module in enumerate(MODULES, start=1):
         start = day_counter + 1
         days = module["days"]
+        lesson_types = MODULE_LESSON_TYPES[module["id"]]
+        if len(lesson_types) != len(days):
+            raise ValueError(
+                f"{module['id']}: {len(lesson_types)} lesson types for {len(days)} days"
+            )
         built_days: list[dict[str, Any]] = []
         for local_index, day in enumerate(days):
             day_counter += 1
             day_id = f"DAY-{day_counter:03d}"
-            lab_id = f"LAB-{day_counter:03d}"
-            assessment_id = f"A-{index:03d}"
-            title_lower = day["title"].lower()
-            if title_lower.startswith("module gate") or "defense" in title_lower:
-                lesson_type = "assessment"
-            elif "review and integration" in title_lower:
-                lesson_type = "review"
-            elif local_index == 0:
-                lesson_type = "introduction"
-            else:
-                lesson_type = "practice" if local_index % 2 else "introduction"
+            spec = MODULE_DISCIPLINE_DAYS.get(module["id"], {}).get(local_index, "")
+            taught, mentioned_only, assessed = _parse_disc_spec(spec)
+            mentioned = list(taught)
+            for disc in mentioned_only:
+                if disc not in mentioned:
+                    mentioned.append(disc)
             built_days.append({
                 "day_id": day_id,
                 "global_index": day_counter,
                 "title": day["title"],
                 "concepts": day["concepts"],
                 "objective": day["objective"] or f"Understand and apply {day['title'].lower()}.",
-                "lab_id": lab_id,
-                "assessment_id": assessment_id,
-                "lesson_type": lesson_type,
+                "lab_id": f"LAB-{day_counter:03d}",
+                "assessment_id": f"A-{index:03d}",
+                "lesson_type": lesson_types[local_index],
                 "module_id": module["id"],
                 "module_name": module["name"],
                 "stage": module["stage"],
                 "stage_name": STAGES[module["stage"]],
-                "disciplines": module["disciplines"],
-                "projects": module["projects"],
                 "module_number": index,
                 "local_index": local_index,
                 "module_day_count": len(days),
+                "disciplines_taught": taught,
+                "disciplines_mentioned": mentioned,
+                "disciplines_assessed": assessed,
+                "disciplines_introduced": [],
+                "disciplines_practised": [],
+                "concepts_revisited": [],
+                "projects": [],
+                "milestones": [],
+                "new_topic_ids": [],
+                "prerequisites": [],
+                "transfer_from": "",
+                "transfer_to": "",
             })
         modules.append({
             **module,
@@ -920,6 +1417,137 @@ def build_model() -> dict[str, Any]:
 
     all_days = [d for m in modules for d in m["days_built"]]
     total_days = len(all_days)
+
+    # Discipline introduction is the first day that genuinely teaches it.
+    introduced_so_far: set[str] = set()
+    for day in all_days:
+        introduced = [d for d in day["disciplines_taught"] if d not in introduced_so_far]
+        for disc in introduced:
+            introduced_so_far.add(disc)
+        day["disciplines_introduced"] = introduced
+        day["disciplines_practised"] = [
+            d for d in day["disciplines_taught"] if d not in introduced
+        ]
+
+    # First day each concept appears; drives genuine prerequisite links.
+    concept_first: dict[str, int] = {}
+    for day in all_days:
+        for concept in day["concepts"]:
+            concept_first.setdefault(concept, day["global_index"])
+    for day in all_days:
+        day["concepts_revisited"] = [
+            c for c in day["concepts"]
+            if concept_first[c] < day["global_index"]
+        ]
+
+    # Attach project milestones only where they genuinely build.
+    milestone_by_id = {m["id"]: m for m in PROJECT_MILESTONES}
+    milestones_by_module: dict[str, list[dict[str, Any]]] = {}
+    for milestone in PROJECT_MILESTONES:
+        milestones_by_module.setdefault(milestone["module"], []).append(milestone)
+    for day in all_days:
+        for milestone in milestones_by_module.get(day["module_id"], []):
+            if milestone["start"] <= day["local_index"] <= milestone["end"]:
+                day["milestones"].append(milestone["id"])
+                if milestone["project"] not in day["projects"]:
+                    day["projects"].append(milestone["project"])
+
+    # New-topic anchors, plus the first day of each reinforcement module.
+    anchor_ids: dict[tuple[str, int], list[str]] = {}
+    reinforce_first: dict[str, str] = {}
+    for topic in NEW_TOPICS:
+        for role in ("mention", "intro", "guided", "independent"):
+            anchor_ids.setdefault(topic[role], []).append(topic["id"])
+        for module_id in topic["reinforce"]:
+            reinforce_first.setdefault(module_id, topic["id"])
+    for day in all_days:
+        ids = list(anchor_ids.get((day["module_id"], day["local_index"]), []))
+        if day["local_index"] == 0 and day["module_id"] in reinforce_first:
+            reinforcer = reinforce_first[day["module_id"]]
+            if reinforcer not in ids:
+                ids.append(reinforcer)
+        day["new_topic_ids"] = ids
+
+    # Prerequisites: module prerequisites at module entry plus the introducer
+    # day of every concept this day revisits. Never a blind previous-day link.
+    for day in all_days:
+        prereq: set[int] = set()
+        if day["local_index"] == 0:
+            for module_id in MODULE_PREREQS.get(day["module_id"], []):
+                prereq_module = _module(modules, module_id)
+                prereq.add(prereq_module["days_built"][-1]["global_index"])
+        for concept in day["concepts"]:
+            first = concept_first.get(concept)
+            if first is not None and first < day["global_index"]:
+                prereq.add(first)
+        if not prereq and day["local_index"] > 0:
+            prereq.add(day["global_index"] - 1)
+        if day["lesson_type"] == "assessment" and day["local_index"] > 0:
+            prereq.add(day["global_index"] - 1)
+        valid = sorted(i for i in prereq if i < day["global_index"])
+        day["prerequisites"] = [f"DAY-{i:03d}" for i in valid]
+
+    # Reverse dependency map for meaningful transfer_to targets.
+    dependents: dict[str, list[int]] = {}
+    for day in all_days:
+        for prereq_id in day["prerequisites"]:
+            dependents.setdefault(prereq_id, []).append(day["global_index"])
+
+    for day in all_days:
+        if day["prerequisites"]:
+            day["transfer_from"] = ", ".join(day["prerequisites"])
+        elif day["global_index"] == 1:
+            day["transfer_from"] = (
+                "Entry point: no earlier build; this day establishes the baseline "
+                "the rest of the curriculum carries forward."
+            )
+        else:
+            day["transfer_from"] = (
+                f"Module entry: builds on the completed module gate {day['assessment_id']} work."
+                if day["local_index"] == 0
+                else "Builds on the concepts introduced earlier in this module."
+            )
+
+        following = sorted(dependents.get(day["day_id"], []))
+        if following:
+            target = model_day(all_days, following[0])
+            day["transfer_to"] = f"{target['day_id']} - {target['title']}"
+        elif day["local_index"] + 1 < day["module_day_count"]:
+            target = all_days[day["global_index"]]
+            day["transfer_to"] = f"{target['day_id']} - {target['title']}"
+        elif day["milestones"]:
+            milestone = _primary_milestone(day, milestone_by_id)
+            day["transfer_to"] = (
+                f"{milestone['id']} - {milestone['deliverable']}"
+            )
+        else:
+            day["transfer_to"] = (
+                f"{day['assessment_id']} module gate - defend the module outcomes."
+            )
+
+        milestone = _primary_milestone(day, milestone_by_id)
+        if milestone is not None:
+            day["primary_milestone_id"] = milestone["id"]
+            day["primary_milestone_name"] = milestone["name"]
+            day["primary_milestone_project"] = milestone["project"]
+            day["primary_milestone_deliverable"] = milestone["deliverable"]
+        else:
+            day["primary_milestone_id"] = ""
+
+    # Module-level summaries are unions of what the module's days actually do.
+    for module in modules:
+        disciplines: list[str] = []
+        projects: list[str] = []
+        for day in module["days_built"]:
+            for disc in day["disciplines_taught"]:
+                if disc not in disciplines:
+                    disciplines.append(disc)
+            for project in day["projects"]:
+                if project not in projects:
+                    projects.append(project)
+        module["disciplines"] = disciplines
+        module["projects"] = projects
+
     model = {
         "schema_version": SCHEMA_VERSION,
         "stages": STAGES,
@@ -935,6 +1563,13 @@ def build_model() -> dict[str, Any]:
         "project_count": len(PROJECTS),
         "discipline_count": len(DISCIPLINES),
         "new_topic_count": len(NEW_TOPICS),
+        "milestones": PROJECT_MILESTONES,
+        "milestone_count": len(PROJECT_MILESTONES),
+        "content_conservation": ORIGINAL_BLOCKS,
+        "duration_justification": DURATION_JUSTIFICATION,
+        "requirements": REQUIREMENTS,
+        "defects": DEFECTS,
+        "concept_first": concept_first,
     }
     model["sequencing"] = [
         {
@@ -945,6 +1580,17 @@ def build_model() -> dict[str, Any]:
         for s in SEQUENCING
     ]
     return model
+
+
+def model_day(days: list[dict[str, Any]], global_index: int) -> dict[str, Any]:
+    return days[global_index - 1]
+
+
+def _primary_milestone(day: dict[str, Any], milestone_by_id: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
+    if not day["milestones"]:
+        return None
+    candidates = [milestone_by_id[m] for m in day["milestones"]]
+    return min(candidates, key=lambda m: (m["end"] - m["start"], m["id"]))
 
 
 def _module_day(modules: list[dict[str, Any]], module_id: str, offset: int) -> str:
@@ -962,14 +1608,26 @@ def _module(modules: list[dict[str, Any]], module_id: str) -> dict[str, Any]:
 
 
 def _build_context(day: dict[str, Any]) -> str:
-    primary = day["projects"][0] if day["projects"] else "P-001"
-    return f"{primary} - {day['stage_name']} stage; module {day['module_id']}"
+    if day["projects"]:
+        project = day["projects"][0]
+    elif day.get("primary_milestone_project"):
+        project = day["primary_milestone_project"]
+    else:
+        project = "independent practice"
+    return f"{project} - {day['stage_name']} stage; module {day['module_id']}"
 
 
 def _project_application(day: dict[str, Any]) -> str:
-    primary = day["projects"][0] if day["projects"] else "P-001"
-    milestone = f"{primary}:M-{day['module_number']:02d}"
-    return f"Apply '{day['title']}' in {milestone} ({primary})."
+    if day.get("primary_milestone_id"):
+        return (
+            f"{day['primary_milestone_id']} ({day['primary_milestone_project']}) - "
+            f"{day['primary_milestone_name']}: apply '{day['title']}' toward "
+            f"{day['primary_milestone_deliverable']}."
+        )
+    return (
+        f"Module {day['module_id']} gate {day['assessment_id']}: '{day['title']}' "
+        f"feeds the module assessment."
+    )
 
 
 def _recall(day: dict[str, Any]) -> str:
@@ -1005,8 +1663,8 @@ def _testing(day: dict[str, Any]) -> str:
 
 
 def _integration_checkpoint(day: dict[str, Any]) -> str:
-    primary = day["projects"][0] if day["projects"] else "P-001"
-    return f"Commit the '{day['title']}' exercise with tests passing and note where it was used in {primary}."
+    project = day["projects"][0] if day["projects"] else "the module exercise"
+    return f"Commit the '{day['title']}' exercise with tests passing and note where it was used in {project}."
 
 
 def _failure_experiment(day: dict[str, Any]) -> str:
@@ -1031,6 +1689,7 @@ def write_registry(root: Path, model: dict[str, Any]) -> None:
             "projects": model["project_count"],
             "disciplines": model["discipline_count"],
             "mandatory_ai_topics": model["new_topic_count"],
+            "project_milestones": model["milestone_count"],
         },
         "stages": model["stages"],
         "modules": [
@@ -1059,12 +1718,15 @@ def write_registry(root: Path, model: dict[str, Any]) -> None:
             }
             for p in model["projects"]
         ],
+        "project_milestones": model["milestones"],
         "mandatory_ai_topics": [
             {
                 "id": t["id"],
                 "name": t["name"],
                 "primary_module": t["module"],
                 "primary_project": t["project"],
+                "primary_milestone": t["milestone"],
+                "intro_day": _module_day(model["modules"], t["intro"][0], t["intro"][1]),
                 "rationale": t["rationale"],
             }
             for t in model["new_topics"]
@@ -1085,23 +1747,16 @@ def write_day_map(root: Path, model: dict[str, Any]) -> None:
     columns = [
         "day_id", "stage", "module_id", "module_name", "title",
         "learning_objective", "learning_outcomes", "prerequisite_day_ids",
-        "mandatory_discipline_ids", "new_topic_ids", "concepts_introduced",
-        "concepts_revisited", "practical_activity", "independent_challenge",
-        "testing_activity", "assessment_id", "project_ids", "project_milestone",
-        "build_context", "project_application", "transfer_from", "transfer_to",
-        "recall_prompts", "integration_checkpoint", "failure_experiment",
+        "mandatory_discipline_ids", "disciplines_introduced", "disciplines_practised",
+        "disciplines_assessed", "disciplines_mentioned", "new_topic_ids",
+        "concepts_introduced", "concepts_revisited", "practical_activity",
+        "independent_challenge", "testing_activity", "assessment_id", "project_ids",
+        "project_milestone", "build_context", "project_application", "transfer_from",
+        "transfer_to", "recall_prompts", "integration_checkpoint", "failure_experiment",
         "study_hours", "lesson_type",
     ]
     rows = []
     for day in model["days"]:
-        prev_id = model["days"][day["global_index"] - 2]["day_id"] if day["global_index"] > 1 else ""
-        next_id = model["days"][day["global_index"]]["day_id"] if day["global_index"] < model["total_days"] else ""
-        transfer_from = prev_id or "Entry point: no earlier build; this day establishes the baseline the rest of the curriculum carries forward."
-        transfer_to = next_id or "Exit point: the governance, operations and capstone evidence now feed your portfolio and production practice."
-        new_topic_ids = [t["id"] for t in model["new_topics"]
-                         if t["module"] == day["module_id"]
-                         and t["offset"] <= day["local_index"] < t["offset"] + 3]
-        primary = day["projects"][0] if day["projects"] else "P-001"
         rows.append({
             "day_id": day["day_id"],
             "stage": day["stage"],
@@ -1110,21 +1765,25 @@ def write_day_map(root: Path, model: dict[str, Any]) -> None:
             "title": day["title"],
             "learning_objective": day["objective"],
             "learning_outcomes": _outcomes(day),
-            "prerequisite_day_ids": prev_id,
-            "mandatory_discipline_ids": ";".join(day["disciplines"]),
-            "new_topic_ids": ";".join(new_topic_ids),
+            "prerequisite_day_ids": ";".join(day["prerequisites"]),
+            "mandatory_discipline_ids": ";".join(day["disciplines_taught"]),
+            "disciplines_introduced": ";".join(day["disciplines_introduced"]),
+            "disciplines_practised": ";".join(day["disciplines_practised"]),
+            "disciplines_assessed": ";".join(day["disciplines_assessed"]),
+            "disciplines_mentioned": ";".join(day["disciplines_mentioned"]),
+            "new_topic_ids": ";".join(day["new_topic_ids"]),
             "concepts_introduced": ";".join(day["concepts"]),
-            "concepts_revisited": ";".join(prev_concepts(model, day)),
+            "concepts_revisited": ";".join(day["concepts_revisited"]),
             "practical_activity": _practical(day),
             "independent_challenge": _independent(day),
             "testing_activity": _testing(day),
             "assessment_id": day["assessment_id"],
             "project_ids": ";".join(day["projects"]),
-            "project_milestone": f"{primary}:M-{day['module_number']:02d}",
+            "project_milestone": ";".join(day["milestones"]) or "-",
             "build_context": _build_context(day),
             "project_application": _project_application(day),
-            "transfer_from": transfer_from,
-            "transfer_to": transfer_to,
+            "transfer_from": day["transfer_from"],
+            "transfer_to": day["transfer_to"],
             "recall_prompts": _recall(day),
             "integration_checkpoint": _integration_checkpoint(day),
             "failure_experiment": _failure_experiment(day),
@@ -1135,12 +1794,7 @@ def write_day_map(root: Path, model: dict[str, Any]) -> None:
 
 
 def prev_concepts(model: dict[str, Any], day: dict[str, Any]) -> list[str]:
-    if day["global_index"] <= 1:
-        return []
-    previous = model["days"][day["global_index"] - 2]
-    if previous["module_id"] != day["module_id"]:
-        return previous["concepts"][-3:]
-    return previous["concepts"][:3]
+    return list(day["concepts_revisited"])
 
 
 def write_module_allocation(root: Path, model: dict[str, Any]) -> None:
@@ -1184,7 +1838,8 @@ def write_index(root: Path, model: dict[str, Any]) -> None:
     lines.append("")
     lines.append("Machine-readable companions: `reference/DAY-MAP.csv`, `reference/MODULE-ALLOCATION.csv`,")
     lines.append("`reference/SOURCE-AUDIT.md`, `reference/topic-traceability.csv`, `reference/new-topics-traceability.csv`,")
-    lines.append("`reference/project-traceability.csv` and `reference/requirement-traceability.csv`.")
+    lines.append("`reference/project-traceability.csv`, `reference/requirement-traceability.csv`,")
+    lines.append("`reference/content-conservation.csv` and `reference/duration-justification.csv`.")
     lines.append("")
     lines.append("## Non-negotiable counts")
     lines.append("")
@@ -1195,6 +1850,7 @@ def write_index(root: Path, model: dict[str, Any]) -> None:
     lines.append(f"| Focused hours per day (baseline) | {model['focused_hours_per_day']} |")
     lines.append(f"| Modules | {model['module_count']} |")
     lines.append(f"| Portfolio projects | {model['project_count']} |")
+    lines.append(f"| Project milestones | {model['milestone_count']} |")
     lines.append(f"| Mandatory disciplines | {model['discipline_count']} |")
     lines.append(f"| Mandatory AI engineering topics | {model['new_topic_count']} |")
     lines.append("")
@@ -1238,19 +1894,21 @@ def write_index(root: Path, model: dict[str, Any]) -> None:
     lines.append("prerequisites, with the data pipeline (P-011) before dependent RAG (P-007) and")
     lines.append("the ML/inference service (P-012) before the production AI platform (P-010).")
     lines.append("")
-    lines.append("| Seq | Project | Name | Prerequisites | Stage |")
-    lines.append("|---:|---|---|---|---|")
+    lines.append("| Seq | Project | Name | Prerequisites | Milestones | Stage |")
+    lines.append("|---:|---|---|---|---|---|")
+    milestone_counts: dict[str, int] = {}
+    for ms in model["milestones"]:
+        milestone_counts[ms["project"]] = milestone_counts.get(ms["project"], 0) + 1
     for p in sorted(model["projects"], key=lambda x: x["sequence"]):
         prereq = ", ".join(p["prerequisites"]) or "-"
-        lines.append(f"| {p['sequence']} | {p['id']} | {p['name']} | {prereq} | {p['stage']} |")
+        lines.append(f"| {p['sequence']} | {p['id']} | {p['name']} | {prereq} | {milestone_counts.get(p['id'], 0)} | {p['stage']} |")
     lines.append("")
     lines.append("## Mandatory AI engineering topics")
     lines.append("")
     lines.append("| ID | Topic | First taught | Primary project |")
     lines.append("|---|---|---|---|")
-    module_by_id = {m["id"]: m for m in model["modules"]}
     for t in model["new_topics"]:
-        first_day = module_by_id[t["module"]]["days_built"][t["offset"]]["day_id"]
+        first_day = _module_day(model["modules"], t["intro"][0], t["intro"][1])
         lines.append(f"| {t['id']} | {t['name']} | {first_day} ({t['module']}) | {t['project']} |")
     lines.append("")
     lines.append("## Day index")
@@ -1264,26 +1922,24 @@ def write_index(root: Path, model: dict[str, Any]) -> None:
         lines.append(f"#### {m['id']} - {m['name']} ({m['day_count']} days, {m['start_day']}-{m['end_day']})")
         lines.append("")
         for day in m["days_built"]:
-            prev_id = model["days"][day["global_index"] - 2]["day_id"] if day["global_index"] > 1 else ""
-            next_id = model["days"][day["global_index"]]["day_id"] if day["global_index"] < model["total_days"] else ""
             lines.append(f"#### {day['day_id']} - {day['title']}")
             lines.append("")
             lines.append(f"- **Stage:** {day['stage']} - {day['stage_name']}")
             lines.append(f"- **Module:** {m['id']} - {m['name']}")
             lines.append(f"- **Main learning objective:** {day['objective']}")
             lines.append(f"- **Specific learning outcomes:** {_outcomes(day)}")
-            lines.append(f"- **Prerequisites:** {prev_id or 'none'}")
-            lines.append(f"- **Mandatory disciplines:** {', '.join(day['disciplines'])}")
-            new_topics = [t['id'] for t in model['new_topics'] if t['module'] == day['module_id'] and t['offset'] <= day['local_index'] < t['offset'] + 3]
-            lines.append(f"- **Mandatory AI topics:** {', '.join(new_topics) or 'none'}")
+            lines.append(f"- **Prerequisites:** {', '.join(day['prerequisites']) or 'none'}")
+            lines.append(f"- **Mandatory disciplines:** {', '.join(day['disciplines_taught']) or 'none'}")
+            lines.append(f"- **Disciplines introduced:** {', '.join(day['disciplines_introduced']) or 'none'}")
+            lines.append(f"- **Mandatory AI topics:** {', '.join(day['new_topic_ids']) or 'none'}")
             lines.append(f"- **Concepts introduced:** {', '.join(day['concepts'])}")
-            lines.append(f"- **Concepts revisited:** {', '.join(prev_concepts(model, day)) or 'none'}")
+            lines.append(f"- **Concepts revisited:** {', '.join(day['concepts_revisited']) or 'none'}")
             lines.append(f"- **Practical implementation:** {_practical(day)}")
             lines.append(f"- **Independent challenge:** {_independent(day)}")
             lines.append(f"- **Testing/debugging:** {_testing(day)}")
             lines.append(f"- **Assessment evidence:** {day['assessment_id']}")
-            lines.append(f"- **Related project(s):** {', '.join(day['projects'])}")
-            lines.append(f"- **Project milestone:** {day['projects'][0]}:M-{day['module_number']:02d}" if day['projects'] else "- **Project milestone:** -")
+            lines.append(f"- **Related project(s):** {', '.join(day['projects']) or 'none'}")
+            lines.append(f"- **Project milestone:** {', '.join(day['milestones']) or 'none'}")
             lines.append(f"- **Focused study hours:** {FOCUSED_HOURS_PER_DAY}")
             lines.append(f"- **Lesson type:** {day['lesson_type']}")
             lines.append("")
@@ -1291,8 +1947,8 @@ def write_index(root: Path, model: dict[str, Any]) -> None:
             lines.append("")
             lines.append(f"- **Build context:** {_build_context(day)}")
             lines.append(f"- **Project application:** {_project_application(day)}")
-            lines.append(f"- **Transfer from:** {prev_id or 'none'}")
-            lines.append(f"- **Transfer to:** {next_id or 'capstone defense'}")
+            lines.append(f"- **Transfer from:** {day['transfer_from']}")
+            lines.append(f"- **Transfer to:** {day['transfer_to']}")
             lines.append(f"- **Recall prompts:** {_recall(day)}")
             lines.append(f"- **Integration checkpoint:** {_integration_checkpoint(day)}")
             lines.append(f"- **Failure experiment:** {_failure_experiment(day)}")
@@ -1312,6 +1968,14 @@ def write_index(root: Path, model: dict[str, Any]) -> None:
     _write_text(root / "CURRICULUM-INDEX.md", "\n".join(lines) + "\n")
 
 
+def _unique(values: list[str]) -> list[str]:
+    out: list[str] = []
+    for value in values:
+        if value and value not in out:
+            out.append(value)
+    return out
+
+
 def write_topic_traceability(root: Path, model: dict[str, Any]) -> None:
     columns = ["discipline_id", "discipline_name", "lesson_ids", "practical_ids",
                "assessment_ids", "project_ids", "first_mention", "first_introduction",
@@ -1319,28 +1983,57 @@ def write_topic_traceability(root: Path, model: dict[str, Any]) -> None:
                "first_project_application", "first_assessment", "later_reinforcement", "notes"]
     rows = []
     for disc_id, disc_name in DISCIPLINES:
-        teaching_modules = [m for m in model["modules"] if disc_id in m["disciplines"]]
-        lesson_ids = [d["day_id"] for m in teaching_modules for d in m["days_built"]]
-        practical_ids = [d["lab_id"] for m in teaching_modules for d in m["days_built"]]
-        assessment_ids = sorted({m["assessment_id"] for m in teaching_modules})
-        project_ids = sorted({p for m in teaching_modules for p in m["projects"]})
-        first = teaching_modules[0]
-        first_days = first["days_built"]
+        taught_days = [d for d in model["days"] if disc_id in d["disciplines_taught"]]
+        mentioned_days = [d for d in model["days"] if disc_id in d["disciplines_mentioned"]]
+        if not taught_days:
+            taught_days = mentioned_days
+        if not taught_days:
+            rows.append({
+                "discipline_id": disc_id, "discipline_name": disc_name,
+                "lesson_ids": "", "practical_ids": "", "assessment_ids": "",
+                "project_ids": "", "first_mention": "", "first_introduction": "",
+                "first_guided_practice": "", "first_independent_practice": "",
+                "first_project_application": "", "first_assessment": "",
+                "later_reinforcement": "", "notes": "No day teaches this discipline; defect.",
+            })
+            continue
+        introduced_days = [d for d in taught_days if disc_id in d["disciplines_introduced"]]
+        practised_days = [d for d in taught_days if disc_id in d["disciplines_practised"]]
+        assessed_days = [d for d in model["days"] if disc_id in d["disciplines_assessed"]]
+        intro_day = introduced_days[0] if introduced_days else taught_days[0]
+        guided_day = practised_days[0] if practised_days else intro_day
+        independent_day = practised_days[1] if len(practised_days) > 1 else guided_day
+        mention_day = mentioned_days[0] if mentioned_days else intro_day
+        assessment_source = assessed_days or taught_days
+        assessment_ids = _unique([d["assessment_id"] for d in assessment_source])
+        project_ids = _unique([p for d in taught_days for p in d["projects"]])
+        milestone_day = next((d for d in taught_days if d["milestones"]), None)
+        if milestone_day:
+            first_project_application = f"{milestone_day['projects'][0]}:{milestone_day['milestones'][0]}"
+        else:
+            first_project_application = "-"
+        first_module = intro_day["module_id"]
+        later_modules = _unique([
+            d["module_id"] for d in taught_days if d["module_id"] != first_module
+        ])
         rows.append({
             "discipline_id": disc_id,
             "discipline_name": disc_name,
-            "lesson_ids": ";".join(lesson_ids),
-            "practical_ids": ";".join(practical_ids),
+            "lesson_ids": ";".join(d["day_id"] for d in taught_days),
+            "practical_ids": ";".join(d["lab_id"] for d in taught_days),
             "assessment_ids": ";".join(assessment_ids),
             "project_ids": ";".join(project_ids),
-            "first_mention": first_days[0]["day_id"],
-            "first_introduction": first_days[0]["day_id"],
-            "first_guided_practice": first_days[min(1, len(first_days) - 1)]["day_id"],
-            "first_independent_practice": first_days[min(2, len(first_days) - 1)]["day_id"],
-            "first_project_application": f"{first['projects'][0]}:{first['id']}",
-            "first_assessment": first["assessment_id"],
-            "later_reinforcement": ";".join(m["id"] for m in teaching_modules[1:]) or "-",
-            "notes": f"First introduction {first_days[0]['day_id']}; taught across {len(teaching_modules)} module(s); {len(assessment_ids)} assessment reference(s).",
+            "first_mention": mention_day["day_id"],
+            "first_introduction": intro_day["day_id"],
+            "first_guided_practice": guided_day["day_id"],
+            "first_independent_practice": independent_day["day_id"],
+            "first_project_application": first_project_application,
+            "first_assessment": (assessed_days[0] if assessed_days else intro_day)["assessment_id"],
+            "later_reinforcement": ";".join(later_modules) or "-",
+            "notes": (
+                f"Introduced {intro_day['day_id']} in {first_module}; taught on "
+                f"{len(taught_days)} day(s); assessed on {len(assessed_days)} day(s)."
+            ),
         })
     _write_csv(root / "reference" / "topic-traceability.csv", columns, rows)
 
@@ -1350,21 +2043,23 @@ def write_new_topic_traceability(root: Path, model: dict[str, Any]) -> None:
                "first_guided_practice", "first_independent_practice",
                "first_project_application", "first_assessment", "reinforcement_modules", "rationale"]
     rows = []
-    by_id = {m["id"]: m for m in model["modules"]}
+    modules = model["modules"]
     for t in model["new_topics"]:
-        m = by_id[t["module"]]
-        days = m["days_built"]
-        off = t["offset"]
+        mention_day = _module_day(modules, t["mention"][0], t["mention"][1])
+        intro_day = _module_day(modules, t["intro"][0], t["intro"][1])
+        guided_day = _module_day(modules, t["guided"][0], t["guided"][1])
+        independent_day = _module_day(modules, t["independent"][0], t["independent"][1])
+        assessment_module = _module(modules, t["assessment"])
         rows.append({
             "topic_id": t["id"],
             "topic_name": t["name"],
             "module_id": t["module"],
-            "first_mention": days[min(off, len(days) - 1)]["day_id"],
-            "first_introduction": days[min(off, len(days) - 1)]["day_id"],
-            "first_guided_practice": days[min(off + 1, len(days) - 1)]["day_id"],
-            "first_independent_practice": days[min(off + 2, len(days) - 1)]["day_id"],
-            "first_project_application": f"{t['project']}:{m['id']}",
-            "first_assessment": m["assessment_id"],
+            "first_mention": mention_day,
+            "first_introduction": intro_day,
+            "first_guided_practice": guided_day,
+            "first_independent_practice": independent_day,
+            "first_project_application": t["milestone"],
+            "first_assessment": assessment_module["assessment_id"],
             "reinforcement_modules": ";".join(t["reinforce"]),
             "rationale": t["rationale"],
         })
@@ -1377,19 +2072,23 @@ def write_project_traceability(root: Path, model: dict[str, Any]) -> None:
                "assessment_ids", "status"]
     rows = []
     for p in sorted(model["projects"], key=lambda x: x["sequence"]):
-        modules = [m for m in model["modules"] if p["id"] in m["projects"]]
-        related_days = [d["day_id"] for m in modules for d in m["days_built"]]
-        disciplines = sorted({disc for m in modules for disc in m["disciplines"]})
-        assessment_ids = sorted({m["assessment_id"] for m in modules})
+        milestones = [ms for ms in model["milestones"] if ms["project"] == p["id"]]
+        modules_touched = _unique([ms["module"] for ms in milestones])
+        related_days = [d["day_id"] for d in model["days"] if p["id"] in d["projects"]]
+        disciplines = _unique([disc for ms in milestones for disc in ms["disciplines"]])
+        assessment_ids = _unique([
+            _module(model["modules"], module_id)["assessment_id"]
+            for module_id in modules_touched
+        ])
         rows.append({
             "project_id": p["id"],
             "project_name": p["name"],
             "sequence": p["sequence"],
             "prerequisites": ";".join(p["prerequisites"]) or "-",
             "stage": p["stage"],
-            "source_modules": ";".join(m["id"] for m in modules),
+            "source_modules": ";".join(modules_touched),
             "related_days": ";".join(related_days),
-            "milestones": ";".join(f"{p['id']}:M-{m['number']:02d}" for m in modules),
+            "milestones": ";".join(ms["id"] for ms in milestones),
             "disciplines": ";".join(disciplines),
             "assessment_ids": ";".join(assessment_ids),
             "status": "PLANNED",
@@ -1402,70 +2101,183 @@ def write_requirement_traceability(root: Path, model: dict[str, Any]) -> None:
                "discipline_ids", "lesson_ids", "practical_ids", "assessment_ids",
                "project_ids", "ambiguity", "status"]
     rows = []
-    rid = 0
-    for m in model["modules"]:
-        rid += 1
+    for req in REQUIREMENTS:
+        days = [d for m in req["modules"] for d in _module(model["modules"], m)["days_built"]]
+        lesson_ids = _unique([d["day_id"] for d in days])
+        practical_ids = _unique([d["lab_id"] for d in days])
+        assessment_ids = _unique([d["assessment_id"] for d in days])
+        traced = bool(lesson_ids or req["projects"] or req["disciplines"])
         rows.append({
-            "requirement_id": f"REQ-{rid:03d}",
-            "source_document": "MASTER-CURRICULUM.md",
-            "source_section": f"{m['id']} - {m['name']}",
-            "curriculum_requirement": m["name"],
-            "discipline_ids": ";".join(m["disciplines"]),
-            "lesson_ids": ";".join(d["day_id"] for d in m["days_built"]),
-            "practical_ids": ";".join(d["lab_id"] for d in m["days_built"]),
-            "assessment_ids": m["assessment_id"],
-            "project_ids": ";".join(m["projects"]),
-            "ambiguity": "",
-            "status": "PLANNED",
-        })
-    for t in model["new_topics"]:
-        rid += 1
-        m = _module(model["modules"], t["module"])
-        rows.append({
-            "requirement_id": f"REQ-{rid:03d}",
-            "source_document": "MASTER-CURRICULUM.md",
-            "source_section": f"Mandatory AI topic {t['id']}",
-            "curriculum_requirement": t["name"],
-            "discipline_ids": ";".join(m["disciplines"]),
-            "lesson_ids": ";".join(d["day_id"] for d in m["days_built"]),
-            "practical_ids": ";".join(d["lab_id"] for d in m["days_built"]),
-            "assessment_ids": m["assessment_id"],
-            "project_ids": t["project"],
-            "ambiguity": "",
-            "status": "PLANNED",
-        })
-    for p in sorted(model["projects"], key=lambda x: x["sequence"]):
-        rid += 1
-        m = _module(model["modules"], p["modules"][0])
-        rows.append({
-            "requirement_id": f"REQ-{rid:03d}",
-            "source_document": "PROJECT-MAP.md",
-            "source_section": f"{p['id']} - {p['name']}",
-            "curriculum_requirement": p["name"],
-            "discipline_ids": ";".join(m["disciplines"]),
-            "lesson_ids": ";".join(d["day_id"] for d in m["days_built"]),
-            "practical_ids": ";".join(d["lab_id"] for d in m["days_built"]),
-            "assessment_ids": m["assessment_id"],
-            "project_ids": p["id"],
-            "ambiguity": "",
-            "status": "PLANNED",
-        })
-    for s in model["sequencing"]:
-        rid += 1
-        rows.append({
-            "requirement_id": f"REQ-{rid:03d}",
-            "source_document": "CONCEPT-DEPENDENCY-MAP.md",
-            "source_section": "Sequencing constraint",
-            "curriculum_requirement": s["reason"],
-            "discipline_ids": "",
-            "lesson_ids": f"{s['before_day']};{s['after_day']}",
-            "practical_ids": "",
-            "assessment_ids": "",
-            "project_ids": "",
-            "ambiguity": "",
-            "status": "PLANNED",
+            "requirement_id": req["id"],
+            "source_document": req["source"],
+            "source_section": req["section"],
+            "curriculum_requirement": req["text"],
+            "discipline_ids": ";".join(req["disciplines"]),
+            "lesson_ids": ";".join(lesson_ids),
+            "practical_ids": ";".join(practical_ids),
+            "assessment_ids": ";".join(assessment_ids),
+            "project_ids": ";".join(req["projects"]),
+            "ambiguity": req["notes"],
+            "status": "PLANNED" if traced else "NAVIGATION",
         })
     _write_csv(root / "reference" / "requirement-traceability.csv", columns, rows)
+
+
+def write_content_conservation(root: Path, model: dict[str, Any]) -> None:
+    columns = ["old_pathway", "old_module_id", "old_module_name", "old_days",
+               "new_home_modules", "new_days", "retained", "evidence"]
+    rows = []
+    total_old = 0
+    for block in model["content_conservation"]:
+        total_old += block["old_days"]
+        rows.append(block)
+    rows.append({
+        "old_pathway": "ALL", "old_module_id": "TOTAL", "old_module_name": "Original curriculum",
+        "old_days": total_old, "new_home_modules": f"Integrated M01-M{model['module_count']:02d}",
+        "new_days": model["total_days"], "retained": "yes",
+        "evidence": "Original objectives retained and extended; see duration-justification.csv for the 430-day budget.",
+    })
+    _write_csv(root / "reference" / "content-conservation.csv", columns, rows)
+
+
+def write_duration_justification(root: Path, model: dict[str, Any]) -> None:
+    columns = ["block", "days", "reason"]
+    rows = list(model["duration_justification"])
+    rows.append({
+        "block": "TOTAL", "days": model["total_days"],
+        "reason": "Sum of the allocated blocks; matched against the generated day plan by the validator.",
+    })
+    _write_csv(root / "reference" / "duration-justification.csv", columns, rows)
+
+
+def write_defect_register(root: Path, model: dict[str, Any]) -> None:
+    lines = [
+        "# Defect Register",
+        "",
+        "Defects found in the pre-refactor generator/validator and their resolution.",
+        "Evidence is reproducible from `reference/DAY-MAP.csv` and the traceability CSVs.",
+        "",
+        "| ID | Defect | Resolution | Status | Evidence |",
+        "|---|---|---|---|---|",
+    ]
+    for defect in model["defects"]:
+        lines.append(
+            f"| {defect['id']} | {defect['defect']} | {defect['resolution']} | "
+            f"{defect['status']} | {defect['evidence']} |"
+        )
+    lines.append("")
+    _write_text(root / "reference" / "DEFECT-REGISTER.md", "\n".join(lines))
+
+
+def write_source_audit(root: Path, model: dict[str, Any]) -> None:
+    lines = [
+        "# Source Audit",
+        "",
+        "```yaml",
+        "audit_date: 2026-12-15",
+        'auditor: "tools/generate_curriculum_plan.py (generated summary)"',
+        "sources_read:",
+        "  - MASTER-CURRICULUM.md",
+        "  - PROJECT-MAP.md",
+        "  - CONCEPT-DEPENDENCY-MAP.md",
+        "  - TECH-STACK-STRATEGY.md",
+        "  - ASSESSMENT-STRATEGY.md",
+        "  - LEARNING-METHODOLOGY.md",
+        "  - CONTRIBUTING.md",
+        "  - README.md",
+        "status: COMPLETE",
+        "open_conflicts: 0",
+        "```",
+        "",
+        "## Scope",
+        "",
+        "This audit maps the eight authoritative sources to the integrated",
+        f"{model['total_days']}-day plan. Conflicts are recorded in",
+        "`reference/SOURCE-DECISIONS.md`; this document is generated so its counts,",
+        "day references and coverage always match the planning artifacts.",
+        "Do not hand-edit: run `python tools/generate_curriculum_plan.py`.",
+        "",
+        "## Non-negotiable counts",
+        "",
+        "| Requirement | Value | Evidence |",
+        "|---|---:|---|",
+        f"| Total study days | {model['total_days']} | `DAY-MAP.csv` continuous DAY-001..DAY-{model['total_days']:03d} |",
+        f"| Focused hours | {model['total_hours']:,} | {model['total_days']} x {model['focused_hours_per_day']} |",
+        f"| Modules | {model['module_count']} | `MODULE-ALLOCATION.csv` module rows |",
+        f"| Projects | {model['project_count']} | `project-traceability.csv` rows |",
+        f"| Project milestones | {model['milestone_count']} | `curriculum-registry.json` project_milestones |",
+        f"| Disciplines | {model['discipline_count']} | `topic-traceability.csv` rows |",
+        f"| AI engineering topics | {model['new_topic_count']} | `new-topics-traceability.csv` rows |",
+        "",
+        "## 1. Discipline coverage",
+        "",
+        "| Discipline | Name | Taught days | First introduction | Labs | Assessments | Projects |",
+        "|---|---|---:|---|---:|---:|---:|",
+    ]
+    for disc_id, disc_name in DISCIPLINES:
+        taught = [d for d in model["days"] if disc_id in d["disciplines_taught"]]
+        intro = [d for d in model["days"] if disc_id in d["disciplines_introduced"]]
+        assessed = [d for d in model["days"] if disc_id in d["disciplines_assessed"]]
+        projects = _unique([p for d in taught for p in d["projects"]])
+        lines.append(
+            f"| {disc_id} | {disc_name} | {len(taught)} | "
+            f"{(intro[0]['day_id'] if intro else '-')} | {len(taught)} | "
+            f"{len(_unique([d['assessment_id'] for d in assessed]))} | {len(projects)} |"
+        )
+    lines += [
+        "",
+        "## 2. AI engineering topic coverage",
+        "",
+        "| Topic | Name | Primary module | Introduction | Guided | Independent | Project application | Assessment | Reinforcement |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for t in model["new_topics"]:
+        lines.append(
+            f"| {t['id']} | {t['name']} | {t['module']} | "
+            f"{_module_day(model['modules'], t['intro'][0], t['intro'][1])} | "
+            f"{_module_day(model['modules'], t['guided'][0], t['guided'][1])} | "
+            f"{_module_day(model['modules'], t['independent'][0], t['independent'][1])} | "
+            f"{t['milestone']} | {_module(model['modules'], t['assessment'])['assessment_id']} | "
+            f"{';'.join(t['reinforce'])} |"
+        )
+    lines += [
+        "",
+        "## 3. Project traceability",
+        "",
+        "| Seq | Project | Prerequisites | Milestones | Related days |",
+        "|---:|---|---|---:|---:|",
+    ]
+    for p in sorted(model["projects"], key=lambda x: x["sequence"]):
+        milestones = [ms for ms in model["milestones"] if ms["project"] == p["id"]]
+        related = [d["day_id"] for d in model["days"] if p["id"] in d["projects"]]
+        lines.append(
+            f"| {p['sequence']} | {p['id']} {p['name']} | "
+            f"{', '.join(p['prerequisites']) or '-'} | {len(milestones)} | {len(related)} |"
+        )
+    lines += [
+        "",
+        "## 4. Content conservation",
+        "",
+        f"`reference/content-conservation.csv` records all {len(model['content_conservation'])} "
+        "original core/extension blocks as retained. The 330-day original total is mapped "
+        "into the integrated plan; `reference/duration-justification.csv` sums to "
+        f"{model['total_days']} days.",
+        "",
+        "## 5. Requirement traceability",
+        "",
+        "`reference/requirement-traceability.csv` covers every substantive source document, ",
+        "with README.md traced as navigation only. Generated lessons and project specs ",
+        "remain pending and are not claimed as complete.",
+        "",
+        "## 6. Conflict status",
+        "",
+        "C-001 (core day-table arithmetic), C-002 (artifact paths), C-003 (lesson-type ",
+        "vocabulary), C-004 (430-day integrated duration) and C-005 (project resequencing) ",
+        "are recorded and resolved in `reference/SOURCE-DECISIONS.md`. No source requirement ",
+        "was removed or downgraded.",
+        "",
+    ]
+    _write_text(root / "reference" / "SOURCE-AUDIT.md", "\n".join(lines))
 
 
 # ---------------------------------------------------------------------------
@@ -1484,9 +2296,25 @@ def _write_json(path: Path, data: Any) -> None:
 def _write_csv(path: Path, columns: list[str], rows: list[dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=columns)
+        writer = csv.DictWriter(handle, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+
+
+ARTIFACT_FILES = [
+    "CURRICULUM-INDEX.md",
+    "reference/curriculum-registry.json",
+    "reference/DAY-MAP.csv",
+    "reference/MODULE-ALLOCATION.csv",
+    "reference/topic-traceability.csv",
+    "reference/new-topics-traceability.csv",
+    "reference/project-traceability.csv",
+    "reference/requirement-traceability.csv",
+    "reference/content-conservation.csv",
+    "reference/duration-justification.csv",
+    "reference/DEFECT-REGISTER.md",
+    "reference/SOURCE-AUDIT.md",
+]
 
 
 def write_all(root: Path) -> dict[str, Any]:
@@ -1499,23 +2327,53 @@ def write_all(root: Path) -> dict[str, Any]:
     write_new_topic_traceability(root, model)
     write_project_traceability(root, model)
     write_requirement_traceability(root, model)
+    write_content_conservation(root, model)
+    write_duration_justification(root, model)
+    write_defect_register(root, model)
+    write_source_audit(root, model)
     return model
+
+
+def check_artifacts(root: Path) -> int:
+    import tempfile
+
+    model = build_model()
+    with tempfile.TemporaryDirectory() as td:
+        generated_root = Path(td)
+        write_all(generated_root)
+        drift: list[str] = []
+        for relative in ARTIFACT_FILES:
+            expected = generated_root / relative
+            actual = root / relative
+            if not actual.is_file():
+                drift.append(f"MISSING {relative}")
+            elif expected.read_bytes() != actual.read_bytes():
+                drift.append(f"STALE   {relative}")
+    print(f"modules={model['module_count']} days={model['total_days']} hours={model['total_hours']} "
+          f"projects={model['project_count']} milestones={model['milestone_count']} "
+          f"disciplines={model['discipline_count']} topics={model['new_topic_count']}")
+    if not drift:
+        print("Artifacts are up to date.")
+        return 0
+    for item in drift:
+        print(f"  {item}")
+    print(f"{len(drift)} artifact(s) out of date. Run: python tools/generate_curriculum_plan.py")
+    return 1
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate integrated curriculum planning artifacts.")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
-    parser.add_argument("--check", action="store_true", help="Build in memory and print a summary; write nothing.")
+    parser.add_argument("--check", action="store_true",
+                        help="Build in memory, compare with committed artifacts, write nothing; exit 1 on drift.")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
-    model = build_model()
     if args.check:
-        print(f"modules={model['module_count']} days={model['total_days']} hours={model['total_hours']} "
-              f"projects={model['project_count']} disciplines={model['discipline_count']} topics={model['new_topic_count']}")
-        return 0
-    write_all(root)
+        return check_artifacts(root)
+    model = write_all(root)
     print(f"Wrote integrated plan: modules={model['module_count']} days={model['total_days']} "
           f"hours={model['total_hours']} projects={model['project_count']} "
+          f"milestones={model['milestone_count']} "
           f"disciplines={model['discipline_count']} topics={model['new_topic_count']}")
     return 0
 

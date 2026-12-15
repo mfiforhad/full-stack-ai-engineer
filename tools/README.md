@@ -33,7 +33,10 @@ python tools/validate_curriculum.py --structural   # explicit alias
 # Planning gate: require complete, consistent planning artifacts
 python tools/validate_curriculum.py --planned
 
-# Final release validation: require the complete generated curriculum
+# Authored gate: every AUTHORED day has real instructional content (no filler)
+python tools/validate_curriculum.py --authored
+
+# Final release validation: require complete generated lessons/projects
 python tools/validate_curriculum.py --strict
 
 # Select strict only when curriculum_status is "complete"
@@ -59,11 +62,20 @@ Exit codes:
 - `reference/DAY-MAP.csv`: 430 ordered unique `DAY-001`…`DAY-430` rows,
   per-module row counts matching the registry, valid stage/module,
   positive study hours, and valid discipline/topic/project/assessment
-  references. Day disciplines are per-day (not copied from the module),
-  and prerequisites may not point forward.
-- Non-empty transfer metadata on every day: `build_context`,
-  `project_application`, `transfer_from`, `transfer_to`, `recall_prompts`,
-  `integration_checkpoint`, `failure_experiment`.
+  references. Each day carries an `authoring_status` of `AUTHORED` or
+  `PLANNED`: authored days require non-empty objective, concepts,
+  guided build, practical activity, independent challenge, testing,
+  failure experiment, assessment evidence, integration checkpoint,
+  project application, recall prompts and transfer metadata; planned
+  days must carry an objective and concepts and explicit `PLANNED - ...`
+  markers for pending activity text. `--authored` additionally rejects
+  generic filler in planned-day instruction fields.
+- Day dependency graph: explicit prerequisite day IDs (no implicit
+  previous-day or assessment fallback), no forward references or cycles,
+  and transfer targets that are real later days or milestones whose
+  concepts the transfer justifies. `transfer_concept` must come from the
+  source day's concepts, and un-justified next-day or same-concept hops
+  are rejected.
 - `reference/MODULE-ALLOCATION.csv`: 33 modules whose day counts,
   ranges and total match the registry.
 - `CURRICULUM-INDEX.md`: states canonical counts and includes the
@@ -73,21 +85,38 @@ Exit codes:
   introduction→guided→independent milestones.
 - `reference/new-topics-traceability.csv`: one row per AI topic
   (AT-01–AT-11) whose module and project match the registry, with valid
-  day milestones and an assessment.
+  day milestones, ordered many-to-many reinforcement days after the
+  introduction, and an assessment.
 - `reference/project-traceability.csv`: 12 projects with unique
   contiguous sequences 1–12, valid acyclic prerequisites, valid related
-  days, and the hard order P-011 before P-007 and P-012 before P-010.
-- Registry `project_milestones`: unique IDs, valid project/module/
-  discipline references, day ranges inside the owning module, phases in
-  learning/engineering/production, prerequisite milestones in no later
-  module, and at least one milestone per project.
-- `reference/content-conservation.csv`: every original 330-day block is
-  retained, and the TOTAL new-days value equals the registry total.
-- `reference/duration-justification.csv`: allocated blocks sum to the
-  registry total, with a reason per block.
-- `reference/requirement-traceability.csv`: non-empty, duplicate-free
-  rows that cover every authoritative source document (README counted as
-  navigation).
+  days, project disciplines backed by milestone and day-level evidence,
+  and the hard order P-011 before P-007 and P-012 before P-010.
+- Registry `project_milestones`: unique canonical IDs, valid
+  project/module/discipline references, day ranges inside the owning
+  module, phases in learning/engineering/production, exactly one
+  `completion` milestone per project (latest, building on a
+  non-completion milestone), at most one `preparation` milestone
+  (earliest, no prerequisites), prerequisite milestones in no later
+  module (and earlier day within the same module), acyclic milestone
+  prerequisites, and at least one milestone per project. Project
+  prerequisites must be backed by milestone-level dependencies.
+- `reference/content-conservation.csv`: all 330 original outcomes are
+  accounted for at outcome level, with valid new day references, mapping
+  status, rationale for unmapped/defect rows, and instructional evidence.
+- `reference/duration-justification.csv`: a base 330-day block, one
+  row for every added day `DAY-331`…`DAY-430`, and notes, with no
+  duplicate day rows; evidence is required for each added day and the
+  total matches the registry.
+- `reference/requirement-traceability.csv`: source-document requirement
+  rows with resolution status, day-level lesson/practical/assessment/
+  milestone/project evidence, review status and verifier; `AUTHORED`/
+  `ASSESSED`/`VERIFIED` require evidence, `VERIFIED` requires a
+  `REVIEWED` record, and declared disciplines need day-level teaching or
+  assessment evidence (no module-level inheritance).
+- `reference/SOURCE-AUDIT.md`: generated audit naming all eight sources,
+  authoring-status counts, coverage and decision pointers. `COMPLETE`
+  is rejected while pending work remains, and an open decision is never
+  silently closed.
 - Generated lessons: required YAML fields plus non-empty transfer
   metadata and template sections.
 - Generated projects: required metadata, all three stages, the

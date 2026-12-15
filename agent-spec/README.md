@@ -51,6 +51,9 @@ python tools/validate_curriculum.py
 # Planning gate: complete, consistent planning artifacts (current state)
 python tools/validate_curriculum.py --planned
 
+# Authored gate: every AUTHORED day has real instructional content
+python tools/validate_curriculum.py --authored
+
 # Final release validation of the complete 430-day / 12-project curriculum
 python tools/validate_curriculum.py --strict
 

@@ -125,5 +125,8 @@ The audit is complete only when:
 
 Run `python tools/validate_curriculum.py --planned` after producing the audit.
 In structural mode unresolved future content is a warning; in `--planned` mode
-planning artifacts must be complete and consistent; in `--strict` mode all
-generated content is required.
+planning artifacts must be complete and consistent; `--authored` additionally
+requires real instructional content in every `AUTHORED` day; in `--strict` mode
+all generated content is required. The generated `reference/SOURCE-AUDIT.md`
+remains `status: PARTIAL` until lessons and project specs exist; never set it
+to `COMPLETE` early.

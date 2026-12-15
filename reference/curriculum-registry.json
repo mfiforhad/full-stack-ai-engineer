@@ -324,6 +324,7 @@
       "disciplines": [
         "D-007",
         "D-015",
+        "D-025",
         "D-018"
       ],
       "projects": [
@@ -908,6 +909,7 @@
       "project": "P-001",
       "name": "Persistence and documentation",
       "phase": "production",
+      "kind": "completion",
       "module": "M04",
       "start": 0,
       "end": 11,
@@ -928,7 +930,9 @@
       "module": "M05",
       "start": 0,
       "end": 11,
-      "prerequisites": [],
+      "prerequisites": [
+        "P-001:M-03"
+      ],
       "disciplines": [
         "D-001",
         "D-002"
@@ -1049,6 +1053,7 @@
       "project": "P-002",
       "name": "Deployed storefront",
       "phase": "production",
+      "kind": "completion",
       "module": "M16",
       "start": 0,
       "end": 5,
@@ -1071,7 +1076,9 @@
       "module": "M10",
       "start": 0,
       "end": 9,
-      "prerequisites": [],
+      "prerequisites": [
+        "P-002:M-03"
+      ],
       "disciplines": [
         "D-007"
       ],
@@ -1118,6 +1125,7 @@
       "project": "P-003",
       "name": "Realtime updates and recovery",
       "phase": "production",
+      "kind": "completion",
       "module": "M15",
       "start": 0,
       "end": 15,
@@ -1139,7 +1147,10 @@
       "module": "M10",
       "start": 10,
       "end": 12,
-      "prerequisites": [],
+      "prerequisites": [
+        "P-001:M-03",
+        "P-002:M-03"
+      ],
       "disciplines": [
         "D-003",
         "D-007"
@@ -1188,6 +1199,7 @@
       "project": "P-005",
       "name": "Ledger design defense",
       "phase": "production",
+      "kind": "completion",
       "module": "M32",
       "start": 0,
       "end": 11,
@@ -1206,6 +1218,7 @@
       "project": "P-004",
       "name": "Tenant domain model",
       "phase": "learning",
+      "kind": "preparation",
       "module": "M05",
       "start": 8,
       "end": 11,
@@ -1226,7 +1239,9 @@
       "start": 0,
       "end": 11,
       "prerequisites": [
-        "P-004:M-01"
+        "P-004:M-01",
+        "P-002:M-05",
+        "P-003:M-02"
       ],
       "disciplines": [
         "D-002",
@@ -1259,6 +1274,7 @@
       "project": "P-004",
       "name": "Tenant isolation review",
       "phase": "production",
+      "kind": "completion",
       "module": "M32",
       "start": 0,
       "end": 11,
@@ -1280,7 +1296,9 @@
       "module": "M08",
       "start": 0,
       "end": 15,
-      "prerequisites": [],
+      "prerequisites": [
+        "P-002:M-02"
+      ],
       "disciplines": [
         "D-004",
         "D-005",
@@ -1330,6 +1348,7 @@
       "project": "P-006",
       "name": "Deployed realtime stack",
       "phase": "production",
+      "kind": "completion",
       "module": "M16",
       "start": 0,
       "end": 5,
@@ -1350,7 +1369,9 @@
       "module": "M17",
       "start": 0,
       "end": 5,
-      "prerequisites": [],
+      "prerequisites": [
+        "P-002:M-05"
+      ],
       "disciplines": [
         "D-007",
         "D-015"
@@ -1380,6 +1401,7 @@
       "project": "P-011",
       "name": "Lineage and quality report",
       "phase": "production",
+      "kind": "completion",
       "module": "M17",
       "start": 10,
       "end": 13,
@@ -1402,7 +1424,9 @@
       "module": "M18",
       "start": 0,
       "end": 13,
-      "prerequisites": [],
+      "prerequisites": [
+        "P-011:M-03"
+      ],
       "disciplines": [
         "D-016",
         "D-019",
@@ -1473,11 +1497,13 @@
       "project": "P-012",
       "name": "Measured inference service",
       "phase": "production",
+      "kind": "completion",
       "module": "M28",
       "start": 0,
-      "end": 11,
+      "end": 5,
       "prerequisites": [
-        "P-012:M-01"
+        "P-012:M-01",
+        "P-012:M-03"
       ],
       "disciplines": [
         "D-014",
@@ -1528,6 +1554,7 @@
       "project": "P-007",
       "name": "Retrieval evaluation report",
       "phase": "production",
+      "kind": "completion",
       "module": "M24",
       "start": 0,
       "end": 7,
@@ -1581,11 +1608,13 @@
       "project": "P-008",
       "name": "Bounded agent with MCP",
       "phase": "production",
+      "kind": "completion",
       "module": "M25",
       "start": 0,
       "end": 13,
       "prerequisites": [
-        "P-008:M-02"
+        "P-008:M-02",
+        "P-007:M-03"
       ],
       "disciplines": [
         "D-020",
@@ -1601,12 +1630,11 @@
       "project": "P-009",
       "name": "Early-evaluated support baseline",
       "phase": "learning",
+      "kind": "preparation",
       "module": "M21",
       "start": 1,
       "end": 19,
-      "prerequisites": [
-        "P-008:M-01"
-      ],
+      "prerequisites": [],
       "disciplines": [
         "D-016"
       ],
@@ -1637,7 +1665,7 @@
       "name": "Support RAG",
       "phase": "engineering",
       "module": "M23",
-      "start": 0,
+      "start": 12,
       "end": 15,
       "prerequisites": [
         "P-007:M-01"
@@ -1678,7 +1706,8 @@
       "start": 0,
       "end": 13,
       "prerequisites": [
-        "P-009:M-02"
+        "P-009:M-02",
+        "P-008:M-02"
       ],
       "disciplines": [
         "D-020",
@@ -1753,6 +1782,7 @@
       "project": "P-009",
       "name": "Feedback improvement loop",
       "phase": "production",
+      "kind": "completion",
       "module": "M31",
       "start": 0,
       "end": 5,
@@ -1773,7 +1803,7 @@
       "name": "Optimized inference",
       "phase": "engineering",
       "module": "M28",
-      "start": 0,
+      "start": 6,
       "end": 11,
       "prerequisites": [
         "P-012:M-05"
@@ -1794,7 +1824,8 @@
       "start": 0,
       "end": 7,
       "prerequisites": [
-        "P-010:M-01"
+        "P-010:M-01",
+        "P-009:M-05"
       ],
       "disciplines": [
         "D-014",
@@ -1849,6 +1880,7 @@
       "project": "P-010",
       "name": "Platform design defense",
       "phase": "production",
+      "kind": "completion",
       "module": "M32",
       "start": 0,
       "end": 11,

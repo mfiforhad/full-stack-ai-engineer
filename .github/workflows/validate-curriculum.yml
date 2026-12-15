@@ -62,6 +62,9 @@ jobs:
         # Fails if a contributor hand-edited generated artifacts instead of
         # editing tools/generate_curriculum_plan.py and regenerating.
 
+      - name: Validate authored day metadata
+        run: python tools/validate_curriculum.py --authored
+
       - name: Run curriculum integrity validator
         run: |
           if [ "${{ github.event.inputs.strict }}" = "true" ]; then

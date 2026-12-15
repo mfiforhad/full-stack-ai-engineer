@@ -89,57 +89,57 @@ NEW_TOPICS: list[dict[str, Any]] = [
     {"id": "AT-01", "name": "Transformer and foundation-model fundamentals",
      "module": "M19", "project": "P-012", "milestone": "P-012:M-02",
      "mention": ("M19", 0), "intro": ("M19", 0), "guided": ("M19", 3),
-     "independent": ("M19", 6), "assessment": "M19", "reinforce": ["M20", "M21", "M26"],
+     "independent": ("M19", 6), "assessment": "M19", "reinforce": [("M20", 3), ("M21", 8), ("M26", 2)],
      "rationale": "Practical model understanding before selection and adaptation."},
     {"id": "AT-02", "name": "Model selection and benchmarking",
      "module": "M20", "project": "P-012", "milestone": "P-012:M-03",
      "mention": ("M20", 0), "intro": ("M20", 0), "guided": ("M21", 11),
-     "independent": ("M21", 18), "assessment": "M21", "reinforce": ["M28", "M29"],
+     "independent": ("M21", 18), "assessment": "M21", "reinforce": [("M28", 9), ("M29", 3)],
      "rationale": "Fundamentals precede the empirical comparison; the reproducible comparison runs after direct API access and a golden set exist."},
     {"id": "AT-03", "name": "Fine-tuning and PEFT",
      "module": "M26", "project": "P-012", "milestone": "P-012:M-04",
      "mention": ("M26", 0), "intro": ("M26", 0), "guided": ("M26", 2),
-     "independent": ("M26", 4), "assessment": "M26", "reinforce": ["M28", "M30"],
+     "independent": ("M26", 4), "assessment": "M26", "reinforce": [("M28", 6), ("M30", 8)],
      "rationale": "Adapt only after comparing prompting, retrieval and fine-tuning."},
     {"id": "AT-04", "name": "Retrieval evaluation",
      "module": "M24", "project": "P-007", "milestone": "P-007:M-03",
      "mention": ("M24", 0), "intro": ("M24", 0), "guided": ("M24", 2),
-     "independent": ("M24", 5), "assessment": "M24", "reinforce": ["M30"],
+     "independent": ("M24", 5), "assessment": "M24", "reinforce": [("M30", 0)],
      "rationale": "Measure retrieval quality separately from generated-answer quality."},
     {"id": "AT-05", "name": "Early LLM evaluation",
      "module": "M21", "project": "P-009", "milestone": "P-009:M-01",
      "mention": ("M21", 0), "intro": ("M21", 1), "guided": ("M21", 2),
-     "independent": ("M21", 12), "assessment": "M21", "reinforce": ["M24", "M30", "M31"],
+     "independent": ("M21", 12), "assessment": "M21", "reinforce": [("M24", 0), ("M30", 0), ("M31", 3)],
      "rationale": "Evaluation begins in the immediate follow-up to the first direct LLM call."},
     {"id": "AT-06", "name": "Multimodal engineering",
      "module": "M27", "project": "P-009", "milestone": "P-009:M-06",
      "mention": ("M27", 0), "intro": ("M27", 0), "guided": ("M27", 1),
-     "independent": ("M27", 6), "assessment": "M27", "reinforce": ["M28"],
+     "independent": ("M27", 6), "assessment": "M27", "reinforce": [("M28", 3)],
      "rationale": "Practical image, document, audio and video handling with evaluation."},
     {"id": "AT-07", "name": "Inference optimization",
      "module": "M28", "project": "P-010", "milestone": "P-010:M-01",
      "mention": ("M28", 0), "intro": ("M28", 0), "guided": ("M28", 2),
-     "independent": ("M28", 10), "assessment": "M28", "reinforce": ["M29", "M30"],
+     "independent": ("M28", 10), "assessment": "M28", "reinforce": [("M29", 5), ("M30", 9)],
      "rationale": "Measured latency, throughput, memory and cost trade-offs."},
     {"id": "AT-08", "name": "AI gateways and model routing",
      "module": "M29", "project": "P-010", "milestone": "P-010:M-02",
      "mention": ("M29", 0), "intro": ("M29", 0), "guided": ("M29", 3),
-     "independent": ("M29", 4), "assessment": "M29", "reinforce": ["M30"],
+     "independent": ("M29", 4), "assessment": "M29", "reinforce": [("M30", 2)],
      "rationale": "Provider abstraction, routing, fallback and budgets after direct provider experience."},
     {"id": "AT-09", "name": "Data pipeline operations",
      "module": "M17", "project": "P-011", "milestone": "P-011:M-01",
      "mention": ("M17", 0), "intro": ("M17", 0), "guided": ("M17", 2),
-     "independent": ("M17", 6), "assessment": "M17", "reinforce": ["M23", "M24"],
+     "independent": ("M17", 6), "assessment": "M17", "reinforce": [("M23", 0), ("M24", 0)],
      "rationale": "Reliable, monitored pipelines before dependent RAG."},
     {"id": "AT-10", "name": "Context and harness engineering",
      "module": "M22", "project": "P-008", "milestone": "P-008:M-02",
      "mention": ("M22", 0), "intro": ("M22", 0), "guided": ("M22", 6),
-     "independent": ("M22", 7), "assessment": "M22", "reinforce": ["M25", "M30"],
+     "independent": ("M22", 7), "assessment": "M22", "reinforce": [("M25", 6), ("M30", 2)],
      "rationale": "Context, state and tool boundaries before complex agents."},
     {"id": "AT-11", "name": "User feedback and continuous improvement",
      "module": "M31", "project": "P-009", "milestone": "P-009:M-09",
      "mention": ("M31", 0), "intro": ("M31", 0), "guided": ("M31", 3),
-     "independent": ("M31", 4), "assessment": "M31", "reinforce": ["M33"],
+     "independent": ("M31", 4), "assessment": "M31", "reinforce": [("M33", 4)],
      "rationale": "Turn production feedback into controlled improvement."},
 ]
 
@@ -263,7 +263,7 @@ MODULE_DISCIPLINE_DAYS: dict[str, dict[int, str]] = {
             10: "D-011", 11: "D-011,D-013", 12: "D-012", 13: "D-014",
             14: "D-011,D-014", 15: "*D-011,*D-012,*D-014"},
     "M17": {0: "D-007,D-015", 1: "D-007,D-015", 2: "D-015", 3: "D-015",
-            4: "D-015,~D-025", 5: "D-007,D-015", 6: "D-015", 7: "D-015",
+            4: "D-015,D-025", 5: "D-007,D-015", 6: "D-015", 7: "D-015",
             8: "D-015", 9: "D-015,~D-025", 10: "D-015,D-018", 11: "D-015",
             12: "D-015,D-018,~D-025", 13: "*D-007,*D-015,*D-018"},
     "M18": {0: "D-016", 1: "D-016", 2: "D-016", 3: "D-016", 5: "D-016",
@@ -358,59 +358,59 @@ MODULE_LESSON_TYPES: dict[str, list[str]] = {
 PROJECT_MILESTONES: list[dict[str, Any]] = [
     {"id": "P-001:M-01", "project": "P-001", "name": "Finance logic and decimal money", "phase": "learning", "module": "M02", "start": 0, "end": 11, "prerequisites": [], "disciplines": ["D-003", "D-016"], "deliverable": "CLI finance logic with decimal money and summary math", "acceptance": "Totals are correct; money never uses binary float; boundary tests pass"},
     {"id": "P-001:M-02", "project": "P-001", "name": "Tested Python module", "phase": "engineering", "module": "M03", "start": 0, "end": 20, "prerequisites": ["P-001:M-01"], "disciplines": ["D-002", "D-012"], "deliverable": "Validated, tested, packaged Python module", "acceptance": "pytest covers business rules; package installs from lockfile"},
-    {"id": "P-001:M-03", "project": "P-001", "name": "Persistence and documentation", "phase": "production", "module": "M04", "start": 0, "end": 11, "prerequisites": ["P-001:M-02"], "disciplines": ["D-002"], "deliverable": "Persistence, import/export and documented data structures", "acceptance": "Round-trip import/export preserves data; README explains structures"},
-    {"id": "P-002:M-01", "project": "P-002", "name": "Product brief and domain model", "phase": "learning", "module": "M05", "start": 0, "end": 11, "prerequisites": [], "disciplines": ["D-001", "D-002"], "deliverable": "Brief, requirements and domain model", "acceptance": "Every prioritized requirement maps to an acceptance test"},
+    {"id": "P-001:M-03", "project": "P-001", "name": "Persistence and documentation", "phase": "production", "kind": "completion", "module": "M04", "start": 0, "end": 11, "prerequisites": ["P-001:M-02"], "disciplines": ["D-002"], "deliverable": "Persistence, import/export and documented data structures", "acceptance": "Round-trip import/export preserves data; README explains structures"},
+    {"id": "P-002:M-01", "project": "P-002", "name": "Product brief and domain model", "phase": "learning", "module": "M05", "start": 0, "end": 11, "prerequisites": ["P-001:M-03"], "disciplines": ["D-001", "D-002"], "deliverable": "Brief, requirements and domain model", "acceptance": "Every prioritized requirement maps to an acceptance test"},
     {"id": "P-002:M-02", "project": "P-002", "name": "Accessible localized storefront", "phase": "engineering", "module": "M07", "start": 0, "end": 11, "prerequisites": ["P-002:M-01"], "disciplines": ["D-004", "D-005", "D-006"], "deliverable": "Semantic, accessible, localized storefront", "acceptance": "Keyboard and screen-reader checks pass; locale formats verified"},
     {"id": "P-002:M-03", "project": "P-002", "name": "React storefront journey", "phase": "engineering", "module": "M09", "start": 0, "end": 15, "prerequisites": ["P-002:M-02"], "disciplines": ["D-004", "D-005", "D-006"], "deliverable": "React storefront with data fetching and E2E journey", "acceptance": "Playwright browse-to-order journey passes"},
     {"id": "P-002:M-04", "project": "P-002", "name": "Commerce schema", "phase": "engineering", "module": "M10", "start": 15, "end": 17, "prerequisites": ["P-002:M-01"], "disciplines": ["D-007"], "deliverable": "Commerce schema with price snapshots and constraints", "acceptance": "Price snapshots and inventory constraints enforced in SQL"},
     {"id": "P-002:M-05", "project": "P-002", "name": "Order and catalog APIs", "phase": "engineering", "module": "M11", "start": 0, "end": 21, "prerequisites": ["P-002:M-04"], "disciplines": ["D-009"], "deliverable": "FastAPI catalog and order APIs", "acceptance": "Idempotent order creation; stable error schema"},
     {"id": "P-002:M-06", "project": "P-002", "name": "Published contracts", "phase": "production", "module": "M12", "start": 0, "end": 13, "prerequisites": ["P-002:M-05"], "disciplines": ["D-009"], "deliverable": "OpenAPI contracts and compatibility policy", "acceptance": "Breaking changes detected before merge"},
     {"id": "P-002:M-07", "project": "P-002", "name": "Secure, tested release", "phase": "production", "module": "M13", "start": 0, "end": 13, "prerequisites": ["P-002:M-05"], "disciplines": ["D-008", "D-010", "D-012"], "deliverable": "Contract tests, threat model and secure supply chain", "acceptance": "Threat mitigations tested; dependency and secret scans clean"},
-    {"id": "P-002:M-08", "project": "P-002", "name": "Deployed storefront", "phase": "production", "module": "M16", "start": 0, "end": 5, "prerequisites": ["P-002:M-07"], "disciplines": ["D-011", "D-012", "D-014"], "deliverable": "Deployed storefront with flags, SBOM and cost note", "acceptance": "CI/CD deploy works; rollout can be reversed"},
-    {"id": "P-003:M-01", "project": "P-003", "name": "Booking schema and availability", "phase": "learning", "module": "M10", "start": 0, "end": 9, "prerequisites": [], "disciplines": ["D-007"], "deliverable": "Booking schema and availability model", "acceptance": "Availability invariants enforced by constraints"},
+    {"id": "P-002:M-08", "project": "P-002", "name": "Deployed storefront", "phase": "production", "kind": "completion", "module": "M16", "start": 0, "end": 5, "prerequisites": ["P-002:M-07"], "disciplines": ["D-011", "D-012", "D-014"], "deliverable": "Deployed storefront with flags, SBOM and cost note", "acceptance": "CI/CD deploy works; rollout can be reversed"},
+    {"id": "P-003:M-01", "project": "P-003", "name": "Booking schema and availability", "phase": "learning", "module": "M10", "start": 0, "end": 9, "prerequisites": ["P-002:M-03"], "disciplines": ["D-007"], "deliverable": "Booking schema and availability model", "acceptance": "Availability invariants enforced by constraints"},
     {"id": "P-003:M-02", "project": "P-003", "name": "Transactional booking API", "phase": "engineering", "module": "M11", "start": 3, "end": 15, "prerequisites": ["P-003:M-01"], "disciplines": ["D-009"], "deliverable": "Transactional booking API with idempotency", "acceptance": "Duplicate requests do not duplicate bookings"},
     {"id": "P-003:M-03", "project": "P-003", "name": "Concurrency-safe booking", "phase": "engineering", "module": "M14", "start": 5, "end": 15, "prerequisites": ["P-003:M-02"], "disciplines": ["D-003", "D-007"], "deliverable": "Concurrency harness and lock/isolation decisions", "acceptance": "Concurrent attempts cannot overbook"},
-    {"id": "P-003:M-04", "project": "P-003", "name": "Realtime updates and recovery", "phase": "production", "module": "M15", "start": 0, "end": 15, "prerequisites": ["P-003:M-03"], "disciplines": ["D-010", "D-013"], "deliverable": "SSE/WebSocket updates and failure recovery", "acceptance": "Reconnect and duplicate delivery handled safely"},
-    {"id": "P-005:M-01", "project": "P-005", "name": "Chart of accounts and journal", "phase": "learning", "module": "M10", "start": 10, "end": 12, "prerequisites": [], "disciplines": ["D-003", "D-007"], "deliverable": "Chart of accounts and journal schema", "acceptance": "Debit/credit structure enforces double entry"},
+    {"id": "P-003:M-04", "project": "P-003", "name": "Realtime updates and recovery", "phase": "production", "kind": "completion", "module": "M15", "start": 0, "end": 15, "prerequisites": ["P-003:M-03"], "disciplines": ["D-010", "D-013"], "deliverable": "SSE/WebSocket updates and failure recovery", "acceptance": "Reconnect and duplicate delivery handled safely"},
+    {"id": "P-005:M-01", "project": "P-005", "name": "Chart of accounts and journal", "phase": "learning", "module": "M10", "start": 10, "end": 12, "prerequisites": ["P-001:M-03", "P-002:M-03"], "disciplines": ["D-003", "D-007"], "deliverable": "Chart of accounts and journal schema", "acceptance": "Debit/credit structure enforces double entry"},
     {"id": "P-005:M-02", "project": "P-005", "name": "Balanced journal posting", "phase": "engineering", "module": "M11", "start": 15, "end": 17, "prerequisites": ["P-005:M-01"], "disciplines": ["D-003", "D-009"], "deliverable": "Balanced journal posting API with Decimal money", "acceptance": "No posting creates or destroys money"},
     {"id": "P-005:M-03", "project": "P-005", "name": "Financial integrity under concurrency", "phase": "engineering", "module": "M14", "start": 11, "end": 13, "prerequisites": ["P-005:M-02"], "disciplines": ["D-003", "D-007"], "deliverable": "Concurrent transfer, reconciliation and reversal", "acceptance": "Every transaction balances; duplicates are idempotent"},
-    {"id": "P-005:M-04", "project": "P-005", "name": "Ledger design defense", "phase": "production", "module": "M32", "start": 0, "end": 11, "prerequisites": ["P-005:M-03"], "disciplines": ["D-003", "D-013"], "deliverable": "Capacity, isolation, DR and integrity defense", "acceptance": "Restore drill recovers a balanced ledger"},
-    {"id": "P-004:M-01", "project": "P-004", "name": "Tenant domain model", "phase": "learning", "module": "M05", "start": 8, "end": 11, "prerequisites": [], "disciplines": ["D-001", "D-002"], "deliverable": "Tenant domain model and business rules", "acceptance": "Multi-tenant rules and invalid transitions are explicit"},
-    {"id": "P-004:M-02", "project": "P-004", "name": "Modular monolith", "phase": "engineering", "module": "M12", "start": 0, "end": 11, "prerequisites": ["P-004:M-01"], "disciplines": ["D-002", "D-009"], "deliverable": "Modular monolith with bounded contexts and contracts", "acceptance": "Module boundaries and APIs are documented in ADRs"},
+    {"id": "P-005:M-04", "project": "P-005", "name": "Ledger design defense", "phase": "production", "kind": "completion", "module": "M32", "start": 0, "end": 11, "prerequisites": ["P-005:M-03"], "disciplines": ["D-003", "D-013"], "deliverable": "Capacity, isolation, DR and integrity defense", "acceptance": "Restore drill recovers a balanced ledger"},
+    {"id": "P-004:M-01", "project": "P-004", "name": "Tenant domain model", "phase": "learning", "kind": "preparation", "module": "M05", "start": 8, "end": 11, "prerequisites": [], "disciplines": ["D-001", "D-002"], "deliverable": "Tenant domain model and business rules", "acceptance": "Multi-tenant rules and invalid transitions are explicit"},
+    {"id": "P-004:M-02", "project": "P-004", "name": "Modular monolith", "phase": "engineering", "module": "M12", "start": 0, "end": 11, "prerequisites": ["P-004:M-01", "P-002:M-05", "P-003:M-02"], "disciplines": ["D-002", "D-009"], "deliverable": "Modular monolith with bounded contexts and contracts", "acceptance": "Module boundaries and APIs are documented in ADRs"},
     {"id": "P-004:M-03", "project": "P-004", "name": "Deployed multi-tenant stack", "phase": "engineering", "module": "M16", "start": 0, "end": 15, "prerequisites": ["P-004:M-02"], "disciplines": ["D-011", "D-012", "D-014"], "deliverable": "Deployed stack with flags and cost allocation", "acceptance": "Tenant cost attribution and kill switch demonstrated"},
-    {"id": "P-004:M-04", "project": "P-004", "name": "Tenant isolation review", "phase": "production", "module": "M32", "start": 0, "end": 11, "prerequisites": ["P-004:M-03"], "disciplines": ["D-007", "D-008"], "deliverable": "Tenant isolation, governance and privacy review", "acceptance": "Tests prove tenant A cannot access tenant B data"},
-    {"id": "P-006:M-01", "project": "P-006", "name": "Browser client and reconnect", "phase": "learning", "module": "M08", "start": 0, "end": 15, "prerequisites": [], "disciplines": ["D-004", "D-005", "D-006"], "deliverable": "Browser client with events and reconnect handling", "acceptance": "Async state and cancellation handled without leaks"},
+    {"id": "P-004:M-04", "project": "P-004", "name": "Tenant isolation review", "phase": "production", "kind": "completion", "module": "M32", "start": 0, "end": 11, "prerequisites": ["P-004:M-03"], "disciplines": ["D-007", "D-008"], "deliverable": "Tenant isolation, governance and privacy review", "acceptance": "Tests prove tenant A cannot access tenant B data"},
+    {"id": "P-006:M-01", "project": "P-006", "name": "Browser client and reconnect", "phase": "learning", "module": "M08", "start": 0, "end": 15, "prerequisites": ["P-002:M-02"], "disciplines": ["D-004", "D-005", "D-006"], "deliverable": "Browser client with events and reconnect handling", "acceptance": "Async state and cancellation handled without leaks"},
     {"id": "P-006:M-02", "project": "P-006", "name": "Collaborative React UI", "phase": "engineering", "module": "M09", "start": 0, "end": 15, "prerequisites": ["P-006:M-01"], "disciplines": ["D-004", "D-006"], "deliverable": "Accessible collaborative React UI", "acceptance": "Keyboard and live-region behavior verified"},
     {"id": "P-006:M-03", "project": "P-006", "name": "Realtime delivery semantics", "phase": "engineering", "module": "M15", "start": 11, "end": 15, "prerequisites": ["P-006:M-02"], "disciplines": ["D-010", "D-013"], "deliverable": "WebSocket/SSE presence and duplicate handling", "acceptance": "Delivery guarantees documented and failure-tested"},
-    {"id": "P-006:M-04", "project": "P-006", "name": "Deployed realtime stack", "phase": "production", "module": "M16", "start": 0, "end": 5, "prerequisites": ["P-006:M-03"], "disciplines": ["D-012"], "deliverable": "Deployed realtime stack", "acceptance": "Health checks and rollback proven"},
-    {"id": "P-011:M-01", "project": "P-011", "name": "Ingestion and validation slice", "phase": "learning", "module": "M17", "start": 0, "end": 5, "prerequisites": [], "disciplines": ["D-007", "D-015"], "deliverable": "Source contracts, ingestion and validation slice", "acceptance": "Invalid rows quarantined with reasons"},
+    {"id": "P-006:M-04", "project": "P-006", "name": "Deployed realtime stack", "phase": "production", "kind": "completion", "module": "M16", "start": 0, "end": 5, "prerequisites": ["P-006:M-03"], "disciplines": ["D-012"], "deliverable": "Deployed realtime stack", "acceptance": "Health checks and rollback proven"},
+    {"id": "P-011:M-01", "project": "P-011", "name": "Ingestion and validation slice", "phase": "learning", "module": "M17", "start": 0, "end": 5, "prerequisites": ["P-002:M-05"], "disciplines": ["D-007", "D-015"], "deliverable": "Source contracts, ingestion and validation slice", "acceptance": "Invalid rows quarantined with reasons"},
     {"id": "P-011:M-02", "project": "P-011", "name": "Recoverable pipeline", "phase": "engineering", "module": "M17", "start": 6, "end": 9, "prerequisites": ["P-011:M-01"], "disciplines": ["D-015"], "deliverable": "Idempotent, checkpointed, recoverable pipeline", "acceptance": "Reruns do not duplicate; backfill recovers"},
-    {"id": "P-011:M-03", "project": "P-011", "name": "Lineage and quality report", "phase": "production", "module": "M17", "start": 10, "end": 13, "prerequisites": ["P-011:M-02"], "disciplines": ["D-015", "D-018", "D-025"], "deliverable": "Lineage, quality report and index feed", "acceptance": "Lineage and freshness inspectable; index feed reproducible"},
-    {"id": "P-012:M-01", "project": "P-012", "name": "Reproducible ML experiment", "phase": "learning", "module": "M18", "start": 0, "end": 13, "prerequisites": [], "disciplines": ["D-016", "D-019", "D-021", "D-025"], "deliverable": "Reproducible ML experiment and served baseline", "acceptance": "Splits, metrics and results reproduce from versioned inputs"},
+    {"id": "P-011:M-03", "project": "P-011", "name": "Lineage and quality report", "phase": "production", "kind": "completion", "module": "M17", "start": 10, "end": 13, "prerequisites": ["P-011:M-02"], "disciplines": ["D-015", "D-018", "D-025"], "deliverable": "Lineage, quality report and index feed", "acceptance": "Lineage and freshness inspectable; index feed reproducible"},
+    {"id": "P-012:M-01", "project": "P-012", "name": "Reproducible ML experiment", "phase": "learning", "module": "M18", "start": 0, "end": 13, "prerequisites": ["P-011:M-03"], "disciplines": ["D-016", "D-019", "D-021", "D-025"], "deliverable": "Reproducible ML experiment and served baseline", "acceptance": "Splits, metrics and results reproduce from versioned inputs"},
     {"id": "P-012:M-02", "project": "P-012", "name": "Model behavior report", "phase": "engineering", "module": "M19", "start": 0, "end": 7, "prerequisites": ["P-012:M-01"], "disciplines": ["D-016", "D-019"], "deliverable": "Model-behavior report grounded in transformer fundamentals", "acceptance": "Token, attention and sampling claims are accurate"},
     {"id": "P-012:M-03", "project": "P-012", "name": "Model-selection plan", "phase": "engineering", "module": "M20", "start": 0, "end": 5, "prerequisites": ["P-012:M-02"], "disciplines": ["D-014", "D-016"], "deliverable": "Model-selection criteria and comparison plan", "acceptance": "Criteria cover quality, cost, latency, privacy and reliability"},
     {"id": "P-012:M-04", "project": "P-012", "name": "PEFT adaptation", "phase": "production", "module": "M26", "start": 0, "end": 7, "prerequisites": ["P-012:M-03"], "disciplines": ["D-016", "D-019", "D-021", "D-025"], "deliverable": "PEFT adaptation with before/after evaluation", "acceptance": "Adaptation decision is evidence-based and reproducible"},
-    {"id": "P-012:M-05", "project": "P-012", "name": "Measured inference service", "phase": "production", "module": "M28", "start": 0, "end": 11, "prerequisites": ["P-012:M-01"], "disciplines": ["D-014", "D-019"], "deliverable": "Measured inference service", "acceptance": "Latency, throughput and cost per task reported"},
+    {"id": "P-012:M-05", "project": "P-012", "name": "Measured inference service", "phase": "production", "kind": "completion", "module": "M28", "start": 0, "end": 5, "prerequisites": ["P-012:M-01", "P-012:M-03"], "disciplines": ["D-014", "D-019"], "deliverable": "Measured inference service", "acceptance": "Latency, throughput and cost per task reported"},
     {"id": "P-007:M-01", "project": "P-007", "name": "Ingestion and hybrid retrieval", "phase": "learning", "module": "M23", "start": 0, "end": 11, "prerequisites": ["P-011:M-03"], "disciplines": ["D-007", "D-015", "D-018"], "deliverable": "Ingestion, chunking, embeddings and hybrid retrieval", "acceptance": "Citations point to the correct source passage"},
     {"id": "P-007:M-02", "project": "P-007", "name": "Permission-aware RAG", "phase": "engineering", "module": "M23", "start": 12, "end": 15, "prerequisites": ["P-007:M-01"], "disciplines": ["D-007", "D-018"], "deliverable": "Permission-aware, cited, deletion-aware RAG", "acceptance": "Unauthorized content never retrieved; deletion propagates"},
-    {"id": "P-007:M-03", "project": "P-007", "name": "Retrieval evaluation report", "phase": "production", "module": "M24", "start": 0, "end": 7, "prerequisites": ["P-007:M-02"], "disciplines": ["D-016", "D-018", "D-025"], "deliverable": "Retrieval evaluation report with regression tests", "acceptance": "Recall@k, NDCG and failure analysis reported"},
+    {"id": "P-007:M-03", "project": "P-007", "name": "Retrieval evaluation report", "phase": "production", "kind": "completion", "module": "M24", "start": 0, "end": 7, "prerequisites": ["P-007:M-02"], "disciplines": ["D-016", "D-018", "D-025"], "deliverable": "Retrieval evaluation report with regression tests", "acceptance": "Recall@k, NDCG and failure analysis reported"},
     {"id": "P-008:M-01", "project": "P-008", "name": "Evaluated LLM baseline", "phase": "learning", "module": "M21", "start": 0, "end": 7, "prerequisites": [], "disciplines": ["D-016", "D-018"], "deliverable": "Evaluated LLM baseline with tools and streaming", "acceptance": "Golden set and baseline recorded before refinement"},
     {"id": "P-008:M-02", "project": "P-008", "name": "Context and harness", "phase": "engineering", "module": "M22", "start": 0, "end": 7, "prerequisites": ["P-008:M-01"], "disciplines": ["D-018", "D-020"], "deliverable": "Context and harness with bounded state", "acceptance": "Token budget and execution limits enforced"},
-    {"id": "P-008:M-03", "project": "P-008", "name": "Bounded agent with MCP", "phase": "production", "module": "M25", "start": 0, "end": 13, "prerequisites": ["P-008:M-02"], "disciplines": ["D-020", "D-022", "D-023", "D-024"], "deliverable": "Bounded agent with MCP tools, approval and red-team", "acceptance": "Unsafe tool calls blocked; red-team cases recorded"},
-    {"id": "P-009:M-01", "project": "P-009", "name": "Early-evaluated support baseline", "phase": "learning", "module": "M21", "start": 1, "end": 19, "prerequisites": ["P-008:M-01"], "disciplines": ["D-016"], "deliverable": "Early-evaluated support assistant baseline", "acceptance": "Baseline quality, cost and latency recorded"},
+    {"id": "P-008:M-03", "project": "P-008", "name": "Bounded agent with MCP", "phase": "production", "kind": "completion", "module": "M25", "start": 0, "end": 13, "prerequisites": ["P-008:M-02", "P-007:M-03"], "disciplines": ["D-020", "D-022", "D-023", "D-024"], "deliverable": "Bounded agent with MCP tools, approval and red-team", "acceptance": "Unsafe tool calls blocked; red-team cases recorded"},
+    {"id": "P-009:M-01", "project": "P-009", "name": "Early-evaluated support baseline", "phase": "learning", "kind": "preparation", "module": "M21", "start": 1, "end": 19, "prerequisites": [], "disciplines": ["D-016"], "deliverable": "Early-evaluated support assistant baseline", "acceptance": "Baseline quality, cost and latency recorded"},
     {"id": "P-009:M-02", "project": "P-009", "name": "Support harness", "phase": "engineering", "module": "M22", "start": 0, "end": 7, "prerequisites": ["P-009:M-01"], "disciplines": ["D-018", "D-020"], "deliverable": "Support harness and escalation state", "acceptance": "Escalation triggers and state boundaries tested"},
-    {"id": "P-009:M-03", "project": "P-009", "name": "Support RAG", "phase": "engineering", "module": "M23", "start": 0, "end": 15, "prerequisites": ["P-007:M-01"], "disciplines": ["D-007", "D-015", "D-018"], "deliverable": "Permission-aware support RAG", "acceptance": "Tenant and permission isolation proven"},
+    {"id": "P-009:M-03", "project": "P-009", "name": "Support RAG", "phase": "engineering", "module": "M23", "start": 12, "end": 15, "prerequisites": ["P-007:M-01"], "disciplines": ["D-007", "D-015", "D-018"], "deliverable": "Permission-aware support RAG", "acceptance": "Tenant and permission isolation proven"},
     {"id": "P-009:M-04", "project": "P-009", "name": "Support evaluation", "phase": "engineering", "module": "M24", "start": 0, "end": 7, "prerequisites": ["P-009:M-03"], "disciplines": ["D-016", "D-018", "D-025"], "deliverable": "Retrieval and answer evaluation for support", "acceptance": "Retrieval and answer metrics reported separately"},
-    {"id": "P-009:M-05", "project": "P-009", "name": "Safe tools and escalation", "phase": "engineering", "module": "M25", "start": 0, "end": 13, "prerequisites": ["P-009:M-02"], "disciplines": ["D-020", "D-022", "D-023", "D-024"], "deliverable": "Safe tools, MCP and human escalation", "acceptance": "Low-confidence escalation and approval audited"},
+    {"id": "P-009:M-05", "project": "P-009", "name": "Safe tools and escalation", "phase": "engineering", "module": "M25", "start": 0, "end": 13, "prerequisites": ["P-009:M-02", "P-008:M-02"], "disciplines": ["D-020", "D-022", "D-023", "D-024"], "deliverable": "Safe tools, MCP and human escalation", "acceptance": "Low-confidence escalation and approval audited"},
     {"id": "P-009:M-06", "project": "P-009", "name": "Multimodal support intake", "phase": "engineering", "module": "M27", "start": 0, "end": 7, "prerequisites": ["P-009:M-03"], "disciplines": ["D-016", "D-018", "D-019"], "deliverable": "Multimodal support intake", "acceptance": "Image/audio inputs validated and evaluated"},
     {"id": "P-009:M-07", "project": "P-009", "name": "Provider routing", "phase": "production", "module": "M29", "start": 0, "end": 7, "prerequisites": ["P-009:M-05"], "disciplines": ["D-014", "D-019", "D-023"], "deliverable": "Provider routing and fallback for support", "acceptance": "Fallback and quota behavior tested"},
     {"id": "P-009:M-08", "project": "P-009", "name": "Governed production release", "phase": "production", "module": "M30", "start": 0, "end": 13, "prerequisites": ["P-009:M-07"], "disciplines": ["D-017", "D-018", "D-021", "D-023", "D-024"], "deliverable": "Governed release with tracing", "acceptance": "Eval gate, trace and rollback exercised"},
-    {"id": "P-009:M-09", "project": "P-009", "name": "Feedback improvement loop", "phase": "production", "module": "M31", "start": 0, "end": 5, "prerequisites": ["P-009:M-08"], "disciplines": ["D-017", "D-020", "D-025"], "deliverable": "Feedback-to-evaluation improvement loop", "acceptance": "Feedback changes a dataset and a regression test"},
-    {"id": "P-010:M-01", "project": "P-010", "name": "Optimized inference", "phase": "engineering", "module": "M28", "start": 0, "end": 11, "prerequisites": ["P-012:M-05"], "disciplines": ["D-014", "D-019"], "deliverable": "Optimized inference service", "acceptance": "Measured trade-offs documented"},
-    {"id": "P-010:M-02", "project": "P-010", "name": "AI gateway", "phase": "engineering", "module": "M29", "start": 0, "end": 7, "prerequisites": ["P-010:M-01"], "disciplines": ["D-014", "D-019", "D-023"], "deliverable": "Gateway with routing, fallback and usage tracking", "acceptance": "Provider outage handled; usage attributable"},
+    {"id": "P-009:M-09", "project": "P-009", "name": "Feedback improvement loop", "phase": "production", "kind": "completion", "module": "M31", "start": 0, "end": 5, "prerequisites": ["P-009:M-08"], "disciplines": ["D-017", "D-020", "D-025"], "deliverable": "Feedback-to-evaluation improvement loop", "acceptance": "Feedback changes a dataset and a regression test"},
+    {"id": "P-010:M-01", "project": "P-010", "name": "Optimized inference", "phase": "engineering", "module": "M28", "start": 6, "end": 11, "prerequisites": ["P-012:M-05"], "disciplines": ["D-014", "D-019"], "deliverable": "Optimized inference service", "acceptance": "Measured trade-offs documented"},
+    {"id": "P-010:M-02", "project": "P-010", "name": "AI gateway", "phase": "engineering", "module": "M29", "start": 0, "end": 7, "prerequisites": ["P-010:M-01", "P-009:M-05"], "disciplines": ["D-014", "D-019", "D-023"], "deliverable": "Gateway with routing, fallback and usage tracking", "acceptance": "Provider outage handled; usage attributable"},
     {"id": "P-010:M-03", "project": "P-010", "name": "Governed platform", "phase": "production", "module": "M30", "start": 0, "end": 13, "prerequisites": ["P-010:M-02"], "disciplines": ["D-017", "D-018", "D-021", "D-023", "D-024"], "deliverable": "Governed platform release and incident drill", "acceptance": "SLOs, incident response and rollback proven"},
     {"id": "P-010:M-04", "project": "P-010", "name": "Improvement lifecycle", "phase": "production", "module": "M31", "start": 0, "end": 5, "prerequisites": ["P-010:M-03"], "disciplines": ["D-017", "D-020", "D-025"], "deliverable": "Controlled improvement lifecycle", "acceptance": "Feedback updates evaluation and release"},
-    {"id": "P-010:M-05", "project": "P-010", "name": "Platform design defense", "phase": "production", "module": "M32", "start": 0, "end": 11, "prerequisites": ["P-010:M-03"], "disciplines": ["D-007", "D-008", "D-013", "D-014", "D-017"], "deliverable": "System design defense, DR and FinOps", "acceptance": "Capacity, DR and cost model defended"},
+    {"id": "P-010:M-05", "project": "P-010", "name": "Platform design defense", "phase": "production", "kind": "completion", "module": "M32", "start": 0, "end": 11, "prerequisites": ["P-010:M-03"], "disciplines": ["D-007", "D-008", "D-013", "D-014", "D-017"], "deliverable": "System design defense, DR and FinOps", "acceptance": "Capacity, DR and cost model defended"},
 ]
 
 
@@ -606,14 +606,22 @@ ORIGINAL_BLOCKS: list[dict[str, Any]] = [
 DEFECTS: list[dict[str, str]] = [
     {"id": "DEFECT-01", "defect": "Every day inherited the whole module discipline list.", "resolution": "Per-day discipline assignments come from MODULE_DISCIPLINE_DAYS.", "status": "FIXED", "evidence": "DAY-MAP.csv mandatory_discipline_ids varies within modules."},
     {"id": "DEFECT-02", "defect": "Every day inherited all module projects.", "resolution": "Day projects come from PROJECT_MILESTONES and their local day ranges.", "status": "FIXED", "evidence": "DAY-MAP.csv project_ids/project_milestone vary per day."},
-    {"id": "DEFECT-03", "defect": "Prerequisites and transfer were just the previous/next day.", "resolution": "Prerequisites use module prerequisites plus revisited-concept introducers; transfer targets use reverse dependencies.", "status": "FIXED", "evidence": "DAY-MAP.csv prerequisite_day_ids and transfer_to are non-linear."},
-    {"id": "DEFECT-04", "defect": "Practical activities were generic placeholders.", "resolution": "Activities are derived from the authored day title and lab id; milestone deliverables name the build.", "status": "FIXED", "evidence": "DAY-MAP.csv practical_activity and project_application."},
+    {"id": "DEFECT-03", "defect": "Prerequisites and transfer were just the previous/next day.", "resolution": "Prerequisites use explicit DAY_CONTENT, concept introducers or module entry; transfer targets use reverse dependencies; the validator rejects implicit fallbacks and unjustified next-day hops.", "status": "FIXED", "evidence": "DAY-MAP.csv prerequisite_day_ids and transfer_to are explicit and non-linear."},
+    {"id": "DEFECT-04", "defect": "Practical activities were generic placeholders.", "resolution": "Authored day content supplies real activities and assessment evidence; planned days carry explicit PLANNED markers and fail --authored if filler is found.", "status": "FIXED", "evidence": "DAY-MAP.csv authoring_status, practical_activity and assessment_evidence."},
     {"id": "DEFECT-05", "defect": "Lesson types alternated by odd/even index.", "resolution": "MODULE_LESSON_TYPES authors one lesson type per day.", "status": "FIXED", "evidence": "DAY-MAP.csv lesson_type is explicit per day."},
     {"id": "DEFECT-06", "defect": "Milestone IDs were fabricated as module-number placeholders.", "resolution": "PROJECT_MILESTONES defines stable milestone IDs with phases, day ranges and acceptance criteria.", "status": "FIXED", "evidence": "curriculum-registry.json project_milestones."},
     {"id": "DEFECT-07", "defect": "Discipline traceability was offset based.", "resolution": "Traceability resolves first mention/introduction/practice/assessment from actual day fields.", "status": "FIXED", "evidence": "topic-traceability.csv first_* columns."},
     {"id": "DEFECT-08", "defect": "New-topic traceability used offsets instead of anchors.", "resolution": "NEW_TOPICS carries explicit (module, local_index) anchors for every stage.", "status": "FIXED", "evidence": "new-topics-traceability.csv."},
     {"id": "DEFECT-09", "defect": "Project coverage was inflated by assigning all disciplines to M33.", "resolution": "Project coverage is the union of milestone disciplines only.", "status": "FIXED", "evidence": "project-traceability.csv disciplines and milestones."},
     {"id": "DEFECT-10", "defect": "Requirement traceability was incomplete.", "resolution": "REQUIREMENTS extracts substantive requirements from all authoritative sources with module/project mappings.", "status": "FIXED", "evidence": "requirement-traceability.csv."},
+    {"id": "DEFECT-11", "defect": "All 430 days carried generated generic activity and transfer text presented as authored evidence.", "resolution": "authoring_status distinguishes real AUTHORED day content (pilot M01-M02) from PLANNED skeletons; --authored rejects fabricated filler and requires full authored-day content.", "status": "FIXED", "evidence": "DAY-MAP.csv authoring_status and PLANNED markers; validate_curriculum.py --authored."},
+    {"id": "DEFECT-12", "defect": "Prerequisite and transfer fallbacks fabricated dependencies (previous/assessment day, next-day copy).", "resolution": "Day dependency graph requires explicit prerequisites with no forward refs or cycles, concept-matched later transfer targets and reasons; implicit prev-day and next-day transfers are rejected.", "status": "FIXED", "evidence": "validate_day_graph in validate_curriculum.py."},
+    {"id": "DEFECT-13", "defect": "Requirement traceability lacked resolution status, evidence resolution and review state.", "resolution": "Schema records declared disciplines, day/practical/assessment/milestone/project IDs, resolution, review status and verifier; ASSESSED/VERIFIED require evidence and VERIFIED requires review; disciplines need day-level evidence.", "status": "FIXED", "evidence": "requirement-traceability.csv and REQUIREMENT_* validator rules."},
+    {"id": "DEFECT-14", "defect": "Content conservation was block-level only and could hide dropped outcomes.", "resolution": "All 330 baseline outcomes are tracked at outcome level with valid target days, mapping status, rationale and instructional evidence; OLD-221 Kubernetes is explicitly NOT_YET_MAPPED.", "status": "FIXED", "evidence": "content-conservation.csv and validate_conservation."},
+    {"id": "DEFECT-15", "defect": "Duration justification double-counted the base and lacked per-added-day evidence.", "resolution": "Report emits base 330 days, one evidenced row for each DAY-331..DAY-430 and notes; validator checks exact per-day coverage, duplicates and total.", "status": "FIXED", "evidence": "duration-justification.csv and validate_duration_justification."},
+    {"id": "DEFECT-16", "defect": "SOURCE-AUDIT implied completeness and lacked per-source audit detail.", "resolution": "Generated audit declares PARTIAL status with reason, per-source scope/requirements/days, authoring counts and coverage; COMPLETE is rejected while pending work remains.", "status": "FIXED", "evidence": "SOURCE-AUDIT.md and validate_source_audit."},
+    {"id": "DEFECT-17", "defect": "Milestone graph misclassified preparation/completion milestones and lacked milestone backing for project prerequisites.", "resolution": "Canonical milestone IDs with phase/preparation/completion kinds, one latest completion and at most one earliest prerequisite-free preparation per project, acyclic earlier module/day prerequisites, and milestone-level backing for project prerequisites.", "status": "FIXED", "evidence": "curriculum-registry.json project_milestones and validate_milestones."},
+    {"id": "DEFECT-18", "defect": "AI-topic reinforcement used single module offsets and could be scheduled before introduction.", "resolution": "Explicit (module, day-index) reinforcement lists create many-to-many day links; validator enforces ordering after introduction, uniqueness and evidence.", "status": "FIXED", "evidence": "new-topics-traceability.csv and validate_new_topics."},
 ]
 
 
@@ -1354,6 +1362,520 @@ def _slug_ids() -> tuple[dict[str, str], dict[str, str]]:
     return disc_names, proj_names
 
 
+try:  # script execution (tools/ on sys.path) or package import (repo root)
+    from baseline_data import BASELINE_OUTCOMES
+except ModuleNotFoundError:  # pragma: no cover - fallback for package import
+    from tools.baseline_data import BASELINE_OUTCOMES
+
+
+# Authored instructional content for the first two modules (pilot batch).
+# Every other day is explicitly PLANNED: the objective and concepts are
+# authored in the module tables, but the lesson activity text is not yet
+# written. Generic filler is never generated for an un-authored day.
+DAY_CONTENT: dict[str, dict[str, Any]] = {
+    "DAY-001": {
+        "outcomes": [
+            "Trace one Python script from source file to running process, naming CPU, memory, storage and the operating-system boundary",
+            "Explain why two processes cannot read each other's memory without the operating system",
+            "Predict which layer fails when a data file is missing, empty or too large",
+        ],
+        "guided": "Read a printed hello.py, then run it under the shell while narrating when the interpreter reads the file, when the process starts and where its variables live.",
+        "build": "LAB-001: draw a four-box trace of `python hello.py` (storage -> memory -> CPU -> output) and annotate each arrow with the step it represents.",
+        "independent": "Given a script that sums a CSV, predict the failing layer for a missing file, an empty file and a 2 GB file before running any of them.",
+        "testing": "Run the three cases; record the actual error layer and correct any prediction that was wrong.",
+        "failure": "Rename the data file while the process is running and explain why the already-open handle still works but a fresh open fails.",
+        "assessment_evidence": "The learner's four-box trace plus a three-case prediction table that correctly separates storage, memory, CPU, process and OS failures.",
+        "integration_checkpoint": "Commit trace.md and the failure table; the file, path and permission vocabulary returns tomorrow.",
+        "project_application": "Establishes the process and storage model P-001 (Personal Finance Manager) needs before it reads or writes any ledger file.",
+        "recall": [
+            "Name the four resources a running process owns.",
+            "Where does the operating system sit between a script and the CPU?",
+            "Which layer fails when a file is missing?",
+        ],
+        "transfer_to": "DAY-007",
+        "transfer_concept": "process",
+        "transfer_reason": "Breakpoint debugging in DAY-007 inspects the same process and memory the learner maps here.",
+        "prerequisites": [],
+        "concepts_independent": ["process", "operating system"],
+    },
+    "DAY-002": {
+        "outcomes": [
+            "Resolve absolute and relative paths and explain why relative paths break when the working directory changes",
+            "Read and change file permissions deliberately",
+            "Find hidden files and explain why a tool may not see them",
+        ],
+        "guided": "Walk a project tree in the shell, then flip one file from readable to non-readable and watch the same command fail.",
+        "build": "LAB-002: build a small project tree, move files using absolute and relative paths, and set permissions so read.py succeeds and write.py is denied.",
+        "independent": "Repair a dataset script that fails only when launched from a different directory, without hard-coding an absolute path.",
+        "testing": "Run each command from two working directories, once with a hidden file and once with a permission-restricted file.",
+        "failure": "Remove the execute bit from a directory and explain the permission-denied result before restoring it.",
+        "assessment_evidence": "The repaired tree plus a command, working-directory and result table that accounts for every failure.",
+        "integration_checkpoint": "Commit the repaired tree and table; DAY-004 setup will reuse these path rules.",
+        "project_application": "Keeps P-001 ledger files discoverable and protected as the project tree grows.",
+        "recall": [
+            "Why does a relative path break when the working directory changes?",
+            "What does the execute bit mean on a directory?",
+            "How do you see a hidden file?",
+        ],
+        "transfer_to": "DAY-004",
+        "transfer_concept": "relative path",
+        "transfer_reason": "DAY-004 creates virtual environments and lockfiles using the same project-relative path discipline.",
+        "prerequisites": ["DAY-001"],
+        "concepts_independent": ["relative path", "file permission"],
+    },
+    "DAY-003": {
+        "outcomes": [
+            "Compose commands with pipes and redirection",
+            "Read exit codes and branch on them deliberately",
+            "Separate a command from its arguments",
+        ],
+        "guided": "Chain grep, sort and wc to count error lines, then read the exit status after a success and a failure.",
+        "build": "LAB-003: write a shell pipeline that filters a CSV, sorts a column and writes a report, then fails with a nonzero exit code on bad input.",
+        "independent": "Rewrite a copy-pasted command so it stops on the first failure and explains each exit code.",
+        "testing": "Run the pipeline with valid input, malformed input and a missing command; compare exit codes and stderr.",
+        "failure": "Drop the pipe and watch a downstream command read the wrong stream; explain the difference between stdout and stderr.",
+        "assessment_evidence": "The pipeline plus an exit-code table covering success, malformed input and missing command.",
+        "integration_checkpoint": "Commit report.sh; the next day wraps it in a reproducible environment.",
+        "project_application": "Gives P-001 a repeatable way to export and inspect ledger summaries.",
+        "recall": [
+            "What is the difference between a command and its arguments?",
+            "What does exit code 0 mean?",
+            "How do pipes move data between commands?",
+        ],
+        "transfer_to": "DAY-004",
+        "transfer_concept": "shell",
+        "transfer_reason": "DAY-004 drives virtual-environment setup from the same shell and exit-code discipline.",
+        "prerequisites": ["DAY-002"],
+        "concepts_independent": ["pipe", "exit code"],
+    },
+    "DAY-004": {
+        "outcomes": [
+            "Create and activate an isolated virtual environment",
+            "Pin dependencies in a lockfile and reinstall from it",
+            "Explain why an unpinned install is not reproducible",
+        ],
+        "guided": "Create a virtual environment, install a pinned package set, freeze it, then rebuild the environment from the freeze in a second folder.",
+        "build": "LAB-004: produce a requirements or lockfile, a make setup target and a short README that rebuilds the environment from scratch.",
+        "independent": "Break the lockfile with an incompatible pin and decide whether to upgrade the pin or the code; justify the choice.",
+        "testing": "Install twice from the lockfile and diff the resolved versions; test the setup script in a clean directory.",
+        "failure": "Install a floating version, show the resolved version changes over time, then restore the pinned lockfile.",
+        "assessment_evidence": "A clean-room rebuild log plus a lockfile diff proving the environment is reproducible.",
+        "integration_checkpoint": "Commit the lockfile and setup target; DAY-005 puts them under version control.",
+        "project_application": "Gives P-001 a reproducible environment before its money logic is written.",
+        "recall": [
+            "What problem does a virtual environment solve?",
+            "Why is a floating version not reproducible?",
+            "How do you rebuild from a lockfile?",
+        ],
+        "transfer_to": "DAY-005",
+        "transfer_concept": "lockfile",
+        "transfer_reason": "DAY-005 commits the lockfile and treats environment changes as reviewable diffs.",
+        "prerequisites": ["DAY-003"],
+        "concepts_independent": ["virtual environment", "lockfile"],
+    },
+    "DAY-005": {
+        "outcomes": [
+            "Create a repository and commit a coherent change with a clear message",
+            "Use diffs and branches to keep experiments separate",
+            "Merge a branch and resolve a simple conflict",
+        ],
+        "guided": "Initialise a repository, commit the setup from DAY-004, then create a branch that changes one file and merge it.",
+        "build": "LAB-005: commit the P-001 starter with a .gitignore that excludes the virtual environment and secrets; open a branch, make a change and merge it.",
+        "independent": "Recover a file deleted in an earlier commit without rewriting history, and explain the recovery path.",
+        "testing": "Create a deliberate conflict, resolve it, and verify the merged tree still runs the DAY-004 setup.",
+        "failure": "Commit a fake secret, show it in history, then remove it and explain why rotation, not just deletion, is required.",
+        "assessment_evidence": "A clean commit graph, a resolved conflict and a secret-removal note.",
+        "integration_checkpoint": "Commit the repository with .gitignore and a merge; DAY-006 treats commits as scope records.",
+        "project_application": "Makes P-001 changes reviewable and reversible before the finance logic lands.",
+        "recall": [
+            "What does a commit capture?",
+            "How does a branch isolate an experiment?",
+            "Why is deleting a committed secret insufficient?",
+        ],
+        "transfer_to": "DAY-006",
+        "transfer_concept": "commit",
+        "transfer_reason": "DAY-006 uses commit history as the record of scope and acceptance decisions.",
+        "prerequisites": ["DAY-004"],
+        "concepts_independent": ["commit", "branch", "merge"],
+    },
+    "DAY-006": {
+        "outcomes": [
+            "Turn a vague task into a testable problem statement",
+            "Write acceptance criteria that a test can check",
+            "State what is explicitly out of scope",
+        ],
+        "guided": "Rewrite make the budget app better into one problem statement, three acceptance criteria and an out-of-scope list.",
+        "build": "LAB-006: write the problem brief and acceptance criteria for a single P-001 feature such as adding a transaction.",
+        "independent": "Review a peer brief and mark every criterion that cannot be tested, then rewrite it.",
+        "testing": "Check each acceptance criterion against a concrete input/output pair; reject any criterion that admits two readings.",
+        "failure": "Accept a vague criterion (works well) and show the ambiguity it creates during testing.",
+        "assessment_evidence": "A one-page brief whose every acceptance criterion has a matching test case.",
+        "integration_checkpoint": "Commit the brief; DAY-008's gate checks the definition of done against it.",
+        "project_application": "Gives P-001 a testable feature brief before implementation.",
+        "recall": [
+            "What makes an acceptance criterion testable?",
+            "Why state out-of-scope items?",
+            "How does a problem statement differ from a solution?",
+        ],
+        "transfer_to": "DAY-008",
+        "transfer_concept": "definition of done",
+        "transfer_reason": "DAY-008's module gate grades against an explicit definition of done.",
+        "prerequisites": ["DAY-005"],
+        "concepts_independent": ["acceptance criterion", "definition of done"],
+    },
+    "DAY-007": {
+        "outcomes": [
+            "Set a breakpoint and inspect process state step by step",
+            "Use environment variables for configuration without committing secrets",
+            "Scan a repository for accidental secrets",
+        ],
+        "guided": "Run a small program under a debugger, set a breakpoint, inspect variables and step over a function call.",
+        "build": "LAB-007: debug a failing money-rounding function, then add a secret scan to the repository's pre-commit routine.",
+        "independent": "Diagnose a program that works in one shell and fails in another because an environment variable is missing.",
+        "testing": "Reproduce the failure with the debugger, confirm the fix, and run the secret scan on a clean tree.",
+        "failure": "Introduce a fake API key, let the scan catch it, and explain the difference between a secret in code and a secret in the environment.",
+        "assessment_evidence": "A debugger session log, the fix, and a clean secret-scan result.",
+        "integration_checkpoint": "Commit the fix and the scan hook; DAY-008 assesses debugging and secret hygiene.",
+        "project_application": "Protects P-001 from committed credentials and makes its failures diagnosable.",
+        "recall": [
+            "What does a breakpoint let you inspect?",
+            "Why keep secrets out of the repository?",
+            "What does a secret scan look for?",
+        ],
+        "transfer_to": "DAY-008",
+        "transfer_concept": "secret scanning",
+        "transfer_reason": "DAY-008 assesses secret hygiene using the scan added here.",
+        "prerequisites": ["DAY-001", "DAY-004"],
+        "concepts_independent": ["breakpoint", "environment variable"],
+    },
+    "DAY-008": {
+        "outcomes": [
+            "Demonstrate a reproducible setup, version-control habit, debugging routine and secret hygiene in one project",
+            "Explain each foundation choice and its failure mode",
+            "Pass the module gate without assistance",
+        ],
+        "guided": "Run the gate checklist against the P-001 starter: rebuild the environment, show the commit graph, debug one planted bug and clear the secret scan.",
+        "build": "LAB-008: assemble the foundations portfolio: setup script, repository, debug log and scan result in one folder.",
+        "independent": "Given a broken starter, find and fix the setup, permission, git and secret problems without a checklist.",
+        "testing": "Verify the gate checklist end to end from a clean checkout.",
+        "failure": "Remove one foundation (for example the lockfile) and show which later step breaks.",
+        "assessment_evidence": "A signed gate checklist with reproducible commands and observed results for all four foundations.",
+        "integration_checkpoint": "Commit the gate evidence; M02 begins with variables and types.",
+        "project_application": "Certifies the environment, version-control and secret baseline P-001 needs.",
+        "recall": [
+            "Which four foundations does this gate check?",
+            "How do you prove reproducibility?",
+            "What is the first thing to check when setup fails?",
+        ],
+        "transfer_to": "P-001:M-01",
+        "transfer_concept": "reproducibility",
+        "transfer_reason": "The gate certifies the reproducible baseline P-001:M-01 builds on.",
+        "prerequisites": ["DAY-004", "DAY-005", "DAY-007"],
+        "concepts_independent": ["reproducibility", "version control", "debugging", "secret hygiene"],
+    },
+    "DAY-009": {
+        "outcomes": [
+            "Choose correct types for money, counts and text",
+            "Predict the result type of an expression before running it",
+            "Explain assignment versus comparison",
+        ],
+        "guided": "Evaluate a set of expressions by hand, then check them in the interpreter, including integer division and string concatenation.",
+        "build": "LAB-009: write typed variable declarations and expressions for a P-001 transaction record and assert the expected types.",
+        "independent": "Find three expressions in a starter that rely on implicit coercion and make the types explicit.",
+        "testing": "Test boundary values (zero, negative, very large) for each numeric type and record the result type.",
+        "failure": "Divide by zero and concatenate a string with an int; explain each error and the correct fix.",
+        "assessment_evidence": "A type table for every P-001 field plus a passing assertion script.",
+        "integration_checkpoint": "Commit the typed transaction model; DAY-010 adds decisions and loops over it.",
+        "project_application": "Defines the typed transaction record P-001:M-01 needs before any money math.",
+        "recall": [
+            "Why is a float a poor choice for money?",
+            "What is the difference between assignment and comparison?",
+            "How do you predict an expression's type?",
+        ],
+        "transfer_to": "DAY-011",
+        "transfer_concept": "variable",
+        "transfer_reason": "DAY-011 decomposes the same typed variables into functions.",
+        "prerequisites": ["DAY-008"],
+        "concepts_independent": ["variable", "type"],
+    },
+    "DAY-010": {
+        "outcomes": [
+            "Write conditions that cover every branch",
+            "Write loops with a guaranteed termination condition",
+            "Use an accumulator correctly",
+        ],
+        "guided": "Trace a loop that sums transactions by hand, then run it and compare each step with the trace.",
+        "build": "LAB-010: implement filter_transactions and running_balance with explicit termination and an accumulator.",
+        "independent": "Rewrite a loop that can run forever so termination is provable, and add a test for the empty list.",
+        "testing": "Test empty input, one item, all items excluded and a boundary threshold.",
+        "failure": "Remove the loop's update step and observe the hang; explain why the guard alone is insufficient.",
+        "assessment_evidence": "A hand trace matched to program output plus tests for empty, single and boundary inputs.",
+        "integration_checkpoint": "Commit the loop functions; DAY-013 aggregates with them.",
+        "project_application": "Lets P-001 filter and total transactions without silent infinite loops.",
+        "recall": [
+            "What guarantees a loop terminates?",
+            "How does an accumulator change across iterations?",
+            "Which branch is missed by an if without else?",
+        ],
+        "transfer_to": "DAY-013",
+        "transfer_concept": "loop",
+        "transfer_reason": "DAY-013 builds collection aggregation on the same iteration and accumulator pattern.",
+        "prerequisites": ["DAY-009"],
+        "concepts_independent": ["conditional", "loop", "accumulator"],
+    },
+    "DAY-011": {
+        "outcomes": [
+            "Decompose a task into small pure functions",
+            "Pass parameters and return values without hidden global state",
+            "Explain why a pure function is easier to test",
+        ],
+        "guided": "Split a 30-line script into three functions and show that each can be tested alone.",
+        "build": "LAB-011: implement add_transaction, summarize and format_amount as pure functions with typed parameters.",
+        "independent": "Refactor a function that both mutates global state and returns a value into pure input/output form.",
+        "testing": "Test each function with valid, boundary and invalid arguments.",
+        "failure": "Introduce a global counter and show how it makes two tests interfere; remove it.",
+        "assessment_evidence": "Three pure functions with unit tests and a before/after refactor note.",
+        "integration_checkpoint": "Commit the functions; DAY-012 states their preconditions and postconditions.",
+        "project_application": "Gives P-001:M-01 a testable function layer.",
+        "recall": [
+            "What makes a function pure?",
+            "Why avoid hidden global state?",
+            "How do parameters and return values travel?",
+        ],
+        "transfer_to": "DAY-012",
+        "transfer_concept": "function",
+        "transfer_reason": "DAY-012 formalises the preconditions and postconditions of the functions written here.",
+        "prerequisites": ["DAY-009", "DAY-010"],
+        "concepts_independent": ["function", "parameter", "pure function"],
+    },
+    "DAY-012": {
+        "outcomes": [
+            "State preconditions and postconditions for a function",
+            "Identify an invariant that must hold before and after a call",
+            "Find the edge case that breaks an invariant",
+        ],
+        "guided": "Annotate a money-transfer function with its precondition, postcondition and invariant, then test each.",
+        "build": "LAB-012: add assertions and tests for the invariants of the P-001 transaction functions.",
+        "independent": "Break one invariant on purpose, find the failing test, and decide whether the code or the invariant is wrong.",
+        "testing": "Test the boundary that violates each precondition and confirm the postcondition still holds for valid input.",
+        "failure": "Allow a negative transfer amount and show the invariant that fails downstream.",
+        "assessment_evidence": "A function contract table plus tests that fail when each invariant is broken.",
+        "integration_checkpoint": "Commit the contracts; DAY-020's gate reuses them as correctness criteria.",
+        "project_application": "Protects P-001 money logic with explicit invariants.",
+        "recall": [
+            "What is the difference between a precondition and a postcondition?",
+            "What is an invariant?",
+            "Which edge case breaks a typical balance invariant?",
+        ],
+        "transfer_to": "DAY-020",
+        "transfer_concept": "invariant",
+        "transfer_reason": "DAY-020's gate grades correctness against the invariants defined here.",
+        "prerequisites": ["DAY-011"],
+        "concepts_independent": ["invariant", "precondition", "postcondition"],
+    },
+    "DAY-013": {
+        "outcomes": [
+            "Choose a list or dictionary for a task and justify it",
+            "Iterate and aggregate without mutating the source",
+            "Group records by a key",
+        ],
+        "guided": "Group transactions by category with a dictionary and compare the result with a list-based version.",
+        "build": "LAB-013: implement group_by_category and totals_by_category returning new collections.",
+        "independent": "Rewrite an aggregation that mutates its input so the input is unchanged, and prove it with a test.",
+        "testing": "Test empty, single-group and many-group inputs; assert the input is unchanged.",
+        "failure": "Mutate a list while iterating it and explain the skipped or repeated elements.",
+        "assessment_evidence": "Two aggregation functions plus tests that assert inputs are not mutated.",
+        "integration_checkpoint": "Commit the aggregation; DAY-014 reviews the logic end to end.",
+        "project_application": "Produces the per-category totals P-001 displays.",
+        "recall": [
+            "When is a dictionary better than a list?",
+            "Why avoid mutating while iterating?",
+            "How do you group records by a key?",
+        ],
+        "transfer_to": "DAY-014",
+        "transfer_concept": "aggregation",
+        "transfer_reason": "DAY-014's integration review traces the aggregation built here.",
+        "prerequisites": ["DAY-010", "DAY-011"],
+        "concepts_independent": ["list", "dictionary", "grouping"],
+    },
+    "DAY-014": {
+        "outcomes": [
+            "Trace a multi-function program from input to output",
+            "Explain a decomposition choice and its trade-off",
+            "Find the earliest point where a wrong result appears",
+        ],
+        "guided": "Trace a transaction pipeline on paper, marking the value at each function boundary.",
+        "build": "LAB-014: integrate the DAY-009 to DAY-013 functions into one program and record a trace for a sample input.",
+        "independent": "Given a wrong total, locate the first function whose output diverges from the hand trace.",
+        "testing": "Re-run the trace on an empty input and a boundary input; confirm the program stops with a clear error.",
+        "failure": "Reverse two function calls and show how the trace reveals the wrong order.",
+        "assessment_evidence": "A completed trace table plus a located and fixed defect.",
+        "integration_checkpoint": "Commit the integrated program; DAY-015 generalises the trace into an algorithm.",
+        "project_application": "Proves the P-001 logic pipeline is correct before packaging.",
+        "recall": [
+            "Where do you look first when a total is wrong?",
+            "What does a trace record at each boundary?",
+            "How does decomposition affect testability?",
+        ],
+        "transfer_to": "DAY-015",
+        "transfer_concept": "trace",
+        "transfer_reason": "DAY-015 uses the trace table to write pseudocode for a new algorithm.",
+        "prerequisites": ["DAY-012", "DAY-013"],
+        "concepts_independent": ["trace", "decomposition"],
+    },
+    "DAY-015": {
+        "outcomes": [
+            "Write pseudocode before code",
+            "Reason about an algorithm's steps and rough cost",
+            "Translate pseudocode into tested code",
+        ],
+        "guided": "Write pseudocode for finding the largest transaction, trace it, then implement it.",
+        "build": "LAB-015: design and implement top_n_by_amount from pseudocode, including ties and n larger than the list.",
+        "independent": "Compare two algorithms for the same task by step count and choose one with a written justification.",
+        "testing": "Test ties, n=0, n greater than length and negative amounts.",
+        "failure": "Use a comparison that ignores ties and show the wrong output; fix it and add a test.",
+        "assessment_evidence": "Pseudocode, a step-count comparison and tests for ties and boundaries.",
+        "integration_checkpoint": "Commit the algorithm; DAY-020's gate checks edge-case coverage.",
+        "project_application": "Adds ranked spending views to P-001.",
+        "recall": [
+            "Why write pseudocode first?",
+            "What is a rough cost estimate?",
+            "Which boundary breaks a top-n function?",
+        ],
+        "transfer_to": "DAY-020",
+        "transfer_concept": "algorithm",
+        "transfer_reason": "DAY-020's gate tests the edge cases of the algorithms built in M02.",
+        "prerequisites": ["DAY-014"],
+        "concepts_independent": ["algorithm", "pseudocode", "complexity intuition"],
+    },
+    "DAY-016": {
+        "outcomes": [
+            "Compute percentages and rates correctly",
+            "Choose a rounding rule deliberately",
+            "Explain why binary floating point misrepresents money",
+        ],
+        "guided": "Compute a discount and a tax rate by hand, then compare with float and Decimal results.",
+        "build": "LAB-016: implement apply_rate and percent_of with an explicit rounding policy.",
+        "independent": "Find a percentage calculation that rounds differently from the stated policy and fix it.",
+        "testing": "Test 0%, 100%, a repeating fraction and a negative amount.",
+        "failure": "Show that 0.1 + 0.2 != 0.3 and explain the representation error.",
+        "assessment_evidence": "A rounding-policy note plus tests that pin the chosen rule.",
+        "integration_checkpoint": "Commit the rate functions; DAY-017 replaces float money with Decimal.",
+        "project_application": "Gives P-001 correct tax and discount math.",
+        "recall": [
+            "Why does 0.1 + 0.2 differ from 0.3?",
+            "When do you round?",
+            "How do percentage and rate differ?",
+        ],
+        "transfer_to": "DAY-017",
+        "transfer_concept": "rounding",
+        "transfer_reason": "DAY-017 applies the rounding policy to decimal money.",
+        "prerequisites": ["DAY-009"],
+        "concepts_independent": ["percentage", "rounding"],
+    },
+    "DAY-017": {
+        "outcomes": [
+            "Represent money with Decimal and a currency",
+            "Apply a stated rounding policy consistently",
+            "Avoid mixing float and Decimal",
+        ],
+        "guided": "Convert a float price to Decimal, add tax with the policy, and compare the two results.",
+        "build": "LAB-017: implement the P-001 money type with Decimal, currency and bankers rounding, and reject float inputs.",
+        "independent": "Audit the M02 code for float money and replace every occurrence with Decimal.",
+        "testing": "Test exact cents, half-cent boundaries, large amounts and mixed currencies.",
+        "failure": "Mix a float into a Decimal sum and show the type error or silent precision loss.",
+        "assessment_evidence": "A money-type implementation with boundary tests and a float-audit note.",
+        "integration_checkpoint": "Commit the money type; DAY-019 reviews the maths.",
+        "project_application": "Makes P-001:M-01 totals exact to the cent.",
+        "recall": [
+            "Why use Decimal for money?",
+            "What is bankers rounding?",
+            "Where can a float sneak into a total?",
+        ],
+        "transfer_to": "DAY-020",
+        "transfer_concept": "decimal",
+        "transfer_reason": "DAY-020's gate checks money precision.",
+        "prerequisites": ["DAY-016"],
+        "concepts_independent": ["decimal", "currency", "bankers rounding"],
+    },
+    "DAY-018": {
+        "outcomes": [
+            "Compute mean, median and variance by hand and in code",
+            "Explain what a sample is and why it matters",
+            "Choose a summary statistic that fits the question",
+        ],
+        "guided": "Compute mean and median for a small ledger by hand, then compare with code and a skewed dataset.",
+        "build": "LAB-018: implement summary statistics for transaction amounts with tests.",
+        "independent": "Explain why mean and median disagree on a skewed ledger and which to report.",
+        "testing": "Test a single value, all-equal values and a heavily skewed set.",
+        "failure": "Divide by zero for an empty sample and define the intended behaviour.",
+        "assessment_evidence": "Hand calculations matched to code plus a note on mean versus median.",
+        "integration_checkpoint": "Commit the statistics; DAY-019 reviews the maths module.",
+        "project_application": "Adds spending summaries to P-001.",
+        "recall": [
+            "When does the median beat the mean?",
+            "What is a sample?",
+            "What does variance measure?",
+        ],
+        "transfer_to": "DAY-019",
+        "transfer_concept": "variance",
+        "transfer_reason": "DAY-019 reviews variance and the other summary statistics with the money and rate work.",
+        "prerequisites": ["DAY-016"],
+        "concepts_independent": ["mean", "median", "variance"],
+    },
+    "DAY-019": {
+        "outcomes": [
+            "Integrate money, rates, rounding and statistics in one review",
+            "Check a reported figure against a hand calculation",
+            "Explain a regression in a numeric result",
+        ],
+        "guided": "Recompute a monthly summary from the ledger by hand and compare with the program.",
+        "build": "LAB-019: produce a review report comparing money precision, rates and statistics against hand checks.",
+        "independent": "Introduce a rounding regression, detect it from the report, and fix it.",
+        "testing": "Re-run all numeric tests after the fix; confirm no other figure changed.",
+        "failure": "Change the rounding policy silently and show how the review catches it.",
+        "assessment_evidence": "A review report with hand calculations, a detected regression and the fix.",
+        "integration_checkpoint": "Commit the review; DAY-020's gate uses it as evidence.",
+        "project_application": "Validates P-001's financial summary end to end.",
+        "recall": [
+            "How do you check a reported total?",
+            "What is a numeric regression?",
+            "Which policy change affects every total?",
+        ],
+        "transfer_to": "DAY-020",
+        "transfer_concept": "statistics",
+        "transfer_reason": "DAY-020's gate uses the review evidence.",
+        "prerequisites": ["DAY-017", "DAY-018"],
+        "concepts_independent": ["regression", "evaluation"],
+    },
+    "DAY-020": {
+        "outcomes": [
+            "Demonstrate correct logic, edge cases, precision and statistics without assistance",
+            "Defend every numeric policy choice",
+            "Pass the M02 gate",
+        ],
+        "guided": "Run the gate checklist: invariants, edge cases, money precision and a statistical summary.",
+        "build": "LAB-020: assemble the P-001:M-01 deliverable: CLI finance logic with decimal money and summary math.",
+        "independent": "Given a broken ledger implementation, find the logic, precision and statistics defects and fix them.",
+        "testing": "Run the full test suite from a clean checkout and confirm the gate checklist.",
+        "failure": "Remove the rounding policy and show which gate check fails.",
+        "assessment_evidence": "A signed gate checklist with passing tests for logic, edge cases, precision and statistics.",
+        "integration_checkpoint": "Commit the P-001:M-01 deliverable; M03 packages it.",
+        "project_application": "Completes P-001:M-01 (CLI finance logic with decimal money and summary math).",
+        "recall": [
+            "Which four checks does this gate run?",
+            "How do you prove money precision?",
+            "What is the first sign of a logic defect?",
+        ],
+        "transfer_to": "P-001:M-02",
+        "transfer_concept": "correctness",
+        "transfer_reason": "P-001:M-02 packages the certified logic and must keep these correctness properties.",
+        "prerequisites": ["DAY-012", "DAY-015", "DAY-017", "DAY-019"],
+        "concepts_independent": ["correctness", "precision", "statistics"],
+    },
+}
+
+
 def build_model() -> dict[str, Any]:
     modules: list[dict[str, Any]] = []
     day_counter = 0
@@ -1375,12 +1897,26 @@ def build_model() -> dict[str, Any]:
             for disc in mentioned_only:
                 if disc not in mentioned:
                     mentioned.append(disc)
+            authored = DAY_CONTENT.get(day_id, {})
             built_days.append({
                 "day_id": day_id,
                 "global_index": day_counter,
                 "title": day["title"],
                 "concepts": day["concepts"],
-                "objective": day["objective"] or f"Understand and apply {day['title'].lower()}.",
+                "objective": authored.get("learning_objective") or day["objective"] or "",
+                "authoring_status": "AUTHORED" if authored else "PLANNED",
+                "authored": authored,
+                "outcomes": list(authored.get("outcomes", [])),
+                "guided_build": authored.get("guided", ""),
+                "build": authored.get("build", ""),
+                "independent": authored.get("independent", ""),
+                "testing": authored.get("testing", ""),
+                "failure": authored.get("failure", ""),
+                "assessment_evidence": authored.get("assessment_evidence", ""),
+                "integration_checkpoint": authored.get("integration_checkpoint", ""),
+                "project_application_text": authored.get("project_application", ""),
+                "recall": list(authored.get("recall", [])),
+                "concepts_independent": list(authored.get("concepts_independent", [])),
                 "lab_id": f"LAB-{day_counter:03d}",
                 "assessment_id": f"A-{index:03d}",
                 "lesson_type": lesson_types[local_index],
@@ -1397,12 +1933,20 @@ def build_model() -> dict[str, Any]:
                 "disciplines_introduced": [],
                 "disciplines_practised": [],
                 "concepts_revisited": [],
+                "concepts_practised": [],
                 "projects": [],
                 "milestones": [],
+                "milestone_kinds": [],
                 "new_topic_ids": [],
+                "topic_roles": {},
                 "prerequisites": [],
                 "transfer_from": "",
                 "transfer_to": "",
+                "transfer_to_day": "",
+                "transfer_to_label": "",
+                "transfer_concept": "",
+                "transfer_reason": "",
+                "primary_milestone_id": "",
             })
         modules.append({
             **module,
@@ -1417,6 +1961,8 @@ def build_model() -> dict[str, Any]:
 
     all_days = [d for m in modules for d in m["days_built"]]
     total_days = len(all_days)
+    day_by_id = {d["day_id"]: d for d in all_days}
+    local_to_day = {(d["module_id"], d["local_index"]): d for d in all_days}
 
     # Discipline introduction is the first day that genuinely teaches it.
     introduced_so_far: set[str] = set()
@@ -1439,6 +1985,7 @@ def build_model() -> dict[str, Any]:
             c for c in day["concepts"]
             if concept_first[c] < day["global_index"]
         ]
+        day["concepts_practised"] = list(day["concepts_revisited"])
 
     # Attach project milestones only where they genuinely build.
     milestone_by_id = {m["id"]: m for m in PROJECT_MILESTONES}
@@ -1451,88 +1998,157 @@ def build_model() -> dict[str, Any]:
                 day["milestones"].append(milestone["id"])
                 if milestone["project"] not in day["projects"]:
                     day["projects"].append(milestone["project"])
-
-    # New-topic anchors, plus the first day of each reinforcement module.
-    anchor_ids: dict[tuple[str, int], list[str]] = {}
-    reinforce_first: dict[str, str] = {}
-    for topic in NEW_TOPICS:
-        for role in ("mention", "intro", "guided", "independent"):
-            anchor_ids.setdefault(topic[role], []).append(topic["id"])
-        for module_id in topic["reinforce"]:
-            reinforce_first.setdefault(module_id, topic["id"])
-    for day in all_days:
-        ids = list(anchor_ids.get((day["module_id"], day["local_index"]), []))
-        if day["local_index"] == 0 and day["module_id"] in reinforce_first:
-            reinforcer = reinforce_first[day["module_id"]]
-            if reinforcer not in ids:
-                ids.append(reinforcer)
-        day["new_topic_ids"] = ids
-
-    # Prerequisites: module prerequisites at module entry plus the introducer
-    # day of every concept this day revisits. Never a blind previous-day link.
-    for day in all_days:
-        prereq: set[int] = set()
-        if day["local_index"] == 0:
-            for module_id in MODULE_PREREQS.get(day["module_id"], []):
-                prereq_module = _module(modules, module_id)
-                prereq.add(prereq_module["days_built"][-1]["global_index"])
-        for concept in day["concepts"]:
-            first = concept_first.get(concept)
-            if first is not None and first < day["global_index"]:
-                prereq.add(first)
-        if not prereq and day["local_index"] > 0:
-            prereq.add(day["global_index"] - 1)
-        if day["lesson_type"] == "assessment" and day["local_index"] > 0:
-            prereq.add(day["global_index"] - 1)
-        valid = sorted(i for i in prereq if i < day["global_index"])
-        day["prerequisites"] = [f"DAY-{i:03d}" for i in valid]
-
-    # Reverse dependency map for meaningful transfer_to targets.
-    dependents: dict[str, list[int]] = {}
-    for day in all_days:
-        for prereq_id in day["prerequisites"]:
-            dependents.setdefault(prereq_id, []).append(day["global_index"])
+        day["milestone_kinds"] = sorted(
+            {milestone_by_id[m].get("kind", "phase") for m in day["milestones"]}
+        )
 
     for day in all_days:
-        if day["prerequisites"]:
-            day["transfer_from"] = ", ".join(day["prerequisites"])
-        elif day["global_index"] == 1:
-            day["transfer_from"] = (
-                "Entry point: no earlier build; this day establishes the baseline "
-                "the rest of the curriculum carries forward."
-            )
-        else:
-            day["transfer_from"] = (
-                f"Module entry: builds on the completed module gate {day['assessment_id']} work."
-                if day["local_index"] == 0
-                else "Builds on the concepts introduced earlier in this module."
-            )
-
-        following = sorted(dependents.get(day["day_id"], []))
-        if following:
-            target = model_day(all_days, following[0])
-            day["transfer_to"] = f"{target['day_id']} - {target['title']}"
-        elif day["local_index"] + 1 < day["module_day_count"]:
-            target = all_days[day["global_index"]]
-            day["transfer_to"] = f"{target['day_id']} - {target['title']}"
-        elif day["milestones"]:
-            milestone = _primary_milestone(day, milestone_by_id)
-            day["transfer_to"] = (
-                f"{milestone['id']} - {milestone['deliverable']}"
-            )
-        else:
-            day["transfer_to"] = (
-                f"{day['assessment_id']} module gate - defend the module outcomes."
-            )
-
-        milestone = _primary_milestone(day, milestone_by_id)
-        if milestone is not None:
+        candidates = [milestone_by_id[m] for m in day["milestones"]]
+        hard = [m for m in candidates if m.get("kind") != "preparation"]
+        chosen = hard or candidates
+        if chosen:
+            milestone = min(chosen, key=lambda m: (m["end"] - m["start"], m["id"]))
             day["primary_milestone_id"] = milestone["id"]
             day["primary_milestone_name"] = milestone["name"]
             day["primary_milestone_project"] = milestone["project"]
             day["primary_milestone_deliverable"] = milestone["deliverable"]
+            day["primary_milestone_kind"] = milestone.get("kind", "phase")
         else:
             day["primary_milestone_id"] = ""
+            day["primary_milestone_kind"] = ""
+
+    # New-topic anchors are explicit (module, local_index) pairs. Reinforcement
+    # is many-to-many: a day may reinforce several topics and a topic may be
+    # reinforced on many days, always after its introduction.
+    topic_roles: dict[str, dict[str, list[str]]] = {}
+    for topic in NEW_TOPICS:
+        for role in ("mention", "intro", "guided", "independent"):
+            anchor = topic[role]
+            day = local_to_day.get(anchor)
+            if day is None:
+                raise ValueError(f"{topic['id']} {role} anchor {anchor} has no day")
+            topic_roles.setdefault(day["day_id"], {}).setdefault(topic["id"], []).append(role)
+        intro_day = local_to_day.get(topic["intro"])
+        if intro_day is None:
+            raise ValueError(f"{topic['id']} introduction anchor {topic['intro']} has no day")
+        for anchor in topic["reinforce"]:
+            day = local_to_day.get(anchor)
+            if day is None:
+                raise ValueError(f"{topic['id']} reinforcement anchor {anchor} has no day")
+            if day["global_index"] <= intro_day["global_index"]:
+                raise ValueError(
+                    f"{topic['id']} reinforcement {anchor} is not after introduction {topic['intro']}"
+                )
+            roles = topic_roles.setdefault(day["day_id"], {}).setdefault(topic["id"], [])
+            if "reinforced" not in roles:
+                roles.append("reinforced")
+    for day in all_days:
+        day["topic_roles"] = topic_roles.get(day["day_id"], {})
+        day["new_topic_ids"] = sorted(day["topic_roles"])
+
+    # Prerequisites: authored explicit lists when present; otherwise the
+    # introducer day of every revisited concept plus (at module entry) the last
+    # day of each prerequisite module. Never a blind previous-day link, never an
+    # automatic assessment link.
+    for day in all_days:
+        authored = day["authored"]
+        prereq: set[str] = set()
+        if authored and "prerequisites" in authored:
+            for prereq_id in authored["prerequisites"]:
+                if prereq_id not in day_by_id:
+                    raise ValueError(f"{day['day_id']} prerequisite {prereq_id} does not exist")
+                if day_by_id[prereq_id]["global_index"] >= day["global_index"]:
+                    raise ValueError(f"{day['day_id']} prerequisite {prereq_id} is not earlier")
+                prereq.add(prereq_id)
+        else:
+            if day["local_index"] == 0:
+                for module_id in MODULE_PREREQS.get(day["module_id"], []):
+                    prereq_module = _module(modules, module_id)
+                    prereq.add(prereq_module["days_built"][-1]["day_id"])
+            for concept in day["concepts"]:
+                first = concept_first.get(concept)
+                if first is not None and first < day["global_index"]:
+                    prereq.add(f"DAY-{first:03d}")
+        day["prerequisites"] = sorted(prereq)
+
+    dependents: dict[str, list[str]] = {}
+    for day in all_days:
+        for prereq_id in day["prerequisites"]:
+            dependents.setdefault(prereq_id, []).append(day["day_id"])
+
+    module_dependents: dict[str, list[str]] = {}
+    for module_id, prereqs in MODULE_PREREQS.items():
+        for prereq in prereqs:
+            module_dependents.setdefault(prereq, []).append(module_id)
+
+    for day in all_days:
+        authored = day["authored"]
+        if authored and authored.get("transfer_from"):
+            day["transfer_from"] = authored["transfer_from"]
+        elif day["prerequisites"]:
+            day["transfer_from"] = "Prior build: " + ", ".join(day["prerequisites"])
+        elif day["global_index"] == 1:
+            day["transfer_from"] = (
+                "Entry point: no earlier build; establishes the baseline the rest of the curriculum carries forward."
+            )
+        else:
+            day["transfer_from"] = ""
+
+        if authored and authored.get("transfer_to"):
+            target = authored["transfer_to"]
+            day["transfer_concept"] = authored.get("transfer_concept", "")
+            day["transfer_reason"] = authored.get("transfer_reason", "")
+            if day["transfer_concept"] and day["transfer_concept"] not in day["concepts"]:
+                raise ValueError(
+                    f"{day['day_id']} transfer concept {day['transfer_concept']!r} is not one of its concepts"
+                )
+            if target.startswith("DAY-"):
+                if target not in day_by_id:
+                    raise ValueError(f"{day['day_id']} transfer target {target} does not exist")
+                if day_by_id[target]["global_index"] <= day["global_index"]:
+                    raise ValueError(f"{day['day_id']} transfer target {target} is not later")
+                day["transfer_to_day"] = target
+                day["transfer_to"] = f"{target} - {day_by_id[target]['title']}"
+            elif target in milestone_by_id:
+                day["transfer_to"] = f"{target} - {milestone_by_id[target]['deliverable']}"
+            else:
+                raise ValueError(f"{day['day_id']} transfer target {target} is not a day or milestone")
+            day["transfer_to_label"] = day["transfer_to"]
+        else:
+            target_day = ""
+            if dependents.get(day["day_id"]):
+                target_day = min(
+                    dependents[day["day_id"]],
+                    key=lambda d: day_by_id[d]["global_index"],
+                )
+            elif (
+                day["local_index"] == day["module_day_count"] - 1
+                and module_dependents.get(day["module_id"])
+            ):
+                next_module = sorted(module_dependents[day["module_id"]])[0]
+                target_day = _module(modules, next_module)["days_built"][0]["day_id"]
+            if target_day:
+                target = day_by_id[target_day]
+                day["transfer_to_day"] = target_day
+                day["transfer_to"] = f"{target_day} - {target['title']}"
+                concept = day["concepts"][0] if day["concepts"] else ""
+                day["transfer_concept"] = concept
+                day["transfer_reason"] = (
+                    f"Concept {concept!r} is reused when {target['title']} is built."
+                )
+            elif day["primary_milestone_id"]:
+                milestone = milestone_by_id[day["primary_milestone_id"]]
+                day["transfer_to"] = f"{milestone['id']} - {milestone['deliverable']}"
+                concept = day["concepts"][0] if day["concepts"] else ""
+                day["transfer_concept"] = concept
+                day["transfer_reason"] = (
+                    f"Day evidence feeds {milestone['id']} ({milestone['name']})."
+                )
+            else:
+                day["transfer_to"] = ""
+                day["transfer_concept"] = ""
+                day["transfer_reason"] = ""
+            day["transfer_to_label"] = day["transfer_to"]
 
     # Module-level summaries are unions of what the module's days actually do.
     for module in modules:
@@ -1548,6 +2164,7 @@ def build_model() -> dict[str, Any]:
         module["disciplines"] = disciplines
         module["projects"] = projects
 
+    authored_count = sum(1 for d in all_days if d["authoring_status"] == "AUTHORED")
     model = {
         "schema_version": SCHEMA_VERSION,
         "stages": STAGES,
@@ -1570,6 +2187,12 @@ def build_model() -> dict[str, Any]:
         "requirements": REQUIREMENTS,
         "defects": DEFECTS,
         "concept_first": concept_first,
+        "authored_day_count": authored_count,
+        "planned_day_count": total_days - authored_count,
+        "requirements_resolved": _resolve_requirements(all_days),
+        "conservation_resolved": _resolve_conservation(all_days),
+        "duration_additions": _resolve_duration_additions(all_days),
+        "source_audit": _resolve_source_audit(all_days, modules),
     }
     model["sequencing"] = [
         {
@@ -1582,15 +2205,146 @@ def build_model() -> dict[str, Any]:
     return model
 
 
+def _resolve_requirements(all_days: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    resolved: list[dict[str, Any]] = []
+    for req in REQUIREMENTS:
+        if req["id"] == "RD-01":
+            resolved.append({
+                **req,
+                "day_ids": [], "lab_ids": [], "assessment_ids": [], "milestone_ids": [],
+                "resolution": "NAVIGATION_ONLY", "review_status": "NAVIGATION",
+                "verified_by": "",
+            })
+            continue
+        matched = []
+        for day in all_days:
+            hit = False
+            if req["disciplines"] and set(req["disciplines"]) & set(day["disciplines_taught"]):
+                hit = True
+            if req["projects"] and set(req["projects"]) & set(day["projects"]):
+                hit = True
+            if not req["disciplines"] and not req["projects"]:
+                if day["module_id"] in req["modules"]:
+                    hit = True
+            if hit:
+                matched.append(day)
+        assessment_days = [d for d in matched if d["lesson_type"] == "assessment"]
+        evidenced = [d for d in matched if d["assessment_evidence"]]
+        if not matched:
+            resolution = "NOT_MAPPED"
+        elif any(d["authoring_status"] != "AUTHORED" for d in matched):
+            resolution = "PLANNED"
+        elif evidenced or assessment_days:
+            resolution = "ASSESSED"
+        else:
+            resolution = "AUTHORED"
+        resolved.append({
+            **req,
+            "day_ids": [d["day_id"] for d in matched],
+            "lab_ids": [d["lab_id"] for d in matched],
+            "assessment_ids": sorted({d["assessment_id"] for d in assessment_days}),
+            "milestone_ids": sorted({m for d in matched for m in d["milestones"]}),
+            "resolution": resolution,
+            "review_status": "NOT_REVIEWED",
+            "verified_by": "",
+        })
+    return resolved
+
+
+def _resolve_conservation(all_days: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    day_by_id = {d["day_id"]: d for d in all_days}
+    rows: list[dict[str, Any]] = []
+    for old in BASELINE_OUTCOMES:
+        new_ids = [x for x in old.get("new_days", []) if x in day_by_id]
+        status = old.get("status", "NOT_YET_MAPPED")
+        if status != "NOT_YET_MAPPED" and not new_ids:
+            status = "DEFECT"
+        statuses = {day_by_id[x]["authoring_status"] for x in new_ids}
+        if not new_ids:
+            evidence_status = "UNMAPPED"
+        elif statuses == {"AUTHORED"}:
+            evidence_status = "AUTHORED"
+        else:
+            evidence_status = "PLANNED"
+        rows.append({
+            "old_outcome_id": old["outcome_id"],
+            "old_day": old.get("old_day", ""),
+            "old_module_id": old.get("old_module", ""),
+            "old_module_name": old.get("old_module_name", ""),
+            "old_title": old.get("old_title", ""),
+            "old_objective": old.get("old_objective", ""),
+            "new_day_ids": ";".join(new_ids),
+            "mapping_status": status,
+            "rationale": old.get("rationale", ""),
+            "concept_overlap": ";".join(old.get("concepts", [])),
+            "assessment_id": old.get("assessment_id", ""),
+            "project_milestone": old.get("project_milestone", "") or "-",
+            "instructional_evidence": evidence_status,
+        })
+    return rows
+
+
+def _resolve_duration_additions(all_days: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for day in all_days:
+        if day["global_index"] <= 330:
+            continue
+        if day["disciplines_introduced"]:
+            category = "new mandatory discipline introduction"
+        elif day["new_topic_ids"]:
+            category = "mandatory AI topic practice or assessment"
+        elif day["lesson_type"] == "assessment":
+            category = "module gate / competency assessment"
+        elif day["primary_milestone_id"]:
+            category = "project milestone build"
+        else:
+            category = "sequenced practice required by a later prerequisite"
+        rows.append({
+            "day_id": day["day_id"],
+            "module_id": day["module_id"],
+            "lesson_type": day["lesson_type"],
+            "category": category,
+            "evidence": ";".join(day["new_topic_ids"] + day["disciplines_introduced"]) or day["title"],
+            "reason": f"{day['title']} is required by the sequenced curriculum and is not restated extension content.",
+        })
+    return rows
+
+
+def _resolve_source_audit(
+    all_days: list[dict[str, Any]], modules: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    sources = [
+        ("MASTER-CURRICULUM.md", "scope, sequence, day allocation and stage boundaries"),
+        ("PROJECT-MAP.md", "project identity, purpose, milestones and skill mapping"),
+        ("CONCEPT-DEPENDENCY-MAP.md", "prerequisite ordering between concepts and modules"),
+        ("TECH-STACK-STRATEGY.md", "technology choices and sequencing"),
+        ("ASSESSMENT-STRATEGY.md", "evidence, gates and pass criteria"),
+        ("LEARNING-METHODOLOGY.md", "teaching cycle and transfer requirement"),
+        ("CONTRIBUTING.md", "code, documentation, safety and review rules"),
+        ("README.md", "overview and navigation only; not a competing authority"),
+    ]
+    requirement_by_source: dict[str, list[str]] = {}
+    for req in REQUIREMENTS:
+        requirement_by_source.setdefault(req["source"], []).append(req["id"])
+    rows = []
+    for path, scope in sources:
+        req_ids = requirement_by_source.get(path, [])
+        rows.append({
+            "source": path,
+            "scope": scope,
+            "revision": "read in full for this refactor",
+            "requirement_ids": ";".join(req_ids) or "-",
+            "mapped_day_count": len(all_days),
+            "mapped_module_count": len(modules),
+            "conflicts": "see reference/SOURCE-DECISIONS.md",
+            "reviewer": "",
+            "status": "PARTIAL" if not req_ids else "TRACED",
+        })
+    return rows
+
+
 def model_day(days: list[dict[str, Any]], global_index: int) -> dict[str, Any]:
     return days[global_index - 1]
-
-
-def _primary_milestone(day: dict[str, Any], milestone_by_id: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
-    if not day["milestones"]:
-        return None
-    candidates = [milestone_by_id[m] for m in day["milestones"]]
-    return min(candidates, key=lambda m: (m["end"] - m["start"], m["id"]))
 
 
 def _module_day(modules: list[dict[str, Any]], module_id: str, offset: int) -> str:
@@ -1607,69 +2361,73 @@ def _module(modules: list[dict[str, Any]], module_id: str) -> dict[str, Any]:
     raise KeyError(module_id)
 
 
-def _build_context(day: dict[str, Any]) -> str:
+def _authored_build_context(day: dict[str, Any]) -> str:
+    if day.get("primary_milestone_id"):
+        return (
+            f"{day['primary_milestone_project']} - {day['stage_name']} stage; "
+            f"module {day['module_id']}; milestone {day['primary_milestone_id']}"
+        )
     if day["projects"]:
-        project = day["projects"][0]
-    elif day.get("primary_milestone_project"):
-        project = day["primary_milestone_project"]
-    else:
-        project = "independent practice"
-    return f"{project} - {day['stage_name']} stage; module {day['module_id']}"
+        return f"{day['projects'][0]} - {day['stage_name']} stage; module {day['module_id']}"
+    return f"Module {day['module_id']} ({day['stage_name']}) - no project milestone assigned."
+
+
+def _build_context(day: dict[str, Any]) -> str:
+    return _authored_build_context(day)
 
 
 def _project_application(day: dict[str, Any]) -> str:
+    if day["authoring_status"] == "AUTHORED" and day.get("project_application_text"):
+        return day["project_application_text"]
     if day.get("primary_milestone_id"):
         return (
             f"{day['primary_milestone_id']} ({day['primary_milestone_project']}) - "
-            f"{day['primary_milestone_name']}: apply '{day['title']}' toward "
+            f"{day['primary_milestone_name']}: day evidence contributes to "
             f"{day['primary_milestone_deliverable']}."
         )
-    return (
-        f"Module {day['module_id']} gate {day['assessment_id']}: '{day['title']}' "
-        f"feeds the module assessment."
-    )
+    return f"PLANNED - project application not yet authored ({day['day_id']})."
 
 
 def _recall(day: dict[str, Any]) -> str:
-    concepts = day["concepts"]
-    c0 = concepts[0] if concepts else day["title"]
-    c1 = concepts[1] if len(concepts) > 1 else c0
-    return f"Explain {c0} from memory. | Compare {c0} with {c1}. | Name one failure mode of {c0}."
+    if day["authoring_status"] == "AUTHORED":
+        return " | ".join(day["recall"])
+    return f"PLANNED - recall prompts not yet authored ({day['day_id']})."
 
 
 def _outcomes(day: dict[str, Any]) -> str:
-    concepts = day["concepts"] or [day["title"]]
-    c0 = concepts[0]
-    c1 = concepts[1] if len(concepts) > 1 else c0
-    parts = [
-        f"Explain {c0} in plain language and state where it is used",
-        f"Apply {c1} in a small, correct implementation",
-        f"Complete the guided build: {day['lab_id']}: {day['title']}",
-        f"Diagnose failures in the testing task for {day['title']}",
-    ]
-    return " | ".join(parts)
+    if day["authoring_status"] == "AUTHORED":
+        return " | ".join(day["outcomes"])
+    return f"PLANNED - learning outcomes not yet authored ({day['day_id']})."
 
 
 def _practical(day: dict[str, Any]) -> str:
-    return f"{day['lab_id']}: {day['title']} in a controlled exercise."
+    if day["authoring_status"] == "AUTHORED":
+        return f"{day['lab_id']}: {day['build']}"
+    return f"PLANNED - guided build not yet authored ({day['lab_id']})."
 
 
 def _independent(day: dict[str, Any]) -> str:
-    return f"Extend '{day['title']}' with a changed requirement and justify the trade-off."
+    if day["authoring_status"] == "AUTHORED":
+        return day["independent"]
+    return f"PLANNED - independent challenge not yet authored ({day['day_id']})."
 
 
 def _testing(day: dict[str, Any]) -> str:
-    return f"Test normal, boundary and failure cases for '{day['title']}'."
+    if day["authoring_status"] == "AUTHORED":
+        return day["testing"]
+    return f"PLANNED - testing activity not yet authored ({day['day_id']})."
 
 
 def _integration_checkpoint(day: dict[str, Any]) -> str:
-    project = day["projects"][0] if day["projects"] else "the module exercise"
-    return f"Commit the '{day['title']}' exercise with tests passing and note where it was used in {project}."
+    if day["authoring_status"] == "AUTHORED":
+        return day["integration_checkpoint"]
+    return f"PLANNED - integration checkpoint not yet authored ({day['day_id']})."
 
 
 def _failure_experiment(day: dict[str, Any]) -> str:
-    c0 = day["concepts"][0] if day["concepts"] else day["title"]
-    return f"Deliberately break {c0} with invalid input or a missing dependency, observe the failure, then fix and record it."
+    if day["authoring_status"] == "AUTHORED":
+        return day["failure"]
+    return f"PLANNED - failure experiment not yet authored ({day['day_id']})."
 
 
 # ---------------------------------------------------------------------------
@@ -1745,15 +2503,17 @@ def write_registry(root: Path, model: dict[str, Any]) -> None:
 
 def write_day_map(root: Path, model: dict[str, Any]) -> None:
     columns = [
-        "day_id", "stage", "module_id", "module_name", "title",
+        "day_id", "stage", "module_id", "module_name", "title", "authoring_status",
         "learning_objective", "learning_outcomes", "prerequisite_day_ids",
         "mandatory_discipline_ids", "disciplines_introduced", "disciplines_practised",
-        "disciplines_assessed", "disciplines_mentioned", "new_topic_ids",
-        "concepts_introduced", "concepts_revisited", "practical_activity",
-        "independent_challenge", "testing_activity", "assessment_id", "project_ids",
-        "project_milestone", "build_context", "project_application", "transfer_from",
-        "transfer_to", "recall_prompts", "integration_checkpoint", "failure_experiment",
-        "study_hours", "lesson_type",
+        "disciplines_assessed", "disciplines_mentioned", "new_topic_ids", "topic_roles",
+        "concepts_introduced", "concepts_revisited", "concepts_practised",
+        "concepts_independent", "guided_build", "practical_activity",
+        "independent_challenge", "testing_activity", "failure_experiment",
+        "assessment_id", "assessment_evidence", "project_ids", "project_milestone",
+        "milestone_kinds", "build_context", "project_application", "transfer_from",
+        "transfer_concept", "transfer_reason", "transfer_to", "recall_prompts",
+        "integration_checkpoint", "study_hours", "lesson_type",
     ]
     rows = []
     for day in model["days"]:
@@ -1763,6 +2523,7 @@ def write_day_map(root: Path, model: dict[str, Any]) -> None:
             "module_id": day["module_id"],
             "module_name": day["module_name"],
             "title": day["title"],
+            "authoring_status": day["authoring_status"],
             "learning_objective": day["objective"],
             "learning_outcomes": _outcomes(day),
             "prerequisite_day_ids": ";".join(day["prerequisites"]),
@@ -1772,21 +2533,31 @@ def write_day_map(root: Path, model: dict[str, Any]) -> None:
             "disciplines_assessed": ";".join(day["disciplines_assessed"]),
             "disciplines_mentioned": ";".join(day["disciplines_mentioned"]),
             "new_topic_ids": ";".join(day["new_topic_ids"]),
+            "topic_roles": ";".join(
+                f"{topic}:{'+'.join(roles)}" for topic, roles in sorted(day["topic_roles"].items())
+            ),
             "concepts_introduced": ";".join(day["concepts"]),
             "concepts_revisited": ";".join(day["concepts_revisited"]),
+            "concepts_practised": ";".join(day["concepts_practised"]),
+            "concepts_independent": ";".join(day["concepts_independent"]),
+            "guided_build": day["guided_build"],
             "practical_activity": _practical(day),
             "independent_challenge": _independent(day),
             "testing_activity": _testing(day),
+            "failure_experiment": _failure_experiment(day),
             "assessment_id": day["assessment_id"],
+            "assessment_evidence": day["assessment_evidence"],
             "project_ids": ";".join(day["projects"]),
             "project_milestone": ";".join(day["milestones"]) or "-",
+            "milestone_kinds": ";".join(day["milestone_kinds"]) or "-",
             "build_context": _build_context(day),
             "project_application": _project_application(day),
             "transfer_from": day["transfer_from"],
+            "transfer_concept": day["transfer_concept"],
+            "transfer_reason": day["transfer_reason"],
             "transfer_to": day["transfer_to"],
             "recall_prompts": _recall(day),
             "integration_checkpoint": _integration_checkpoint(day),
-            "failure_experiment": _failure_experiment(day),
             "study_hours": FOCUSED_HOURS_PER_DAY,
             "lesson_type": day["lesson_type"],
         })
@@ -1926,20 +2697,29 @@ def write_index(root: Path, model: dict[str, Any]) -> None:
             lines.append("")
             lines.append(f"- **Stage:** {day['stage']} - {day['stage_name']}")
             lines.append(f"- **Module:** {m['id']} - {m['name']}")
+            lines.append(f"- **Authoring status:** {day['authoring_status']}")
             lines.append(f"- **Main learning objective:** {day['objective']}")
             lines.append(f"- **Specific learning outcomes:** {_outcomes(day)}")
             lines.append(f"- **Prerequisites:** {', '.join(day['prerequisites']) or 'none'}")
             lines.append(f"- **Mandatory disciplines:** {', '.join(day['disciplines_taught']) or 'none'}")
             lines.append(f"- **Disciplines introduced:** {', '.join(day['disciplines_introduced']) or 'none'}")
             lines.append(f"- **Mandatory AI topics:** {', '.join(day['new_topic_ids']) or 'none'}")
+            topic_role_text = "; ".join(
+                "{} = {}".format(topic, ", ".join(roles))
+                for topic, roles in sorted(day["topic_roles"].items())
+            )
+            lines.append(f"- **Topic roles:** {topic_role_text or 'none'}")
             lines.append(f"- **Concepts introduced:** {', '.join(day['concepts'])}")
             lines.append(f"- **Concepts revisited:** {', '.join(day['concepts_revisited']) or 'none'}")
+            lines.append(f"- **Concepts applied independently:** {', '.join(day['concepts_independent']) or 'none'}")
+            lines.append(f"- **Guided build:** {day['guided_build'] or _practical(day)}")
             lines.append(f"- **Practical implementation:** {_practical(day)}")
             lines.append(f"- **Independent challenge:** {_independent(day)}")
             lines.append(f"- **Testing/debugging:** {_testing(day)}")
-            lines.append(f"- **Assessment evidence:** {day['assessment_id']}")
+            lines.append(f"- **Assessment evidence:** {day['assessment_evidence'] or day['assessment_id']}")
             lines.append(f"- **Related project(s):** {', '.join(day['projects']) or 'none'}")
             lines.append(f"- **Project milestone:** {', '.join(day['milestones']) or 'none'}")
+            lines.append(f"- **Milestone kind:** {', '.join(day['milestone_kinds']) or 'none'}")
             lines.append(f"- **Focused study hours:** {FOCUSED_HOURS_PER_DAY}")
             lines.append(f"- **Lesson type:** {day['lesson_type']}")
             lines.append("")
@@ -1948,6 +2728,8 @@ def write_index(root: Path, model: dict[str, Any]) -> None:
             lines.append(f"- **Build context:** {_build_context(day)}")
             lines.append(f"- **Project application:** {_project_application(day)}")
             lines.append(f"- **Transfer from:** {day['transfer_from']}")
+            lines.append(f"- **Transfer concept:** {day['transfer_concept'] or 'none'}")
+            lines.append(f"- **Transfer reason:** {day['transfer_reason'] or 'none'}")
             lines.append(f"- **Transfer to:** {day['transfer_to']}")
             lines.append(f"- **Recall prompts:** {_recall(day)}")
             lines.append(f"- **Integration checkpoint:** {_integration_checkpoint(day)}")
@@ -2009,7 +2791,7 @@ def write_topic_traceability(root: Path, model: dict[str, Any]) -> None:
         project_ids = _unique([p for d in taught_days for p in d["projects"]])
         milestone_day = next((d for d in taught_days if d["milestones"]), None)
         if milestone_day:
-            first_project_application = f"{milestone_day['projects'][0]}:{milestone_day['milestones'][0]}"
+            first_project_application = milestone_day["milestones"][0]
         else:
             first_project_application = "-"
         first_module = intro_day["module_id"]
@@ -2041,7 +2823,8 @@ def write_topic_traceability(root: Path, model: dict[str, Any]) -> None:
 def write_new_topic_traceability(root: Path, model: dict[str, Any]) -> None:
     columns = ["topic_id", "topic_name", "module_id", "first_mention", "first_introduction",
                "first_guided_practice", "first_independent_practice",
-               "first_project_application", "first_assessment", "reinforcement_modules", "rationale"]
+               "first_project_application", "first_assessment", "reinforcement_days",
+               "reinforcement_count", "reinforcement_modules", "many_to_many_days", "rationale"]
     rows = []
     modules = model["modules"]
     for t in model["new_topics"]:
@@ -2050,6 +2833,15 @@ def write_new_topic_traceability(root: Path, model: dict[str, Any]) -> None:
         guided_day = _module_day(modules, t["guided"][0], t["guided"][1])
         independent_day = _module_day(modules, t["independent"][0], t["independent"][1])
         assessment_module = _module(modules, t["assessment"])
+        reinforcement_days = [
+            _module_day(modules, module_id, local_index)
+            for module_id, local_index in t["reinforce"]
+        ]
+        reinforcement_modules = _unique([module_id for module_id, _ in t["reinforce"]])
+        multi_topic_days = [
+            day["day_id"] for day in model["days"]
+            if len(day["topic_roles"]) > 1
+        ]
         rows.append({
             "topic_id": t["id"],
             "topic_name": t["name"],
@@ -2060,7 +2852,10 @@ def write_new_topic_traceability(root: Path, model: dict[str, Any]) -> None:
             "first_independent_practice": independent_day,
             "first_project_application": t["milestone"],
             "first_assessment": assessment_module["assessment_id"],
-            "reinforcement_modules": ";".join(t["reinforce"]),
+            "reinforcement_days": ";".join(reinforcement_days),
+            "reinforcement_count": len(reinforcement_days),
+            "reinforcement_modules": ";".join(reinforcement_modules),
+            "many_to_many_days": ";".join(multi_topic_days),
             "rationale": t["rationale"],
         })
     _write_csv(root / "reference" / "new-topics-traceability.csv", columns, rows)
@@ -2098,54 +2893,78 @@ def write_project_traceability(root: Path, model: dict[str, Any]) -> None:
 
 def write_requirement_traceability(root: Path, model: dict[str, Any]) -> None:
     columns = ["requirement_id", "source_document", "source_section", "curriculum_requirement",
-               "discipline_ids", "lesson_ids", "practical_ids", "assessment_ids",
-               "project_ids", "ambiguity", "status"]
+               "declared_discipline_ids", "lesson_ids", "practical_ids", "assessment_ids",
+               "milestone_ids", "project_ids", "resolution", "review_status", "verified_by",
+               "ambiguity"]
     rows = []
-    for req in REQUIREMENTS:
-        days = [d for m in req["modules"] for d in _module(model["modules"], m)["days_built"]]
-        lesson_ids = _unique([d["day_id"] for d in days])
-        practical_ids = _unique([d["lab_id"] for d in days])
-        assessment_ids = _unique([d["assessment_id"] for d in days])
-        traced = bool(lesson_ids or req["projects"] or req["disciplines"])
+    for req in model["requirements_resolved"]:
         rows.append({
             "requirement_id": req["id"],
             "source_document": req["source"],
             "source_section": req["section"],
             "curriculum_requirement": req["text"],
-            "discipline_ids": ";".join(req["disciplines"]),
-            "lesson_ids": ";".join(lesson_ids),
-            "practical_ids": ";".join(practical_ids),
-            "assessment_ids": ";".join(assessment_ids),
+            "declared_discipline_ids": ";".join(req["disciplines"]),
+            "lesson_ids": ";".join(req["day_ids"]),
+            "practical_ids": ";".join(req["lab_ids"]),
+            "assessment_ids": ";".join(req["assessment_ids"]),
+            "milestone_ids": ";".join(req["milestone_ids"]),
             "project_ids": ";".join(req["projects"]),
+            "resolution": req["resolution"],
+            "review_status": req["review_status"],
+            "verified_by": req["verified_by"],
             "ambiguity": req["notes"],
-            "status": "PLANNED" if traced else "NAVIGATION",
         })
     _write_csv(root / "reference" / "requirement-traceability.csv", columns, rows)
 
 
 def write_content_conservation(root: Path, model: dict[str, Any]) -> None:
-    columns = ["old_pathway", "old_module_id", "old_module_name", "old_days",
-               "new_home_modules", "new_days", "retained", "evidence"]
-    rows = []
-    total_old = 0
-    for block in model["content_conservation"]:
-        total_old += block["old_days"]
-        rows.append(block)
+    columns = ["old_outcome_id", "old_day", "old_module_id", "old_module_name",
+               "old_title", "old_objective", "new_day_ids", "mapping_status",
+               "rationale", "concept_overlap", "assessment_id", "project_milestone",
+               "instructional_evidence"]
+    rows = list(model["conservation_resolved"])
+    total_old = len(rows)
+    retained = sum(1 for r in rows if r["mapping_status"] not in {"NOT_YET_MAPPED", "DEFECT"})
     rows.append({
-        "old_pathway": "ALL", "old_module_id": "TOTAL", "old_module_name": "Original curriculum",
-        "old_days": total_old, "new_home_modules": f"Integrated M01-M{model['module_count']:02d}",
-        "new_days": model["total_days"], "retained": "yes",
-        "evidence": "Original objectives retained and extended; see duration-justification.csv for the 430-day budget.",
+        "old_outcome_id": "TOTAL", "old_day": "", "old_module_id": "ALL",
+        "old_module_name": "Original 330-day authored outcomes", "old_title": "",
+        "old_objective": "", "new_day_ids": "", "mapping_status": "SUMMARY",
+        "rationale": f"{retained} of {total_old} original outcomes mapped to integrated days.",
+        "concept_overlap": "", "assessment_id": "", "project_milestone": "",
+        "instructional_evidence": "",
     })
     _write_csv(root / "reference" / "content-conservation.csv", columns, rows)
 
 
 def write_duration_justification(root: Path, model: dict[str, Any]) -> None:
-    columns = ["block", "days", "reason"]
-    rows = list(model["duration_justification"])
+    columns = ["block", "days", "category", "evidence", "reason"]
+    rows = [{
+        "block": "BASE-330",
+        "days": 330,
+        "category": "original 330-day source content",
+        "evidence": "MASTER-CURRICULUM.md; PROJECT-MAP.md",
+        "reason": "The original core plus former extension content, conserved at outcome granularity in content-conservation.csv.",
+    }]
+    for row in model["duration_additions"]:
+        rows.append({
+            "block": row["day_id"],
+            "days": 1,
+            "category": row["category"],
+            "evidence": row["evidence"],
+            "reason": row["reason"],
+        })
+    for row in model["duration_justification"]:
+        rows.append({
+            "block": "NOTE-" + row["block"],
+            "days": 0,
+            "category": "allocation note (already counted above)",
+            "evidence": "MASTER-CURRICULUM.md",
+            "reason": row["reason"],
+        })
     rows.append({
-        "block": "TOTAL", "days": model["total_days"],
-        "reason": "Sum of the allocated blocks; matched against the generated day plan by the validator.",
+        "block": "TOTAL", "days": model["total_days"], "category": "sum",
+        "evidence": f"{model['authored_day_count']} authored days, {model['planned_day_count']} planned days",
+        "reason": "330 conserved source days plus one justified row per additional day; matched against the generated day plan by the validator.",
     })
     _write_csv(root / "reference" / "duration-justification.csv", columns, rows)
 
@@ -2170,12 +2989,18 @@ def write_defect_register(root: Path, model: dict[str, Any]) -> None:
 
 
 def write_source_audit(root: Path, model: dict[str, Any]) -> None:
+    conservation = model["conservation_resolved"]
+    mapped = sum(1 for r in conservation if r["mapping_status"] not in {"NOT_YET_MAPPED", "DEFECT"})
+    unmapped = [r for r in conservation if r["mapping_status"] in {"NOT_YET_MAPPED", "DEFECT"}]
+    resolutions: dict[str, int] = {}
+    for req in model["requirements_resolved"]:
+        resolutions[req["resolution"]] = resolutions.get(req["resolution"], 0) + 1
     lines = [
         "# Source Audit",
         "",
         "```yaml",
         "audit_date: 2026-12-15",
-        'auditor: "tools/generate_curriculum_plan.py (generated summary)"',
+        'auditor: "tools/generate_curriculum_plan.py (generated audit; human review pending)"',
         "sources_read:",
         "  - MASTER-CURRICULUM.md",
         "  - PROJECT-MAP.md",
@@ -2185,8 +3010,9 @@ def write_source_audit(root: Path, model: dict[str, Any]) -> None:
         "  - LEARNING-METHODOLOGY.md",
         "  - CONTRIBUTING.md",
         "  - README.md",
-        "status: COMPLETE",
-        "open_conflicts: 0",
+        "status: PARTIAL",
+        "status_reason: planning and day-context are traced; lesson bodies and project specs are not generated in this batch",
+        "open_conflicts: see reference/SOURCE-DECISIONS.md",
         "```",
         "",
         "## Scope",
@@ -2195,7 +3021,26 @@ def write_source_audit(root: Path, model: dict[str, Any]) -> None:
         f"{model['total_days']}-day plan. Conflicts are recorded in",
         "`reference/SOURCE-DECISIONS.md`; this document is generated so its counts,",
         "day references and coverage always match the planning artifacts.",
+        "It does not claim that lessons or project specifications are complete.",
         "Do not hand-edit: run `python tools/generate_curriculum_plan.py`.",
+        "",
+        "## Per-source audit",
+        "",
+        "| Source | Scope | Revision | Requirement IDs | Mapped days | Conflicts | Reviewer | Status |",
+        "|---|---|---|---|---:|---|---|---|",
+    ]
+    for row in model["source_audit"]:
+        lines.append(
+            f"| {row['source']} | {row['scope']} | {row['revision']} | "
+            f"{row['requirement_ids']} | {row['mapped_day_count']} | {row['conflicts']} | "
+            f"{row['reviewer'] or 'pending'} | {row['status']} |"
+        )
+    lines += [
+        "",
+        "## Authoring status",
+        "",
+        f"- Authored days (lesson activity text present): **{model['authored_day_count']}**",
+        f"- Planned days (objective and concepts present, activity text pending): **{model['planned_day_count']}**",
         "",
         "## Non-negotiable counts",
         "",
@@ -2211,34 +3056,43 @@ def write_source_audit(root: Path, model: dict[str, Any]) -> None:
         "",
         "## 1. Discipline coverage",
         "",
-        "| Discipline | Name | Taught days | First introduction | Labs | Assessments | Projects |",
-        "|---|---|---:|---|---:|---:|---:|",
+        "Day rows below are day-level requirement evidence; module membership alone does not",
+        "count as coverage. Authored-day counts show how many of those days already have",
+        "lesson activity text.",
+        "",
+        "| Discipline | Name | Taught days | Authored days | First introduction | Assessments | Projects |",
+        "|---|---|---:|---:|---|---:|---:|",
     ]
     for disc_id, disc_name in DISCIPLINES:
         taught = [d for d in model["days"] if disc_id in d["disciplines_taught"]]
+        authored = [d for d in taught if d["authoring_status"] == "AUTHORED"]
         intro = [d for d in model["days"] if disc_id in d["disciplines_introduced"]]
         assessed = [d for d in model["days"] if disc_id in d["disciplines_assessed"]]
         projects = _unique([p for d in taught for p in d["projects"]])
         lines.append(
-            f"| {disc_id} | {disc_name} | {len(taught)} | "
-            f"{(intro[0]['day_id'] if intro else '-')} | {len(taught)} | "
+            f"| {disc_id} | {disc_name} | {len(taught)} | {len(authored)} | "
+            f"{(intro[0]['day_id'] if intro else '-')} | "
             f"{len(_unique([d['assessment_id'] for d in assessed]))} | {len(projects)} |"
         )
     lines += [
         "",
         "## 2. AI engineering topic coverage",
         "",
-        "| Topic | Name | Primary module | Introduction | Guided | Independent | Project application | Assessment | Reinforcement |",
+        "| Topic | Name | Primary module | Introduction | Guided | Independent | Project application | Assessment | Reinforcement days |",
         "|---|---|---|---|---|---|---|---|---|",
     ]
     for t in model["new_topics"]:
+        reinforcement = ";".join(
+            _module_day(model["modules"], module_id, local_index)
+            for module_id, local_index in t["reinforce"]
+        )
         lines.append(
             f"| {t['id']} | {t['name']} | {t['module']} | "
             f"{_module_day(model['modules'], t['intro'][0], t['intro'][1])} | "
             f"{_module_day(model['modules'], t['guided'][0], t['guided'][1])} | "
             f"{_module_day(model['modules'], t['independent'][0], t['independent'][1])} | "
             f"{t['milestone']} | {_module(model['modules'], t['assessment'])['assessment_id']} | "
-            f"{';'.join(t['reinforce'])} |"
+            f"{reinforcement} |"
         )
     lines += [
         "",
@@ -2258,23 +3112,39 @@ def write_source_audit(root: Path, model: dict[str, Any]) -> None:
         "",
         "## 4. Content conservation",
         "",
-        f"`reference/content-conservation.csv` records all {len(model['content_conservation'])} "
-        "original core/extension blocks as retained. The 330-day original total is mapped "
-        "into the integrated plan; `reference/duration-justification.csv` sums to "
-        f"{model['total_days']} days.",
+        f"`reference/content-conservation.csv` maps **{mapped} of {len(conservation)}** original",
+        "authored outcomes to integrated days at outcome granularity. Each row carries the",
+        "old objective, the new day IDs, a mapping status and a concept overlap.",
+    ]
+    for row in unmapped:
+        lines.append(
+            f"- `{row['old_outcome_id']}` ({row['old_day']}, {row['old_title']}): "
+            f"{row['mapping_status']} - {row['rationale']}"
+        )
+    lines += [
+        "",
+        "`reference/duration-justification.csv` gives one justified row per day added beyond",
+        f"the original 330-day source plan and sums to {model['total_days']} days.",
         "",
         "## 5. Requirement traceability",
         "",
-        "`reference/requirement-traceability.csv` covers every substantive source document, ",
-        "with README.md traced as navigation only. Generated lessons and project specs ",
-        "remain pending and are not claimed as complete.",
+        "`reference/requirement-traceability.csv` records every substantive source requirement",
+        "with day-level evidence, a resolution state and an explicit review status. README.md",
+        "is traced as navigation only. Resolution counts:",
+        "",
+    ]
+    for resolution in sorted(resolutions):
+        lines.append(f"- `{resolution}`: {resolutions[resolution]}")
+    lines += [
+        "",
+        "No requirement is marked VERIFIED; reviewer fields are empty until human review.",
         "",
         "## 6. Conflict status",
         "",
-        "C-001 (core day-table arithmetic), C-002 (artifact paths), C-003 (lesson-type ",
-        "vocabulary), C-004 (430-day integrated duration) and C-005 (project resequencing) ",
-        "are recorded and resolved in `reference/SOURCE-DECISIONS.md`. No source requirement ",
-        "was removed or downgraded.",
+        "C-001 (core day-table arithmetic), C-002 (artifact paths), C-003 (lesson-type",
+        "vocabulary), C-004 (430-day integrated duration) and C-005 (project resequencing)",
+        "are recorded in `reference/SOURCE-DECISIONS.md`. No source requirement was removed",
+        "or downgraded.",
         "",
     ]
     _write_text(root / "reference" / "SOURCE-AUDIT.md", "\n".join(lines))

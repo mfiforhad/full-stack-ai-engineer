@@ -1,8 +1,109 @@
-block,days,reason
-Original core curriculum,300,All 20 core modules from the previous curriculum are conserved (see content-conservation.csv).
-Former 30-day mandatory extension,30,"Folded into the mainline: discovery (M05), data engineering (M17), ML foundations (M18), governance/MLOps (M30)."
-Eleven new AI engineering topics,40,"First-class introduction, guided and independent practice, project application and assessment across M17–M31."
-Additional prerequisite teaching,24,"Transformer/foundation-model fundamentals, model-selection foundations, retrieval evaluation and context/harness engineering get prerequisite-aware days."
-Guided and independent practice,30,"Evaluation, retrieval evaluation, inference measurement, gateway routing and feedback loops need practice days, not reading only."
-"Review, integration and assessment",6,Extra review/integration days protect module gates after the increased scope.
-TOTAL,430,Sum of the allocated blocks; matched against the generated day plan by the validator.
+block,days,category,evidence,reason
+BASE-330,330,original 330-day source content,MASTER-CURRICULUM.md; PROJECT-MAP.md,"The original core plus former extension content, conserved at outcome granularity in content-conservation.csv."
+DAY-331,1,mandatory AI topic practice or assessment,AT-04,Precision@k and recall@k is required by the sequenced curriculum and is not restated extension content.
+DAY-332,1,project milestone build,Mean Reciprocal Rank,Mean Reciprocal Rank is required by the sequenced curriculum and is not restated extension content.
+DAY-333,1,project milestone build,Normalized Discounted Cumulative Gain,Normalized Discounted Cumulative Gain is required by the sequenced curriculum and is not restated extension content.
+DAY-334,1,mandatory AI topic practice or assessment,AT-04,Retrieval failure analysis and strategy comparison is required by the sequenced curriculum and is not restated extension content.
+DAY-335,1,project milestone build,Answer evaluation vs retrieval evaluation and regression tests,Answer evaluation vs retrieval evaluation and regression tests is required by the sequenced curriculum and is not restated extension content.
+DAY-336,1,module gate / competency assessment,Module gate - retrieval evaluation report,Module gate - retrieval evaluation report is required by the sequenced curriculum and is not restated extension content.
+DAY-337,1,project milestone build,Workflow vs agent design,Workflow vs agent design is required by the sequenced curriculum and is not restated extension content.
+DAY-338,1,project milestone build,Bounded tools and schemas,Bounded tools and schemas is required by the sequenced curriculum and is not restated extension content.
+DAY-339,1,project milestone build,Agent state and memory,Agent state and memory is required by the sequenced curriculum and is not restated extension content.
+DAY-340,1,project milestone build,Planning and verification,Planning and verification is required by the sequenced curriculum and is not restated extension content.
+DAY-341,1,project milestone build,Human-in-the-loop approval and escalation,Human-in-the-loop approval and escalation is required by the sequenced curriculum and is not restated extension content.
+DAY-342,1,project milestone build,Review and integration - agent basics,Review and integration - agent basics is required by the sequenced curriculum and is not restated extension content.
+DAY-343,1,new mandatory discipline introduction,AT-10;D-022,"MCP: host, client, server, tools and resources is required by the sequenced curriculum and is not restated extension content."
+DAY-344,1,project milestone build,"MCP transport, lifecycle and authorization","MCP transport, lifecycle and authorization is required by the sequenced curriculum and is not restated extension content."
+DAY-345,1,project milestone build,Implementing a safe MCP server,Implementing a safe MCP server is required by the sequenced curriculum and is not restated extension content.
+DAY-346,1,project milestone build,Multi-agent orchestration only when justified,Multi-agent orchestration only when justified is required by the sequenced curriculum and is not restated extension content.
+DAY-347,1,project milestone build,Agent evaluation and trace-based debugging,Agent evaluation and trace-based debugging is required by the sequenced curriculum and is not restated extension content.
+DAY-348,1,project milestone build,Red-teaming prompt injection and unsafe tool use,Red-teaming prompt injection and unsafe tool use is required by the sequenced curriculum and is not restated extension content.
+DAY-349,1,project milestone build,Review and integration - MCP and safety,Review and integration - MCP and safety is required by the sequenced curriculum and is not restated extension content.
+DAY-350,1,module gate / competency assessment,"Module gate - bounded, approved agent workflow","Module gate - bounded, approved agent workflow is required by the sequenced curriculum and is not restated extension content."
+DAY-351,1,mandatory AI topic practice or assessment,AT-03,When to fine-tune vs prompt vs RAG is required by the sequenced curriculum and is not restated extension content.
+DAY-352,1,project milestone build,Training data preparation and dataset quality,Training data preparation and dataset quality is required by the sequenced curriculum and is not restated extension content.
+DAY-353,1,mandatory AI topic practice or assessment,AT-01;AT-03,LoRA and parameter-efficient fine-tuning is required by the sequenced curriculum and is not restated extension content.
+DAY-354,1,project milestone build,Splits and overfitting in adaptation,Splits and overfitting in adaptation is required by the sequenced curriculum and is not restated extension content.
+DAY-355,1,mandatory AI topic practice or assessment,AT-03,Evaluating before and after adaptation is required by the sequenced curriculum and is not restated extension content.
+DAY-356,1,project milestone build,Reproducible experiments and model versioning,Reproducible experiments and model versioning is required by the sequenced curriculum and is not restated extension content.
+DAY-357,1,project milestone build,"Cost, infrastructure and deployment implications","Cost, infrastructure and deployment implications is required by the sequenced curriculum and is not restated extension content."
+DAY-358,1,module gate / competency assessment,Module gate - adaptation decision report,Module gate - adaptation decision report is required by the sequenced curriculum and is not restated extension content.
+DAY-359,1,mandatory AI topic practice or assessment,AT-06,Text and image inputs with vision models is required by the sequenced curriculum and is not restated extension content.
+DAY-360,1,mandatory AI topic practice or assessment,AT-06,Image understanding and visual question answering is required by the sequenced curriculum and is not restated extension content.
+DAY-361,1,project milestone build,Document and image interpretation,Document and image interpretation is required by the sequenced curriculum and is not restated extension content.
+DAY-362,1,project milestone build,Audio input and speech recognition,Audio input and speech recognition is required by the sequenced curriculum and is not restated extension content.
+DAY-363,1,project milestone build,Text-to-speech and audio output,Text-to-speech and audio output is required by the sequenced curriculum and is not restated extension content.
+DAY-364,1,project milestone build,Video understanding fundamentals,Video understanding fundamentals is required by the sequenced curriculum and is not restated extension content.
+DAY-365,1,mandatory AI topic practice or assessment,AT-06,"File handling, validation, privacy and cost is required by the sequenced curriculum and is not restated extension content."
+DAY-366,1,module gate / competency assessment,Module gate - evaluated multimodal feature,Module gate - evaluated multimodal feature is required by the sequenced curriculum and is not restated extension content.
+DAY-367,1,mandatory AI topic practice or assessment,AT-07,"Latency, throughput and time to first token is required by the sequenced curriculum and is not restated extension content."
+DAY-368,1,project milestone build,Tokens per second and measurement,Tokens per second and measurement is required by the sequenced curriculum and is not restated extension content.
+DAY-369,1,mandatory AI topic practice or assessment,AT-07,Batching and concurrency is required by the sequenced curriculum and is not restated extension content.
+DAY-370,1,mandatory AI topic practice or assessment,AT-06,Streaming and caching is required by the sequenced curriculum and is not restated extension content.
+DAY-371,1,project milestone build,Prompt and context reduction,Prompt and context reduction is required by the sequenced curriculum and is not restated extension content.
+DAY-372,1,project milestone build,Review and integration - performance basics,Review and integration - performance basics is required by the sequenced curriculum and is not restated extension content.
+DAY-373,1,mandatory AI topic practice or assessment,AT-03,Quantization fundamentals is required by the sequenced curriculum and is not restated extension content.
+DAY-374,1,project milestone build,"Memory, GPU and KV-cache fundamentals","Memory, GPU and KV-cache fundamentals is required by the sequenced curriculum and is not restated extension content."
+DAY-375,1,project milestone build,Serving configurations and load testing,Serving configurations and load testing is required by the sequenced curriculum and is not restated extension content.
+DAY-376,1,mandatory AI topic practice or assessment,AT-02,Cost per request and per successful task is required by the sequenced curriculum and is not restated extension content.
+DAY-377,1,mandatory AI topic practice or assessment,AT-07,Quality-performance trade-offs and regression prevention is required by the sequenced curriculum and is not restated extension content.
+DAY-378,1,module gate / competency assessment,Module gate - measured inference optimization,Module gate - measured inference optimization is required by the sequenced curriculum and is not restated extension content.
+DAY-379,1,mandatory AI topic practice or assessment,AT-08,Why an AI gateway is needed is required by the sequenced curriculum and is not restated extension content.
+DAY-380,1,project milestone build,Provider abstraction and unified model interface,Provider abstraction and unified model interface is required by the sequenced curriculum and is not restated extension content.
+DAY-381,1,project milestone build,"Configuration, keys and secret management","Configuration, keys and secret management is required by the sequenced curriculum and is not restated extension content."
+DAY-382,1,mandatory AI topic practice or assessment,AT-02;AT-08,"Model routing by task, cost, latency and capability is required by the sequenced curriculum and is not restated extension content."
+DAY-383,1,mandatory AI topic practice or assessment,AT-08,"Fallback, retries, timeouts and circuit breakers is required by the sequenced curriculum and is not restated extension content."
+DAY-384,1,mandatory AI topic practice or assessment,AT-07,"Rate limits, budgets and usage tracking is required by the sequenced curriculum and is not restated extension content."
+DAY-385,1,project milestone build,Observability and avoiding provider lock-in,Observability and avoiding provider lock-in is required by the sequenced curriculum and is not restated extension content.
+DAY-386,1,module gate / competency assessment,Module gate - operational AI gateway,Module gate - operational AI gateway is required by the sequenced curriculum and is not restated extension content.
+DAY-387,1,mandatory AI topic practice or assessment,AT-04;AT-05,Offline evaluation and CI evaluation gates is required by the sequenced curriculum and is not restated extension content.
+DAY-388,1,project milestone build,Regression testing and dataset versioning,Regression testing and dataset versioning is required by the sequenced curriculum and is not restated extension content.
+DAY-389,1,mandatory AI topic practice or assessment,AT-08;AT-10,"AI observability and tracing across model, retrieval and tools is required by the sequenced curriculum and is not restated extension content."
+DAY-390,1,project milestone build,"Logging tokens, latency, cost and errors","Logging tokens, latency, cost and errors is required by the sequenced curriculum and is not restated extension content."
+DAY-391,1,project milestone build,AI red teaming and safety testing,AI red teaming and safety testing is required by the sequenced curriculum and is not restated extension content.
+DAY-392,1,project milestone build,Review and integration - evaluation and tracing,Review and integration - evaluation and tracing is required by the sequenced curriculum and is not restated extension content.
+DAY-393,1,new mandatory discipline introduction,D-017,AI governance and risk assessment is required by the sequenced curriculum and is not restated extension content.
+DAY-394,1,project milestone build,"Provenance: model, prompt and source versions","Provenance: model, prompt and source versions is required by the sequenced curriculum and is not restated extension content."
+DAY-395,1,mandatory AI topic practice or assessment,AT-03,"MLOps lifecycle: registry, deployment, drift and rollback is required by the sequenced curriculum and is not restated extension content."
+DAY-396,1,mandatory AI topic practice or assessment,AT-07,Monitoring and incident response is required by the sequenced curriculum and is not restated extension content.
+DAY-397,1,project milestone build,Privacy and compliance in AI systems,Privacy and compliance in AI systems is required by the sequenced curriculum and is not restated extension content.
+DAY-398,1,project milestone build,Human oversight and escalation policy,Human oversight and escalation policy is required by the sequenced curriculum and is not restated extension content.
+DAY-399,1,project milestone build,Release gates and rollback drills,Release gates and rollback drills is required by the sequenced curriculum and is not restated extension content.
+DAY-400,1,module gate / competency assessment,Module gate - governed production AI release,Module gate - governed production AI release is required by the sequenced curriculum and is not restated extension content.
+DAY-401,1,mandatory AI topic practice or assessment,AT-11,Explicit vs implicit feedback is required by the sequenced curriculum and is not restated extension content.
+DAY-402,1,project milestone build,"Thumbs up/down, corrections and structured feedback","Thumbs up/down, corrections and structured feedback is required by the sequenced curriculum and is not restated extension content."
+DAY-403,1,project milestone build,"Feedback quality, bias, privacy and consent","Feedback quality, bias, privacy and consent is required by the sequenced curriculum and is not restated extension content."
+DAY-404,1,mandatory AI topic practice or assessment,AT-05;AT-11,Turning feedback into datasets and evaluation updates is required by the sequenced curriculum and is not restated extension content.
+DAY-405,1,mandatory AI topic practice or assessment,AT-11,"Closing the loop: prompt, model, retrieval and product improvement is required by the sequenced curriculum and is not restated extension content."
+DAY-406,1,module gate / competency assessment,Module gate - implemented feedback loop,Module gate - implemented feedback loop is required by the sequenced curriculum and is not restated extension content.
+DAY-407,1,project milestone build,Capacity and availability,Capacity and availability is required by the sequenced curriculum and is not restated extension content.
+DAY-408,1,project milestone build,Multi-tenancy and isolation at scale,Multi-tenancy and isolation at scale is required by the sequenced curriculum and is not restated extension content.
+DAY-409,1,project milestone build,"Replicas, partitioning and sharding","Replicas, partitioning and sharding is required by the sequenced curriculum and is not restated extension content."
+DAY-410,1,project milestone build,CQRS and event-driven patterns,CQRS and event-driven patterns is required by the sequenced curriculum and is not restated extension content.
+DAY-411,1,project milestone build,Review and integration - scaling,Review and integration - scaling is required by the sequenced curriculum and is not restated extension content.
+DAY-412,1,project milestone build,Disaster recovery and RPO/RTO,Disaster recovery and RPO/RTO is required by the sequenced curriculum and is not restated extension content.
+DAY-413,1,project milestone build,Chaos engineering and game days,Chaos engineering and game days is required by the sequenced curriculum and is not restated extension content.
+DAY-414,1,project milestone build,FinOps and capacity trade-offs,FinOps and capacity trade-offs is required by the sequenced curriculum and is not restated extension content.
+DAY-415,1,project milestone build,Data governance operating model,Data governance operating model is required by the sequenced curriculum and is not restated extension content.
+DAY-416,1,project milestone build,Privacy-by-design and AI risk ownership,Privacy-by-design and AI risk ownership is required by the sequenced curriculum and is not restated extension content.
+DAY-417,1,project milestone build,Architecture review and ADRs at scale,Architecture review and ADRs at scale is required by the sequenced curriculum and is not restated extension content.
+DAY-418,1,module gate / competency assessment,Module gate - system design defense,Module gate - system design defense is required by the sequenced curriculum and is not restated extension content.
+DAY-419,1,sequenced practice required by a later prerequisite,Capstone discovery and requirements,Capstone discovery and requirements is required by the sequenced curriculum and is not restated extension content.
+DAY-420,1,sequenced practice required by a later prerequisite,"Architecture, data and threat model","Architecture, data and threat model is required by the sequenced curriculum and is not restated extension content."
+DAY-421,1,sequenced practice required by a later prerequisite,Core vertical slice,Core vertical slice is required by the sequenced curriculum and is not restated extension content.
+DAY-422,1,sequenced practice required by a later prerequisite,"Validation, authorization and tests","Validation, authorization and tests is required by the sequenced curriculum and is not restated extension content."
+DAY-423,1,mandatory AI topic practice or assessment,AT-11,Data and AI capability with evaluation is required by the sequenced curriculum and is not restated extension content.
+DAY-424,1,sequenced practice required by a later prerequisite,Background work and realtime where justified,Background work and realtime where justified is required by the sequenced curriculum and is not restated extension content.
+DAY-425,1,sequenced practice required by a later prerequisite,Containerize and deploy through CI/CD,Containerize and deploy through CI/CD is required by the sequenced curriculum and is not restated extension content.
+DAY-426,1,sequenced practice required by a later prerequisite,"Observability, SLOs and runbook","Observability, SLOs and runbook is required by the sequenced curriculum and is not restated extension content."
+DAY-427,1,sequenced practice required by a later prerequisite,"Security, load and failure tests","Security, load and failure tests is required by the sequenced curriculum and is not restated extension content."
+DAY-428,1,sequenced practice required by a later prerequisite,Cost model and FinOps review,Cost model and FinOps review is required by the sequenced curriculum and is not restated extension content.
+DAY-429,1,sequenced practice required by a later prerequisite,Documentation and demo,Documentation and demo is required by the sequenced curriculum and is not restated extension content.
+DAY-430,1,module gate / competency assessment,Defense and unseen change,Defense and unseen change is required by the sequenced curriculum and is not restated extension content.
+NOTE-Original core curriculum,0,allocation note (already counted above),MASTER-CURRICULUM.md,All 20 core modules from the previous curriculum are conserved (see content-conservation.csv).
+NOTE-Former 30-day mandatory extension,0,allocation note (already counted above),MASTER-CURRICULUM.md,"Folded into the mainline: discovery (M05), data engineering (M17), ML foundations (M18), governance/MLOps (M30)."
+NOTE-Eleven new AI engineering topics,0,allocation note (already counted above),MASTER-CURRICULUM.md,"First-class introduction, guided and independent practice, project application and assessment across M17–M31."
+NOTE-Additional prerequisite teaching,0,allocation note (already counted above),MASTER-CURRICULUM.md,"Transformer/foundation-model fundamentals, model-selection foundations, retrieval evaluation and context/harness engineering get prerequisite-aware days."
+NOTE-Guided and independent practice,0,allocation note (already counted above),MASTER-CURRICULUM.md,"Evaluation, retrieval evaluation, inference measurement, gateway routing and feedback loops need practice days, not reading only."
+"NOTE-Review, integration and assessment",0,allocation note (already counted above),MASTER-CURRICULUM.md,Extra review/integration days protect module gates after the increased scope.
+TOTAL,430,sum,"20 authored days, 410 planned days",330 conserved source days plus one justified row per additional day; matched against the generated day plan by the validator.

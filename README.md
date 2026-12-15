@@ -227,6 +227,9 @@ python tools/validate_curriculum.py
 # Require complete, consistent planning artifacts (current planning gate)
 python tools/validate_curriculum.py --planned
 
+# Require real instructional content for every AUTHORED day
+python tools/validate_curriculum.py --authored
+
 # Final release validation once every lesson and project exists
 python tools/validate_curriculum.py --strict
 

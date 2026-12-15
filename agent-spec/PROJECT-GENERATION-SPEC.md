@@ -93,7 +93,8 @@ limitations.
 
 ## Validation
 
-Run `python tools/validate_curriculum.py --planned` after generating a project
+Run `python tools/validate_curriculum.py --planned` and
+`python tools/validate_curriculum.py --authored` after generating a project
 and `--strict` for release validation. Strict mode requires exactly 12
 `PROJECT-SPEC.md` files, resolved references and the correct delivery order. A
 project marked `VERIFIED` must have application checklist rows marked

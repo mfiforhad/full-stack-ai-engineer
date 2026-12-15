@@ -155,7 +155,8 @@ project application and an assessment gate recorded in
 5.  Generate projects one at a time and milestone by milestone, with
     the cross-cutting checklist in `agent-spec/PROJECT-TEMPLATE.md`.
 6.  Create assessments and instructor solutions.
-7.  Run `python tools/validate_curriculum.py --planned` and
+7.  Run `python tools/validate_curriculum.py --planned`,
+    `python tools/validate_curriculum.py --authored` and
     `python -m unittest tools/test_validate_curriculum.py -v` after
     every batch, then `agent-spec/QUALITY-GATES.md`. Use `--strict` only
     for final release validation of the complete curriculum.

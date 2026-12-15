@@ -248,6 +248,82 @@ projects, disciplines or evidence to make a count pass.
 
 ---
 
+## C-006 — Old DAY-221 Kubernetes outcome has no dedicated integrated day
+
+- **Sources:** baseline 330-day authored day map (commit
+  `e9c0cff1172db0808ad9a8b13589717cf7001543`) vs the integrated 430-day plan
+  (`reference/curriculum-registry.json`, `reference/DAY-MAP.csv`).
+- **Conflict:** baseline outcome `OLD-221` ("Kubernetes: pods, services and
+  rollout", objective "Operate a container after Docker fundamentals.") fell on
+  cloud/DevOps day `DAY-221`. In the integrated plan `DAY-221` is M15
+  "Review and integration - messaging". Outcome-level conservation maps 329 of
+  330 baseline outcomes; `OLD-221` is the single `NOT_YET_MAPPED` row with
+  concept overlap `pod;service;ingress;rollout` and instructional evidence
+  `UNMAPPED`.
+- **Resolution:** Do not fabricate a Kubernetes day or silently compress the
+  outcome into a generic container day. Keep the gap recorded in
+  `reference/content-conservation.csv` with rationale and `UNMAPPED` evidence.
+  Container and deployment safety remain covered elsewhere in the integrated
+  plan, but orchestration depth is unresolved.
+- **Required owner action:** Allocate a dedicated integrated day for
+  Kubernetes/orchestration depth, or explicitly approve a narrower substitute
+  and update the baseline mapping decision.
+- **Status:** OPEN — tracked in the generated source audit and content
+  conservation; not silently resolved.
+
+---
+
+## C-007 — Authored day metadata is separated from planned day skeletons
+
+- **Source:** task brief for the planning-model refactor vs the pre-existing
+  generator (`tools/generate_curriculum_plan.py`).
+- **Conflict:** the previous generator produced generic, repeated activity and
+  transfer text for every day, so planning artifacts looked complete while no
+  day had real instructional content. Treating that text as authored evidence
+  would be fabricated validation evidence.
+- **Resolution:** Day rows now carry `authoring_status`: `AUTHORED` days
+  (pilot M01–M02, `DAY-001`…`DAY-020`) carry real guided, practical,
+  independent, testing, failure, assessment, project-application and transfer
+  content; the remaining days are `PLANNED` with objective/concepts only and
+  explicit `PLANNED - ...` activity markers. Planned days may leave transfer
+  fields empty until authored. `--planned` validates planning integrity;
+  `--authored` rejects generic filler in any day and requires full content for
+  authored days; `--strict` still requires every day authored plus all
+  deliverable lessons/projects.
+- **Impact:** No day, module, discipline, topic or project is removed; the
+  430-day scope is unchanged. The pilot is an honest status marker, not a
+  reduction in scope.
+- **Status:** RESOLVED for the planning model; authoring of the remaining 410
+  days and project specs remains open.
+
+---
+
+## C-008 — Day-level discipline evidence and milestone dependency corrections
+
+- **Sources:** `MASTER-CURRICULUM.md` (mandatory disciplines),
+  `PROJECT-MAP.md` (project identities/prerequisites),
+  `CONCEPT-DEPENDENCY-MAP.md` (prerequisite ordering).
+- **Conflict:** Module-level discipline inheritance could claim discipline
+  coverage without any day teaching or assessing it, and the milestone graph
+  contained milestones classified only as generic phases, preparation
+  milestones with prerequisites/ordering issues, and project prerequisites that
+  had no milestone-level dependency (for example P-007 requiring P-011).
+- **Resolution:** Requirements and project traceability now require day-level
+  teaching/assessment evidence for every declared discipline (no module
+  inheritance). Milestones use canonical `P-###:M-##` IDs with explicit
+  `kind` (`phase`, `preparation`, `completion`): exactly one latest
+  `completion` milestone per project building on a non-completion milestone,
+  and at most one earliest prerequisite-free `preparation` milestone.
+  Milestone prerequisites are acyclic and point to earlier modules or earlier
+  days within the same module. Project prerequisites must be backed by
+  milestone-level dependencies, including P-011 before P-007 and P-012 before
+  P-010; the supporting milestone edges were corrected accordingly.
+- **Impact:** No project, milestone count, module or day count changed; only
+  evidence resolution and dependency edges were corrected.
+- **Status:** RESOLVED — validated by `--planned` and the validator test suite.
+
+---
+
 ## Handling new conflicts
 
 To add an entry:

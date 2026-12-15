@@ -85,6 +85,7 @@ Run after every batch:
 
 ```bash
 python tools/validate_curriculum.py --planned
+python tools/validate_curriculum.py --authored
 python -m unittest tools/test_validate_curriculum.py -v
 ```
 
@@ -101,14 +102,41 @@ The validator must confirm:
       modules, 12 projects, 25 disciplines, 11 AI topics.
 - [ ] Exactly 430 unique, continuous day IDs `DAY-001`…`DAY-430`, with
       every module's row count matching the registry.
-- [ ] Every day has non-empty transfer metadata and a valid
-      assessment/lab/project reference.
+- [ ] Each day is honestly marked `AUTHORED` or `PLANNED`: authored days
+      have real non-empty instructional content; planned days carry
+      explicit `PLANNED - ...` activity markers and no generic filler.
+- [ ] Prerequisite day IDs are explicit and ordered (no implicit
+      previous-day or assessment fallback, no forward references, no
+      cycles); transfers point to a later day or milestone with a valid
+      concept and reason; no unjustified next-day transfer.
+- [ ] Every day has transfer metadata once authored and a valid
+      assessment/lab/project reference; un-authored transfer fields may
+      be empty only while the day remains `PLANNED`.
 - [ ] Exactly 12 projects with unique contiguous sequence 1–12, valid
       acyclic prerequisites, P-011 before P-007 and P-012 before P-010.
+- [ ] Registry `project_milestones` use canonical IDs, valid
+      modules/day ranges/disciplines, exactly one latest `completion`
+      milestone per project, at most one earliest prerequisite-free
+      `preparation` milestone, acyclic earlier-module/earlier-day
+      prerequisites, and back every project prerequisite and discipline
+      claim with evidence.
 - [ ] Registry sequencing constraints are ordered and present in the
       day map.
-- [ ] All 25 disciplines and all 11 AI topics resolve to lessons,
-      practicals, projects and assessments.
+- [ ] All 25 disciplines and all 11 AI topics resolve to day-level
+      lessons, practicals, projects and assessments; every AI-topic
+      reinforcement is after its introduction.
+- [ ] `content-conservation.csv` accounts for all 330 original outcomes
+      at outcome level, with rationale and evidence for any unmapped or
+      defective outcome.
+- [ ] `duration-justification.csv` contains the 330-day base, every
+      added day `DAY-331`…`DAY-430` with evidence, no duplicate day rows
+      and a total matching the registry.
+- [ ] `requirement-traceability.csv` uses explicit resolution statuses
+      with day-level evidence; `VERIFIED` rows have a reviewed verifier;
+      declared disciplines have day-level teaching/assessment evidence
+      (no module inheritance).
+- [ ] `SOURCE-AUDIT.md` names all eight sources, is honest about
+      `PARTIAL` status, and is never marked `COMPLETE` while work remains.
 - [ ] All required metadata fields are present.
 - [ ] No duplicate stable IDs.
 - [ ] Internal Markdown links resolve.
@@ -125,9 +153,13 @@ warnings.
 
 - [ ] Exactly 430 unique day IDs, continuous DAY-001…DAY-430.
 - [ ] Exactly 12 project specifications.
-- [ ] Project milestones link to days and prerequisites.
-- [ ] Every mandatory discipline and AI topic has lesson, practical and
-      assessment evidence.
+- [ ] Project milestones link to days and prerequisites, including the
+      corrected prerequisite graph (P-011→P-007, P-012→P-010 and their
+      supporting milestones).
+- [ ] Every mandatory discipline and AI topic has day-level lesson,
+      practical and assessment evidence.
+- [ ] Content conservation is resolved at outcome level, including the
+      open DAY-221 Kubernetes decision in `reference/SOURCE-DECISIONS.md`.
 - [ ] Cross-links resolve; no competing curriculum authority.
 
 ## Critical failures

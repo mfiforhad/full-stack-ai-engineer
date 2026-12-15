@@ -156,8 +156,9 @@ Before submitting a change, check the applicable items:
 -   [ ] Lesson and project metadata use the required templates and stable
     IDs from `reference/curriculum-registry.json`.
 -   [ ] `python tools/validate_curriculum.py --planned` passes for
-    planning artifacts; use `--strict` only for final release validation
-    of the complete curriculum.
+    planning artifacts and `--authored` passes for authored days; use
+    `--strict` only for final release validation of the complete
+    curriculum.
 -   [ ] `python -m unittest tools/test_validate_curriculum.py -v` passes.
 -   [ ] No secrets, private data or generated build artifacts were
     added.

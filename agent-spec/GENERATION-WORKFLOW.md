@@ -56,6 +56,15 @@ implementation; independent challenge; tests/debugging; explain-back questions;
 completion criteria; project links; and references/version checks. Use
 `agent-spec/LESSON-TEMPLATE.md`, including its required YAML metadata block.
 
+Day-level planning metadata lives in the generator's authored day content and
+is exposed in `reference/DAY-MAP.csv` with `authoring_status`:
+`AUTHORED` means the objective, concepts, guided build, practical and
+independent work, testing, failure experiment, assessment evidence,
+integration checkpoint, project application, recall prompts and transfer
+fields are real; `PLANNED` means objective/concepts are set but activity text
+is an explicit `PLANNED - ...` marker waiting for authoring. Do not add generic
+filler to pass the validator; add authored content or leave the day `PLANNED`.
+
 ## Phase 5 --- Projects
 
 Generate one project at a time: specification first, then repository skeleton,
@@ -76,8 +85,16 @@ days so references resolve.
 
    ```bash
    python tools/validate_curriculum.py --planned
+   python tools/validate_curriculum.py --authored
    python -m unittest tools/test_validate_curriculum.py -v
    ```
+
+   `--planned` checks planning artifacts, the explicit day dependency graph,
+   outcome-level content conservation, per-day duration justification,
+   requirement resolution evidence, milestone kinds/prerequisites and the
+   source audit. `--authored` additionally checks that every `AUTHORED` day
+   has non-empty instructional content and that no planned day contains
+   fabricated filler.
 
 2. Before declaring release completion, run final validation:
 
@@ -86,8 +103,9 @@ days so references resolve.
    ```
 
    Strict mode requires 430 continuous days, 33 module allocations, 12 project
-   specifications, complete discipline and AI-topic traceability, non-empty
-   transfer metadata, resolved references and all manifest deliverables. Set
+   specifications, complete discipline and AI-topic traceability, complete
+   authored day metadata (no `PLANNED` activity left), resolved references and
+   all manifest deliverables. Set
    `curriculum_status` to `"complete"` in `reference/curriculum-registry.json`
    only when that is true; `--auto` then enforces strict mode automatically.
 

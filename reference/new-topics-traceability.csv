@@ -1,12 +1,12 @@
-topic_id,topic_name,module_id,first_mention,first_introduction,first_guided_practice,first_independent_practice,first_project_application,first_assessment,reinforcement_modules,rationale
-AT-01,Transformer and foundation-model fundamentals,M19,DAY-271,DAY-271,DAY-274,DAY-277,P-012:M-02,A-019,M20;M21;M26,Practical model understanding before selection and adaptation.
-AT-02,Model selection and benchmarking,M20,DAY-279,DAY-279,DAY-296,DAY-303,P-012:M-03,A-021,M28;M29,Fundamentals precede the empirical comparison; the reproducible comparison runs after direct API access and a golden set exist.
-AT-03,Fine-tuning and PEFT,M26,DAY-351,DAY-351,DAY-353,DAY-355,P-012:M-04,A-026,M28;M30,"Adapt only after comparing prompting, retrieval and fine-tuning."
-AT-04,Retrieval evaluation,M24,DAY-329,DAY-329,DAY-331,DAY-334,P-007:M-03,A-024,M30,Measure retrieval quality separately from generated-answer quality.
-AT-05,Early LLM evaluation,M21,DAY-285,DAY-286,DAY-287,DAY-297,P-009:M-01,A-021,M24;M30;M31,Evaluation begins in the immediate follow-up to the first direct LLM call.
-AT-06,Multimodal engineering,M27,DAY-359,DAY-359,DAY-360,DAY-365,P-009:M-06,A-027,M28,"Practical image, document, audio and video handling with evaluation."
-AT-07,Inference optimization,M28,DAY-367,DAY-367,DAY-369,DAY-377,P-010:M-01,A-028,M29;M30,"Measured latency, throughput, memory and cost trade-offs."
-AT-08,AI gateways and model routing,M29,DAY-379,DAY-379,DAY-382,DAY-383,P-010:M-02,A-029,M30,"Provider abstraction, routing, fallback and budgets after direct provider experience."
-AT-09,Data pipeline operations,M17,DAY-243,DAY-243,DAY-245,DAY-249,P-011:M-01,A-017,M23;M24,"Reliable, monitored pipelines before dependent RAG."
-AT-10,Context and harness engineering,M22,DAY-305,DAY-305,DAY-311,DAY-312,P-008:M-02,A-022,M25;M30,"Context, state and tool boundaries before complex agents."
-AT-11,User feedback and continuous improvement,M31,DAY-401,DAY-401,DAY-404,DAY-405,P-009:M-09,A-031,M33,Turn production feedback into controlled improvement.
+topic_id,topic_name,module_id,first_mention,first_introduction,first_guided_practice,first_independent_practice,first_project_application,first_assessment,reinforcement_days,reinforcement_count,reinforcement_modules,many_to_many_days,rationale
+AT-01,Transformer and foundation-model fundamentals,M19,DAY-271,DAY-271,DAY-274,DAY-277,P-012:M-02,A-019,DAY-282;DAY-293;DAY-353,3,M20;M21;M26,DAY-329;DAY-353;DAY-382;DAY-387;DAY-389;DAY-404,Practical model understanding before selection and adaptation.
+AT-02,Model selection and benchmarking,M20,DAY-279,DAY-279,DAY-296,DAY-303,P-012:M-03,A-021,DAY-376;DAY-382,2,M28;M29,DAY-329;DAY-353;DAY-382;DAY-387;DAY-389;DAY-404,Fundamentals precede the empirical comparison; the reproducible comparison runs after direct API access and a golden set exist.
+AT-03,Fine-tuning and PEFT,M26,DAY-351,DAY-351,DAY-353,DAY-355,P-012:M-04,A-026,DAY-373;DAY-395,2,M28;M30,DAY-329;DAY-353;DAY-382;DAY-387;DAY-389;DAY-404,"Adapt only after comparing prompting, retrieval and fine-tuning."
+AT-04,Retrieval evaluation,M24,DAY-329,DAY-329,DAY-331,DAY-334,P-007:M-03,A-024,DAY-387,1,M30,DAY-329;DAY-353;DAY-382;DAY-387;DAY-389;DAY-404,Measure retrieval quality separately from generated-answer quality.
+AT-05,Early LLM evaluation,M21,DAY-285,DAY-286,DAY-287,DAY-297,P-009:M-01,A-021,DAY-329;DAY-387;DAY-404,3,M24;M30;M31,DAY-329;DAY-353;DAY-382;DAY-387;DAY-389;DAY-404,Evaluation begins in the immediate follow-up to the first direct LLM call.
+AT-06,Multimodal engineering,M27,DAY-359,DAY-359,DAY-360,DAY-365,P-009:M-06,A-027,DAY-370,1,M28,DAY-329;DAY-353;DAY-382;DAY-387;DAY-389;DAY-404,"Practical image, document, audio and video handling with evaluation."
+AT-07,Inference optimization,M28,DAY-367,DAY-367,DAY-369,DAY-377,P-010:M-01,A-028,DAY-384;DAY-396,2,M29;M30,DAY-329;DAY-353;DAY-382;DAY-387;DAY-389;DAY-404,"Measured latency, throughput, memory and cost trade-offs."
+AT-08,AI gateways and model routing,M29,DAY-379,DAY-379,DAY-382,DAY-383,P-010:M-02,A-029,DAY-389,1,M30,DAY-329;DAY-353;DAY-382;DAY-387;DAY-389;DAY-404,"Provider abstraction, routing, fallback and budgets after direct provider experience."
+AT-09,Data pipeline operations,M17,DAY-243,DAY-243,DAY-245,DAY-249,P-011:M-01,A-017,DAY-313;DAY-329,2,M23;M24,DAY-329;DAY-353;DAY-382;DAY-387;DAY-389;DAY-404,"Reliable, monitored pipelines before dependent RAG."
+AT-10,Context and harness engineering,M22,DAY-305,DAY-305,DAY-311,DAY-312,P-008:M-02,A-022,DAY-343;DAY-389,2,M25;M30,DAY-329;DAY-353;DAY-382;DAY-387;DAY-389;DAY-404,"Context, state and tool boundaries before complex agents."
+AT-11,User feedback and continuous improvement,M31,DAY-401,DAY-401,DAY-404,DAY-405,P-009:M-09,A-031,DAY-423,1,M33,DAY-329;DAY-353;DAY-382;DAY-387;DAY-389;DAY-404,Turn production feedback into controlled improvement.

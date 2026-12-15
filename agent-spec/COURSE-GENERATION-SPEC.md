@@ -88,7 +88,8 @@ provider behavior. Prefer the primary stack.
 
 ## Validation
 
-Run `python tools/validate_curriculum.py --planned` and
+Run `python tools/validate_curriculum.py --planned`,
+`python tools/validate_curriculum.py --authored` and
 `python -m unittest tools/test_validate_curriculum.py -v` after each batch, and
 `python tools/validate_curriculum.py --strict` only for final release
 validation. The validator never fabricates content; a failing row must be fixed

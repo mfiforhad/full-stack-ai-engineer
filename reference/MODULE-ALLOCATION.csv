@@ -15,7 +15,7 @@ M13,13,C,"Testing, security and privacy engineering",14,DAY-181,DAY-194,D-010;D-
 M14,14,D,Advanced database and performance engineering,16,DAY-195,DAY-210,D-007;D-018;D-003;D-008,P-003;P-005
 M15,15,D,"Async, messaging and distributed systems",16,DAY-211,DAY-226,D-013;D-010,P-003;P-006
 M16,16,D,"Cloud, DevOps and infrastructure engineering",16,DAY-227,DAY-242,D-012;D-014;D-011;D-013,P-002;P-004;P-006
-M17,17,E,Data engineering and pipeline operations,14,DAY-243,DAY-256,D-007;D-015;D-018,P-011
+M17,17,E,Data engineering and pipeline operations,14,DAY-243,DAY-256,D-007;D-015;D-025;D-018,P-011
 M18,18,E,"ML foundations, evaluation and data quality",14,DAY-257,DAY-270,D-016;D-025;D-021;D-019,P-012
 M19,19,E,Transformer and foundation-model fundamentals,8,DAY-271,DAY-278,D-016;D-019,P-012
 M20,20,E,Model selection and benchmarking,6,DAY-279,DAY-284,D-016;D-014,P-012

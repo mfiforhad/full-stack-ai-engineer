@@ -37,6 +37,7 @@ COPY_FILES = [
     "reference/requirement-traceability.csv",
     "reference/content-conservation.csv",
     "reference/duration-justification.csv",
+    "reference/SOURCE-AUDIT.md",
     "CURRICULUM-INDEX.md",
     "agent-spec/OUTPUT-MANIFEST.md",
 ]
@@ -135,7 +136,7 @@ class CurriculumValidatorTests(unittest.TestCase):
 
     def test_rejects_empty_transfer_field(self) -> None:
         fields, rows = self.read_csv("reference/DAY-MAP.csv")
-        rows[10]["transfer_to"] = ""
+        rows[0]["transfer_to"] = ""
         self.write_csv("reference/DAY-MAP.csv", fields, rows)
         code, output = self.run_validator("--planned")
         self.assertEqual(code, 1)
@@ -231,11 +232,9 @@ class CurriculumValidatorTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assert_error(output, "MILESTONE_COVERAGE")
 
-    def test_rejects_conservation_total_mismatch(self) -> None:
+    def test_rejects_missing_old_outcome(self) -> None:
         fields, rows = self.read_csv("reference/content-conservation.csv")
-        for row in rows:
-            if row.get("old_module_id") == "TOTAL":
-                row["new_days"] = "999"
+        rows = [row for row in rows if row.get("old_outcome_id") != "OLD-001"]
         self.write_csv("reference/content-conservation.csv", fields, rows)
         code, output = self.run_validator("--planned")
         self.assertEqual(code, 1)
@@ -301,6 +300,192 @@ class CurriculumValidatorTests(unittest.TestCase):
         code, output = self.run_validator("--strict")
         self.assertEqual(code, 1)
         self.assert_error(output, "LESSON_COUNT")
+
+    # -- authored content and dependency integrity -----------------------
+    def test_authored_mode_passes_real_artifacts(self) -> None:
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 0, output)
+        self.assertIn("0 error(s)", output)
+
+    def test_planned_day_may_omit_transfer_until_authored(self) -> None:
+        fields, rows = self.read_csv("reference/DAY-MAP.csv")
+        target = next(row for row in rows if row["authoring_status"] == "PLANNED")
+        target["transfer_to"] = ""
+        self.write_csv("reference/DAY-MAP.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 0, output)
+
+    def test_rejects_filler_in_planned_day(self) -> None:
+        fields, rows = self.read_csv("reference/DAY-MAP.csv")
+        target = next(row for row in rows if row["authoring_status"] == "PLANNED")
+        target["practical_activity"] = "Write a generic exercise."
+        self.write_csv("reference/DAY-MAP.csv", fields, rows)
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "AUTHORED_FILLER")
+
+    def test_rejects_assessment_without_authored_evidence(self) -> None:
+        fields, rows = self.read_csv("reference/DAY-MAP.csv")
+        rows[0]["assessment_evidence"] = ""
+        self.write_csv("reference/DAY-MAP.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DAY_MAP_AUTHORED_EMPTY")
+
+    def test_rejects_prev_day_fallback(self) -> None:
+        fields, rows = self.read_csv("reference/DAY-MAP.csv")
+        rows[21]["prerequisite_day_ids"] = "DAY-021"
+        self.write_csv("reference/DAY-MAP.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "PREV_DAY_FALLBACK")
+
+    def test_rejects_next_day_transfer(self) -> None:
+        fields, rows = self.read_csv("reference/DAY-MAP.csv")
+        rows[5]["transfer_to"] = "DAY-007 - Debugging routines and safe secret handling"
+        rows[5]["transfer_concept"] = "definition of done"
+        rows[5]["transfer_reason"] = "Unjustified next-day hop."
+        self.write_csv("reference/DAY-MAP.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "NEXT_DAY_TRANSFER")
+
+    def test_rejects_transfer_concept_mismatch(self) -> None:
+        fields, rows = self.read_csv("reference/DAY-MAP.csv")
+        rows[0]["transfer_concept"] = "not-a-real-concept"
+        self.write_csv("reference/DAY-MAP.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "TRANSFER_CONCEPT_MISMATCH")
+
+    def test_rejects_day_prerequisite_cycle(self) -> None:
+        fields, rows = self.read_csv("reference/DAY-MAP.csv")
+        rows[0]["prerequisite_day_ids"] = "DAY-003"
+        rows[2]["prerequisite_day_ids"] = "DAY-001"
+        self.write_csv("reference/DAY-MAP.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DAY_PREREQ_CYCLE")
+
+    def test_rejects_malformed_milestone_id_in_day_map(self) -> None:
+        fields, rows = self.read_csv("reference/DAY-MAP.csv")
+        rows[0]["project_milestone"] = "P-004:P-004:M-03"
+        self.write_csv("reference/DAY-MAP.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "MALFORMED_MILESTONE_ID")
+
+    def test_rejects_milestone_cycle(self) -> None:
+        registry = self.read_registry()
+        milestones = {m["id"]: m for m in registry["project_milestones"]}
+        milestones["P-009:M-05"]["prerequisites"] = ["P-009:M-07"]
+        self.write_registry(registry)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "MILESTONE_CYCLE")
+
+    def test_rejects_same_module_forward_prerequisite(self) -> None:
+        registry = self.read_registry()
+        milestones = {m["id"]: m for m in registry["project_milestones"]}
+        milestones["P-007:M-01"]["prerequisites"] = ["P-007:M-02"]
+        self.write_registry(registry)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "MILESTONE_PREREQ")
+
+    def test_rejects_project_prereq_unsupported(self) -> None:
+        registry = self.read_registry()
+        milestones = {m["id"]: m for m in registry["project_milestones"]}
+        milestones["P-007:M-01"]["prerequisites"] = []
+        self.write_registry(registry)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "PROJECT_PREREQ_UNSUPPORTED")
+
+    def test_rejects_prep_misclassified(self) -> None:
+        registry = self.read_registry()
+        milestones = {m["id"]: m for m in registry["project_milestones"]}
+        milestones["P-009:M-01"]["kind"] = "completion"
+        self.write_registry(registry)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "MILESTONE_COMPLETION")
+
+    def test_rejects_reinforcement_before_intro(self) -> None:
+        fields, rows = self.read_csv("reference/new-topics-traceability.csv")
+        target = next(row for row in rows if row["topic_id"] == "AT-01")
+        target["reinforcement_days"] = "DAY-001"
+        self.write_csv("reference/new-topics-traceability.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "NEW_TOPICS_REINFORCE_ORDER")
+
+    def test_rejects_project_discipline_without_milestone_evidence(self) -> None:
+        fields, rows = self.read_csv("reference/project-traceability.csv")
+        target = next(row for row in rows if row["project_id"] == "P-001")
+        target["disciplines"] = target["disciplines"] + ";D-025"
+        self.write_csv("reference/project-traceability.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "PROJECT_DISCIPLINE_EVIDENCE")
+
+    def test_rejects_duration_missing_per_day(self) -> None:
+        fields, rows = self.read_csv("reference/duration-justification.csv")
+        rows = [row for row in rows if row.get("block") != "DAY-331"]
+        self.write_csv("reference/duration-justification.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DURATION_PER_DAY")
+
+    def test_rejects_duration_duplicate(self) -> None:
+        fields, rows = self.read_csv("reference/duration-justification.csv")
+        target = next(row for row in rows if row.get("block") == "DAY-331")
+        rows.append(dict(target))
+        self.write_csv("reference/duration-justification.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DURATION_DUPLICATE")
+
+    def test_rejects_assessed_requirement_without_evidence(self) -> None:
+        fields, rows = self.read_csv("reference/requirement-traceability.csv")
+        target = next(row for row in rows if row["requirement_id"] == "MC-02")
+        target["resolution"] = "ASSESSED"
+        target["assessment_ids"] = ""
+        self.write_csv("reference/requirement-traceability.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_EVIDENCE")
+
+    def test_rejects_verified_requirement_without_review(self) -> None:
+        fields, rows = self.read_csv("reference/requirement-traceability.csv")
+        target = next(row for row in rows if row["requirement_id"] == "MC-02")
+        target["resolution"] = "VERIFIED"
+        target["review_status"] = "NOT_REVIEWED"
+        target["verified_by"] = ""
+        self.write_csv("reference/requirement-traceability.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_REVIEW")
+
+    def test_rejects_module_level_discipline_inheritance(self) -> None:
+        fields, rows = self.read_csv("reference/requirement-traceability.csv")
+        target = next(row for row in rows if row["requirement_id"] == "MC-02")
+        target["lesson_ids"] = "DAY-001"
+        target["assessment_ids"] = ""
+        self.write_csv("reference/requirement-traceability.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_DISCIPLINE_EVIDENCE")
+
+    def test_rejects_false_complete_source_audit(self) -> None:
+        path = self.root / "reference" / "SOURCE-AUDIT.md"
+        path.write_text(
+            path.read_text(encoding="utf-8").replace("status: PARTIAL", "status: COMPLETE", 1),
+            encoding="utf-8",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "SOURCE_AUDIT_FALSE_COMPLETE")
 
 
 if __name__ == "__main__":

@@ -55,8 +55,8 @@ credited with all days merely by being authoritative.
 
 ## Authoring status
 
-- Authored days (lesson activity text present): **20**
-- Planned days (objective and concepts present, activity text pending): **410**
+- Authored days (lesson activity text present): **25**
+- Planned days (objective and concepts present, activity text pending): **405**
 
 ## Non-negotiable counts
 
@@ -82,7 +82,7 @@ lesson activity text.
 | D-002 | Domain modeling and business rules | 21 | 0 | DAY-038 | 5 | 4 |
 | D-003 | Accounting and financial domain fundamentals | 10 | 4 | DAY-016 | 4 | 4 |
 | D-004 | Accessibility and inclusive design | 18 | 0 | DAY-074 | 3 | 2 |
-| D-005 | Internationalization and localization | 14 | 0 | DAY-022 | 3 | 3 |
+| D-005 | Internationalization and localization | 14 | 1 | DAY-022 | 3 | 3 |
 | D-006 | Browser rendering and networking internals | 41 | 0 | DAY-066 | 3 | 2 |
 | D-007 | Data modeling and data governance | 39 | 0 | DAY-127 | 5 | 8 |
 | D-008 | Privacy engineering | 23 | 0 | DAY-140 | 5 | 6 |

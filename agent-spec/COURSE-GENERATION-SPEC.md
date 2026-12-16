@@ -24,9 +24,10 @@ Every day needs a `DAY-NNN` ID and the YAML front matter defined in
 mandatory-discipline IDs, prerequisites, lesson type
 (`introduction`/`practice`/`integration`/`review`/`assessment`/`revisit`/
 `capstone`), related project/milestone references, practical exercise IDs,
-assessment IDs, effort hours, status and the seven transfer fields
-(`build_context`, `project_application`, `transfer_from`, `transfer_to`,
-`recall_prompts`, `integration_checkpoint`, `failure_experiment`).
+assessment IDs, effort hours, status, `review_status`, `reviewer`,
+`review_date` and the seven transfer fields (`build_context`,
+`project_application`, `transfer_from`, `transfer_to`, `recall_prompts`,
+`integration_checkpoint`, `failure_experiment`).
 
 Metadata rules:
 
@@ -49,9 +50,12 @@ reason. Do not pad lessons.
 
 Use `LESSON-TEMPLATE.md`: context, outcomes, prerequisites, vocabulary,
 first-principles explanation, visual model where useful, small example,
-guided build, independent challenge, tests/debugging, common mistakes,
-explain-back, completion criteria, assessment evidence, project
-connection, references and Git checkpoint.
+five-hour learning plan, guided build, independent challenge,
+tests/debugging, common mistakes, explain-back, completion criteria,
+assessment evidence with an observable pass rule, project connection,
+verified references, transfer and Git checkpoint. The folder must contain
+`README.md`, `resources.md`, `starter/`, `solution/` and `tests/`; labs live
+under `labs/lab-NNN/` and assessment material under `assessments/A-NNN/`.
 
 ## Sequencing
 
@@ -78,7 +82,9 @@ discipline or topic is missing lesson, practical or assessment evidence.
 
 Review days prioritize rebuilding from memory, integration,
 seeded-defect diagnosis, explanation and remediation---not large new
-content dumps.
+content dumps. The pilot review records what worked, what the learner
+struggled with, which examples or tests were misleading, and the next
+batch changes in `reference/PILOT-REVIEW-M03.md`.
 
 ## Version policy
 
@@ -88,7 +94,8 @@ provider behavior. Prefer the primary stack.
 
 ## Validation
 
-Run `python tools/validate_curriculum.py --planned`,
+Run the focused lesson/lab/assessment tests, then
+`python tools/validate_curriculum.py --planned`,
 `python tools/validate_curriculum.py --authored` and
 `python -m unittest tools/test_validate_curriculum.py -v` after each batch, and
 `python tools/validate_curriculum.py --strict` only for final release

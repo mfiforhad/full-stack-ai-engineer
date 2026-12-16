@@ -151,8 +151,18 @@ Exit codes:
   `reviewer` plus an ISO `review_date`. No validator run approves
   content, and `NOT_REVIEWED`/`REVIEW_REQUIRED` must not carry reviewer
   metadata.
-- Generated lessons: required YAML fields plus non-empty transfer
-  metadata and template sections.
+- Generated lessons: required YAML fields, `review_status`/review metadata,
+  non-empty transfer metadata that matches the body, and the full template
+  sections. Each authored lesson must have a declared `lesson_path` whose
+  folder contains `README.md`, `resources.md`, `starter/`, `solution/` and
+  `tests/`; missing paths or resources fail authored validation.
+- Lesson content checks: measurable outcomes use observable verbs, the
+  first-principles explanation is substantive, vocabulary is complete, the
+  example has runnable code and expected output, five-hour and guided plans
+  are present, testing covers normal/invalid/boundary cases, debugging names
+  reproduction and hypotheses, common mistakes and completion criteria exist,
+  assessment evidence has an observable pass rule, and references record a
+  tested version and ISO date.
 - Generated projects: required metadata, all three stages, the
   cross-cutting checklist and template sections.
 - Internal Markdown links resolve.

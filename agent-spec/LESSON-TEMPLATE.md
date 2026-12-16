@@ -11,6 +11,9 @@ practical_exercises: []      # LAB-NNN IDs
 assessment_ids: []           # A-NNN IDs
 effort_hours: 5              # planning baseline is 5
 status: PLANNED              # NOT_STARTED | PLANNED | DRAFTED | REVIEWED | VERIFIED | BLOCKED
+review_status: NOT_REVIEWED   # NOT_REVIEWED | REVIEW_REQUIRED | REVIEWED | APPROVED
+reviewer: ""                  # required only for REVIEWED or APPROVED
+review_date: ""               # ISO date required only for REVIEWED or APPROVED
 build_context: "[what this day builds and why it exists here]"
 project_application: "[which project milestone uses this and how]"
 transfer_from: "[DAY-NNN or entry point this build depends on]"
@@ -45,6 +48,9 @@ failure_experiment: "[deliberate break + observation + fix]"
 | `assessment_ids` | yes | list of `A-NNN` | Each must resolve to a discovered assessment in strict mode. |
 | `effort_hours` | yes | positive number | Planning baseline is `5`; document deviations in the body. |
 | `status` | yes | `NOT_STARTED`, `PLANNED`, `DRAFTED`, `REVIEWED`, `VERIFIED`, `BLOCKED` | `VERIFIED` requires evidence, not mere existence. |
+| `review_status` | yes | `NOT_REVIEWED`, `REVIEW_REQUIRED`, `REVIEWED`, `APPROVED` | Authored content starts `NOT_REVIEWED`; only a named human reviewer may promote it. |
+| `reviewer` | yes | string | Non-empty only for `REVIEWED`/`APPROVED`; must be empty otherwise. |
+| `review_date` | yes | ISO `YYYY-MM-DD` | Required only for `REVIEWED`/`APPROVED`; must be empty otherwise. |
 | `build_context` | yes | non-empty string | What this day builds and where it sits in the journey. |
 | `project_application` | yes | non-empty string | Must connect to a real project milestone. |
 | `transfer_from` | yes | `DAY-NNN` or entry text | Must not be empty. |
@@ -56,6 +62,13 @@ failure_experiment: "[deliberate break + observation + fix]"
 There is no `pathway` or `extension_group` field: the curriculum is one
 integrated 430-day journey. Stage and module come from the registry; do not
 hand-assign day ranges.
+
+The canonical `lesson_path` is generated into `reference/DAY-MAP.csv`; for the
+pilot it is
+`book/stage-a-foundations/m03-python-engineering/day-NNN/README.md`. The
+validator requires that path to exist, that the lesson folder contain
+`resources.md`, `starter/`, `solution/` and `tests/`, and that the day is
+marked `AUTHORED` before the generated lesson is accepted.
 
 Do not use a `day_id` for anything except a single lesson. Do not reuse an ID
 after it has been published. Only the lesson's main `README.md` carries the
@@ -97,32 +110,39 @@ explain it in text.
 Provide a minimal runnable example, expected output and tested
 environment/version.
 
-## 8. Guided implementation
+## 8. Five-hour learning plan
+
+Show the time allocation and the evidence produced in each block. The planning
+baseline is 45 minutes problem/concept, 90 minutes guided build, 75 minutes
+independent challenge, 45 minutes testing/debugging, 30 minutes recall/notes,
+and 15 minutes Git checkpoint. Record a reason for any deviation.
+
+## 9. Guided implementation
 
 Goal, starting files/data, numbered steps with explanations, expected behavior.
 
-## 9. Independent challenge
+## 10. Independent challenge
 
 A changed or unfamiliar task with constraints and acceptance criteria. Do not
 reveal the full solution here.
 
-## 10. Testing and debugging
+## 11. Testing and debugging
 
 Normal, invalid, boundary and failure cases; tests/manual checks; debugging
 steps and expected observations.
 
-## 11. Common mistakes
+## 12. Common mistakes
 
 | Symptom | Cause | Diagnosis | Fix |
 |---------|-------|-----------|-----|
 |         |       |           |     |
 
-## 12. Retrieval and explain-back
+## 13. Retrieval and explain-back
 
 Ask recall, reasoning, comparison and transfer questions. Include the
 `recall_prompts` from the metadata.
 
-## 13. Completion criteria
+## 14. Completion criteria
 
 - [ ] Explain the concept without copying.
 - [ ] Complete guided work.
@@ -132,23 +152,23 @@ Ask recall, reasoning, comparison and transfer questions. Include the
 - [ ] Complete the Transfer to the Next Build step.
 - [ ] Save a meaningful Git checkpoint.
 
-## 14. Assessment evidence
+## 15. Assessment evidence
 
 Assessment ID(s), evidence to submit and pass rule from
 `ASSESSMENT-STRATEGY.md`. Must agree with `assessment_ids` in the metadata.
 
-## 15. Project connection
+## 16. Project connection
 
 Project ID, milestone ID and how this concept is reused. Must agree with
 `related_projects` and `project_application` in the metadata.
 
-## 16. References and verification
+## 17. References and verification
 
 | Official resource | Version/date checked | Claim/procedure supported |
 |-------------------|----------------------|---------------------------|
 |                   |                      |                           |
 
-## 17. Transfer to the Next Build
+## 18. Transfer to the Next Build
 
 - **Transfer from:** previous day/entry capability this build relies on.
 - **Transfer to:** the next day/exit capability this build unlocks.
@@ -158,13 +178,16 @@ Project ID, milestone ID and how this concept is reused. Must agree with
 - **Failure experiment:** what to break deliberately, what to observe, and how
   to fix and record it.
 
-Must agree with the transfer metadata in the front matter.
+Must agree with the transfer metadata in the front matter. The validator
+checks that every transfer value appears in this section.
 
-## 18. Git checkpoint
+## 19. Git checkpoint
 
-Suggested commit: `learn: complete DAY-NNN [topic]`.
+Suggested commit: `learn: complete DAY-NNN [topic]`. Include the lesson
+`README.md`, `resources.md`, starter, solution and tests in the same reviewable
+commit.
 
-## 19. Instructor solution
+## 20. Instructor solution
 
 Keep the complete solution in a separate `solution/` location, after the
 learner-facing task. Include reasoning, tests and alternatives.

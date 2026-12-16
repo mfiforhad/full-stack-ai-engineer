@@ -128,7 +128,8 @@ OUTCOME_VERBS = {
     "reason", "describe", "model", "select", "justify", "produce", "document",
     "identify", "construct", "convert", "refuse", "handle", "format", "locate",
     "translate", "defend", "pass", "merge", "scan", "decompose",
-    "iterate", "aggregate",
+    "iterate", "aggregate", "classify", "validate", "slice", "index",
+    "deduplicate", "look", "append", "remove", "rebuild", "normalize",
 }
 TESTING_MARKERS = (
     "expect", "verify", "assert", "record", "compare", "confirm", "result",
@@ -159,19 +160,23 @@ STOPWORDS = {
 LESSON_REQUIRED_FIELDS = [
     "day_id", "title", "stage", "module", "mandatory_disciplines",
     "prerequisites", "lesson_type", "related_projects", "practical_exercises",
-    "assessment_ids", "effort_hours", "status", "build_context",
-    "project_application", "transfer_from", "transfer_to", "recall_prompts",
-    "integration_checkpoint", "failure_experiment", "review_status",
+    "assessment_ids", "effort_hours", "status", "review_status", "reviewer",
+    "review_date", "build_context", "project_application", "transfer_from",
+    "transfer_to", "recall_prompts", "integration_checkpoint",
+    "failure_experiment",
 ]
 LESSON_TRANSFER_FIELDS = [
     "build_context", "project_application", "transfer_from", "transfer_to",
     "recall_prompts", "integration_checkpoint", "failure_experiment",
 ]
 LESSON_SECTION_KEYWORDS = [
-    "context", "outcomes", "prerequisites", "guided implementation",
+    "context", "measurable learning outcomes", "prerequisites",
+    "key vocabulary", "first-principles explanation", "visual model",
+    "small example", "learning plan", "guided implementation",
     "independent challenge", "testing and debugging", "common mistakes",
-    "explain-back", "completion criteria", "assessment evidence",
-    "project connection", "transfer to the next build", "references",
+    "retrieval and explain-back", "completion criteria",
+    "assessment evidence", "project connection", "references and verification",
+    "transfer to the next build", "git checkpoint",
 ]
 PROJECT_REQUIRED_FIELDS = [
     "project_id", "title", "status", "stages", "mandatory_disciplines",
@@ -749,6 +754,7 @@ def validate_day_map(root: Path, registry: dict[str, Any], report: Report) -> tu
         "build_context", "project_application", "transfer_from", "transfer_to",
         "recall_prompts", "integration_checkpoint", "failure_experiment",
         "authoring_status", "review_status", "reviewer", "review_date",
+        "lesson_path",
     }
     missing = required - set(fieldnames)
     if missing:
@@ -815,6 +821,10 @@ def validate_day_map(root: Path, registry: dict[str, Any], report: Report) -> tu
             report.error("DAY_MAP_AUTHORING", path,
                          f"line {index}: authoring_status must be AUTHORED or PLANNED")
         validate_review_fields(row, path, index, report, authoring, "DAY_MAP")
+        lesson_path = (row.get("lesson_path") or "").strip()
+        if lesson_path and not (root / lesson_path).is_file():
+            report.error("LESSON_PATH_MISSING", path,
+                         f"line {index}: declared lesson_path does not exist: {lesson_path}")
         if not (row.get("learning_objective") or "").strip():
             report.error("DAY_MAP_OBJECTIVE", path,
                          f"line {index}: learning_objective must not be empty")
@@ -2264,6 +2274,228 @@ def validate_duration_justification(root: Path, registry: dict[str, Any], report
 # Generated content validation (used in strict mode, tolerated otherwise)
 # ---------------------------------------------------------------------------
 
+HEADING_RE = re.compile(r"^#{2,3}\s+(?:\d+\.\s*)?(.+?)\s*$")
+BULLET_RE = re.compile(r"^\s*[-*]\s+(.+)$")
+NUMBERED_RE = re.compile(r"^\s*\d+\.\s+(.+)$")
+
+
+def normalize_lesson_heading(value: str) -> str:
+    text = value.lower().replace("—", "-").replace("–", "-")
+    text = re.sub(r"[^a-z0-9/ -]+", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def lesson_sections(body: str) -> dict[str, str]:
+    sections: dict[str, list[str]] = {}
+    current = ""
+    for line in body.splitlines():
+        match = HEADING_RE.match(line)
+        if match:
+            current = normalize_lesson_heading(match.group(1))
+            sections.setdefault(current, [])
+            continue
+        if current:
+            sections[current].append(line)
+    return {heading: "\n".join(lines) for heading, lines in sections.items()}
+
+
+def section_text(sections: dict[str, str], needle: str) -> str:
+    for heading, text in sections.items():
+        if needle in heading:
+            return text
+    return ""
+
+
+def bullet_items(text: str) -> list[str]:
+    return [match.group(1).strip() for line in text.splitlines()
+            if (match := BULLET_RE.match(line))]
+
+
+def numbered_items(text: str) -> list[str]:
+    return [match.group(1).strip() for line in text.splitlines()
+            if (match := NUMBERED_RE.match(line))]
+
+
+def table_data_rows(text: str, minimum_cells: int) -> list[list[str]]:
+    rows: list[list[str]] = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in stripped.strip("|").split("|")]
+        if len(cells) < minimum_cells:
+            continue
+        if all(set(cell) <= {"-", ":", " "} for cell in cells):
+            continue
+        rows.append(cells)
+    return rows[1:] if rows else rows
+
+
+def normalized_lesson_text(value: Any) -> str:
+    return re.sub(r"\s+", " ", str(value or "")).strip().lower()
+
+
+def lesson_list_matches(actual: Any, expected: list[str]) -> bool:
+    return sorted(as_str_list(actual)) == sorted(expected)
+
+
+def validate_lesson_body(
+    path: Path, day: dict[str, str], meta: dict[str, Any], body: str,
+    report: Report,
+) -> None:
+    day_id = day.get("day_id", "")
+    sections = lesson_sections(body)
+    for needle in LESSON_SECTION_KEYWORDS:
+        if not section_text(sections, needle):
+            report.error("LESSON_TEMPLATE", path,
+                         f"{day_id}: missing or empty section '{needle}'")
+
+    outcomes_text = section_text(sections, "measurable learning outcomes")
+    outcomes = bullet_items(outcomes_text)
+    if len(outcomes) < 2:
+        report.error("LESSON_OUTCOMES", path,
+                     f"{day_id}: needs at least two measurable outcomes")
+    for outcome in outcomes:
+        tokens = WORD_RE.findall(outcome.lower())
+        if contains_placeholder(outcome) or len(tokens) < 5:
+            report.error("LESSON_OUTCOME_WEAK", path,
+                         f"{day_id}: learning outcome is thin or generic: {outcome!r}")
+            continue
+        if tokens[0] in VAGUE_OUTCOME_STARTS:
+            report.error("LESSON_OUTCOME_VAGUE", path,
+                         f"{day_id}: outcome uses a vague verb: {outcome!r}")
+        elif tokens[0] not in OUTCOME_VERBS:
+            report.error("LESSON_OUTCOME_VERB", path,
+                         f"{day_id}: outcome does not start with an observable verb: {outcome!r}")
+
+    explanation = section_text(sections, "first-principles explanation")
+    if len(word_set(explanation)) < 120:
+        report.error("LESSON_EXPLANATION_WEAK", path,
+                     f"{day_id}: first-principles explanation needs substantive content")
+    if contains_placeholder(explanation):
+        report.error("LESSON_PLACEHOLDER", path,
+                     f"{day_id}: explanation contains placeholder text")
+
+    vocabulary = table_data_rows(section_text(sections, "key vocabulary"), 3)
+    vocabulary = [row for row in vocabulary if row and not row[0].lower().startswith("term")]
+    if len(vocabulary) < 4:
+        report.error("LESSON_VOCABULARY", path,
+                     f"{day_id}: key vocabulary needs at least four defined terms")
+    for row in vocabulary:
+        term, plain, precise = row[0], row[1], row[2] if len(row) > 2 else ""
+        if not term or len(word_set(plain)) < 3 or len(word_set(precise)) < 3:
+            report.error("LESSON_VOCABULARY", path,
+                         f"{day_id}: vocabulary row is incomplete for {term!r}")
+
+    example = section_text(sections, "small example")
+    if "```python" not in body or "expected output" not in example.lower():
+        report.error("LESSON_EXAMPLE", path,
+                     f"{day_id}: needs a runnable example with expected output")
+    if "```text" not in example and "```console" not in example:
+        report.error("LESSON_EXAMPLE", path,
+                     f"{day_id}: example needs an expected output block")
+
+    guided = section_text(sections, "guided implementation")
+    if len(numbered_items(guided)) < 3:
+        report.error("LESSON_GUIDED", path,
+                     f"{day_id}: guided implementation needs actionable numbered steps")
+    if "```bash" not in guided and "```python" not in guided and "`" not in guided:
+        report.error("LESSON_GUIDED", path,
+                     f"{day_id}: guided implementation needs commands or code")
+
+    independent = section_text(sections, "independent challenge")
+    if "acceptance criteria" not in independent.lower():
+        report.error("LESSON_CHALLENGE", path,
+                     f"{day_id}: independent challenge needs separate acceptance criteria")
+    if len(bullet_items(independent)) < 2:
+        report.error("LESSON_CHALLENGE", path,
+                     f"{day_id}: independent challenge needs concrete acceptance bullets")
+
+    testing = section_text(sections, "testing and debugging")
+    for marker in ("normal", "invalid", "boundary"):
+        if marker not in testing.lower():
+            report.error("LESSON_TESTING", path,
+                         f"{day_id}: testing section does not cover {marker} cases")
+    for marker in ("reproduce", "hypothesis", "debug"):
+        if marker not in testing.lower():
+            report.error("LESSON_DEBUGGING", path,
+                         f"{day_id}: debugging guidance does not mention {marker!r}")
+
+    mistakes = [row for row in table_data_rows(
+        section_text(sections, "common mistakes"), 4)
+        if row and not row[0].lower().startswith("symptom")]
+    if len(mistakes) < 3:
+        report.error("LESSON_MISTAKES", path,
+                     f"{day_id}: common mistakes needs at least three diagnosed rows")
+    for row in mistakes:
+        if any(not cell for cell in row[:4]):
+            report.error("LESSON_MISTAKES", path,
+                         f"{day_id}: common mistakes row has a blank cause or fix")
+
+    retrieval = section_text(sections, "retrieval and explain-back")
+    if retrieval.count("?") < 3:
+        report.error("LESSON_RECALL", path,
+                     f"{day_id}: explain-back needs at least three retrieval questions")
+
+    completion = section_text(sections, "completion criteria")
+    if completion.count("- [ ]") < 5:
+        report.error("LESSON_COMPLETION", path,
+                     f"{day_id}: completion criteria needs observable checkboxes")
+
+    assessment = section_text(sections, "assessment evidence")
+    if "pass rule" not in assessment.lower() or "observable" not in assessment.lower():
+        report.error("LESSON_ASSESSMENT", path,
+                     f"{day_id}: assessment evidence must state an observable pass rule")
+
+    project = section_text(sections, "project connection")
+    milestone = (day.get("project_milestone") or "").strip()
+    expected_projects = split_ids(day.get("project_ids"))
+    if any(project_id not in project for project_id in expected_projects) or (
+        milestone and milestone != "-" and milestone not in project
+    ):
+        report.error("LESSON_PROJECT", path,
+                     f"{day_id}: project connection disagrees with the day map")
+
+    references = section_text(sections, "references and verification")
+    for marker in ("Python 3.13.7", "2026-12-16", "docs.python.org"):
+        if marker not in references:
+            report.error("LESSON_REFERENCES", path,
+                         f"{day_id}: references must record {marker}")
+    if len(table_data_rows(references, 3)) < 1:
+        report.error("LESSON_REFERENCES", path,
+                     f"{day_id}: references needs a versioned source row")
+
+    transfer = section_text(sections, "transfer to the next build")
+    for field_name in LESSON_TRANSFER_FIELDS:
+        expected = day.get(field_name, "")
+        if field_name == "recall_prompts":
+            prompts = split_multivalue(expected)
+            if any(normalized_lesson_text(prompt) not in normalized_lesson_text(transfer)
+                   for prompt in prompts):
+                report.error("LESSON_TRANSFER", path,
+                             f"{day_id}: transfer section omits a recall prompt")
+            continue
+        if normalized_lesson_text(expected) and normalized_lesson_text(expected) not in normalized_lesson_text(transfer):
+            report.error("LESSON_TRANSFER", path,
+                         f"{day_id}: transfer section disagrees with metadata '{field_name}'")
+
+    if "git commit" not in body.lower() and "git add" not in body.lower():
+        report.error("LESSON_GIT", path, f"{day_id}: Git checkpoint needs a commit command")
+
+    for concept in split_ids(day.get("concepts_introduced")):
+        if concept.lower() not in body.lower():
+            report.error("LESSON_CONCEPT", path,
+                         f"{day_id}: lesson does not teach the day concept {concept!r}")
+    for required in (day.get("title", ""), day.get("assessment_id", ""),
+                     day.get("project_milestone", "")):
+        if required and required != "-" and required.lower() not in body.lower():
+            report.error("LESSON_DAY_MAP_CONTENT", path,
+                         f"{day_id}: lesson body does not mention {required!r}")
+    if "TODO" in body or "TBD" in body:
+        report.error("LESSON_PLACEHOLDER", path,
+                     f"{day_id}: lesson body still contains placeholder text")
+
+
 def validate_generated_lessons(root: Path, registry: dict[str, Any], report: Report,
                                day_ids: set[str]) -> int:
     lessons: dict[str, tuple[Path, dict[str, Any], str]] = {}
@@ -2281,35 +2513,127 @@ def validate_generated_lessons(root: Path, registry: dict[str, Any], report: Rep
         report.reference("LESSONS_PENDING", "book/", "no generated lessons exist yet")
         return 0
     known_projects = {str(p.get("id")) for p in registry.get("projects", [])}
+    parsed = read_csv(root / "reference" / "DAY-MAP.csv")
+    day_by_id: dict[str, dict[str, str]] = {}
+    if parsed is not None:
+        day_by_id = {
+            (row.get("day_id") or "").strip(): row for row in parsed[1]
+        }
+    for day in day_by_id.values():
+        day_id = (day.get("day_id") or "").strip()
+        lesson_path = (day.get("lesson_path") or "").strip()
+        if (day.get("authoring_status") or "").upper() == "AUTHORED" and lesson_path:
+            if not (root / lesson_path).is_file():
+                report.error("LESSON_MISSING", lesson_path,
+                             f"{day_id}: generated lesson path is declared but missing")
     for day_id, (path, meta, body) in sorted(lessons.items()):
         for name in LESSON_REQUIRED_FIELDS:
             if name not in meta:
                 report.error("LESSON_METADATA", path, f"{day_id}: missing required field '{name}'")
         if not DAY_RE.match(day_id):
             report.error("LESSON_ID", path, f"invalid day_id {day_id!r}")
+            continue
+        day = day_by_id.get(day_id)
+        if day is None:
+            report.error("LESSON_ID", path, f"{day_id}: no matching DAY-MAP row")
+            continue
+        if (day.get("authoring_status") or "").upper() != "AUTHORED":
+            report.error("LESSON_DAY_NOT_AUTHORED", path,
+                         f"{day_id}: lesson exists but the day is not AUTHORED")
+        declared = (day.get("lesson_path") or "").strip()
+        relative = path.relative_to(root).as_posix()
+        if not declared:
+            report.error("LESSON_NOT_DECLARED", path,
+                         f"{day_id}: DAY-MAP has no lesson_path for this lesson")
+        elif relative != declared:
+            report.error("LESSON_PATH", path,
+                         f"{day_id}: lesson path {relative!r} != declared {declared!r}")
+        if re.fullmatch(r"day-\d{3}", path.parent.name):
+            for required in ("resources.md", "starter", "solution", "tests"):
+                if not (path.parent / required).exists():
+                    report.error("LESSON_RESOURCES", path,
+                                 f"{day_id}: lesson folder is missing {required}")
+
+        if normalized_lesson_text(meta.get("title")) != normalized_lesson_text(day.get("title")):
+            report.error("LESSON_DAY_MAP_MISMATCH", path,
+                         f"{day_id}: title disagrees with DAY-MAP")
+        if str(meta.get("stage") or "").strip() != (day.get("stage") or "").strip():
+            report.error("LESSON_DAY_MAP_MISMATCH", path,
+                         f"{day_id}: stage disagrees with DAY-MAP")
         module = meta.get("module")
-        if not isinstance(module, int) or module < 1:
-            report.error("LESSON_MODULE", path, f"{day_id}: module must be a positive integer")
-        if not str(meta.get("review_status") or "").strip():
-            report.error("LESSON_REVIEW_STATUS", path,
-                         f"{day_id}: authored lesson needs an explicit review_status")
-        validate_review_fields(
+        expected_module = int((day.get("module_id") or "M00")[1:])
+        if not isinstance(module, int) or module != expected_module:
+            report.error("LESSON_DAY_MAP_MISMATCH", path,
+                         f"{day_id}: module disagrees with DAY-MAP")
+        if not lesson_list_matches(meta.get("prerequisites"),
+                                   split_ids(day.get("prerequisite_day_ids"))):
+            report.error("LESSON_DAY_MAP_MISMATCH", path,
+                         f"{day_id}: prerequisites disagree with DAY-MAP")
+        if str(meta.get("lesson_type") or "").strip().lower() != (day.get("lesson_type") or "").strip().lower():
+            report.error("LESSON_DAY_MAP_MISMATCH", path,
+                         f"{day_id}: lesson_type disagrees with DAY-MAP")
+        if not lesson_list_matches(meta.get("mandatory_disciplines"),
+                                   split_ids(day.get("mandatory_discipline_ids"))):
+            report.error("LESSON_DAY_MAP_MISMATCH", path,
+                         f"{day_id}: mandatory_disciplines disagree with DAY-MAP")
+        expected_projects = split_ids(day.get("project_ids"))
+        project_refs = as_str_list(meta.get("related_projects"))
+        project_bases = {ref.split(":", 1)[0] for ref in project_refs}
+        if project_bases != set(expected_projects):
+            report.error("LESSON_DAY_MAP_MISMATCH", path,
+                         f"{day_id}: related_projects disagree with DAY-MAP")
+        milestone = (day.get("project_milestone") or "").strip()
+        if milestone and milestone != "-" and milestone not in project_refs:
+            report.error("LESSON_PROJECT_REF", path,
+                         f"{day_id}: related_projects must name {milestone}")
+        expected_labs = sorted(set(LAB_IN_TEXT_RE.findall(day.get("practical_activity") or "")))
+        if sorted(as_str_list(meta.get("practical_exercises"))) != expected_labs:
+            report.error("LESSON_DAY_MAP_MISMATCH", path,
+                         f"{day_id}: practical_exercises disagree with DAY-MAP")
+        expected_assessments = split_ids(day.get("assessment_id"))
+        if sorted(as_str_list(meta.get("assessment_ids"))) != sorted(expected_assessments):
+            report.error("LESSON_DAY_MAP_MISMATCH", path,
+                         f"{day_id}: assessment_ids disagree with DAY-MAP")
+        try:
+            if float(meta.get("effort_hours")) != float(day.get("study_hours")):
+                raise ValueError
+        except (TypeError, ValueError):
+            report.error("LESSON_DAY_MAP_MISMATCH", path,
+                         f"{day_id}: effort_hours disagrees with DAY-MAP")
+
+        for field_name in LESSON_TRANSFER_FIELDS:
+            expected = day.get(field_name, "")
+            if field_name == "recall_prompts":
+                if not lesson_list_matches(meta.get(field_name), split_multivalue(expected)):
+                    report.error("LESSON_DAY_MAP_MISMATCH", path,
+                                 f"{day_id}: recall_prompts disagree with DAY-MAP")
+            elif normalized_lesson_text(meta.get(field_name)) != normalized_lesson_text(expected):
+                report.error("LESSON_DAY_MAP_MISMATCH", path,
+                             f"{day_id}: {field_name} disagrees with DAY-MAP")
+
+        status = status_upper(meta.get("status"))
+        if status not in ALLOWED_STATUSES:
+            report.error("LESSON_STATUS", path, f"{day_id}: invalid status")
+        if status in {"NOT_STARTED", "PLANNED", "BLOCKED"}:
+            report.error("LESSON_STATUS", path,
+                         f"{day_id}: generated lesson must be DRAFTED, REVIEWED or VERIFIED")
+        review_status, _, _ = validate_review_fields(
             {key: str(value) for key, value in meta.items()},
             path, 1, report, "AUTHORED", "LESSON",
         )
-        for field_name in LESSON_TRANSFER_FIELDS:
-            if not str(meta.get(field_name) or "").strip():
-                report.error("LESSON_TRANSFER", path, f"{day_id}: transfer field '{field_name}' must not be empty")
-        for ref in as_str_list(meta.get("related_projects")):
+        if status == "DRAFTED" and review_status in CONTENT_APPROVAL_STATES:
+            report.error("LESSON_REVIEW_STATUS", path,
+                         f"{day_id}: DRAFTED lesson cannot already be {review_status}")
+        if status in {"REVIEWED", "VERIFIED"} and review_status not in CONTENT_APPROVAL_STATES:
+            report.error("LESSON_REVIEW_STATUS", path,
+                         f"{day_id}: {status} lesson needs review_status REVIEWED or APPROVED")
+
+        for ref in project_refs:
             match = PROJECT_REF_RE.match(ref)
             if not match or match.group(1) not in known_projects:
-                report.error("LESSON_PROJECT_REF", path, f"{day_id}: invalid project reference {ref!r}")
-        if status_upper(meta.get("status")) not in ALLOWED_STATUSES:
-            report.error("LESSON_STATUS", path, f"{day_id}: invalid status")
-        body_lower = body.lower()
-        for keyword in LESSON_SECTION_KEYWORDS:
-            if keyword not in body_lower:
-                report.error("LESSON_TEMPLATE", path, f"{day_id}: missing section '{keyword}'")
+                report.error("LESSON_PROJECT_REF", path,
+                             f"{day_id}: invalid project reference {ref!r}")
+        validate_lesson_body(path, day, meta, body, report)
     return len(lessons)
 
 

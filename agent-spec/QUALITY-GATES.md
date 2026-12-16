@@ -21,6 +21,10 @@
 
 - [ ] Required YAML metadata present, valid and matching the registry
       (`stage`, `module`, IDs); no `pathway`/`extension_group` keys.
+- [ ] `review_status` is `NOT_REVIEWED` at authoring time; `reviewer` and
+      `review_date` are empty and no automated run promotes content.
+- [ ] `reference/DAY-MAP.csv` declares the `lesson_path`; the path and
+      `resources.md`, `starter/`, `solution/`, `tests/` exist.
 - [ ] Non-empty transfer metadata: `build_context`,
       `project_application`, `transfer_from`, `transfer_to`,
       `recall_prompts`, `integration_checkpoint`, `failure_experiment`.
@@ -30,11 +34,18 @@
 - [ ] Runnable examples or clearly labeled pseudocode.
 - [ ] Guided work and independent challenge.
 - [ ] Solutions separated and not revealed before attempt.
-- [ ] Normal, invalid, boundary and failure cases.
-- [ ] Debugging, common mistakes, explain-back and completion
+- [ ] Five-hour learning plan accounts for the session.
+- [ ] Normal, invalid, boundary and failure cases; Unicode and aliasing
+      where the lesson uses them.
+- [ ] Debugging routine, common mistakes, explain-back and completion
       evidence.
 - [ ] Transfer to the Next Build section consistent with metadata.
-- [ ] Project links, assessment IDs and verified references.
+- [ ] Project links, assessment IDs and verified references (version and
+      ISO verification date).
+- [ ] Labs and assessment material are distinct from the lesson example
+      and include starter, solution and runnable tests.
+- [ ] The pilot review records pedagogical findings and defects; a
+      remaining defect is not hidden by the word "done".
 
 ## Projects
 
@@ -155,6 +166,9 @@ The validator must confirm:
 - [ ] No duplicate stable IDs.
 - [ ] Internal Markdown links resolve.
 - [ ] Generated documents follow the templates.
+- [ ] The phase-order check and the separately recorded phase-overlap
+      defect are both visible and honestly tracked; do not claim overlap
+      validation exists before it is implemented.
 - [ ] No deliverable in `OUTPUT-MANIFEST.md` is silently missing in
       strict mode.
 

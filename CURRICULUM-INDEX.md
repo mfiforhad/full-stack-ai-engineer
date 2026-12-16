@@ -906,9 +906,9 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 
 - **Stage:** A - Foundations and problem understanding
 - **Module:** M03 - Python engineering
-- **Authoring status:** PLANNED
+- **Authoring status:** AUTHORED
 - **Main learning objective:** Use Python types and truthiness correctly in validation code.
-- **Specific learning outcomes:** PLANNED - learning outcomes not yet authored (DAY-021).
+- **Specific learning outcomes:** Classify transaction values as int, float, str, bool or None and explain the type each value carries | Predict whether a value is truthy or falsy before running a condition | Validate a transaction amount with explicit None, zero and empty-string checks
 - **Prerequisites:** DAY-020
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none
@@ -916,12 +916,12 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Topic roles:** none
 - **Concepts introduced:** int, float, str, bool, None, truthiness
 - **Concepts revisited:** none
-- **Concepts applied independently:** none
-- **Guided build:** PLANNED - guided build not yet authored (LAB-021).
-- **Practical implementation:** PLANNED - guided build not yet authored (LAB-021).
-- **Independent challenge:** PLANNED - independent challenge not yet authored (DAY-021).
-- **Testing/debugging:** PLANNED - testing activity not yet authored (DAY-021).
-- **Assessment evidence:** A-003
+- **Concepts applied independently:** int, float, str, bool, None, truthiness
+- **Guided build:** Inspect a small transaction record in the Python interpreter, print each value with type(), convert numeric text with int() or float(), and run conditions against 0, empty text, None, the text 0 and a negative amount.
+- **Practical implementation:** LAB-021: build validate_amount_cents(value) and describe_transaction(amount_cents, note) so that None, zero, empty text and numeric text are handled deliberately, then print a type and truthiness table for every case.
+- **Independent challenge:** Extend the validator to reject negative amounts and non-integer text while still accepting zero, then explain why if amount_cents: is the wrong check for a valid zero.
+- **Testing/debugging:** Run the validator with normal, invalid and boundary inputs including 0, -1, an empty string, None, the text 12 and the text abc; compare every result with the truthiness table.
+- **Assessment evidence:** A type-and-truthiness table, the passing validator tests and a short note explaining why zero is valid but None is missing.
 - **Related project(s):** P-001
 - **Project milestone:** P-001:M-02
 - **Milestone kind:** phase
@@ -931,22 +931,22 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 **Transfer to the Next Build**
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
-- **Project application:** P-001:M-02 (P-001) - Tested Python module: day evidence contributes to Validated, tested, packaged Python module.
+- **Project application:** Defines the validation rules P-001 needs before a transaction amount or description enters the ledger.
 - **Transfer from:** Prior build: DAY-020
-- **Transfer concept:** int
-- **Transfer reason:** Day evidence feeds P-001:M-02 (Tested Python module).
+- **Transfer concept:** truthiness
+- **Transfer reason:** The validator's explicit truthiness rules become the input contract for P-001:M-02.
 - **Transfer to:** P-001:M-02 - Validated, tested, packaged Python module
-- **Recall prompts:** PLANNED - recall prompts not yet authored (DAY-021).
-- **Integration checkpoint:** PLANNED - integration checkpoint not yet authored (DAY-021).
-- **Failure experiment:** PLANNED - failure experiment not yet authored (DAY-021).
+- **Recall prompts:** Why is None different from zero and from an empty string? | Which values are falsy in Python and why can that surprise a validator? | When should a numeric string be converted, and what can go wrong?
+- **Integration checkpoint:** Commit validate_amount_cents.py and the truthiness table; DAY-022 formats the accepted values as text.
+- **Failure experiment:** Replace the explicit None check with if not value: and observe that zero and empty text fail for different reasons; restore the explicit checks.
 
 #### DAY-022 - Strings, Unicode and formatting
 
 - **Stage:** A - Foundations and problem understanding
 - **Module:** M03 - Python engineering
-- **Authoring status:** PLANNED
+- **Authoring status:** AUTHORED
 - **Main learning objective:** Parse and format text safely including non-ASCII content.
-- **Specific learning outcomes:** PLANNED - learning outcomes not yet authored (DAY-022).
+- **Specific learning outcomes:** Slice and index transaction descriptions without losing Unicode characters | Format amounts, names and multilingual descriptions with f-strings | Explain the difference between text, its encoded bytes and a decoding error
 - **Prerequisites:** none
 - **Mandatory disciplines:** D-005
 - **Disciplines introduced:** D-005
@@ -954,12 +954,12 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Topic roles:** none
 - **Concepts introduced:** string, Unicode, encoding, f-string
 - **Concepts revisited:** none
-- **Concepts applied independently:** none
-- **Guided build:** PLANNED - guided build not yet authored (LAB-022).
-- **Practical implementation:** PLANNED - guided build not yet authored (LAB-022).
-- **Independent challenge:** PLANNED - independent challenge not yet authored (DAY-022).
-- **Testing/debugging:** PLANNED - testing activity not yet authored (DAY-022).
-- **Assessment evidence:** A-003
+- **Concepts applied independently:** string, Unicode, encoding, f-string
+- **Guided build:** Build a receipt line from a description, an integer cent amount and a currency code; inspect len() for text and bytes, then decode a UTF-8 byte sequence and a deliberately wrong encoding.
+- **Practical implementation:** LAB-022: build clean_description, truncate and format_receipt functions that preserve accented letters and emoji, then print one receipt for an English name and one for a multilingual name.
+- **Independent challenge:** Add a safe receipt label that truncates a long description by characters without cutting a newline escape, and explain why the encoded byte length can differ from the visible character count.
+- **Testing/debugging:** Test normal ASCII, accented text, emoji, escaped newlines, an empty description and a too-long description at the truncation boundary; record the text and byte lengths.
+- **Assessment evidence:** A receipt pair, a text-versus-bytes table and a passing set of formatting tests.
 - **Related project(s):** P-001
 - **Project milestone:** P-001:M-02
 - **Milestone kind:** phase
@@ -969,22 +969,22 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 **Transfer to the Next Build**
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
-- **Project application:** P-001:M-02 (P-001) - Tested Python module: day evidence contributes to Validated, tested, packaged Python module.
-- **Transfer from:** 
+- **Project application:** Makes P-001 transaction descriptions and receipt lines readable and safe for names beyond plain ASCII.
+- **Transfer from:** Prior build: DAY-021 (typed values become text)
 - **Transfer concept:** string
-- **Transfer reason:** Concept 'string' is reused when Internationalization: Unicode and locale formats is built.
+- **Transfer reason:** DAY-081 deepens the same text, encoding and locale foundations in internationalization.
 - **Transfer to:** DAY-081 - Internationalization: Unicode and locale formats
-- **Recall prompts:** PLANNED - recall prompts not yet authored (DAY-022).
-- **Integration checkpoint:** PLANNED - integration checkpoint not yet authored (DAY-022).
-- **Failure experiment:** PLANNED - failure experiment not yet authored (DAY-022).
+- **Recall prompts:** What does a string index count, and how is that different from UTF-8 bytes? | Why does an f-string make formatting easier to read than concatenation? | What causes a UnicodeDecodeError and what should you check first?
+- **Integration checkpoint:** Commit text_tools.py and the receipt examples; DAY-023 collects the formatted descriptions in a list.
+- **Failure experiment:** Slice an encoded byte string instead of the text, decode with the wrong encoding, and explain the mojibake or UnicodeDecodeError before restoring text-level slicing.
 
 #### DAY-023 - Lists, tuples and comprehensions
 
 - **Stage:** A - Foundations and problem understanding
 - **Module:** M03 - Python engineering
-- **Authoring status:** PLANNED
+- **Authoring status:** AUTHORED
 - **Main learning objective:** Transform sequences with clear, side-effect-free code.
-- **Specific learning outcomes:** PLANNED - learning outcomes not yet authored (DAY-023).
+- **Specific learning outcomes:** Index, slice and update a list of transaction dictionaries without losing records | Choose a tuple for a fixed category definition and a list for mutable transaction rows | Rewrite a loop that filters transactions as a readable list comprehension
 - **Prerequisites:** DAY-013
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none
@@ -992,12 +992,12 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Topic roles:** none
 - **Concepts introduced:** list, tuple, slice, comprehension
 - **Concepts revisited:** list
-- **Concepts applied independently:** none
-- **Guided build:** PLANNED - guided build not yet authored (LAB-023).
-- **Practical implementation:** PLANNED - guided build not yet authored (LAB-023).
-- **Independent challenge:** PLANNED - independent challenge not yet authored (DAY-023).
-- **Testing/debugging:** PLANNED - testing activity not yet authored (DAY-023).
-- **Assessment evidence:** A-003
+- **Concepts applied independently:** list, tuple, slice, comprehension
+- **Guided build:** Build a small list of transaction rows, print selected slices, append and update a row, and compare a named tuple-like constant with a mutable list before writing the same filter as a loop and a comprehension.
+- **Practical implementation:** LAB-023: build transaction, add_transaction, remove_zero_amounts, total_cents and large_transactions so the same ledger supports indexing, slicing, iteration and a comprehension.
+- **Independent challenge:** Add a function that returns a new list with notes shortened but leaves the original rows unchanged, then demonstrate the alias problem with a second variable that points at the same list.
+- **Testing/debugging:** Test an empty list, one row, several rows, a slice at both boundaries, an update, a removal and a comprehension filter; verify the original and copied lists separately.
+- **Assessment evidence:** A worked transaction list, a loop-to-comprehension comparison and tests that prove the original list survives a copy-and-edit task.
 - **Related project(s):** P-001
 - **Project milestone:** P-001:M-02
 - **Milestone kind:** phase
@@ -1007,22 +1007,22 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 **Transfer to the Next Build**
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
-- **Project application:** P-001:M-02 (P-001) - Tested Python module: day evidence contributes to Validated, tested, packaged Python module.
+- **Project application:** Gives P-001 a mutable transaction collection and a stable category order for later summaries.
 - **Transfer from:** Prior build: DAY-013
 - **Transfer concept:** list
-- **Transfer reason:** Day evidence feeds P-001:M-02 (Tested Python module).
+- **Transfer reason:** The transaction list becomes the working data shape that P-001:M-02 packages and tests.
 - **Transfer to:** P-001:M-02 - Validated, tested, packaged Python module
-- **Recall prompts:** PLANNED - recall prompts not yet authored (DAY-023).
-- **Integration checkpoint:** PLANNED - integration checkpoint not yet authored (DAY-023).
-- **Failure experiment:** PLANNED - failure experiment not yet authored (DAY-023).
+- **Recall prompts:** When should you use a tuple instead of a list? | What does a slice copy, and what does it not copy? | Why is a list comprehension easier to review than a loop with append?
+- **Integration checkpoint:** Commit transactions.py and the list-versus-tuple note; DAY-024 indexes the same rows by category.
+- **Failure experiment:** Assign copy = rows instead of copy = list(rows), mutate the copy and observe the original change; explain aliasing and fix the copy.
 
 #### DAY-024 - Dictionaries and sets
 
 - **Stage:** A - Foundations and problem understanding
 - **Module:** M03 - Python engineering
-- **Authoring status:** PLANNED
+- **Authoring status:** AUTHORED
 - **Main learning objective:** Index, deduplicate and look up records efficiently.
-- **Specific learning outcomes:** PLANNED - learning outcomes not yet authored (DAY-024).
+- **Specific learning outcomes:** Index transactions by category and account id with dictionaries | Look up a missing key safely and explain the difference between get() and square brackets | Deduplicate account identifiers with a set and test membership
 - **Prerequisites:** none
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none
@@ -1030,12 +1030,12 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Topic roles:** none
 - **Concepts introduced:** dict, set, key, hashing
 - **Concepts revisited:** none
-- **Concepts applied independently:** none
-- **Guided build:** PLANNED - guided build not yet authored (LAB-024).
-- **Practical implementation:** PLANNED - guided build not yet authored (LAB-024).
-- **Independent challenge:** PLANNED - independent challenge not yet authored (DAY-024).
-- **Testing/debugging:** PLANNED - testing activity not yet authored (DAY-024).
-- **Assessment evidence:** A-003
+- **Concepts applied independently:** dict, set, key, hashing
+- **Guided build:** Group the DAY-023 transaction rows by category with a dictionary, compute a total per category, collect account ids in a set and compare a missing-key lookup using get() with a raising lookup.
+- **Practical implementation:** LAB-024: build index_by_category, category_totals, account_ids and require_category so a finance summary can look up groups without scanning every row.
+- **Independent challenge:** Add a tuple key index by account id and category, then decide whether a dictionary or a set is the better structure for checking whether an account has any transactions.
+- **Testing/debugging:** Test an empty ledger, one category, several categories, a missing category, duplicate account ids and a tuple key; confirm the chosen structure returns the expected membership and totals.
+- **Assessment evidence:** A category index, a category-total table, a deduplicated account set and tests for missing and duplicate keys.
 - **Related project(s):** P-001
 - **Project milestone:** P-001:M-02
 - **Milestone kind:** phase
@@ -1045,22 +1045,22 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 **Transfer to the Next Build**
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
-- **Project application:** P-001:M-02 (P-001) - Tested Python module: day evidence contributes to Validated, tested, packaged Python module.
-- **Transfer from:** 
+- **Project application:** Lets P-001 group spending by category and find account-level summaries without repeated full scans.
+- **Transfer from:** Prior build: DAY-023
 - **Transfer concept:** dict
-- **Transfer reason:** Concept 'dict' is reused when Sets and uniqueness is built.
+- **Transfer reason:** DAY-045 revisits sets and uniqueness after the dictionary index built here.
 - **Transfer to:** DAY-045 - Sets and uniqueness
-- **Recall prompts:** PLANNED - recall prompts not yet authored (DAY-024).
-- **Integration checkpoint:** PLANNED - integration checkpoint not yet authored (DAY-024).
-- **Failure experiment:** PLANNED - failure experiment not yet authored (DAY-024).
+- **Recall prompts:** When is a dictionary a better choice than a list of rows? | What does a set guarantee that a list does not? | Why must a dictionary key be hashable?
+- **Integration checkpoint:** Commit indexes.py and the structure-selection note; DAY-025 combines lists, dictionaries and sets in one report.
+- **Failure experiment:** Use a list as a dictionary key and observe TypeError; replace it with a tuple and explain why hashable keys matter without depending on implementation details.
 
 #### DAY-025 - Review and integration - Python basics
 
 - **Stage:** A - Foundations and problem understanding
 - **Module:** M03 - Python engineering
-- **Authoring status:** PLANNED
+- **Authoring status:** AUTHORED
 - **Main learning objective:** Consolidate core Python data handling.
-- **Specific learning outcomes:** PLANNED - learning outcomes not yet authored (DAY-025).
+- **Specific learning outcomes:** Integrate types, strings, sequences and mappings in one finance summary program | Validate normal, invalid and boundary transactions and report each failure | Explain mutation, aliasing and immutability with one concrete example from the build
 - **Prerequisites:** none
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none
@@ -1068,12 +1068,12 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Topic roles:** none
 - **Concepts introduced:** mutation, aliasing, immutability
 - **Concepts revisited:** none
-- **Concepts applied independently:** none
-- **Guided build:** PLANNED - guided build not yet authored (LAB-025).
-- **Practical implementation:** PLANNED - guided build not yet authored (LAB-025).
-- **Independent challenge:** PLANNED - independent challenge not yet authored (DAY-025).
-- **Testing/debugging:** PLANNED - testing activity not yet authored (DAY-025).
-- **Assessment evidence:** A-003
+- **Concepts applied independently:** mutation, aliasing, immutability
+- **Guided build:** Rebuild a small finance report from memory: validate raw transaction dictionaries, normalize descriptions, append accepted rows, group totals by category and print a readable report with account ids.
+- **Practical implementation:** LAB-025: build finance_basics.py with validate_transaction, normalize_transaction, summarize and format_report, then run the supplied normal, invalid and boundary cases.
+- **Independent challenge:** Add a monthly filter and a largest-expense field without changing the public function signatures, then fix one seeded alias defect and one seeded missing-key defect.
+- **Testing/debugging:** Run an empty ledger, two normal rows, a negative amount, a non-integer amount, an empty note, a duplicate account and a boundary amount; compare each result with the acceptance criteria.
+- **Assessment evidence:** A working finance report, a test log covering normal, invalid and boundary rows, and a short explain-back of mutation and aliasing.
 - **Related project(s):** P-001
 - **Project milestone:** P-001:M-02
 - **Milestone kind:** phase
@@ -1083,14 +1083,14 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 **Transfer to the Next Build**
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
-- **Project application:** P-001:M-02 (P-001) - Tested Python module: day evidence contributes to Validated, tested, packaged Python module.
-- **Transfer from:** 
+- **Project application:** Produces the first coherent P-001 Python basics slice: validated transactions, category totals and a readable summary.
+- **Transfer from:** Prior build: DAY-021, DAY-022, DAY-023, DAY-024
 - **Transfer concept:** mutation
-- **Transfer reason:** Day evidence feeds P-001:M-02 (Tested Python module).
+- **Transfer reason:** P-001:M-02 packages and tests the same mutation and validation behavior in a reusable module.
 - **Transfer to:** P-001:M-02 - Validated, tested, packaged Python module
-- **Recall prompts:** PLANNED - recall prompts not yet authored (DAY-025).
-- **Integration checkpoint:** PLANNED - integration checkpoint not yet authored (DAY-025).
-- **Failure experiment:** PLANNED - failure experiment not yet authored (DAY-025).
+- **Recall prompts:** Which data structure holds the ledger, and which one indexes it? | How do you prove that a copy is independent from the original list? | What makes a transaction invalid instead of merely empty?
+- **Integration checkpoint:** Commit finance_basics.py with passing tests; P-001:M-02 packages this module and DAY-026 decomposes it into functions with clearer arguments.
+- **Failure experiment:** Copy the transaction list with copy = rows, append an invalid row and observe the original report change; replace the alias with an explicit list copy and rerun every test.
 
 #### DAY-026 - Functions, arguments and scope
 

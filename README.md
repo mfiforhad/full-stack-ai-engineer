@@ -258,16 +258,19 @@ registry. Technology-specific instructions must identify tested
 versions and a verification date. Foundational concepts should remain
 stable even as individual libraries and provider APIs change.
 
-Current validated state (2026-12-16, `validate_curriculum.py --planned`:
-0 errors, 3 expected pending-content warnings):
+Current validated state (2026-12-16, `validate_curriculum.py --planned`
+and `--authored`: 0 errors, 2 expected pending-content warnings):
 
-- **Days:** 20 authored days and 410 planned days in `DAY-MAP.csv`. All 20
-  authored days carry explicit `NOT_REVIEWED` status; no day is
-  `REVIEWED` or `APPROVED`.
+- **Days:** 25 authored days and 405 planned days in `DAY-MAP.csv`. All 25
+  authored days carry explicit `NOT_REVIEWED` status with blank reviewer
+  metadata; no day is `REVIEWED` or `APPROVED`.
+- **M03 pilot:** DAY-021 to DAY-025 are authored end to end with lesson
+  folders, resources, starter/solution code, runnable tests, labs
+  `LAB-021` to `LAB-025` and assessment `A-003`.
 - **Requirement evidence:** 44 of 45 requirements have day-level
-  evidence rows (41 `PLANNED`, 3 `AUTHORED`, 0 `VERIFIED`) and `RD-01`
-  is `NAVIGATION_ONLY`. `reference/requirement-evidence.csv` has 228
-  rows: 193 `PLANNED`, 30 `AUTHORED`, 5 `ASSESSED`, 0 `VERIFIED`.
+  evidence rows and `RD-01` is `NAVIGATION_ONLY`.
+  `reference/requirement-evidence.csv` has 228 rows: 192 `PLANNED`, 31
+  `AUTHORED`, 5 `ASSESSED`, 0 `VERIFIED`.
 - **Conservation:** 330 baseline outcomes are accounted for: 212
   `REORDERED`, 74 `MERGED`, 40 `PRESERVED`, 2 `EXPANDED`, 1 `SPLIT`,
   and 1 `NOT_YET_MAPPED` (`OLD-221`, Kubernetes). The split outcome
@@ -278,9 +281,11 @@ Current validated state (2026-12-16, `validate_curriculum.py --planned`:
   1 `CONFLICTS_UNRESOLVED` (open decision `C-006` in
   `reference/SOURCE-DECISIONS.md`). No source is `REVIEWED_APPROVED`,
   so `SOURCE-AUDIT.md` remains `PARTIAL`.
-- **Not yet generated:** lessons under `book/` and project
+- **Not yet generated:** the remaining 405 lessons and all project
   specifications under `projects/`; `--strict` is not yet expected to
-  pass.
+  pass. The pilot review in
+  [`reference/PILOT-REVIEW-M03.md`](reference/PILOT-REVIEW-M03.md) records
+  the first batch's defects and next steps.
 
 Human review is required to move content or evidence to `REVIEWED`,
 `APPROVED` or `VERIFIED`; validator runs never approve content.

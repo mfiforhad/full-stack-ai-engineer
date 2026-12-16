@@ -732,6 +732,7 @@ DEFECTS: list[dict[str, str]] = [
     {"id": "DEFECT-22", "defect": "Duration justification rows could be completed with generic categories and evidence not tied to a specific day, requirement or artifact.", "resolution": "Every added day row must name a known requirement, allowed category, competency, why-dedicated, why-not-existing, prerequisites, practical deliverable, independent practice, assessment method, project integration and artifact/assessment/topic evidence; day_id must equal block.", "status": "FIXED", "evidence": "reference/duration-justification.csv and validate_duration_justification in validate_curriculum.py."},
     {"id": "DEFECT-23", "defect": "The source audit was a single prose file without machine-readable per-source state, and milestones lacked global day bounds and transfer relevance checks.", "resolution": "reference/source-audit.csv records all eight authoritative sources plus ten agent-spec documents with sections, revision, requirements, evidence-backed mapped days, conflicts, review state and reviewer/date; milestones now validate start_day/end_day offsets, prerequisite chronology and day-range project/milestone transfer references.", "status": "FIXED", "evidence": "reference/source-audit.csv, reference/SOURCE-AUDIT.md, validate_source_audit and validate_milestones in validate_curriculum.py."},
     {"id": "DEFECT-24", "defect": "Milestones could schedule engineering or production work before an earlier learning-stage milestone within the same project.", "resolution": "Milestones for each project are ordered by start day and must progress learning then engineering then production; any phase regression is rejected.", "status": "FIXED", "evidence": "MILESTONE_PHASE_ORDER in validate_milestones and test_rejects_milestone_phase_regression."},
+    {"id": "DEFECT-25", "defect": "Phase-order validation does not reject two milestones in the same project whose day ranges overlap, even when their phase sequence is non-decreasing.", "resolution": "Recorded as an open defect for the next hardening batch; add an explicit overlap check and a negative test rather than inferring non-overlap from phase order.", "status": "OPEN", "evidence": "Discovered while adding the M03 pilot; validate_milestones currently checks phase order and prerequisite chronology, not pairwise day-range overlap."},
 ]
 
 
@@ -1985,6 +1986,147 @@ DAY_CONTENT: dict[str, dict[str, Any]] = {
     },
 }
 
+# Pilot lesson batch: DAY-021..DAY-025. These records are the canonical source
+# for the generated DAY-MAP rows and must stay in sync with the lesson files
+# under book/stage-a-foundations/m03-python-engineering/.
+DAY_CONTENT.update({
+    "DAY-021": {
+        "outcomes": [
+            "Classify transaction values as int, float, str, bool or None and explain the type each value carries",
+            "Predict whether a value is truthy or falsy before running a condition",
+            "Validate a transaction amount with explicit None, zero and empty-string checks",
+        ],
+        "guided": "Inspect a small transaction record in the Python interpreter, print each value with type(), convert numeric text with int() or float(), and run conditions against 0, empty text, None, the text 0 and a negative amount.",
+        "build": "LAB-021: build validate_amount_cents(value) and describe_transaction(amount_cents, note) so that None, zero, empty text and numeric text are handled deliberately, then print a type and truthiness table for every case.",
+        "independent": "Extend the validator to reject negative amounts and non-integer text while still accepting zero, then explain why if amount_cents: is the wrong check for a valid zero.",
+        "testing": "Run the validator with normal, invalid and boundary inputs including 0, -1, an empty string, None, the text 12 and the text abc; compare every result with the truthiness table.",
+        "failure": "Replace the explicit None check with if not value: and observe that zero and empty text fail for different reasons; restore the explicit checks.",
+        "assessment_evidence": "A type-and-truthiness table, the passing validator tests and a short note explaining why zero is valid but None is missing.",
+        "integration_checkpoint": "Commit validate_amount_cents.py and the truthiness table; DAY-022 formats the accepted values as text.",
+        "project_application": "Defines the validation rules P-001 needs before a transaction amount or description enters the ledger.",
+        "recall": [
+            "Why is None different from zero and from an empty string?",
+            "Which values are falsy in Python and why can that surprise a validator?",
+            "When should a numeric string be converted, and what can go wrong?",
+        ],
+        "transfer_from": "Prior build: DAY-020",
+        "transfer_to": "P-001:M-02",
+        "transfer_concept": "truthiness",
+        "transfer_reason": "The validator's explicit truthiness rules become the input contract for P-001:M-02.",
+        "prerequisites": ["DAY-020"],
+        "concepts_independent": ["int", "float", "str", "bool", "None", "truthiness"],
+        "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-021/README.md",
+    },
+    "DAY-022": {
+        "outcomes": [
+            "Slice and index transaction descriptions without losing Unicode characters",
+            "Format amounts, names and multilingual descriptions with f-strings",
+            "Explain the difference between text, its encoded bytes and a decoding error",
+        ],
+        "guided": "Build a receipt line from a description, an integer cent amount and a currency code; inspect len() for text and bytes, then decode a UTF-8 byte sequence and a deliberately wrong encoding.",
+        "build": "LAB-022: build clean_description, truncate and format_receipt functions that preserve accented letters and emoji, then print one receipt for an English name and one for a multilingual name.",
+        "independent": "Add a safe receipt label that truncates a long description by characters without cutting a newline escape, and explain why the encoded byte length can differ from the visible character count.",
+        "testing": "Test normal ASCII, accented text, emoji, escaped newlines, an empty description and a too-long description at the truncation boundary; record the text and byte lengths.",
+        "failure": "Slice an encoded byte string instead of the text, decode with the wrong encoding, and explain the mojibake or UnicodeDecodeError before restoring text-level slicing.",
+        "assessment_evidence": "A receipt pair, a text-versus-bytes table and a passing set of formatting tests.",
+        "integration_checkpoint": "Commit text_tools.py and the receipt examples; DAY-023 collects the formatted descriptions in a list.",
+        "project_application": "Makes P-001 transaction descriptions and receipt lines readable and safe for names beyond plain ASCII.",
+        "recall": [
+            "What does a string index count, and how is that different from UTF-8 bytes?",
+            "Why does an f-string make formatting easier to read than concatenation?",
+            "What causes a UnicodeDecodeError and what should you check first?",
+        ],
+        "transfer_from": "Prior build: DAY-021 (typed values become text)",
+        "transfer_to": "DAY-081",
+        "transfer_concept": "string",
+        "transfer_reason": "DAY-081 deepens the same text, encoding and locale foundations in internationalization.",
+        "prerequisites": [],
+        "concepts_independent": ["string", "Unicode", "encoding", "f-string"],
+        "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-022/README.md",
+    },
+    "DAY-023": {
+        "outcomes": [
+            "Index, slice and update a list of transaction dictionaries without losing records",
+            "Choose a tuple for a fixed category definition and a list for mutable transaction rows",
+            "Rewrite a loop that filters transactions as a readable list comprehension",
+        ],
+        "guided": "Build a small list of transaction rows, print selected slices, append and update a row, and compare a named tuple-like constant with a mutable list before writing the same filter as a loop and a comprehension.",
+        "build": "LAB-023: build transaction, add_transaction, remove_zero_amounts, total_cents and large_transactions so the same ledger supports indexing, slicing, iteration and a comprehension.",
+        "independent": "Add a function that returns a new list with notes shortened but leaves the original rows unchanged, then demonstrate the alias problem with a second variable that points at the same list.",
+        "testing": "Test an empty list, one row, several rows, a slice at both boundaries, an update, a removal and a comprehension filter; verify the original and copied lists separately.",
+        "failure": "Assign copy = rows instead of copy = list(rows), mutate the copy and observe the original change; explain aliasing and fix the copy.",
+        "assessment_evidence": "A worked transaction list, a loop-to-comprehension comparison and tests that prove the original list survives a copy-and-edit task.",
+        "integration_checkpoint": "Commit transactions.py and the list-versus-tuple note; DAY-024 indexes the same rows by category.",
+        "project_application": "Gives P-001 a mutable transaction collection and a stable category order for later summaries.",
+        "recall": [
+            "When should you use a tuple instead of a list?",
+            "What does a slice copy, and what does it not copy?",
+            "Why is a list comprehension easier to review than a loop with append?",
+        ],
+        "transfer_from": "Prior build: DAY-013",
+        "transfer_to": "P-001:M-02",
+        "transfer_concept": "list",
+        "transfer_reason": "The transaction list becomes the working data shape that P-001:M-02 packages and tests.",
+        "prerequisites": ["DAY-013"],
+        "concepts_independent": ["list", "tuple", "slice", "comprehension"],
+        "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-023/README.md",
+    },
+    "DAY-024": {
+        "outcomes": [
+            "Index transactions by category and account id with dictionaries",
+            "Look up a missing key safely and explain the difference between get() and square brackets",
+            "Deduplicate account identifiers with a set and test membership",
+        ],
+        "guided": "Group the DAY-023 transaction rows by category with a dictionary, compute a total per category, collect account ids in a set and compare a missing-key lookup using get() with a raising lookup.",
+        "build": "LAB-024: build index_by_category, category_totals, account_ids and require_category so a finance summary can look up groups without scanning every row.",
+        "independent": "Add a tuple key index by account id and category, then decide whether a dictionary or a set is the better structure for checking whether an account has any transactions.",
+        "testing": "Test an empty ledger, one category, several categories, a missing category, duplicate account ids and a tuple key; confirm the chosen structure returns the expected membership and totals.",
+        "failure": "Use a list as a dictionary key and observe TypeError; replace it with a tuple and explain why hashable keys matter without depending on implementation details.",
+        "assessment_evidence": "A category index, a category-total table, a deduplicated account set and tests for missing and duplicate keys.",
+        "integration_checkpoint": "Commit indexes.py and the structure-selection note; DAY-025 combines lists, dictionaries and sets in one report.",
+        "project_application": "Lets P-001 group spending by category and find account-level summaries without repeated full scans.",
+        "recall": [
+            "When is a dictionary a better choice than a list of rows?",
+            "What does a set guarantee that a list does not?",
+            "Why must a dictionary key be hashable?",
+        ],
+        "transfer_from": "Prior build: DAY-023",
+        "transfer_to": "DAY-045",
+        "transfer_concept": "dict",
+        "transfer_reason": "DAY-045 revisits sets and uniqueness after the dictionary index built here.",
+        "prerequisites": [],
+        "concepts_independent": ["dict", "set", "key", "hashing"],
+        "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-024/README.md",
+    },
+    "DAY-025": {
+        "outcomes": [
+            "Integrate types, strings, sequences and mappings in one finance summary program",
+            "Validate normal, invalid and boundary transactions and report each failure",
+            "Explain mutation, aliasing and immutability with one concrete example from the build",
+        ],
+        "guided": "Rebuild a small finance report from memory: validate raw transaction dictionaries, normalize descriptions, append accepted rows, group totals by category and print a readable report with account ids.",
+        "build": "LAB-025: build finance_basics.py with validate_transaction, normalize_transaction, summarize and format_report, then run the supplied normal, invalid and boundary cases.",
+        "independent": "Add a monthly filter and a largest-expense field without changing the public function signatures, then fix one seeded alias defect and one seeded missing-key defect.",
+        "testing": "Run an empty ledger, two normal rows, a negative amount, a non-integer amount, an empty note, a duplicate account and a boundary amount; compare each result with the acceptance criteria.",
+        "failure": "Copy the transaction list with copy = rows, append an invalid row and observe the original report change; replace the alias with an explicit list copy and rerun every test.",
+        "assessment_evidence": "A working finance report, a test log covering normal, invalid and boundary rows, and a short explain-back of mutation and aliasing.",
+        "integration_checkpoint": "Commit finance_basics.py with passing tests; P-001:M-02 packages this module and DAY-026 decomposes it into functions with clearer arguments.",
+        "project_application": "Produces the first coherent P-001 Python basics slice: validated transactions, category totals and a readable summary.",
+        "recall": [
+            "Which data structure holds the ledger, and which one indexes it?",
+            "How do you prove that a copy is independent from the original list?",
+            "What makes a transaction invalid instead of merely empty?",
+        ],
+        "transfer_from": "Prior build: DAY-021, DAY-022, DAY-023, DAY-024",
+        "transfer_to": "P-001:M-02",
+        "transfer_concept": "mutation",
+        "transfer_reason": "P-001:M-02 packages and tests the same mutation and validation behavior in a reusable module.",
+        "prerequisites": [],
+        "concepts_independent": ["mutation", "aliasing", "immutability"],
+        "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-025/README.md",
+    },
+})
+
 
 def build_model() -> dict[str, Any]:
     modules: list[dict[str, Any]] = []
@@ -2015,6 +2157,7 @@ def build_model() -> dict[str, Any]:
                 "concepts": day["concepts"],
                 "objective": authored.get("learning_objective") or day["objective"] or "",
                 "authoring_status": "AUTHORED" if authored else "PLANNED",
+                "lesson_path": authored.get("lesson_path", ""),
                 "authored": authored,
                 "outcomes": list(authored.get("outcomes", [])),
                 "guided_build": authored.get("guided", ""),
@@ -2916,7 +3059,7 @@ def write_day_map(root: Path, model: dict[str, Any]) -> None:
         "milestone_kinds", "build_context", "project_application", "transfer_from",
         "transfer_concept", "transfer_reason", "transfer_to", "recall_prompts",
         "integration_checkpoint", "study_hours", "lesson_type",
-        "review_status", "reviewer", "review_date",
+        "review_status", "reviewer", "review_date", "lesson_path",
     ]
     rows = []
     for day in model["days"]:
@@ -2966,6 +3109,7 @@ def write_day_map(root: Path, model: dict[str, Any]) -> None:
             "review_status": "NOT_REVIEWED",
             "reviewer": "",
             "review_date": "",
+            "lesson_path": day.get("lesson_path", ""),
         })
     _write_csv(root / "reference" / "DAY-MAP.csv", columns, rows)
 

@@ -65,6 +65,16 @@ fields are real; `PLANNED` means objective/concepts are set but activity text
 is an explicit `PLANNED - ...` marker waiting for authoring. Do not add generic
 filler to pass the validator; add authored content or leave the day `PLANNED`.
 
+Each authored lesson also needs `review_status: NOT_REVIEWED`, empty
+`reviewer`/`review_date` until a named human review occurs, a `lesson_path`
+declared in `reference/DAY-MAP.csv`, and a folder containing `README.md`,
+`resources.md`, `starter/`, `solution/` and `tests/`. The lesson body must
+contain the template sections, measurable outcomes, substantive explanation,
+example with expected output, five-hour plan, normal/invalid/boundary tests,
+debugging routine, common mistakes, assessment evidence with an observable
+pass rule, verified references, and a transfer section whose values exactly
+match the front matter. Keep the instructor solution out of the starter.
+
 ## Phase 5 --- Projects
 
 Generate one project at a time: specification first, then repository skeleton,
@@ -96,7 +106,23 @@ days so references resolve.
    has non-empty instructional content and that no planned day contains
    fabricated filler.
 
-2. Before declaring release completion, run final validation:
+2. Run the focused lesson, lab, starter/solution and assessment tests for the
+   batch. Record the exact commands and actual results; do not claim a check
+   that was not run.
+
+3. Review the batch as a pilot before scaling the pattern:
+
+   - Did the learner get a real attempt before a full solution?
+   - Are all five hours accounted for and productive?
+   - Do the examples run with the documented version?
+   - Do normal, invalid, boundary, Unicode/aliasing (where applicable) and
+     failure-experiment cases work?
+   - Does each transfer point to a real later day or milestone?
+   - Are the labs and assessment genuinely distinct from the lesson examples?
+   - Record defects and pedagogical observations in
+     `reference/PILOT-REVIEW-M03.md` and `reference/DEFECT-REGISTER.md`.
+
+4. Before declaring release completion, run final validation:
 
    ```bash
    python tools/validate_curriculum.py --strict
@@ -109,7 +135,7 @@ days so references resolve.
    `curriculum_status` to `"complete"` in `reference/curriculum-registry.json`
    only when that is true; `--auto` then enforces strict mode automatically.
 
-3. Run `agent-spec/QUALITY-GATES.md` and reconcile every warning.
+5. Run `agent-spec/QUALITY-GATES.md` and reconcile every warning.
 
 ## Batch report
 

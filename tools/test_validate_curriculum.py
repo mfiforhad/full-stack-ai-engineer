@@ -27,6 +27,12 @@ if str(REPO_ROOT) not in sys.path:
 
 import tools.validate_curriculum as validator  # noqa: E402
 
+COPY_DIRS = [
+    "book/stage-a-foundations/m03-python-engineering",
+    "labs",
+    "assessments",
+]
+
 COPY_FILES = [
     "reference/curriculum-registry.json",
     "reference/DAY-MAP.csv",
@@ -54,6 +60,11 @@ class CurriculumValidatorTests(unittest.TestCase):
             target = self.root / rel
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
+        for rel in COPY_DIRS:
+            source = REPO_ROOT / rel
+            target = self.root / rel
+            if source.is_dir():
+                shutil.copytree(source, target)
 
     def tearDown(self) -> None:
         self._tmp.cleanup()
@@ -319,6 +330,70 @@ class CurriculumValidatorTests(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertIn("0 error(s)", output)
 
+    def lesson_file(self, day_id: str = "DAY-021") -> Path:
+        row = self.first_row("reference/DAY-MAP.csv", lambda r: r["day_id"] == day_id)
+        return self.root / row["lesson_path"]
+
+    def test_rejects_lesson_missing_review_status(self) -> None:
+        lesson = self.lesson_file()
+        text = lesson.read_text(encoding="utf-8")
+        lesson.write_text(text.replace("review_status: NOT_REVIEWED\n", ""), encoding="utf-8")
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "LESSON_METADATA")
+
+    def test_rejects_lesson_missing_resource_file(self) -> None:
+        lesson = self.lesson_file()
+        (lesson.parent / "resources.md").unlink()
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "LESSON_RESOURCES")
+
+    def test_rejects_incomplete_vocabulary_row(self) -> None:
+        lesson = self.lesson_file()
+        text = lesson.read_text(encoding="utf-8")
+        text = text.replace(
+            "| Type | The kind of value, such as a whole number or text. |",
+            "| Type | Data. |",
+            1,
+        )
+        lesson.write_text(text, encoding="utf-8")
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "LESSON_VOCABULARY")
+
+    def test_rejects_transfer_body_mismatch(self) -> None:
+        lesson = self.lesson_file()
+        text = lesson.read_text(encoding="utf-8")
+        text = text.replace(
+            "- **Transfer to:** P-001:M-02 - Validated, tested, packaged Python module.",
+            "- **Transfer to:** a different destination.",
+            1,
+        )
+        lesson.write_text(text, encoding="utf-8")
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "LESSON_TRANSFER")
+
+    def test_rejects_missing_declared_lesson_path(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv",
+            lambda r: r["day_id"] == "DAY-021",
+            lesson_path="book/stage-a-foundations/m03-python-engineering/day-021/missing.md",
+        )
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "LESSON_MISSING")
+
+    def test_rejects_lesson_approved_without_human_reviewer(self) -> None:
+        lesson = self.lesson_file()
+        text = lesson.read_text(encoding="utf-8")
+        text = text.replace("review_status: NOT_REVIEWED", "review_status: APPROVED", 1)
+        lesson.write_text(text, encoding="utf-8")
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "LESSON_REVIEW_REVIEWER")
+
     def test_planned_day_may_omit_transfer_until_authored(self) -> None:
         fields, rows = self.read_csv("reference/DAY-MAP.csv")
         target = next(row for row in rows if row["authoring_status"] == "PLANNED")
@@ -346,7 +421,8 @@ class CurriculumValidatorTests(unittest.TestCase):
 
     def test_rejects_prev_day_fallback(self) -> None:
         fields, rows = self.read_csv("reference/DAY-MAP.csv")
-        rows[21]["prerequisite_day_ids"] = "DAY-021"
+        target = next(row for row in rows if row["day_id"] == "DAY-026")
+        target["prerequisite_day_ids"] = "DAY-025"
         self.write_csv("reference/DAY-MAP.csv", fields, rows)
         code, output = self.run_validator("--planned")
         self.assertEqual(code, 1)

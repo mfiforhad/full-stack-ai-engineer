@@ -58,10 +58,20 @@ Every day-level lesson should include:
 -   Sources and a verification date for version-sensitive material.
 
 Generated lessons carry these as front-matter fields required by
-`agent-spec/LESSON-TEMPLATE.md` and the validator: `build_context`,
+`agent-spec/LESSON-TEMPLATE.md` and the validator: `status`,
+`review_status`, `reviewer`, `review_date`, `build_context`,
 `project_application`, `transfer_from`, `transfer_to`, `recall_prompts`,
-`integration_checkpoint` and `failure_experiment`. A lesson with empty
-or generic transfer fields is invalid.
+`integration_checkpoint` and `failure_experiment`. New content starts
+`DRAFTED` and `NOT_REVIEWED`, with blank reviewer fields. A lesson with empty
+or generic transfer fields is invalid, and a transfer value that does not
+appear in the learner-facing transfer section is also invalid.
+
+`reference/DAY-MAP.csv` declares the canonical `lesson_path`. For the M03
+pilot that path is
+`book/stage-a-foundations/m03-python-engineering/day-NNN/README.md`; the
+folder must contain `README.md`, `resources.md`, `starter/`, `solution/` and
+`tests/`. Labs live under `labs/lab-NNN/` with starter, solution and tests;
+assessment material lives under `assessments/A-NNN/`.
 
 Use the following folder pattern:
 
@@ -75,7 +85,10 @@ day-001/
 ```
 
 Keep starter code and solutions clearly separated. Tests should verify
-behavior rather than merely mirror the implementation.
+behavior rather than merely mirror the implementation. Every batch must run
+the focused lesson, lab and assessment tests, then record pedagogical findings
+and any remaining defect in `reference/PILOT-REVIEW-M03.md` and
+`reference/DEFECT-REGISTER.md`.
 
 ## 4. Writing for beginners without sacrificing rigor
 
@@ -163,9 +176,12 @@ Before submitting a change, check the applicable items:
     curriculum.
 -   [ ] `python -m unittest tools/test_validate_curriculum.py -v` passes.
 -   [ ] New content has an explicit `review_status` (usually
-    `NOT_REVIEWED`); `REVIEWED`/`APPROVED` is only set by a named human
-    reviewer with an ISO `review_date`. No automated run may approve
-    content.
+    `NOT_REVIEWED`) and blank `reviewer`/`review_date`;
+    `REVIEWED`/`APPROVED` is only set by a named human reviewer with an ISO
+    `review_date`. No automated run may approve content.
+-   [ ] The lesson folder contains the declared `lesson_path`, `resources.md`,
+    `starter/`, `solution/` and `tests/`; labs and assessment material are
+    separately runnable.
 -   [ ] No secrets, private data or generated build artifacts were
     added.
 

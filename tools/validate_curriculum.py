@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime
 import json
 import os
 import re
@@ -68,12 +69,99 @@ ALLOWED_STATUSES = {
 ALLOWED_CHECKLIST_APPLIES = {"yes", "no"}
 ALLOWED_CHECKLIST_STATUSES = {"planned", "implemented", "verified", "not_applicable"}
 
+# Content-review lifecycle. AUTHORED content starts at NOT_REVIEWED and can
+# only move forward through explicit human review; validation never promotes it.
+CONTENT_REVIEW_STATES = {"NOT_REVIEWED", "REVIEW_REQUIRED", "REVIEWED", "APPROVED"}
+CONTENT_APPROVAL_STATES = {"REVIEWED", "APPROVED"}
+
+# Requirement evidence lifecycle.
+REQUIREMENT_EVIDENCE_STATUSES = {
+    "NOT_MAPPED", "MAPPED", "PLANNED", "AUTHORED", "ASSESSED", "VERIFIED",
+}
+VERIFICATION_STATES = {"UNVERIFIED", "VERIFIED"}
+
+# Outcome conservation decisions.
+PRESERVATION_DECISIONS = {
+    "PRESERVED", "EXPANDED", "SPLIT", "MERGED", "REORDERED",
+    "REPLACED_WITH_JUSTIFICATION", "NOT_YET_MAPPED",
+}
+
+# Source-audit review lifecycle, from least to most complete.
+SOURCE_REVIEW_ORDER = [
+    "NOT_INSPECTED", "INSPECTED", "REQUIREMENTS_EXTRACTED",
+    "REQUIREMENTS_MAPPED", "CONFLICTS_UNRESOLVED", "REVIEWED_APPROVED",
+]
+SOURCE_REVIEW_STATES = set(SOURCE_REVIEW_ORDER)
+AUTHORITATIVE_SOURCES = [
+    "MASTER-CURRICULUM.md", "PROJECT-MAP.md", "CONCEPT-DEPENDENCY-MAP.md",
+    "TECH-STACK-STRATEGY.md", "ASSESSMENT-STRATEGY.md", "LEARNING-METHODOLOGY.md",
+    "CONTRIBUTING.md", "README.md",
+]
+
+DURATION_CATEGORIES = {
+    "original 330-day source content",
+    "new mandatory discipline introduction",
+    "mandatory ai topic practice or assessment",
+    "module gate / competency assessment",
+    "project milestone build",
+    "sequenced practice required by a later prerequisite",
+    "allocation note (already counted above)",
+    "sum",
+}
+
+GENERIC_PLACEHOLDER_PHRASES = (
+    "tbd", "todo", "to be determined", "n/a", "na ", "placeholder",
+    "lorem ipsum", "sample content", "generic exercise", "generic content",
+    "fill in", "xxx", "insert here", "coming soon",
+)
+VAGUE_OUTCOME_STARTS = (
+    "understand", "learn about", "know", "be aware", "appreciate",
+    "gain knowledge", "become familiar", "explore the concept",
+)
+OUTCOME_VERBS = {
+    "trace", "explain", "predict", "resolve", "read", "change", "find", "compose",
+    "separate", "create", "pin", "break", "initialise", "recover", "turn",
+    "write", "state", "set", "use", "demonstrate", "pass", "choose", "evaluate",
+    "implement", "refactor", "test", "group", "compare", "compute", "represent",
+    "avoid", "integrate", "check", "apply", "analyse", "analyze", "design",
+    "build", "verify", "measure", "diagnose", "repair", "rewrite", "audit",
+    "reason", "describe", "model", "select", "justify", "produce", "document",
+    "identify", "construct", "convert", "refuse", "handle", "format", "locate",
+    "translate", "defend", "pass", "merge", "scan", "decompose",
+    "iterate", "aggregate",
+}
+TESTING_MARKERS = (
+    "expect", "verify", "assert", "record", "compare", "confirm", "result",
+    "pass", "fail", "error", "output", "observe", "check", "diff", "measure",
+    "test", "run", "input", "case", "boundary", "valid",
+)
+FAILURE_MARKERS = (
+    "fail", "break", "remove", "rename", "omit", "corrupt", "deny", "drop",
+    "missing", "wrong", "change", "introduce", "show", "observe", "error",
+    "mutate", "allow", "ignore", "divide", "mix", "reverse", "restore",
+)
+EVIDENCE_MARKERS = (
+    "table", "log", "note", "report", "proof", "test", "checklist", "passing",
+    "commit", "result", "record", "diagram", "trace", "implementation",
+    "script", "session", "status", "evidence", "diff", "review",
+)
+STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "into", "your", "you",
+    "are", "was", "were", "will", "can", "not", "its", "their", "them", "then",
+    "than", "when", "what", "why", "how", "which", "each", "every", "after",
+    "before", "during", "using", "use", "via", "per", "one", "two", "three",
+    "a", "an", "of", "to", "in", "on", "is", "it", "as", "at", "be", "by",
+    "or", "if", "so", "we", "they", "he", "she", "his", "her", "our", "all",
+    "any", "may", "must", "should", "would", "could", "about", "also", "more",
+    "most", "out", "up", "down", "over", "under", "between", "through",
+}
+
 LESSON_REQUIRED_FIELDS = [
     "day_id", "title", "stage", "module", "mandatory_disciplines",
     "prerequisites", "lesson_type", "related_projects", "practical_exercises",
     "assessment_ids", "effort_hours", "status", "build_context",
     "project_application", "transfer_from", "transfer_to", "recall_prompts",
-    "integration_checkpoint", "failure_experiment",
+    "integration_checkpoint", "failure_experiment", "review_status",
 ]
 LESSON_TRANSFER_FIELDS = [
     "build_context", "project_application", "transfer_from", "transfer_to",
@@ -524,6 +612,119 @@ def validate_project_cycles(registry: dict[str, Any], path: Path, report: Report
 
 
 # ---------------------------------------------------------------------------
+# Shared evidence helpers
+# ---------------------------------------------------------------------------
+
+MULTIVALUE_SPLIT_RE = re.compile(r"\s*[|\n]\s*")
+WORD_RE = re.compile(r"[a-z0-9][a-z0-9'-]*")
+
+
+def split_multivalue(value: Any) -> list[str]:
+    text = str(value or "").strip()
+    if not text:
+        return []
+    items: list[str] = []
+    for part in MULTIVALUE_SPLIT_RE.split(text):
+        item = part.strip().strip("-*").strip()
+        if item:
+            items.append(item)
+    return items
+
+
+def word_set(value: Any) -> set[str]:
+    return {
+        token for token in WORD_RE.findall(str(value or "").lower())
+        if token not in STOPWORDS and len(token) > 2
+    }
+
+
+def lexical_overlap(left: Any, right: Any) -> float:
+    a = word_set(left)
+    b = word_set(right)
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def contains_placeholder(value: Any) -> bool:
+    text = str(value or "").strip().lower()
+    if not text:
+        return True
+    for phrase in GENERIC_PLACEHOLDER_PHRASES:
+        if " " in phrase:
+            if phrase in text:
+                return True
+        elif re.search(rf"\b{re.escape(phrase)}\b", text):
+            return True
+    return False
+
+
+def is_iso_date(value: Any) -> bool:
+    text = str(value or "").strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return False
+    try:
+        datetime.date.fromisoformat(text)
+    except ValueError:
+        return False
+    return True
+
+
+def duplicate_values(items: list[str]) -> list[str]:
+    seen: set[str] = set()
+    dupes: set[str] = set()
+    for item in items:
+        normalized = item.strip().lower()
+        if normalized in seen:
+            dupes.add(item)
+        seen.add(normalized)
+    return sorted(dupes)
+
+
+def contains_marker(value: Any, markers: tuple[str, ...]) -> bool:
+    text = str(value or "").lower()
+    return any(marker in text for marker in markers)
+
+
+def effective_content_state(authoring: str, evidence_status: str) -> str:
+    if evidence_status:
+        return evidence_status
+    return "AUTHORED" if authoring == "AUTHORED" else "PLANNED"
+
+
+def validate_review_fields(
+    row: dict[str, str], path: Path, index: int, report: Report,
+    authoring: str, code_prefix: str,
+) -> tuple[str, str, str]:
+    """Validate the review lifecycle fields shared by content artifacts.
+
+    Returns (review_status, reviewer, review_date). Validation never promotes
+    an unreviewed artifact; human approval must be recorded explicitly.
+    """
+    review_status = (row.get("review_status") or "").strip().upper()
+    reviewer = (row.get("reviewer") or "").strip()
+    review_date = (row.get("review_date") or "").strip()
+    if review_status and review_status not in CONTENT_REVIEW_STATES:
+        report.error(f"{code_prefix}_REVIEW_STATUS", path,
+                     f"line {index}: unknown review_status {review_status!r}")
+    if review_status in CONTENT_APPROVAL_STATES:
+        if authoring != "AUTHORED":
+            report.error(f"{code_prefix}_REVIEW_STATUS", path,
+                         f"line {index}: planned content cannot be {review_status}")
+        if not reviewer:
+            report.error(f"{code_prefix}_REVIEW_REVIEWER", path,
+                         f"line {index}: {review_status} requires a named reviewer")
+        if not is_iso_date(review_date):
+            report.error(f"{code_prefix}_REVIEW_DATE", path,
+                         f"line {index}: {review_status} requires an ISO review_date (YYYY-MM-DD)")
+    elif review_status:
+        if reviewer or review_date:
+            report.error(f"{code_prefix}_REVIEW_PREMATURE", path,
+                         f"line {index}: reviewer/review_date recorded while review_status is {review_status}")
+    return review_status, reviewer, review_date
+
+
+# ---------------------------------------------------------------------------
 # Planning artifact validation
 # ---------------------------------------------------------------------------
 
@@ -547,6 +748,7 @@ def validate_day_map(root: Path, registry: dict[str, Any], report: Report) -> tu
         "assessment_id", "project_ids", "study_hours", "lesson_type",
         "build_context", "project_application", "transfer_from", "transfer_to",
         "recall_prompts", "integration_checkpoint", "failure_experiment",
+        "authoring_status", "review_status", "reviewer", "review_date",
     }
     missing = required - set(fieldnames)
     if missing:
@@ -612,6 +814,7 @@ def validate_day_map(root: Path, registry: dict[str, Any], report: Report) -> tu
         if authoring not in {"AUTHORED", "PLANNED"}:
             report.error("DAY_MAP_AUTHORING", path,
                          f"line {index}: authoring_status must be AUTHORED or PLANNED")
+        validate_review_fields(row, path, index, report, authoring, "DAY_MAP")
         if not (row.get("learning_objective") or "").strip():
             report.error("DAY_MAP_OBJECTIVE", path,
                          f"line {index}: learning_objective must not be empty")
@@ -669,22 +872,132 @@ def validate_authored_days(root: Path, report: Report) -> None:
     if parsed is None:
         return
     fieldnames, rows = parsed
-    if "authoring_status" not in fieldnames:
-        report.error("AUTHORED_COLUMNS", path, "DAY-MAP.csv lacks authoring_status")
+    required = {
+        "authoring_status", "review_status", "learning_objective",
+        "learning_outcomes", "guided_build", "practical_activity",
+        "testing_activity", "failure_experiment", "assessment_evidence",
+        "recall_prompts", "integration_checkpoint",
+    }
+    missing = required - set(fieldnames)
+    if missing:
+        report.error("AUTHORED_COLUMNS", path, f"DAY-MAP.csv lacks columns {sorted(missing)}")
         return
     authored = 0
+    seen_practical: dict[str, str] = {}
+    seen_templates: dict[tuple[str, str], str] = {}
     for index, row in enumerate(rows, start=2):
         status = (row.get("authoring_status") or "").strip().upper()
-        if status == "AUTHORED":
-            authored += 1
+        review_status = (row.get("review_status") or "").strip().upper()
+        if status == "PLANNED":
+            for field_name in AUTHORED_INSTRUCTION_FIELDS:
+                value = (row.get(field_name) or "").strip()
+                if value and not value.upper().startswith("PLANNED"):
+                    report.error("AUTHORED_FILLER", path,
+                                 f"line {index}: PLANNED day has fabricated '{field_name}' content")
             continue
-        if status != "PLANNED":
+        if status != "AUTHORED":
             continue
-        for field_name in AUTHORED_INSTRUCTION_FIELDS:
-            value = (row.get(field_name) or "").strip()
-            if value and not value.upper().startswith("PLANNED"):
-                report.error("AUTHORED_FILLER", path,
-                             f"line {index}: PLANNED day has fabricated '{field_name}' content")
+        authored += 1
+        day_id = (row.get("day_id") or f"line {index}").strip()
+        if not review_status:
+            report.error("AUTHORED_REVIEW_STATUS", path,
+                         f"{day_id}: authored content needs an explicit review_status "
+                         "(NOT_REVIEWED until a human reviews it)")
+        objective = row.get("learning_objective") or ""
+        outcomes = split_multivalue(row.get("learning_outcomes"))
+        if len(outcomes) < 2:
+            report.error("AUTHORED_OUTCOMES", path,
+                         f"{day_id}: needs at least two distinct learning outcomes")
+        for duplicate in duplicate_values(outcomes):
+            report.error("AUTHORED_OUTCOMES", path,
+                         f"{day_id}: duplicate learning outcome {duplicate!r}")
+        day_context = " ".join([
+            row.get("title") or "", objective, row.get("concepts_introduced") or "",
+            row.get("guided_build") or "", row.get("practical_activity") or "",
+        ])
+        context_stems = {word[:6] for word in word_set(day_context)}
+        aligned = 0
+        for outcome in outcomes:
+            tokens = WORD_RE.findall(outcome.lower())
+            if contains_placeholder(outcome) or len(tokens) < 4:
+                report.error("AUTHORED_OUTCOME_WEAK", path,
+                             f"{day_id}: learning outcome is too thin or generic: {outcome!r}")
+                continue
+            first = tokens[0]
+            if first in VAGUE_OUTCOME_STARTS:
+                report.error("AUTHORED_OUTCOME_VAGUE", path,
+                             f"{day_id}: learning outcome uses a vague verb: {outcome!r}")
+            elif first not in OUTCOME_VERBS:
+                report.error("AUTHORED_OUTCOME_VERB", path,
+                             f"{day_id}: learning outcome does not start with an observable verb: {outcome!r}")
+            if {word[:6] for word in word_set(outcome)} & context_stems:
+                aligned += 1
+        if outcomes and aligned < max(1, len(outcomes) // 2):
+            report.error("AUTHORED_OUTCOME_ALIGNMENT", path,
+                         f"{day_id}: most learning outcomes do not share content with the day")
+        practical = row.get("practical_activity") or ""
+        if contains_placeholder(practical) or len(word_set(practical)) < 6:
+            report.error("AUTHORED_PRACTICAL_WEAK", path,
+                         f"{day_id}: practical activity is too thin or generic")
+        if not LAB_IN_TEXT_RE.search(practical):
+            report.error("AUTHORED_PRACTICAL_LAB", path,
+                         f"{day_id}: practical activity must name a lab artifact (LAB-###)")
+        normalized_practical = re.sub(r"\s+", " ", practical.strip().lower())
+        if normalized_practical in seen_practical:
+            report.error("AUTHORED_DUPLICATE", path,
+                         f"{day_id}: practical activity duplicates {seen_practical[normalized_practical]}")
+        else:
+            seen_practical[normalized_practical] = day_id
+        checks = [
+            ("testing_activity", row.get("testing_activity") or "",
+             TESTING_MARKERS, 5, "AUTHORED_TESTING"),
+            ("failure_experiment", row.get("failure_experiment") or "",
+             FAILURE_MARKERS, 3, "AUTHORED_FAILURE"),
+            ("assessment_evidence", row.get("assessment_evidence") or "",
+             EVIDENCE_MARKERS, 5, "AUTHORED_EVIDENCE"),
+            ("guided_build", row.get("guided_build") or "",
+             EVIDENCE_MARKERS, 6, "AUTHORED_GUIDED"),
+        ]
+        for field_name, value, markers, minimum_words, code in checks:
+            if contains_placeholder(value) or len(word_set(value)) < minimum_words:
+                report.error(code, path,
+                             f"{day_id}: '{field_name}' is too thin or generic")
+                continue
+            if field_name != "guided_build" and not contains_marker(value, markers):
+                report.error(code, path,
+                             f"{day_id}: '{field_name}' does not describe observable evidence")
+            if lexical_overlap(practical, value) > 0.82:
+                report.error("AUTHORED_TEMPLATE_REUSE", path,
+                             f"{day_id}: '{field_name}' merely restates the practical activity")
+        recalls = split_multivalue(row.get("recall_prompts"))
+        if len(recalls) < 2:
+            report.error("AUTHORED_RECALL", path,
+                         f"{day_id}: needs at least two recall prompts")
+        for duplicate in duplicate_values(recalls):
+            report.error("AUTHORED_RECALL", path,
+                         f"{day_id}: duplicate recall prompt {duplicate!r}")
+        for prompt in recalls:
+            if contains_placeholder(prompt) or len(WORD_RE.findall(prompt.lower())) < 4:
+                report.error("AUTHORED_RECALL", path,
+                             f"{day_id}: recall prompt is too thin: {prompt!r}")
+        checkpoint = row.get("integration_checkpoint") or ""
+        if (
+            contains_placeholder(checkpoint)
+            or len(word_set(checkpoint)) < 5
+            or not contains_marker(checkpoint, EVIDENCE_MARKERS + ("commit", "artifact", "reuse", "tomorrow", "next"))
+        ):
+            report.error("AUTHORED_INTEGRATION", path,
+                         f"{day_id}: integration checkpoint must name a durable artifact or next use")
+        for field_name in ("testing_activity", "failure_experiment", "assessment_evidence"):
+            value = re.sub(r"\s+", " ", (row.get(field_name) or "").strip().lower())
+            if not value:
+                continue
+            key = (field_name, value)
+            if key in seen_templates:
+                report.error("AUTHORED_TEMPLATE_COPY", path,
+                             f"{day_id}: '{field_name}' is copied from {seen_templates[key]}")
+            else:
+                seen_templates[key] = day_id
     if authored == 0:
         report.error("AUTHORED_NONE", path,
                      "authored-content mode requires at least one AUTHORED day")
@@ -1215,6 +1528,182 @@ def validate_requirement_traceability(root: Path, report: Report) -> None:
         report.planning("REQUIREMENT_TRACEABILITY_EMPTY", path, "no requirement rows")
 
 
+def validate_requirement_evidence(root: Path, report: Report) -> None:
+    path = root / "reference" / "requirement-evidence.csv"
+    if not path.is_file():
+        report.planning("REQUIREMENT_EVIDENCE_MISSING", "reference/requirement-evidence.csv",
+                        "per-requirement day evidence is required")
+        return
+    parsed = read_csv(path)
+    trace = read_csv(root / "reference" / "requirement-traceability.csv")
+    day_map = read_csv(root / "reference" / "DAY-MAP.csv")
+    if parsed is None:
+        report.error("REQUIREMENT_EVIDENCE_READ", path, "cannot read CSV")
+        return
+    fieldnames, rows = parsed
+    required = {
+        "requirement_id", "source_document", "source_section",
+        "requirement_description", "day_id", "learning_outcome",
+        "practical_activity", "assessment_id", "assessment_criterion",
+        "project_milestone", "evidence_description", "authoring_status",
+        "evidence_status", "review_status", "verification_status", "reviewer",
+        "verification_evidence",
+    }
+    missing = required - set(fieldnames)
+    if missing:
+        report.error("REQUIREMENT_EVIDENCE_COLUMNS", path,
+                     f"missing columns {sorted(missing)}")
+        return
+    if trace is None:
+        report.error("REQUIREMENT_EVIDENCE_TRACE", path,
+                     "requirement-traceability.csv is required for cross-checking")
+        return
+    _, trace_rows = trace
+    trace_by_id = {
+        (r.get("requirement_id") or "").strip(): r for r in trace_rows
+    }
+    day_rows = {
+        (r.get("day_id") or "").strip(): r for r in (day_map[1] if day_map else [])
+    }
+    project_rows: dict[str, set[str]] = {}
+    if day_map is not None:
+        for day_row in day_map[1]:
+            for project in split_ids(day_row.get("project_ids")):
+                project_rows.setdefault(project.split(":", 1)[0], set()).add(
+                    (day_row.get("day_id") or "").strip())
+
+    per_requirement: dict[str, list[dict[str, str]]] = {}
+    for index, row in enumerate(rows, start=2):
+        req_id = (row.get("requirement_id") or "").strip()
+        day_id = (row.get("day_id") or "").strip()
+        evidence_status = (row.get("evidence_status") or "").strip().upper()
+        authoring = (row.get("authoring_status") or "").strip().upper()
+        review_status = (row.get("review_status") or "").strip().upper()
+        verification = (row.get("verification_status") or "").strip().upper()
+        if req_id not in trace_by_id:
+            report.error("REQUIREMENT_EVIDENCE_ID", path,
+                         f"line {index}: unknown requirement {req_id!r}")
+        else:
+            source = (trace_by_id[req_id].get("source_document") or "").strip()
+            row_source = (row.get("source_document") or "").strip()
+            if row_source != source:
+                report.error("REQUIREMENT_EVIDENCE_SOURCE", path,
+                             f"line {index}: source {row_source!r} != trace source {source!r}")
+        if day_id not in day_rows:
+            report.error("REQUIREMENT_EVIDENCE_DAY", path,
+                         f"line {index}: day_id {day_id!r} is not in DAY-MAP.csv")
+            continue
+        day_row = day_rows[day_id]
+        if authoring not in {"AUTHORED", "PLANNED"}:
+            report.error("REQUIREMENT_EVIDENCE_AUTHORING", path,
+                         f"line {index}: authoring_status must be AUTHORED or PLANNED")
+        if evidence_status not in REQUIREMENT_EVIDENCE_STATUSES:
+            report.error("REQUIREMENT_EVIDENCE_STATUS", path,
+                         f"line {index}: unknown evidence_status {evidence_status!r}")
+        if review_status not in CONTENT_REVIEW_STATES:
+            report.error("REQUIREMENT_EVIDENCE_REVIEW", path,
+                         f"line {index}: unknown review_status {review_status!r}")
+        if verification not in VERIFICATION_STATES:
+            report.error("REQUIREMENT_EVIDENCE_VERIFY", path,
+                         f"line {index}: unknown verification_status {verification!r}")
+        if verification == "VERIFIED":
+            if not (row.get("reviewer") or "").strip():
+                report.error("REQUIREMENT_EVIDENCE_VERIFY", path,
+                             f"line {index}: VERIFIED needs a named reviewer")
+            if not (row.get("verification_evidence") or "").strip():
+                report.error("REQUIREMENT_EVIDENCE_VERIFY", path,
+                             f"line {index}: VERIFIED needs verification_evidence")
+        elif (row.get("verification_evidence") or "").strip():
+            report.error("REQUIREMENT_EVIDENCE_VERIFY", path,
+                         f"line {index}: verification_evidence exists while status is {verification or 'empty'}")
+        if authoring == "PLANNED":
+            for field_name in (
+                "learning_outcome", "practical_activity", "assessment_criterion",
+            ):
+                value = (row.get(field_name) or "").strip()
+                if value and not value.upper().startswith("PLANNED"):
+                    report.error("REQUIREMENT_EVIDENCE_FILLER", path,
+                                 f"line {index}: PLANNED evidence row fabricates '{field_name}'")
+        else:
+            required_authored = ["learning_outcome", "practical_activity", "evidence_description"]
+            if evidence_status in {"ASSESSED", "VERIFIED"}:
+                required_authored.append("assessment_criterion")
+            for field_name in required_authored:
+                value = (row.get(field_name) or "").strip()
+                if not value or value.upper().startswith("PLANNED"):
+                    report.error("REQUIREMENT_EVIDENCE_CONTENT", path,
+                                 f"line {index}: AUTHORED evidence needs real '{field_name}'")
+            evidence_day_authoring = (day_row.get("authoring_status") or "").strip().upper()
+            if evidence_day_authoring != "AUTHORED":
+                report.error("REQUIREMENT_EVIDENCE_AUTHORING", path,
+                             f"line {index}: AUTHORED requirement evidence cites a PLANNED day {day_id}")
+        if evidence_status in {"ASSESSED", "VERIFIED"} and not (
+            row.get("assessment_id") or ""
+        ).strip():
+            report.error("REQUIREMENT_EVIDENCE_ASSESS", path,
+                         f"line {index}: {evidence_status} needs an assessment_id")
+        trace_row = trace_by_id.get(req_id, {})
+        declared = split_ids(trace_row.get("declared_discipline_ids"))
+        if declared:
+            taught = set(split_ids(day_row.get("mandatory_discipline_ids")))
+            assessed = set(split_ids(day_row.get("disciplines_assessed")))
+            applies_project = any(
+                p.split(":", 1)[0] in {x.split(":", 1)[0] for x in split_ids(trace_row.get("project_ids"))}
+                for p in split_ids(day_row.get("project_ids"))
+            )
+            if not (set(declared) & (taught | assessed)) and not applies_project:
+                report.error("REQUIREMENT_EVIDENCE_DISCIPLINE", path,
+                             f"line {index}: {day_id} teaches/assesses none of {declared} "
+                             "and applies none of the requirement's projects")
+        per_requirement.setdefault(req_id, []).append(row)
+
+    for req_id, trace_row in trace_by_id.items():
+        resolution = (trace_row.get("resolution") or "").strip().upper()
+        evidence_rows = per_requirement.get(req_id, [])
+        lesson_ids = split_ids(trace_row.get("lesson_ids"))
+        evidence_days = [(r.get("day_id") or "").strip() for r in evidence_rows]
+        if resolution in {"AUTHORED", "ASSESSED", "VERIFIED"} and not evidence_rows:
+            report.error("REQUIREMENT_EVIDENCE_COVERAGE", path,
+                         f"{req_id}: {resolution} has no day-level requirement-evidence row")
+        if evidence_rows and set(lesson_ids) != set(evidence_days):
+            report.error("REQUIREMENT_EVIDENCE_LESSONS", path,
+                         f"{req_id}: lesson_ids {sorted(set(lesson_ids))} != evidence days {sorted(set(evidence_days))}")
+        if resolution == "ASSESSED" and not any(
+            (r.get("assessment_id") or "").strip() for r in evidence_rows
+        ):
+            report.error("REQUIREMENT_EVIDENCE_ASSESS", path,
+                         f"{req_id}: ASSESSED requires an assessment_id in an evidence row")
+        if resolution == "VERIFIED":
+            if not any(
+                (r.get("verification_status") or "").strip().upper() == "VERIFIED"
+                and (r.get("reviewer") or "").strip()
+                and (r.get("verification_evidence") or "").strip()
+                for r in evidence_rows
+            ):
+                report.error("REQUIREMENT_EVIDENCE_VERIFY", path,
+                             f"{req_id}: VERIFIED needs a reviewed, verified evidence row")
+        if resolution == "NOT_MAPPED" and evidence_rows:
+            report.error("REQUIREMENT_EVIDENCE_NOT_MAPPED", path,
+                         f"{req_id}: NOT_MAPPED must not cite evidence rows")
+        for project in split_ids(trace_row.get("project_ids")):
+            if project in {"-", ""}:
+                continue
+            base = project.split(":", 1)[0]
+            if not any(r.get("day_id") in project_rows.get(base, set()) for r in evidence_rows):
+                report.error("REQUIREMENT_EVIDENCE_PROJECT", path,
+                             f"{req_id}: no evidence row applies project {project}")
+        for disc in split_ids(trace_row.get("declared_discipline_ids")):
+            if not any(
+                disc in (
+                    set(split_ids(day_rows.get(r.get("day_id"), {}).get("mandatory_discipline_ids")))
+                    | set(split_ids(day_rows.get(r.get("day_id"), {}).get("disciplines_assessed")))
+                )
+                for r in evidence_rows
+            ):
+                report.error("REQUIREMENT_EVIDENCE_DISCIPLINE", path,
+                             f"{req_id}: no evidence row teaches or assesses discipline {disc}")
+
+
 def validate_milestones(registry: dict[str, Any], root: Path, report: Report) -> None:
     path = root / "reference" / "curriculum-registry.json"
     milestones = registry.get("project_milestones")
@@ -1270,6 +1759,28 @@ def validate_milestones(registry: dict[str, Any], root: Path, report: Report) ->
         elif end >= int(module.get("days", 0)):
             report.error("MILESTONE_RANGE", path,
                          f"{mid}: end {end} exceeds module {module_id} day count {module.get('days')}")
+        declared_start = str(milestone.get("start_day") or "")
+        declared_end = str(milestone.get("end_day") or "")
+        module_start = str(module.get("start_day") or "")
+        if not DAY_RE.match(declared_start) or not DAY_RE.match(declared_end):
+            report.error("MILESTONE_DAY_RANGE", path,
+                         f"{mid}: start_day/end_day must be DAY-NNN values")
+        elif not DAY_RE.match(module_start):
+            report.error("MILESTONE_DAY_RANGE", path,
+                         f"{mid}: module {module_id} has no valid start_day")
+        else:
+            module_start_num = int(module_start[4:])
+            expected_start = module_start_num + int(start or 0)
+            expected_end = module_start_num + int(end or 0)
+            if int(declared_start[4:]) != expected_start:
+                report.error("MILESTONE_DAY_RANGE", path,
+                             f"{mid}: start_day {declared_start} != module start + offset {expected_start}")
+            if int(declared_end[4:]) != expected_end:
+                report.error("MILESTONE_DAY_RANGE", path,
+                             f"{mid}: end_day {declared_end} != module start + offset {expected_end}")
+            if int(declared_start[4:]) > int(declared_end[4:]):
+                report.error("MILESTONE_DAY_RANGE", path,
+                             f"{mid}: start_day must not follow end_day")
         for disc in as_str_list(milestone.get("disciplines")):
             if disc not in disciplines:
                 report.error("MILESTONE_DISCIPLINE", path, f"{mid}: unknown discipline {disc}")
@@ -1297,6 +1808,50 @@ def validate_milestones(registry: dict[str, Any], root: Path, report: Report) ->
                          f"{mid}: same-module prerequisite {prereq} starts later")
     for project in sorted(projects - set(project_coverage)):
         report.error("MILESTONE_COVERAGE", path, f"project {project} has no milestone")
+
+    for mid, milestone in by_id.items():
+        start_day = str(milestone.get("start_day") or "")
+        if not DAY_RE.match(start_day):
+            continue
+        for prereq in as_str_list(milestone.get("prerequisites")):
+            dependency = by_id.get(prereq)
+            if dependency is None:
+                continue
+            dep_end = str(dependency.get("end_day") or "")
+            if not DAY_RE.match(dep_end):
+                continue
+            if int(dep_end[4:]) > int(start_day[4:]):
+                report.error("MILESTONE_CHRONOLOGY", path,
+                             f"{mid}: starts {start_day} before prerequisite {prereq} ends {dep_end}")
+
+    day_map = read_csv(root / "reference" / "DAY-MAP.csv")
+    if day_map is not None:
+        day_rows = day_map[1]
+        for mid, milestone in by_id.items():
+            start_day = str(milestone.get("start_day") or "")
+            end_day = str(milestone.get("end_day") or "")
+            if not (DAY_RE.match(start_day) and DAY_RE.match(end_day)):
+                continue
+            lo, hi = int(start_day[4:]), int(end_day[4:])
+            project = str(milestone.get("project") or "")
+            relevant = [
+                row for row in day_rows
+                if DAY_RE.match((row.get("day_id") or "").strip())
+                and lo <= int((row.get("day_id") or "DAY-000")[4:]) <= hi
+                and project in [
+                    p.split(":", 1)[0] for p in split_ids(row.get("project_ids"))
+                ]
+            ]
+            if not relevant:
+                report.error("MILESTONE_TRANSFER", path,
+                             f"{mid}: no day in {start_day}..{end_day} applies project {project}")
+            elif not any(
+                (row.get("project_milestone") or "").strip()
+                and mid in split_ids(row.get("project_milestone"))
+                for row in relevant
+            ):
+                report.error("MILESTONE_TRANSFER", path,
+                             f"{mid}: no day in its range names the milestone for transfer")
 
     allowed_kinds = {"phase", "preparation", "completion"}
     for mid, milestone in by_id.items():
@@ -1351,6 +1906,17 @@ def validate_milestones(registry: dict[str, Any], root: Path, report: Report) ->
             if not same_project:
                 report.error("MILESTONE_COMPLETION", path,
                              f"{completion.get('id')}: completion must build on a non-completion milestone")
+        phase_rank = {"learning": 0, "engineering": 1, "production": 2}
+        ordered = sorted(entries, key=sort_key)
+        ranks = [
+            phase_rank.get(str(m.get("phase", "")), -1)
+            for m in ordered
+            if str(m.get("phase", "")) in phase_rank
+        ]
+        if any(earlier > later for earlier, later in zip(ranks, ranks[1:])):
+            report.error("MILESTONE_PHASE_ORDER", path,
+                         f"{project}: milestone phases must progress learning "
+                         "then engineering then production")
 
     graph = {
         mid: [p for p in as_str_list(m.get("prerequisites")) if p in by_id]
@@ -1399,9 +1965,11 @@ def validate_milestones(registry: dict[str, Any], root: Path, report: Report) ->
                              f"{project}: project prerequisite {prerequisite} has no milestone-level dependency")
 
 
-CONSERVATION_STATUSES = {
-    "PRESERVED", "REORDERED", "COMBINED", "EXPANDED", "SPLIT",
-    "NOT_YET_MAPPED", "DEFECT",
+CONSERVATION_STATUSES = PRESERVATION_DECISIONS
+MAPPING_RELATIONSHIPS = {
+    "same-objective", "same-objective-reordered", "merged-with-sibling-outcome",
+    "expanded-in-place", "split-across-days", "replaced-with-justification",
+    "unmapped",
 }
 
 
@@ -1416,13 +1984,24 @@ def validate_conservation(root: Path, registry: dict[str, Any], report: Report) 
         report.error("CONSERVATION_READ", path, "cannot read CSV")
         return
     fieldnames, rows = parsed
-    required = {"old_outcome_id", "old_day", "new_day_ids", "mapping_status", "rationale",
-                "concept_overlap", "assessment_id", "project_milestone",
-                "instructional_evidence"}
+    required = {
+        "old_outcome_id", "old_day", "old_title", "old_objective",
+        "old_practical", "old_independent", "old_testing", "new_day_ids",
+        "mapping_status", "preservation_decision", "mapping_relationship",
+        "rationale", "explanation", "concept_overlap", "new_learning_outcomes",
+        "new_practical_activities", "new_assessment_evidence", "assessment_id",
+        "project_milestone", "instructional_evidence", "review_status",
+        "verification_status",
+    }
     missing = required - set(fieldnames)
     if missing:
         report.error("CONSERVATION_COLUMNS", path, f"missing columns {sorted(missing)}")
         return
+    day_map = read_csv(root / "reference" / "DAY-MAP.csv")
+    day_rows = {
+        (r.get("day_id") or "").strip(): r
+        for r in (day_map[1] if day_map else [])
+    }
     total_days = registry.get("counts", {}).get("total_days")
     expected_days = {f"DAY-{i:03d}" for i in range(1, (total_days or 0) + 1)}
     seen: set[str] = set()
@@ -1446,25 +2025,110 @@ def validate_conservation(root: Path, registry: dict[str, Any], report: Report) 
             report.error("CONSERVATION_STATUS", path,
                          f"line {index}: unknown mapping_status {status!r}")
             continue
+        decision = (row.get("preservation_decision") or "").strip().upper()
+        if decision != status:
+            report.error("CONSERVATION_DECISION", path,
+                         f"line {index}: preservation_decision {decision!r} != mapping_status {status!r}")
+        relationship = (row.get("mapping_relationship") or "").strip().lower()
+        if relationship not in MAPPING_RELATIONSHIPS:
+            report.error("CONSERVATION_RELATIONSHIP", path,
+                         f"line {index}: unknown mapping_relationship {relationship!r}")
         new_days = split_ids(row.get("new_day_ids"))
         for day in new_days:
             if day not in expected_days:
                 report.error("CONSERVATION_DAY", path,
                              f"line {index}: new day {day} is outside DAY-001..DAY-{total_days:03d}")
-        if status in {"NOT_YET_MAPPED", "DEFECT"}:
+        if status == "NOT_YET_MAPPED":
             unmapped.append(outcome_id or f"line {index}")
+            if new_days:
+                report.error("CONSERVATION_DROP", path,
+                             f"line {index}: NOT_YET_MAPPED outcome {outcome_id} claims new days {new_days}")
+            if relationship != "unmapped":
+                report.error("CONSERVATION_RELATIONSHIP", path,
+                             f"line {index}: NOT_YET_MAPPED must use mapping_relationship 'unmapped'")
             if not (row.get("rationale") or "").strip():
                 report.error("CONSERVATION_RATIONALE", path,
                              f"line {index}: {status} requires a documented rationale")
-        elif not new_days:
+            if (row.get("instructional_evidence") or "").strip().upper() != "UNMAPPED":
+                report.error("CONSERVATION_EVIDENCE", path,
+                             f"line {index}: NOT_YET_MAPPED must record instructional_evidence UNMAPPED")
+            continue
+        if not new_days:
             report.error("CONSERVATION_DROP", path,
                          f"line {index}: {status} outcome {outcome_id} has no new_day_ids evidence")
-        if not (row.get("instructional_evidence") or "").strip():
+            continue
+        targets = [day_rows.get(day) for day in new_days]
+        if any(target is None for target in targets):
+            continue
+        targets_authored = all(
+            (target.get("authoring_status") or "").strip().upper() == "AUTHORED"
+            for target in targets
+        )
+        evidence_state = (row.get("instructional_evidence") or "").strip().upper()
+        expected_state = "AUTHORED" if targets_authored else "PLANNED"
+        if evidence_state != expected_state:
             report.error("CONSERVATION_EVIDENCE", path,
-                         f"line {index}: outcome {outcome_id} has no instructional evidence state")
+                         f"line {index}: instructional_evidence {evidence_state!r} != target state {expected_state}")
+        new_outcomes = (row.get("new_learning_outcomes") or "").strip()
+        new_practical = (row.get("new_practical_activities") or "").strip()
+        new_assessment = (row.get("new_assessment_evidence") or "").strip()
+        if not new_outcomes or new_outcomes.upper() == "UNMAPPED":
+            report.error("CONSERVATION_NEW_CONTENT", path,
+                         f"line {index}: mapped outcome {outcome_id} has no new learning outcomes")
+        if not new_practical or new_practical.upper() == "UNMAPPED":
+            report.error("CONSERVATION_NEW_CONTENT", path,
+                         f"line {index}: mapped outcome {outcome_id} has no new practical evidence")
+        if targets_authored:
+            if new_outcomes.upper().startswith("PLANNED"):
+                report.error("CONSERVATION_FILLER", path,
+                             f"line {index}: authored target reports PLANNED outcomes")
+            if contains_placeholder(new_outcomes) and len(word_set(new_outcomes)) < 6:
+                report.error("CONSERVATION_NEW_CONTENT", path,
+                             f"line {index}: new learning outcomes are too thin")
+            if not new_assessment or "pending" in new_assessment.lower():
+                report.error("CONSERVATION_ASSESSMENT", path,
+                             f"line {index}: authored target has no real assessment evidence")
+        else:
+            if not new_outcomes.upper().startswith("PLANNED"):
+                report.error("CONSERVATION_FILLER", path,
+                             f"line {index}: planned target claims authored outcomes")
+        if status == "SPLIT" and len(new_days) < 2:
+            report.error("CONSERVATION_SPLIT", path,
+                         f"line {index}: SPLIT requires at least two target days")
+        if status == "MERGED" and len(new_days) != 1:
+            report.error("CONSERVATION_MERGE", path,
+                         f"line {index}: MERGED must target exactly one day")
+        if status == "REORDERED" and (row.get("old_day") or "").strip() in new_days:
+            report.error("CONSERVATION_REORDER", path,
+                         f"line {index}: REORDERED targets the original day {row.get('old_day')}")
+        if status == "PRESERVED" and targets_authored:
+            old_concepts = [
+                c.strip() for c in (row.get("concept_overlap") or "").split(";") if c.strip()
+            ]
+            content = f"{new_outcomes} {new_practical}".lower()
+            if old_concepts and not any(c.lower() in content for c in old_concepts):
+                report.error("CONSERVATION_CONCEPT", path,
+                             f"line {index}: preserved outcome {outcome_id} shares none of its concepts {old_concepts}")
+        if status in {"MERGED", "EXPANDED", "REPLACED_WITH_JUSTIFICATION"}:
+            if not (row.get("rationale") or "").strip() or not (row.get("explanation") or "").strip():
+                report.error("CONSERVATION_RATIONALE", path,
+                             f"line {index}: {status} requires both rationale and explanation")
+        review_status = (row.get("review_status") or "").strip().upper()
+        if review_status not in CONTENT_REVIEW_STATES:
+            report.error("CONSERVATION_REVIEW", path,
+                         f"line {index}: unknown review_status {review_status!r}")
+        if (row.get("verification_status") or "").strip().upper() not in VERIFICATION_STATES:
+            report.error("CONSERVATION_VERIFY", path,
+                         f"line {index}: unknown verification_status")
     if outcome_rows != 330:
         report.error("CONSERVATION_TOTAL", path,
                      f"expected 330 original outcomes, found {outcome_rows} rows")
+    if "OLD-221" not in seen:
+        report.error("CONSERVATION_OLD221", path,
+                     "OLD-221 must be present and explicitly NOT_YET_MAPPED")
+    elif (next((r for r in rows if (r.get("old_outcome_id") or "").strip() == "OLD-221"), {}).get("mapping_status") or "").strip().upper() != "NOT_YET_MAPPED":
+        report.error("CONSERVATION_OLD221", path,
+                     "OLD-221 (Kubernetes) must remain explicitly NOT_YET_MAPPED")
     if summary_row is None:
         report.error("CONSERVATION_TOTAL_ROW", path, "missing TOTAL/SUMMARY row")
     else:
@@ -1488,11 +2152,20 @@ def validate_duration_justification(root: Path, registry: dict[str, Any], report
         report.error("DURATION_READ", path, "cannot read CSV")
         return
     fieldnames, rows = parsed
-    required = {"block", "days", "reason"}
+    required = {
+        "block", "day_id", "days", "category", "requirement_id", "competency",
+        "why_dedicated", "why_not_existing", "prerequisite_knowledge",
+        "practical_deliverable", "independent_practice", "assessment_method",
+        "project_integration", "evidence", "reason", "review_status",
+    }
     missing = required - set(fieldnames)
     if missing:
         report.error("DURATION_COLUMNS", path, f"missing columns {sorted(missing)}")
         return
+    trace = read_csv(root / "reference" / "requirement-traceability.csv")
+    known_requirements = {
+        (r.get("requirement_id") or "").strip() for r in (trace[1] if trace else [])
+    }
     total_days = registry.get("counts", {}).get("total_days")
     allocated = 0
     total_row = None
@@ -1504,15 +2177,68 @@ def validate_duration_justification(root: Path, registry: dict[str, Any], report
             report.error("DURATION_COUNT", path, f"line {index}: days must be an integer")
             continue
         block = (row.get("block") or "").strip()
+        category = (row.get("category") or "").strip().lower()
         if block.upper() == "TOTAL":
             total_row = days
             continue
         allocated += days
+        if category not in DURATION_CATEGORIES:
+            report.error("DURATION_CATEGORY", path,
+                         f"line {index}: unknown category {category!r}")
+        review_status = (row.get("review_status") or "").strip().upper()
+        if review_status not in CONTENT_REVIEW_STATES:
+            report.error("DURATION_REVIEW", path,
+                         f"line {index}: unknown review_status {review_status!r}")
         if days == 1 and DAY_RE.match(block):
             per_day.append(block)
-            if not (row.get("evidence") or "").strip():
+            declared_day = (row.get("day_id") or "").strip()
+            if declared_day != block:
+                report.error("DURATION_DAY", path,
+                             f"line {index}: day_id {declared_day!r} != block {block!r}")
+            requirement_id = (row.get("requirement_id") or "").strip()
+            if not requirement_id or requirement_id == "-":
+                report.error("DURATION_REQUIREMENT", path,
+                             f"line {index}: additional day {block} needs a requirement_id")
+            elif known_requirements and requirement_id not in known_requirements:
+                report.error("DURATION_REQUIREMENT", path,
+                             f"line {index}: unknown requirement {requirement_id!r}")
+            for field_name in (
+                "competency", "why_dedicated", "why_not_existing",
+                "prerequisite_knowledge", "practical_deliverable",
+                "independent_practice", "assessment_method",
+                "project_integration", "evidence", "reason",
+            ):
+                value = (row.get(field_name) or "").strip()
+                if not value or contains_placeholder(value):
+                    report.error("DURATION_FIELD", path,
+                                 f"line {index}: additional day {block} needs real '{field_name}'")
+                elif field_name in {
+                    "why_dedicated", "why_not_existing",
+                    "practical_deliverable", "independent_practice",
+                    "assessment_method",
+                } and len(word_set(value)) < 4:
+                    report.error("DURATION_FIELD", path,
+                                 f"line {index}: '{field_name}' is too thin for {block}")
+                elif field_name == "prerequisite_knowledge" and value.lower() not in {
+                    "none (module entry)", "module entry", "none",
+                } and not re.search(r"\bDAY-\d{3}\b", value) and len(word_set(value)) < 3:
+                    report.error("DURATION_FIELD", path,
+                                 f"line {index}: 'prerequisite_knowledge' is too thin for {block}")
+                elif field_name == "project_integration" and not re.search(
+                    r"\bP-\d{3}(?::M-\d{2})?\b", value
+                ) and len(word_set(value)) < 4:
+                    report.error("DURATION_FIELD", path,
+                                 f"line {index}: 'project_integration' is too thin for {block}")
+            evidence = (row.get("evidence") or "").strip()
+            if evidence and not re.search(
+                r"\b(LAB-\d{3}|A-\d{3}|P-\d{3}(?::M-\d{2})?|AT-\d{2})\b", evidence
+            ):
                 report.error("DURATION_EVIDENCE", path,
-                             f"line {index}: per-day justification {block} needs evidence")
+                             f"line {index}: evidence for {block} must name an artifact, assessment, "
+                             "milestone or AI topic")
+        elif DAY_RE.match(block):
+            report.error("DURATION_COUNT", path,
+                         f"line {index}: per-day block {block} must allocate exactly one day")
         if not (row.get("reason") or "").strip():
             report.error("DURATION_REASON", path, f"line {index}: block needs a reason")
     if len(per_day) != len(set(per_day)):
@@ -1564,6 +2290,13 @@ def validate_generated_lessons(root: Path, registry: dict[str, Any], report: Rep
         module = meta.get("module")
         if not isinstance(module, int) or module < 1:
             report.error("LESSON_MODULE", path, f"{day_id}: module must be a positive integer")
+        if not str(meta.get("review_status") or "").strip():
+            report.error("LESSON_REVIEW_STATUS", path,
+                         f"{day_id}: authored lesson needs an explicit review_status")
+        validate_review_fields(
+            {key: str(value) for key, value in meta.items()},
+            path, 1, report, "AUTHORED", "LESSON",
+        )
         for field_name in LESSON_TRANSFER_FIELDS:
             if not str(meta.get(field_name) or "").strip():
                 report.error("LESSON_TRANSFER", path, f"{day_id}: transfer field '{field_name}' must not be empty")
@@ -1638,37 +2371,156 @@ SOURCE_AUDIT_SOURCES = [
 ]
 
 
+AGENT_SPEC_SOURCES = [f"agent-spec/{name}" for name in (
+    "README.md", "SOURCE-OF-TRUTH.md", "COURSE-GENERATION-SPEC.md",
+    "GENERATION-WORKFLOW.md", "LESSON-TEMPLATE.md", "PROJECT-GENERATION-SPEC.md",
+    "PROJECT-TEMPLATE.md", "QUALITY-GATES.md", "OUTPUT-MANIFEST.md",
+    "SOURCE-AUDIT-TEMPLATE.md",
+)]
+
+
 def validate_source_audit(root: Path, registry: dict[str, Any], report: Report,
                           generated_lessons: int) -> None:
-    path = root / "reference" / "SOURCE-AUDIT.md"
-    if not path.is_file():
+    md_path = root / "reference" / "SOURCE-AUDIT.md"
+    csv_path = root / "reference" / "source-audit.csv"
+    if not md_path.is_file():
         report.error("SOURCE_AUDIT_MISSING", "reference/SOURCE-AUDIT.md",
                      "source audit is required")
         return
-    text = read_text(path)
+    text = read_text(md_path)
     status_match = re.search(r"^status:\s*([A-Za-z_]+)", text, re.M)
     if not status_match:
-        report.error("SOURCE_AUDIT_STATUS", path, "audit must declare an explicit status")
+        report.error("SOURCE_AUDIT_STATUS", md_path, "audit must declare an explicit status")
         return
     status = status_match.group(1).strip().upper()
     if status not in {"PARTIAL", "COMPLETE"}:
-        report.error("SOURCE_AUDIT_STATUS", path,
+        report.error("SOURCE_AUDIT_STATUS", md_path,
                      f"status {status!r} must be PARTIAL or COMPLETE")
     if status == "PARTIAL" and "status_reason:" not in text:
-        report.error("SOURCE_AUDIT_STATUS", path,
+        report.error("SOURCE_AUDIT_STATUS", md_path,
                      "PARTIAL audit must record a status_reason")
-    total = registry.get("counts", {}).get("total_days") or 0
-    if status == "COMPLETE":
-        if generated_lessons < total:
-            report.error("SOURCE_AUDIT_FALSE_COMPLETE", path,
-                         "audit claims COMPLETE but not all lessons are generated")
-        if re.search(r"\bpending\b", text, re.I):
-            report.error("SOURCE_AUDIT_FALSE_COMPLETE", path,
-                         "audit claims COMPLETE while reviewer/status fields are still pending")
     for source in SOURCE_AUDIT_SOURCES:
         if source not in text:
-            report.error("SOURCE_AUDIT_SOURCE", path,
+            report.error("SOURCE_AUDIT_SOURCE", md_path,
                          f"audit does not record {source}")
+
+    if not csv_path.is_file():
+        report.error("SOURCE_AUDIT_CSV_MISSING", csv_path,
+                     "machine-readable source audit is required")
+        return
+    parsed = read_csv(csv_path)
+    if parsed is None:
+        report.error("SOURCE_AUDIT_CSV_READ", csv_path, "cannot read source-audit.csv")
+        return
+    fieldnames, rows = parsed
+    required = {
+        "source_id", "source", "scope", "sections", "revision",
+        "requirement_ids", "mapped_days", "mapped_projects",
+        "mapped_milestones", "conflicts", "conflict_decision_ids",
+        "review_status", "reviewer", "review_date", "outstanding_work",
+    }
+    missing = required - set(fieldnames)
+    if missing:
+        report.error("SOURCE_AUDIT_CSV_COLUMNS", csv_path,
+                     f"missing columns {sorted(missing)}")
+        return
+    day_map = read_csv(root / "reference" / "DAY-MAP.csv")
+    day_ids = {
+        (r.get("day_id") or "").strip() for r in (day_map[1] if day_map else [])
+    }
+    trace = read_csv(root / "reference" / "requirement-traceability.csv")
+    trace_rows = trace[1] if trace else []
+    req_sources = {
+        (r.get("requirement_id") or "").strip(): (r.get("source_document") or "").strip()
+        for r in trace_rows
+    }
+    evidence = read_csv(root / "reference" / "requirement-evidence.csv")
+    evidence_by_source: dict[str, set[str]] = {}
+    if evidence is not None:
+        for row in evidence[1]:
+            src = (row.get("source_document") or "").strip()
+            evidence_by_source.setdefault(src, set()).add((row.get("day_id") or "").strip())
+    seen_sources: set[str] = set()
+    all_approved = True
+    for index, row in enumerate(rows, start=2):
+        source = (row.get("source") or "").strip()
+        review_status = (row.get("review_status") or "").strip().upper()
+        reviewer = (row.get("reviewer") or "").strip()
+        review_date = (row.get("review_date") or "").strip()
+        if not source:
+            report.error("SOURCE_AUDIT_CSV_SOURCE", csv_path, f"line {index}: empty source")
+            continue
+        if source in seen_sources:
+            report.error("SOURCE_AUDIT_CSV_DUPLICATE", csv_path,
+                         f"line {index}: duplicate source {source}")
+        seen_sources.add(source)
+        if review_status not in SOURCE_REVIEW_STATES:
+            report.error("SOURCE_AUDIT_CSV_STATUS", csv_path,
+                         f"line {index}: unknown review_status {review_status!r}")
+        if review_status != "REVIEWED_APPROVED":
+            all_approved = False
+        if review_status == "REVIEWED_APPROVED":
+            if not reviewer:
+                report.error("SOURCE_AUDIT_CSV_REVIEW", csv_path,
+                             f"line {index}: REVIEWED_APPROVED needs a named reviewer")
+            if not is_iso_date(review_date):
+                report.error("SOURCE_AUDIT_CSV_REVIEW", csv_path,
+                             f"line {index}: REVIEWED_APPROVED needs an ISO review_date")
+        elif reviewer or review_date:
+            report.error("SOURCE_AUDIT_CSV_REVIEW", csv_path,
+                         f"line {index}: reviewer/review_date recorded while status is {review_status}")
+        for req_id in split_ids(row.get("requirement_ids")):
+            if req_id in {"-", ""}:
+                continue
+            if req_id not in req_sources:
+                report.error("SOURCE_AUDIT_CSV_REQUIREMENT", csv_path,
+                             f"line {index}: unknown requirement {req_id}")
+            elif req_sources[req_id] != source:
+                report.error("SOURCE_AUDIT_CSV_REQUIREMENT", csv_path,
+                             f"line {index}: requirement {req_id} belongs to {req_sources[req_id]}")
+        mapped_days = split_ids(row.get("mapped_days"))
+        for day in mapped_days:
+            if day not in day_ids:
+                report.error("SOURCE_AUDIT_CSV_DAY", csv_path,
+                             f"line {index}: unknown mapped day {day}")
+        claimed = set(mapped_days)
+        evidenced = evidence_by_source.get(source, set())
+        if claimed - evidenced:
+            report.error("SOURCE_AUDIT_CSV_DAY", csv_path,
+                         f"line {index}: mapped days {sorted(claimed - evidenced)} "
+                         "have no requirement-evidence row for this source")
+        for field_name in ("scope", "sections", "revision"):
+            if not (row.get(field_name) or "").strip():
+                report.error("SOURCE_AUDIT_CSV_CONTENT", csv_path,
+                             f"line {index}: '{field_name}' must not be empty")
+        if review_status == "REVIEWED_APPROVED" and not split_ids(row.get("requirement_ids")):
+            report.error("SOURCE_AUDIT_CSV_REVIEW", csv_path,
+                         f"line {index}: approved source has no requirement IDs")
+    expected = set(SOURCE_AUDIT_SOURCES) | set(AGENT_SPEC_SOURCES)
+    missing_sources = expected - seen_sources
+    if missing_sources:
+        report.error("SOURCE_AUDIT_CSV_COVERAGE", csv_path,
+                     f"sources not audited: {sorted(missing_sources)}")
+    total = registry.get("counts", {}).get("total_days") or 0
+    if status == "COMPLETE":
+        if not all_approved:
+            report.error("SOURCE_AUDIT_FALSE_COMPLETE", md_path,
+                         "audit claims COMPLETE while a source is not REVIEWED_APPROVED")
+        if generated_lessons < total:
+            report.error("SOURCE_AUDIT_FALSE_COMPLETE", md_path,
+                         "audit claims COMPLETE but not all lessons are generated")
+        if re.search(r"\bpending\b", text, re.I):
+            report.error("SOURCE_AUDIT_FALSE_COMPLETE", md_path,
+                         "audit claims COMPLETE while reviewer/status fields are still pending")
+        unresolved = [
+            req_id for req_id, row in (
+                ((r.get("requirement_id") or "").strip(), r) for r in trace_rows
+            )
+            if (row.get("resolution") or "").strip().upper() != "VERIFIED"
+        ]
+        if unresolved:
+            report.error("SOURCE_AUDIT_FALSE_COMPLETE", md_path,
+                         f"audit claims COMPLETE while requirements are unresolved: {unresolved}")
 
 
 def validate_manifest(root: Path, report: Report) -> None:
@@ -1770,6 +2622,7 @@ def main(argv: list[str] | None = None) -> int:
     validate_new_topics(root, registry, report, day_ids)
     validate_project_traceability(root, registry, report, day_ids)
     validate_requirement_traceability(root, report)
+    validate_requirement_evidence(root, report)
     validate_milestones(registry, root, report)
     validate_conservation(root, registry, report)
     validate_duration_justification(root, registry, report)

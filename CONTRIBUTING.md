@@ -155,11 +155,17 @@ Before submitting a change, check the applicable items:
 -   [ ] Curriculum, project and assessment documents remain consistent.
 -   [ ] Lesson and project metadata use the required templates and stable
     IDs from `reference/curriculum-registry.json`.
+-   [ ] `python tools/generate_curriculum_plan.py --check` passes (no
+    hand-edited generated artifacts).
 -   [ ] `python tools/validate_curriculum.py --planned` passes for
     planning artifacts and `--authored` passes for authored days; use
     `--strict` only for final release validation of the complete
     curriculum.
 -   [ ] `python -m unittest tools/test_validate_curriculum.py -v` passes.
+-   [ ] New content has an explicit `review_status` (usually
+    `NOT_REVIEWED`); `REVIEWED`/`APPROVED` is only set by a named human
+    reviewer with an ISO `review_date`. No automated run may approve
+    content.
 -   [ ] No secrets, private data or generated build artifacts were
     added.
 
@@ -167,6 +173,28 @@ For code changes, include the commands used to test and the result. If a
 test cannot be run, state why and describe the remaining uncertainty.
 Do not mark a lesson, project or discipline complete merely to make the
 validator pass.
+
+### Review states and evidence workflow
+
+Generated artifacts start at `review_status: NOT_REVIEWED` and
+`verification_status: UNVERIFIED`. The allowed content review states are
+`NOT_REVIEWED`, `REVIEW_REQUIRED`, `REVIEWED` and `APPROVED`. A human
+reviewer may move an authored day, lesson, conservation row or evidence
+row forward only by naming themselves in `reviewer` and recording an ISO
+`review_date`; `REVIEWED`/`APPROVED` rows without that metadata fail
+validation, and unreviewed rows carrying reviewer metadata fail too.
+Planned content can never be approved.
+
+Day-level evidence lives in `reference/requirement-evidence.csv`; every
+authored, assessed or verified requirement must point at specific days
+whose content, disciplines, projects and assessment ids support the
+claim. Labels such as `OLD-221` being `NOT_YET_MAPPED` and an open
+source conflict are never silently closed. Source audit rows move through
+`NOT_INSPECTED`, `INSPECTED`, `REQUIREMENTS_EXTRACTED`,
+`REQUIREMENTS_MAPPED`, `CONFLICTS_UNRESOLVED` and `REVIEWED_APPROVED`;
+`SOURCE-AUDIT.md` may claim `COMPLETE` only when every source is
+`REVIEWED_APPROVED` with reviewer/date, every requirement is `VERIFIED`
+and all generated lessons exist.
 
 ## 9. Pull request guidance
 

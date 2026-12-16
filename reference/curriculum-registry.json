@@ -884,7 +884,9 @@
         "D-016"
       ],
       "deliverable": "CLI finance logic with decimal money and summary math",
-      "acceptance": "Totals are correct; money never uses binary float; boundary tests pass"
+      "acceptance": "Totals are correct; money never uses binary float; boundary tests pass",
+      "start_day": "DAY-009",
+      "end_day": "DAY-020"
     },
     {
       "id": "P-001:M-02",
@@ -902,7 +904,9 @@
         "D-012"
       ],
       "deliverable": "Validated, tested, packaged Python module",
-      "acceptance": "pytest covers business rules; package installs from lockfile"
+      "acceptance": "pytest covers business rules; package installs from lockfile",
+      "start_day": "DAY-021",
+      "end_day": "DAY-041"
     },
     {
       "id": "P-001:M-03",
@@ -920,7 +924,9 @@
         "D-002"
       ],
       "deliverable": "Persistence, import/export and documented data structures",
-      "acceptance": "Round-trip import/export preserves data; README explains structures"
+      "acceptance": "Round-trip import/export preserves data; README explains structures",
+      "start_day": "DAY-042",
+      "end_day": "DAY-053"
     },
     {
       "id": "P-002:M-01",
@@ -938,7 +944,9 @@
         "D-002"
       ],
       "deliverable": "Brief, requirements and domain model",
-      "acceptance": "Every prioritized requirement maps to an acceptance test"
+      "acceptance": "Every prioritized requirement maps to an acceptance test",
+      "start_day": "DAY-054",
+      "end_day": "DAY-065"
     },
     {
       "id": "P-002:M-02",
@@ -957,7 +965,9 @@
         "D-006"
       ],
       "deliverable": "Semantic, accessible, localized storefront",
-      "acceptance": "Keyboard and screen-reader checks pass; locale formats verified"
+      "acceptance": "Keyboard and screen-reader checks pass; locale formats verified",
+      "start_day": "DAY-074",
+      "end_day": "DAY-085"
     },
     {
       "id": "P-002:M-03",
@@ -976,7 +986,9 @@
         "D-006"
       ],
       "deliverable": "React storefront with data fetching and E2E journey",
-      "acceptance": "Playwright browse-to-order journey passes"
+      "acceptance": "Playwright browse-to-order journey passes",
+      "start_day": "DAY-104",
+      "end_day": "DAY-119"
     },
     {
       "id": "P-002:M-04",
@@ -993,7 +1005,9 @@
         "D-007"
       ],
       "deliverable": "Commerce schema with price snapshots and constraints",
-      "acceptance": "Price snapshots and inventory constraints enforced in SQL"
+      "acceptance": "Price snapshots and inventory constraints enforced in SQL",
+      "start_day": "DAY-142",
+      "end_day": "DAY-144"
     },
     {
       "id": "P-002:M-05",
@@ -1010,7 +1024,9 @@
         "D-009"
       ],
       "deliverable": "FastAPI catalog and order APIs",
-      "acceptance": "Idempotent order creation; stable error schema"
+      "acceptance": "Idempotent order creation; stable error schema",
+      "start_day": "DAY-145",
+      "end_day": "DAY-166"
     },
     {
       "id": "P-002:M-06",
@@ -1027,7 +1043,9 @@
         "D-009"
       ],
       "deliverable": "OpenAPI contracts and compatibility policy",
-      "acceptance": "Breaking changes detected before merge"
+      "acceptance": "Breaking changes detected before merge",
+      "start_day": "DAY-167",
+      "end_day": "DAY-180"
     },
     {
       "id": "P-002:M-07",
@@ -1046,7 +1064,9 @@
         "D-012"
       ],
       "deliverable": "Contract tests, threat model and secure supply chain",
-      "acceptance": "Threat mitigations tested; dependency and secret scans clean"
+      "acceptance": "Threat mitigations tested; dependency and secret scans clean",
+      "start_day": "DAY-181",
+      "end_day": "DAY-194"
     },
     {
       "id": "P-002:M-08",
@@ -1066,7 +1086,9 @@
         "D-014"
       ],
       "deliverable": "Deployed storefront with flags, SBOM and cost note",
-      "acceptance": "CI/CD deploy works; rollout can be reversed"
+      "acceptance": "CI/CD deploy works; rollout can be reversed",
+      "start_day": "DAY-227",
+      "end_day": "DAY-232"
     },
     {
       "id": "P-003:M-01",
@@ -1083,7 +1105,9 @@
         "D-007"
       ],
       "deliverable": "Booking schema and availability model",
-      "acceptance": "Availability invariants enforced by constraints"
+      "acceptance": "Availability invariants enforced by constraints",
+      "start_day": "DAY-127",
+      "end_day": "DAY-136"
     },
     {
       "id": "P-003:M-02",
@@ -1100,7 +1124,9 @@
         "D-009"
       ],
       "deliverable": "Transactional booking API with idempotency",
-      "acceptance": "Duplicate requests do not duplicate bookings"
+      "acceptance": "Duplicate requests do not duplicate bookings",
+      "start_day": "DAY-148",
+      "end_day": "DAY-160"
     },
     {
       "id": "P-003:M-03",
@@ -1118,7 +1144,9 @@
         "D-007"
       ],
       "deliverable": "Concurrency harness and lock/isolation decisions",
-      "acceptance": "Concurrent attempts cannot overbook"
+      "acceptance": "Concurrent attempts cannot overbook",
+      "start_day": "DAY-200",
+      "end_day": "DAY-210"
     },
     {
       "id": "P-003:M-04",
@@ -1137,7 +1165,9 @@
         "D-013"
       ],
       "deliverable": "SSE/WebSocket updates and failure recovery",
-      "acceptance": "Reconnect and duplicate delivery handled safely"
+      "acceptance": "Reconnect and duplicate delivery handled safely",
+      "start_day": "DAY-211",
+      "end_day": "DAY-226"
     },
     {
       "id": "P-005:M-01",
@@ -1156,7 +1186,9 @@
         "D-007"
       ],
       "deliverable": "Chart of accounts and journal schema",
-      "acceptance": "Debit/credit structure enforces double entry"
+      "acceptance": "Debit/credit structure enforces double entry",
+      "start_day": "DAY-137",
+      "end_day": "DAY-139"
     },
     {
       "id": "P-005:M-02",
@@ -1174,7 +1206,9 @@
         "D-009"
       ],
       "deliverable": "Balanced journal posting API with Decimal money",
-      "acceptance": "No posting creates or destroys money"
+      "acceptance": "No posting creates or destroys money",
+      "start_day": "DAY-160",
+      "end_day": "DAY-162"
     },
     {
       "id": "P-005:M-03",
@@ -1192,7 +1226,9 @@
         "D-007"
       ],
       "deliverable": "Concurrent transfer, reconciliation and reversal",
-      "acceptance": "Every transaction balances; duplicates are idempotent"
+      "acceptance": "Every transaction balances; duplicates are idempotent",
+      "start_day": "DAY-206",
+      "end_day": "DAY-208"
     },
     {
       "id": "P-005:M-04",
@@ -1211,7 +1247,9 @@
         "D-013"
       ],
       "deliverable": "Capacity, isolation, DR and integrity defense",
-      "acceptance": "Restore drill recovers a balanced ledger"
+      "acceptance": "Restore drill recovers a balanced ledger",
+      "start_day": "DAY-407",
+      "end_day": "DAY-418"
     },
     {
       "id": "P-004:M-01",
@@ -1228,7 +1266,9 @@
         "D-002"
       ],
       "deliverable": "Tenant domain model and business rules",
-      "acceptance": "Multi-tenant rules and invalid transitions are explicit"
+      "acceptance": "Multi-tenant rules and invalid transitions are explicit",
+      "start_day": "DAY-062",
+      "end_day": "DAY-065"
     },
     {
       "id": "P-004:M-02",
@@ -1248,7 +1288,9 @@
         "D-009"
       ],
       "deliverable": "Modular monolith with bounded contexts and contracts",
-      "acceptance": "Module boundaries and APIs are documented in ADRs"
+      "acceptance": "Module boundaries and APIs are documented in ADRs",
+      "start_day": "DAY-167",
+      "end_day": "DAY-178"
     },
     {
       "id": "P-004:M-03",
@@ -1267,7 +1309,9 @@
         "D-014"
       ],
       "deliverable": "Deployed stack with flags and cost allocation",
-      "acceptance": "Tenant cost attribution and kill switch demonstrated"
+      "acceptance": "Tenant cost attribution and kill switch demonstrated",
+      "start_day": "DAY-227",
+      "end_day": "DAY-242"
     },
     {
       "id": "P-004:M-04",
@@ -1286,7 +1330,9 @@
         "D-008"
       ],
       "deliverable": "Tenant isolation, governance and privacy review",
-      "acceptance": "Tests prove tenant A cannot access tenant B data"
+      "acceptance": "Tests prove tenant A cannot access tenant B data",
+      "start_day": "DAY-407",
+      "end_day": "DAY-418"
     },
     {
       "id": "P-006:M-01",
@@ -1305,7 +1351,9 @@
         "D-006"
       ],
       "deliverable": "Browser client with events and reconnect handling",
-      "acceptance": "Async state and cancellation handled without leaks"
+      "acceptance": "Async state and cancellation handled without leaks",
+      "start_day": "DAY-086",
+      "end_day": "DAY-101"
     },
     {
       "id": "P-006:M-02",
@@ -1323,7 +1371,9 @@
         "D-006"
       ],
       "deliverable": "Accessible collaborative React UI",
-      "acceptance": "Keyboard and live-region behavior verified"
+      "acceptance": "Keyboard and live-region behavior verified",
+      "start_day": "DAY-104",
+      "end_day": "DAY-119"
     },
     {
       "id": "P-006:M-03",
@@ -1341,7 +1391,9 @@
         "D-013"
       ],
       "deliverable": "WebSocket/SSE presence and duplicate handling",
-      "acceptance": "Delivery guarantees documented and failure-tested"
+      "acceptance": "Delivery guarantees documented and failure-tested",
+      "start_day": "DAY-222",
+      "end_day": "DAY-226"
     },
     {
       "id": "P-006:M-04",
@@ -1359,7 +1411,9 @@
         "D-012"
       ],
       "deliverable": "Deployed realtime stack",
-      "acceptance": "Health checks and rollback proven"
+      "acceptance": "Health checks and rollback proven",
+      "start_day": "DAY-227",
+      "end_day": "DAY-232"
     },
     {
       "id": "P-011:M-01",
@@ -1377,7 +1431,9 @@
         "D-015"
       ],
       "deliverable": "Source contracts, ingestion and validation slice",
-      "acceptance": "Invalid rows quarantined with reasons"
+      "acceptance": "Invalid rows quarantined with reasons",
+      "start_day": "DAY-243",
+      "end_day": "DAY-248"
     },
     {
       "id": "P-011:M-02",
@@ -1394,7 +1450,9 @@
         "D-015"
       ],
       "deliverable": "Idempotent, checkpointed, recoverable pipeline",
-      "acceptance": "Reruns do not duplicate; backfill recovers"
+      "acceptance": "Reruns do not duplicate; backfill recovers",
+      "start_day": "DAY-249",
+      "end_day": "DAY-252"
     },
     {
       "id": "P-011:M-03",
@@ -1414,7 +1472,9 @@
         "D-025"
       ],
       "deliverable": "Lineage, quality report and index feed",
-      "acceptance": "Lineage and freshness inspectable; index feed reproducible"
+      "acceptance": "Lineage and freshness inspectable; index feed reproducible",
+      "start_day": "DAY-253",
+      "end_day": "DAY-256"
     },
     {
       "id": "P-012:M-01",
@@ -1434,7 +1494,9 @@
         "D-025"
       ],
       "deliverable": "Reproducible ML experiment and served baseline",
-      "acceptance": "Splits, metrics and results reproduce from versioned inputs"
+      "acceptance": "Splits, metrics and results reproduce from versioned inputs",
+      "start_day": "DAY-257",
+      "end_day": "DAY-270"
     },
     {
       "id": "P-012:M-02",
@@ -1452,7 +1514,9 @@
         "D-019"
       ],
       "deliverable": "Model-behavior report grounded in transformer fundamentals",
-      "acceptance": "Token, attention and sampling claims are accurate"
+      "acceptance": "Token, attention and sampling claims are accurate",
+      "start_day": "DAY-271",
+      "end_day": "DAY-278"
     },
     {
       "id": "P-012:M-03",
@@ -1470,7 +1534,9 @@
         "D-016"
       ],
       "deliverable": "Model-selection criteria and comparison plan",
-      "acceptance": "Criteria cover quality, cost, latency, privacy and reliability"
+      "acceptance": "Criteria cover quality, cost, latency, privacy and reliability",
+      "start_day": "DAY-279",
+      "end_day": "DAY-284"
     },
     {
       "id": "P-012:M-04",
@@ -1490,7 +1556,9 @@
         "D-025"
       ],
       "deliverable": "PEFT adaptation with before/after evaluation",
-      "acceptance": "Adaptation decision is evidence-based and reproducible"
+      "acceptance": "Adaptation decision is evidence-based and reproducible",
+      "start_day": "DAY-351",
+      "end_day": "DAY-358"
     },
     {
       "id": "P-012:M-05",
@@ -1510,7 +1578,9 @@
         "D-019"
       ],
       "deliverable": "Measured inference service",
-      "acceptance": "Latency, throughput and cost per task reported"
+      "acceptance": "Latency, throughput and cost per task reported",
+      "start_day": "DAY-367",
+      "end_day": "DAY-372"
     },
     {
       "id": "P-007:M-01",
@@ -1529,7 +1599,9 @@
         "D-018"
       ],
       "deliverable": "Ingestion, chunking, embeddings and hybrid retrieval",
-      "acceptance": "Citations point to the correct source passage"
+      "acceptance": "Citations point to the correct source passage",
+      "start_day": "DAY-313",
+      "end_day": "DAY-324"
     },
     {
       "id": "P-007:M-02",
@@ -1547,7 +1619,9 @@
         "D-018"
       ],
       "deliverable": "Permission-aware, cited, deletion-aware RAG",
-      "acceptance": "Unauthorized content never retrieved; deletion propagates"
+      "acceptance": "Unauthorized content never retrieved; deletion propagates",
+      "start_day": "DAY-325",
+      "end_day": "DAY-328"
     },
     {
       "id": "P-007:M-03",
@@ -1567,7 +1641,9 @@
         "D-025"
       ],
       "deliverable": "Retrieval evaluation report with regression tests",
-      "acceptance": "Recall@k, NDCG and failure analysis reported"
+      "acceptance": "Recall@k, NDCG and failure analysis reported",
+      "start_day": "DAY-329",
+      "end_day": "DAY-336"
     },
     {
       "id": "P-008:M-01",
@@ -1583,7 +1659,9 @@
         "D-018"
       ],
       "deliverable": "Evaluated LLM baseline with tools and streaming",
-      "acceptance": "Golden set and baseline recorded before refinement"
+      "acceptance": "Golden set and baseline recorded before refinement",
+      "start_day": "DAY-285",
+      "end_day": "DAY-292"
     },
     {
       "id": "P-008:M-02",
@@ -1601,7 +1679,9 @@
         "D-020"
       ],
       "deliverable": "Context and harness with bounded state",
-      "acceptance": "Token budget and execution limits enforced"
+      "acceptance": "Token budget and execution limits enforced",
+      "start_day": "DAY-305",
+      "end_day": "DAY-312"
     },
     {
       "id": "P-008:M-03",
@@ -1623,7 +1703,9 @@
         "D-024"
       ],
       "deliverable": "Bounded agent with MCP tools, approval and red-team",
-      "acceptance": "Unsafe tool calls blocked; red-team cases recorded"
+      "acceptance": "Unsafe tool calls blocked; red-team cases recorded",
+      "start_day": "DAY-337",
+      "end_day": "DAY-350"
     },
     {
       "id": "P-009:M-01",
@@ -1639,7 +1721,9 @@
         "D-016"
       ],
       "deliverable": "Early-evaluated support assistant baseline",
-      "acceptance": "Baseline quality, cost and latency recorded"
+      "acceptance": "Baseline quality, cost and latency recorded",
+      "start_day": "DAY-286",
+      "end_day": "DAY-304"
     },
     {
       "id": "P-009:M-02",
@@ -1657,7 +1741,9 @@
         "D-020"
       ],
       "deliverable": "Support harness and escalation state",
-      "acceptance": "Escalation triggers and state boundaries tested"
+      "acceptance": "Escalation triggers and state boundaries tested",
+      "start_day": "DAY-305",
+      "end_day": "DAY-312"
     },
     {
       "id": "P-009:M-03",
@@ -1676,7 +1762,9 @@
         "D-018"
       ],
       "deliverable": "Permission-aware support RAG",
-      "acceptance": "Tenant and permission isolation proven"
+      "acceptance": "Tenant and permission isolation proven",
+      "start_day": "DAY-325",
+      "end_day": "DAY-328"
     },
     {
       "id": "P-009:M-04",
@@ -1695,7 +1783,9 @@
         "D-025"
       ],
       "deliverable": "Retrieval and answer evaluation for support",
-      "acceptance": "Retrieval and answer metrics reported separately"
+      "acceptance": "Retrieval and answer metrics reported separately",
+      "start_day": "DAY-329",
+      "end_day": "DAY-336"
     },
     {
       "id": "P-009:M-05",
@@ -1716,7 +1806,9 @@
         "D-024"
       ],
       "deliverable": "Safe tools, MCP and human escalation",
-      "acceptance": "Low-confidence escalation and approval audited"
+      "acceptance": "Low-confidence escalation and approval audited",
+      "start_day": "DAY-337",
+      "end_day": "DAY-350"
     },
     {
       "id": "P-009:M-06",
@@ -1735,7 +1827,9 @@
         "D-019"
       ],
       "deliverable": "Multimodal support intake",
-      "acceptance": "Image/audio inputs validated and evaluated"
+      "acceptance": "Image/audio inputs validated and evaluated",
+      "start_day": "DAY-359",
+      "end_day": "DAY-366"
     },
     {
       "id": "P-009:M-07",
@@ -1754,7 +1848,9 @@
         "D-023"
       ],
       "deliverable": "Provider routing and fallback for support",
-      "acceptance": "Fallback and quota behavior tested"
+      "acceptance": "Fallback and quota behavior tested",
+      "start_day": "DAY-379",
+      "end_day": "DAY-386"
     },
     {
       "id": "P-009:M-08",
@@ -1775,7 +1871,9 @@
         "D-024"
       ],
       "deliverable": "Governed release with tracing",
-      "acceptance": "Eval gate, trace and rollback exercised"
+      "acceptance": "Eval gate, trace and rollback exercised",
+      "start_day": "DAY-387",
+      "end_day": "DAY-400"
     },
     {
       "id": "P-009:M-09",
@@ -1795,7 +1893,9 @@
         "D-025"
       ],
       "deliverable": "Feedback-to-evaluation improvement loop",
-      "acceptance": "Feedback changes a dataset and a regression test"
+      "acceptance": "Feedback changes a dataset and a regression test",
+      "start_day": "DAY-401",
+      "end_day": "DAY-406"
     },
     {
       "id": "P-010:M-01",
@@ -1813,7 +1913,9 @@
         "D-019"
       ],
       "deliverable": "Optimized inference service",
-      "acceptance": "Measured trade-offs documented"
+      "acceptance": "Measured trade-offs documented",
+      "start_day": "DAY-373",
+      "end_day": "DAY-378"
     },
     {
       "id": "P-010:M-02",
@@ -1833,7 +1935,9 @@
         "D-023"
       ],
       "deliverable": "Gateway with routing, fallback and usage tracking",
-      "acceptance": "Provider outage handled; usage attributable"
+      "acceptance": "Provider outage handled; usage attributable",
+      "start_day": "DAY-379",
+      "end_day": "DAY-386"
     },
     {
       "id": "P-010:M-03",
@@ -1854,7 +1958,9 @@
         "D-024"
       ],
       "deliverable": "Governed platform release and incident drill",
-      "acceptance": "SLOs, incident response and rollback proven"
+      "acceptance": "SLOs, incident response and rollback proven",
+      "start_day": "DAY-387",
+      "end_day": "DAY-400"
     },
     {
       "id": "P-010:M-04",
@@ -1873,7 +1979,9 @@
         "D-025"
       ],
       "deliverable": "Controlled improvement lifecycle",
-      "acceptance": "Feedback updates evaluation and release"
+      "acceptance": "Feedback updates evaluation and release",
+      "start_day": "DAY-401",
+      "end_day": "DAY-406"
     },
     {
       "id": "P-010:M-05",
@@ -1895,7 +2003,9 @@
         "D-017"
       ],
       "deliverable": "System design defense, DR and FinOps",
-      "acceptance": "Capacity, DR and cost model defended"
+      "acceptance": "Capacity, DR and cost model defended",
+      "start_day": "DAY-407",
+      "end_day": "DAY-418"
     }
   ],
   "mandatory_ai_topics": [

@@ -35,8 +35,10 @@ COPY_FILES = [
     "reference/new-topics-traceability.csv",
     "reference/project-traceability.csv",
     "reference/requirement-traceability.csv",
+    "reference/requirement-evidence.csv",
     "reference/content-conservation.csv",
     "reference/duration-justification.csv",
+    "reference/source-audit.csv",
     "reference/SOURCE-AUDIT.md",
     "CURRICULUM-INDEX.md",
     "agent-spec/OUTPUT-MANIFEST.md",
@@ -83,6 +85,16 @@ class CurriculumValidatorTests(unittest.TestCase):
 
     def assert_error(self, output: str, code: str) -> None:
         self.assertIn(f"[{code}]", output)
+
+    def mutate_csv_row(self, rel: str, predicate, **changes: str) -> None:
+        fields, rows = self.read_csv(rel)
+        target = next(row for row in rows if predicate(row))
+        target.update(changes)
+        self.write_csv(rel, fields, rows)
+
+    def first_row(self, rel: str, predicate):
+        _, rows = self.read_csv(rel)
+        return next(row for row in rows if predicate(row))
 
     # -- happy path ------------------------------------------------------
     def test_real_planning_artifacts_pass_planned_mode(self) -> None:
@@ -486,6 +498,602 @@ class CurriculumValidatorTests(unittest.TestCase):
         code, output = self.run_validator("--planned")
         self.assertEqual(code, 1)
         self.assert_error(output, "SOURCE_AUDIT_FALSE_COMPLETE")
+
+    # -- content review and authored quality -----------------------------
+    def test_rejects_authored_day_without_review_status(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001", review_status=""
+        )
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "AUTHORED_REVIEW_STATUS")
+
+    def test_rejects_invalid_day_review_status(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001",
+            review_status="SELF_APPROVED_BY_AI",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DAY_MAP_REVIEW_STATUS")
+
+    def test_rejects_approved_day_without_reviewer(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001",
+            review_status="APPROVED", reviewer="", review_date="2026-12-16",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DAY_MAP_REVIEW_REVIEWER")
+
+    def test_rejects_approved_day_with_bad_review_date(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001",
+            review_status="APPROVED", reviewer="Human Reviewer", review_date="16/12/2026",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DAY_MAP_REVIEW_DATE")
+
+    def test_rejects_unreviewed_day_with_reviewer_metadata(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001",
+            review_status="NOT_REVIEWED", reviewer="Human Reviewer", review_date="2026-12-16",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DAY_MAP_REVIEW_PREMATURE")
+
+    def test_rejects_planned_day_marked_approved(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-030",
+            review_status="APPROVED", reviewer="Human Reviewer", review_date="2026-12-16",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DAY_MAP_REVIEW_STATUS")
+
+    def test_rejects_duplicate_learning_outcomes(self) -> None:
+        row = self.first_row("reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001")
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001",
+            learning_outcomes=f"{row['learning_outcomes']} | Trace one Python script from source file to running process, naming CPU, memory, storage and the operating-system boundary",
+        )
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "AUTHORED_OUTCOMES")
+
+    def test_rejects_vague_learning_outcome(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001",
+            learning_outcomes="Understand CPU memory storage and process concepts deeply | Explain why two processes cannot read each other's memory without the operating system",
+        )
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "AUTHORED_OUTCOME_VAGUE")
+
+    def test_rejects_outcome_without_observable_verb(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001",
+            learning_outcomes="CPU memory storage and process knowledge | Explain why two processes cannot read each other's memory without the operating system",
+        )
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "AUTHORED_OUTCOME_VERB")
+
+    def test_rejects_irrelevant_learning_outcomes(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001",
+            learning_outcomes="Write xanthocarpous quixotism manuals | Explain zyzzyva flummox procedures",
+        )
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "AUTHORED_OUTCOME_ALIGNMENT")
+
+    def test_rejects_generic_practical_activity(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001",
+            practical_activity="TBD practical activity placeholder",
+        )
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "AUTHORED_PRACTICAL_WEAK")
+
+    def test_rejects_duplicate_practical_activities(self) -> None:
+        shared = self.first_row("reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001")[
+            "practical_activity"
+        ]
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-002",
+            practical_activity=shared,
+        )
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "AUTHORED_DUPLICATE")
+
+    def test_rejects_testing_without_observable_evidence(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001",
+            testing_activity="Do the thing with the stuff carefully several times",
+        )
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "AUTHORED_TESTING")
+
+    def test_rejects_thin_failure_experiment(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001",
+            failure_experiment="Break it",
+        )
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "AUTHORED_FAILURE")
+
+    def test_rejects_thin_assessment_evidence(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001",
+            assessment_evidence="Good work",
+        )
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "AUTHORED_EVIDENCE")
+
+    def test_rejects_single_recall_prompt(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001",
+            recall_prompts="Name the four resources a running process owns.",
+        )
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "AUTHORED_RECALL")
+
+    def test_rejects_thin_integration_checkpoint(self) -> None:
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001",
+            integration_checkpoint="Good luck",
+        )
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "AUTHORED_INTEGRATION")
+
+    def test_rejects_copied_testing_activity(self) -> None:
+        copied = self.first_row("reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-001")[
+            "testing_activity"
+        ]
+        self.mutate_csv_row(
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-002",
+            testing_activity=copied,
+        )
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "AUTHORED_TEMPLATE_COPY")
+
+    # -- requirement evidence -------------------------------------------
+    def test_rejects_unknown_requirement_in_evidence(self) -> None:
+        self.mutate_csv_row(
+            "reference/requirement-evidence.csv",
+            lambda r: r["requirement_id"] == "MC-01" and r["day_id"] == "DAY-001",
+            requirement_id="REQ-DOES-NOT-EXIST",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_EVIDENCE_ID")
+
+    def test_rejects_unknown_day_in_evidence(self) -> None:
+        self.mutate_csv_row(
+            "reference/requirement-evidence.csv",
+            lambda r: r["requirement_id"] == "MC-01" and r["day_id"] == "DAY-001",
+            day_id="DAY-999",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_EVIDENCE_DAY")
+
+    def test_rejects_evidence_source_mismatch(self) -> None:
+        self.mutate_csv_row(
+            "reference/requirement-evidence.csv",
+            lambda r: r["requirement_id"] == "MC-01" and r["day_id"] == "DAY-001",
+            source_document="README.md",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_EVIDENCE_SOURCE")
+
+    def test_rejects_authored_evidence_citing_planned_day(self) -> None:
+        self.mutate_csv_row(
+            "reference/requirement-evidence.csv",
+            lambda r: r["requirement_id"] == "MC-01" and r["day_id"] == "DAY-001",
+            day_id="DAY-054",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_EVIDENCE_AUTHORING")
+
+    def test_rejects_planned_evidence_with_fabricated_outcome(self) -> None:
+        fields, rows = self.read_csv("reference/requirement-evidence.csv")
+        target = next(
+            row for row in rows
+            if row["authoring_status"] == "PLANNED" and row["requirement_id"] == "MC-01"
+        )
+        target["learning_outcome"] = "Explain a fabricated planned outcome"
+        self.write_csv("reference/requirement-evidence.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_EVIDENCE_FILLER")
+
+    def test_rejects_authored_evidence_without_practical(self) -> None:
+        self.mutate_csv_row(
+            "reference/requirement-evidence.csv",
+            lambda r: r["requirement_id"] == "MC-01" and r["day_id"] == "DAY-001",
+            practical_activity="",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_EVIDENCE_CONTENT")
+
+    def test_rejects_assessed_evidence_without_assessment(self) -> None:
+        fields, rows = self.read_csv("reference/requirement-evidence.csv")
+        target = next(row for row in rows if row["evidence_status"] == "ASSESSED")
+        target["assessment_id"] = ""
+        self.write_csv("reference/requirement-evidence.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_EVIDENCE_ASSESS")
+
+    def test_rejects_verified_evidence_without_reviewer(self) -> None:
+        self.mutate_csv_row(
+            "reference/requirement-evidence.csv",
+            lambda r: r["requirement_id"] == "MC-01" and r["day_id"] == "DAY-001",
+            verification_status="VERIFIED", reviewer="", verification_evidence="",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_EVIDENCE_VERIFY")
+
+    def test_rejects_unknown_evidence_status(self) -> None:
+        self.mutate_csv_row(
+            "reference/requirement-evidence.csv",
+            lambda r: r["requirement_id"] == "MC-01" and r["day_id"] == "DAY-001",
+            evidence_status="PROBABLY_DONE",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_EVIDENCE_STATUS")
+
+    def test_rejects_lesson_ids_disagreeing_with_evidence(self) -> None:
+        self.mutate_csv_row(
+            "reference/requirement-traceability.csv",
+            lambda r: r["requirement_id"] == "MC-01",
+            lesson_ids="DAY-001",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_EVIDENCE_LESSONS")
+
+    def test_rejects_discipline_without_evidence_day(self) -> None:
+        fields, rows = self.read_csv("reference/requirement-evidence.csv")
+        target = next(
+            row for row in rows
+            if row["requirement_id"] == "MC-02" and "D-001" in self.day_disciplines(row["day_id"])
+        )
+        target["day_id"] = "DAY-004"
+        self.write_csv("reference/requirement-evidence.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_EVIDENCE_DISCIPLINE")
+
+    def test_rejects_project_without_evidence_row(self) -> None:
+        fields, rows = self.read_csv("reference/requirement-evidence.csv")
+        rows = [row for row in rows if row["requirement_id"] != "PM-06"]
+        self.write_csv("reference/requirement-evidence.csv", fields, rows)
+        trace_fields, trace_rows = self.read_csv("reference/requirement-traceability.csv")
+        target = next(row for row in trace_rows if row["requirement_id"] == "PM-06")
+        target["lesson_ids"] = ""
+        self.write_csv("reference/requirement-traceability.csv", trace_fields, trace_rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "REQUIREMENT_EVIDENCE_PROJECT")
+
+    def day_disciplines(self, day_id: str) -> str:
+        _, rows = self.read_csv("reference/DAY-MAP.csv")
+        row = next(r for r in rows if r["day_id"] == day_id)
+        return f"{row.get('mandatory_discipline_ids', '')};{row.get('disciplines_assessed', '')}"
+
+    # -- conservation ----------------------------------------------------
+    def test_rejects_unknown_conservation_status(self) -> None:
+        self.mutate_csv_row(
+            "reference/content-conservation.csv",
+            lambda r: r["old_outcome_id"] == "OLD-001",
+            mapping_status="KEPT",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "CONSERVATION_STATUS")
+
+    def test_rejects_mismatched_preservation_decision(self) -> None:
+        self.mutate_csv_row(
+            "reference/content-conservation.csv",
+            lambda r: r["old_outcome_id"] == "OLD-001",
+            preservation_decision="MERGED",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "CONSERVATION_DECISION")
+
+    def test_rejects_preserved_outcome_with_planned_filler_on_authored_target(self) -> None:
+        self.mutate_csv_row(
+            "reference/content-conservation.csv",
+            lambda r: r["old_outcome_id"] == "OLD-001",
+            new_learning_outcomes="PLANNED - outcome not yet authored (DAY-001)",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "CONSERVATION_FILLER")
+
+    def test_rejects_preserved_outcome_without_practical_evidence(self) -> None:
+        self.mutate_csv_row(
+            "reference/content-conservation.csv",
+            lambda r: r["old_outcome_id"] == "OLD-001",
+            new_practical_activities="",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "CONSERVATION_NEW_CONTENT")
+
+    def test_rejects_preserved_outcome_sharing_no_concepts(self) -> None:
+        self.mutate_csv_row(
+            "reference/content-conservation.csv",
+            lambda r: r["old_outcome_id"] == "OLD-015",
+            new_learning_outcomes="Write bicycle maintenance schedules | Explain tyre pressure ratios",
+            new_practical_activities="LAB-015: repair a bicycle wheel bearing.",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "CONSERVATION_CONCEPT")
+
+    def test_rejects_old_221_reclassified(self) -> None:
+        self.mutate_csv_row(
+            "reference/content-conservation.csv",
+            lambda r: r["old_outcome_id"] == "OLD-221",
+            mapping_status="PRESERVED",
+            preservation_decision="PRESERVED",
+            mapping_relationship="same-objective",
+            new_day_ids="DAY-001",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "CONSERVATION_OLD221")
+
+    def test_rejects_split_with_single_target(self) -> None:
+        self.mutate_csv_row(
+            "reference/content-conservation.csv",
+            lambda r: r["old_outcome_id"] == "OLD-251",
+            new_day_ids="DAY-323",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "CONSERVATION_SPLIT")
+
+    def test_rejects_merged_outcome_with_multiple_targets(self) -> None:
+        self.mutate_csv_row(
+            "reference/content-conservation.csv",
+            lambda r: r["old_outcome_id"] == "OLD-018",
+            new_day_ids="DAY-013;DAY-014",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "CONSERVATION_MERGE")
+
+    def test_rejects_reordered_outcome_pointing_at_original_day(self) -> None:
+        row = self.first_row(
+            "reference/content-conservation.csv", lambda r: r["mapping_status"] == "REORDERED"
+        )
+        self.mutate_csv_row(
+            "reference/content-conservation.csv",
+            lambda r: r["old_outcome_id"] == row["old_outcome_id"],
+            new_day_ids=row["old_day"],
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "CONSERVATION_REORDER")
+
+    # -- duration --------------------------------------------------------
+    def test_rejects_duration_missing_explanation(self) -> None:
+        self.mutate_csv_row(
+            "reference/duration-justification.csv",
+            lambda r: r["block"] == "DAY-331",
+            why_not_existing="",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DURATION_FIELD")
+
+    def test_rejects_duration_generic_category(self) -> None:
+        self.mutate_csv_row(
+            "reference/duration-justification.csv",
+            lambda r: r["block"] == "DAY-331",
+            category="additional practice",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DURATION_CATEGORY")
+
+    def test_rejects_duration_unknown_requirement(self) -> None:
+        self.mutate_csv_row(
+            "reference/duration-justification.csv",
+            lambda r: r["block"] == "DAY-331",
+            requirement_id="REQ-UNKNOWN",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DURATION_REQUIREMENT")
+
+    def test_rejects_duration_evidence_without_artifact(self) -> None:
+        self.mutate_csv_row(
+            "reference/duration-justification.csv",
+            lambda r: r["block"] == "DAY-331",
+            evidence="because it is useful",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DURATION_EVIDENCE")
+
+    def test_rejects_duration_thin_justification(self) -> None:
+        self.mutate_csv_row(
+            "reference/duration-justification.csv",
+            lambda r: r["block"] == "DAY-331",
+            why_dedicated="Need more",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DURATION_FIELD")
+
+    def test_rejects_duplicate_duration_day(self) -> None:
+        fields, rows = self.read_csv("reference/duration-justification.csv")
+        first = self.first_row("reference/duration-justification.csv", lambda r: r["block"] == "DAY-331")
+        rows.append(dict(first))
+        self.write_csv("reference/duration-justification.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DURATION_DUPLICATE")
+
+    def test_rejects_duration_day_id_mismatch(self) -> None:
+        self.mutate_csv_row(
+            "reference/duration-justification.csv",
+            lambda r: r["block"] == "DAY-331",
+            day_id="DAY-332",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DURATION_DAY")
+
+    def test_rejects_duration_invalid_review_status(self) -> None:
+        self.mutate_csv_row(
+            "reference/duration-justification.csv",
+            lambda r: r["block"] == "DAY-331",
+            review_status="AUTO_APPROVED",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "DURATION_REVIEW")
+
+    # -- source audit ----------------------------------------------------
+    def test_rejects_source_audit_unknown_status(self) -> None:
+        self.mutate_csv_row(
+            "reference/source-audit.csv",
+            lambda r: r["source_id"] == "SRC-MASTER",
+            review_status="DONE",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "SOURCE_AUDIT_CSV_STATUS")
+
+    def test_rejects_approved_source_without_reviewer(self) -> None:
+        self.mutate_csv_row(
+            "reference/source-audit.csv",
+            lambda r: r["source_id"] == "SRC-MASTER",
+            review_status="REVIEWED_APPROVED", reviewer="", review_date="",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "SOURCE_AUDIT_CSV_REVIEW")
+
+    def test_rejects_source_audit_unbacked_day(self) -> None:
+        _, evidence_rows = self.read_csv("reference/requirement-evidence.csv")
+        backed = {
+            row["day_id"] for row in evidence_rows
+            if row["source_document"] == "MASTER-CURRICULUM.md"
+        }
+        _, day_rows = self.read_csv("reference/DAY-MAP.csv")
+        unbacked = next(row["day_id"] for row in day_rows if row["day_id"] not in backed)
+        self.mutate_csv_row(
+            "reference/source-audit.csv",
+            lambda r: r["source_id"] == "SRC-MASTER",
+            mapped_days=unbacked,
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "SOURCE_AUDIT_CSV_DAY")
+
+    def test_rejects_source_audit_missing_source(self) -> None:
+        fields, rows = self.read_csv("reference/source-audit.csv")
+        rows = [row for row in rows if row["source_id"] != "AGENT-01"]
+        self.write_csv("reference/source-audit.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "SOURCE_AUDIT_CSV_COVERAGE")
+
+    def test_rejects_source_audit_unknown_requirement(self) -> None:
+        self.mutate_csv_row(
+            "reference/source-audit.csv",
+            lambda r: r["source_id"] == "SRC-MASTER",
+            requirement_ids="MC-99",
+        )
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "SOURCE_AUDIT_CSV_REQUIREMENT")
+
+    # -- milestones ------------------------------------------------------
+    def test_rejects_milestone_start_day_mismatch(self) -> None:
+        registry = self.read_registry()
+        milestone = registry["project_milestones"][0]
+        milestone["start_day"] = "DAY-999"
+        self.write_registry(registry)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "MILESTONE_DAY_RANGE")
+
+    def test_rejects_milestone_end_day_mismatch(self) -> None:
+        registry = self.read_registry()
+        milestone = registry["project_milestones"][0]
+        milestone["end_day"] = milestone["start_day"]
+        self.write_registry(registry)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "MILESTONE_DAY_RANGE")
+
+    def test_rejects_milestone_prerequisite_chronology_violation(self) -> None:
+        registry = self.read_registry()
+        milestone = next(
+            m for m in registry["project_milestones"]
+            if m["end_day"] > m["start_day"]
+        )
+        milestone["prerequisites"] = [milestone["id"]]
+        self.write_registry(registry)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "MILESTONE_CHRONOLOGY")
+
+    def test_rejects_milestone_phase_regression(self) -> None:
+        registry = self.read_registry()
+        milestone = next(
+            m for m in registry["project_milestones"]
+            if m["project"] == "P-001" and m["phase"] == "learning"
+        )
+        milestone["phase"] = "production"
+        self.write_registry(registry)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "MILESTONE_PHASE_ORDER")
+
+    def test_rejects_milestone_without_day_transfer_reference(self) -> None:
+        registry = self.read_registry()
+        milestone = registry["project_milestones"][0]
+        fields, rows = self.read_csv("reference/DAY-MAP.csv")
+        start = int(milestone["start_day"][4:])
+        end = int(milestone["end_day"][4:])
+        for row in rows:
+            day = int(row["day_id"][4:])
+            if start <= day <= end:
+                existing = [
+                    m for m in row["project_milestone"].split(";")
+                    if m and m != milestone["id"]
+                ]
+                row["project_milestone"] = ";".join(existing)
+        self.write_csv("reference/DAY-MAP.csv", fields, rows)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "MILESTONE_TRANSFER")
 
 
 if __name__ == "__main__":

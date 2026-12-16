@@ -7,10 +7,14 @@
 -   `reference/DAY-MAP.csv`
 -   `reference/MODULE-ALLOCATION.csv`
 -   `reference/SOURCE-AUDIT.md`
+-   `reference/source-audit.csv`
 -   `reference/topic-traceability.csv` (25 disciplines)
 -   `reference/new-topics-traceability.csv` (11 AI engineering topics)
 -   `reference/project-traceability.csv`
 -   `reference/requirement-traceability.csv`
+-   `reference/requirement-evidence.csv`
+-   `reference/content-conservation.csv`
+-   `reference/duration-justification.csv`
 -   `projects/PROJECT-INDEX.md`
 -   `projects/PROJECT-DAY-TRACEABILITY.csv`
 -   `reference/SOURCE-DECISIONS.md` (one entry per conflict/ambiguity)

@@ -10,10 +10,12 @@ silently resolve them.
 | Artifact | Purpose |
 |---|---|
 | `reference/SOURCE-AUDIT.md` | Human-readable audit (this template). |
+| `reference/source-audit.csv` | Machine-readable per-source audit: sections, revision, requirements, evidence-backed mapped days, conflicts and explicit review state. |
 | `reference/topic-traceability.csv` | One row per discipline → first introduction/practice/project/assessment milestones. |
 | `reference/new-topics-traceability.csv` | One row per AI engineering topic (AT-01–AT-11) → introduction, practice, project, assessment, reinforcement. |
 | `reference/project-traceability.csv` | One row per project → sequence, prerequisites, days, milestones, evidence. |
-| `reference/requirement-traceability.csv` | One row per requirement → source section, IDs and status. |
+| `reference/requirement-traceability.csv` | One row per requirement → source section, IDs and resolution status. |
+| `reference/requirement-evidence.csv` | One row per requirement↔day evidence link with source section, outcome, practical, assessment, milestone, authoring/evidence/review/verification states and verification evidence. |
 | `reference/SOURCE-DECISIONS.md` | Every conflict/ambiguity with an ID and resolution status. |
 
 ## 1. Audit metadata
@@ -122,6 +124,13 @@ The audit is complete only when:
 - [ ] Prerequisite edges are consistent with the dependency map.
 - [ ] Every conflict is recorded with an ID and status.
 - [ ] No IDs were invented; all IDs resolve in the registry.
+
+Every source row and requirement-evidence row has an explicit review
+state. Start at `NOT_REVIEWED`/`INSPECTED`; only a named human reviewer
+with an ISO `review_date` may set `REVIEWED`/`APPROVED` or
+`REVIEWED_APPROVED`. Planned content is never approved and validator
+runs never grant approval. Mapped days must be backed by a
+`requirement-evidence.csv` row for that source, not by module membership.
 
 Run `python tools/validate_curriculum.py --planned` after producing the audit.
 In structural mode unresolved future content is a warning; in `--planned` mode

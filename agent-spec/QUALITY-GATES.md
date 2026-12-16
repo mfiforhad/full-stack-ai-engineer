@@ -103,8 +103,15 @@ The validator must confirm:
 - [ ] Exactly 430 unique, continuous day IDs `DAY-001`…`DAY-430`, with
       every module's row count matching the registry.
 - [ ] Each day is honestly marked `AUTHORED` or `PLANNED`: authored days
-      have real non-empty instructional content; planned days carry
+      have real non-empty instructional content (observable outcomes,
+      aligned practical/testing/failure/assessment/recall/integration
+      evidence, no duplicates or copied templates); planned days carry
       explicit `PLANNED - ...` activity markers and no generic filler.
+- [ ] Every content/evidence row has an explicit review state.
+      `NOT_REVIEWED`/`REVIEW_REQUIRED` carry no reviewer metadata;
+      `REVIEWED`/`APPROVED` require a named human reviewer and ISO
+      `review_date`; planned content is never approved. Validator runs
+      never grant approval.
 - [ ] Prerequisite day IDs are explicit and ordered (no implicit
       previous-day or assessment fallback, no forward references, no
       cycles); transfers point to a later day or milestone with a valid
@@ -131,12 +138,19 @@ The validator must confirm:
 - [ ] `duration-justification.csv` contains the 330-day base, every
       added day `DAY-331`…`DAY-430` with evidence, no duplicate day rows
       and a total matching the registry.
-- [ ] `requirement-traceability.csv` uses explicit resolution statuses
-      with day-level evidence; `VERIFIED` rows have a reviewed verifier;
-      declared disciplines have day-level teaching/assessment evidence
-      (no module inheritance).
-- [ ] `SOURCE-AUDIT.md` names all eight sources, is honest about
-      `PARTIAL` status, and is never marked `COMPLETE` while work remains.
+- [ ] `requirement-traceability.csv` and `requirement-evidence.csv` use
+      explicit resolution statuses with day-level evidence; every
+      declared discipline/project has evidence on a day that teaches or
+      applies it; `AUTHORED` rows cite authored days with real content;
+      `PLANNED` rows fabricate no outcomes; `ASSESSED`/`VERIFIED` rows
+      have assessment ids and verification evidence; `VERIFIED` rows
+      have a reviewed verifier.
+- [ ] `SOURCE-AUDIT.md` and `source-audit.csv` name all eight authoritative
+      sources plus the ten `agent-spec` documents, record evidence-backed
+      mapped days and explicit review states, remain honest about
+      `PARTIAL` status, and are never marked `COMPLETE` while any source
+      is unapproved, any requirement is unverified or any lesson is
+      missing.
 - [ ] All required metadata fields are present.
 - [ ] No duplicate stable IDs.
 - [ ] Internal Markdown links resolve.

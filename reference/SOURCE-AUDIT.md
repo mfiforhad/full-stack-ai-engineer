@@ -1,7 +1,7 @@
 # Source Audit
 
 ```yaml
-audit_date: 2026-12-15
+audit_date: 2026-12-16
 auditor: "tools/generate_curriculum_plan.py (generated audit; human review pending)"
 sources_read:
   - MASTER-CURRICULUM.md
@@ -28,16 +28,30 @@ Do not hand-edit: run `python tools/generate_curriculum_plan.py`.
 
 ## Per-source audit
 
-| Source | Scope | Revision | Requirement IDs | Mapped days | Conflicts | Reviewer | Status |
-|---|---|---|---|---:|---|---|---|
-| MASTER-CURRICULUM.md | scope, sequence, day allocation and stage boundaries | read in full for this refactor | MC-01;MC-02;MC-03;MC-04;MC-05;MC-06;MC-07;MC-08 | 430 | see reference/SOURCE-DECISIONS.md | pending | TRACED |
-| PROJECT-MAP.md | project identity, purpose, milestones and skill mapping | read in full for this refactor | PM-01;PM-02;PM-03;PM-04;PM-05;PM-06;PM-07;PM-08 | 430 | see reference/SOURCE-DECISIONS.md | pending | TRACED |
-| CONCEPT-DEPENDENCY-MAP.md | prerequisite ordering between concepts and modules | read in full for this refactor | CD-01;CD-02;CD-03;CD-04;CD-05;CD-06;CD-07;CD-08;CD-09;CD-10;CD-11;CD-12 | 430 | see reference/SOURCE-DECISIONS.md | pending | TRACED |
-| TECH-STACK-STRATEGY.md | technology choices and sequencing | read in full for this refactor | TS-01;TS-02;TS-03;TS-04 | 430 | see reference/SOURCE-DECISIONS.md | pending | TRACED |
-| ASSESSMENT-STRATEGY.md | evidence, gates and pass criteria | read in full for this refactor | AS-01;AS-02;AS-03;AS-04 | 430 | see reference/SOURCE-DECISIONS.md | pending | TRACED |
-| LEARNING-METHODOLOGY.md | teaching cycle and transfer requirement | read in full for this refactor | LM-01;LM-02;LM-03;LM-04 | 430 | see reference/SOURCE-DECISIONS.md | pending | TRACED |
-| CONTRIBUTING.md | code, documentation, safety and review rules | read in full for this refactor | CO-01;CO-02;CO-03;CO-04 | 430 | see reference/SOURCE-DECISIONS.md | pending | TRACED |
-| README.md | overview and navigation only; not a competing authority | read in full for this refactor | RD-01 | 430 | see reference/SOURCE-DECISIONS.md | pending | TRACED |
+The machine-readable audit is `reference/source-audit.csv`. Mapped days are the
+specific days that evidence a requirement from that source; a source is never
+credited with all days merely by being authoritative.
+
+| Source | Sections | Revision | Requirement IDs | Mapped days | Mapped projects | Conflicts | Decisions | Reviewer | Status |
+|---|---|---|---|---:|---|---|---|---|---|
+| MASTER-CURRICULUM.md | Why an integrated journey; Stages; 25 disciplines; 11 AI topics; daily pattern; graduation gates | 7866f8d6ecc03de6948cc4c08017714f38cf37af | MC-01;MC-02;MC-03;MC-04;MC-05;MC-06;MC-07;MC-08 | 43 | P-001;P-002;P-003;P-004;P-005;P-006;P-007;P-008;P-009;P-010;P-011;P-012 | C-006 | C-001;C-004;C-006;C-007 | pending | CONFLICTS_UNRESOLVED |
+| PROJECT-MAP.md | Project strategy; problem statements; cross-project requirements; coverage matrix | 7866f8d6ecc03de6948cc4c08017714f38cf37af | PM-01;PM-02;PM-03;PM-04;PM-05;PM-06;PM-07;PM-08 | 24 | P-001;P-002;P-003;P-004;P-005;P-006;P-007;P-008;P-009;P-010;P-011;P-012 | - | C-005;C-008 | pending | REQUIREMENTS_MAPPED |
+| CONCEPT-DEPENDENCY-MAP.md | Ordering principles; just-in-time introduction; readiness gates | 7866f8d6ecc03de6948cc4c08017714f38cf37af | CD-01;CD-02;CD-03;CD-04;CD-05;CD-06;CD-07;CD-08;CD-09;CD-10;CD-11;CD-12 | 23 | P-003;P-005;P-008;P-011;P-007;P-009;P-002;P-012;P-010;P-001;P-004 | - | C-008 | pending | REQUIREMENTS_MAPPED |
+| TECH-STACK-STRATEGY.md | Primary stack; selection order; version policy; added-tool rules | 7866f8d6ecc03de6948cc4c08017714f38cf37af | TS-01;TS-02;TS-03;TS-04 | 16 | P-002;P-007;P-010;P-008;P-009;P-012;P-003 | - | - | pending | REQUIREMENTS_MAPPED |
+| ASSESSMENT-STRATEGY.md | Assessment layers; daily checklist; gate rubric; practical competency; capstone matrix | 7866f8d6ecc03de6948cc4c08017714f38cf37af | AS-01;AS-02;AS-03;AS-04 | 10 | P-002;P-009;P-010;P-011;P-007;P-001;P-008 | - | - | pending | REQUIREMENTS_MAPPED |
+| LEARNING-METHODOLOGY.md | Five-hour day; teaching cycle; just-in-time depth; active recall; transfer | 7866f8d6ecc03de6948cc4c08017714f38cf37af | LM-01;LM-02;LM-03;LM-04 | 9 | P-007;P-009;P-011;P-012;P-001 | - | - | pending | REQUIREMENTS_MAPPED |
+| CONTRIBUTING.md | Lesson authoring; code quality; version policy; security and responsible AI; preservation policy | 7866f8d6ecc03de6948cc4c08017714f38cf37af | CO-01;CO-02;CO-03;CO-04 | 11 | P-005;P-008;P-009;P-001;P-010 | - | - | pending | REQUIREMENTS_MAPPED |
+| README.md | Overview and navigation | 7866f8d6ecc03de6948cc4c08017714f38cf37af | RD-01 | 0 | - | - | R-001 | pending | REQUIREMENTS_MAPPED |
+| agent-spec/README.md | entire document | 7866f8d6ecc03de6948cc4c08017714f38cf37af | - | 0 | - | - | - | pending | INSPECTED |
+| agent-spec/SOURCE-OF-TRUTH.md | entire document | 7866f8d6ecc03de6948cc4c08017714f38cf37af | - | 0 | - | - | - | pending | INSPECTED |
+| agent-spec/COURSE-GENERATION-SPEC.md | entire document | 7866f8d6ecc03de6948cc4c08017714f38cf37af | - | 0 | - | - | - | pending | INSPECTED |
+| agent-spec/GENERATION-WORKFLOW.md | entire document | 7866f8d6ecc03de6948cc4c08017714f38cf37af | - | 0 | - | - | - | pending | INSPECTED |
+| agent-spec/LESSON-TEMPLATE.md | entire document | 7866f8d6ecc03de6948cc4c08017714f38cf37af | - | 0 | - | - | - | pending | INSPECTED |
+| agent-spec/PROJECT-GENERATION-SPEC.md | entire document | 7866f8d6ecc03de6948cc4c08017714f38cf37af | - | 0 | - | - | - | pending | INSPECTED |
+| agent-spec/PROJECT-TEMPLATE.md | entire document | 7866f8d6ecc03de6948cc4c08017714f38cf37af | - | 0 | - | - | - | pending | INSPECTED |
+| agent-spec/QUALITY-GATES.md | entire document | 7866f8d6ecc03de6948cc4c08017714f38cf37af | - | 0 | - | - | - | pending | INSPECTED |
+| agent-spec/OUTPUT-MANIFEST.md | entire document | 7866f8d6ecc03de6948cc4c08017714f38cf37af | - | 0 | - | - | C-002 | pending | INSPECTED |
+| agent-spec/SOURCE-AUDIT-TEMPLATE.md | entire document | 7866f8d6ecc03de6948cc4c08017714f38cf37af | - | 0 | - | - | - | pending | INSPECTED |
 
 ## Authoring status
 
@@ -139,8 +153,9 @@ the original 330-day source plan and sums to 430 days.
 with day-level evidence, a resolution state and an explicit review status. README.md
 is traced as navigation only. Resolution counts:
 
+- `AUTHORED`: 3
 - `NAVIGATION_ONLY`: 1
-- `PLANNED`: 44
+- `PLANNED`: 41
 
 No requirement is marked VERIFIED; reviewer fields are empty until human review.
 

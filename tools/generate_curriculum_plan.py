@@ -40,6 +40,27 @@ from typing import Any
 FOCUSED_HOURS_PER_DAY = 5
 SCHEMA_VERSION = 2
 
+# Revision of the authoritative source documents that this planning model was
+# reviewed against. Kept as a literal so generation stays deterministic (a live
+# `git rev-parse` would make every commit dirty the generated artifacts).
+SOURCE_REVISION = "7866f8d6ecc03de6948cc4c08017714f38cf37af"
+
+# Operational agent-specification documents are part of the audit scope. They
+# govern how lessons/projects are authored, not curriculum scope, so they carry
+# no day mappings.
+AGENT_SPEC_SOURCES: list[tuple[str, str]] = [
+    ("AGENT-01", "agent-spec/README.md"),
+    ("AGENT-02", "agent-spec/SOURCE-OF-TRUTH.md"),
+    ("AGENT-03", "agent-spec/COURSE-GENERATION-SPEC.md"),
+    ("AGENT-04", "agent-spec/GENERATION-WORKFLOW.md"),
+    ("AGENT-05", "agent-spec/LESSON-TEMPLATE.md"),
+    ("AGENT-06", "agent-spec/PROJECT-GENERATION-SPEC.md"),
+    ("AGENT-07", "agent-spec/PROJECT-TEMPLATE.md"),
+    ("AGENT-08", "agent-spec/QUALITY-GATES.md"),
+    ("AGENT-09", "agent-spec/OUTPUT-MANIFEST.md"),
+    ("AGENT-10", "agent-spec/SOURCE-AUDIT-TEMPLATE.md"),
+]
+
 STAGES: dict[str, str] = {
     "A": "Foundations and problem understanding",
     "B": "Web and frontend engineering",
@@ -558,6 +579,89 @@ REQUIREMENTS: list[dict[str, Any]] = [
 ]
 
 
+# Explicit day anchors for source requirements that are cross-cutting process
+# rules (they apply on every day but are only evidenced on representative days).
+# This replaces the previous "module membership is evidence" inference: each
+# entry names a concrete (module, local_index) day that demonstrably exercises
+# the requirement.
+PROCESS_EVIDENCE_ANCHORS: dict[str, list[tuple[str, int]]] = {
+    "MC-01": [("M01", 0), ("M05", 0), ("M17", 0), ("M33", 11)],
+    "MC-05": [("M01", 0), ("M02", 11), ("M17", 13), ("M30", 13), ("M33", 11)],
+    "MC-06": [("M01", 7), ("M10", 17), ("M17", 13), ("M24", 7), ("M30", 13), ("M33", 11)],
+    "MC-08": [("M01", 0), ("M02", 11), ("M19", 7), ("M33", 11)],
+    "AS-01": [("M01", 7), ("M17", 13), ("M24", 7), ("M33", 11)],
+    "AS-02": [("M01", 2), ("M03", 20), ("M21", 19), ("M33", 11)],
+    "LM-01": [("M01", 0), ("M09", 22), ("M23", 15)],
+    "LM-02": [("M01", 0), ("M17", 0), ("M26", 0)],
+    "LM-03": [("M01", 7), ("M20", 5), ("M33", 11)],
+    "CO-01": [("M03", 20), ("M09", 22), ("M33", 11)],
+    "CO-04": [("M01", 0), ("M33", 11)],
+    "TS-02": [("M01", 0), ("M06", 0), ("M10", 0), ("M19", 0)],
+    "CD-12": [("M02", 0), ("M07", 0), ("M11", 0), ("M17", 0), ("M23", 0)],
+}
+
+# Per-source audit metadata. `conflict_decisions` is an explicit reference to
+# the decision log, not a claim that the conflicts are resolved.
+SOURCE_AUDIT_META: dict[str, dict[str, Any]] = {
+    "MASTER-CURRICULUM.md": {
+        "source_id": "SRC-MASTER",
+        "sections": "Why an integrated journey; Stages; 25 disciplines; 11 AI topics; daily pattern; graduation gates",
+        "conflict_decisions": ["C-001", "C-004", "C-006", "C-007"],
+        "open_conflicts": ["C-006"],
+        "outstanding_work": "Human curriculum-owner decision on OLD-221 Kubernetes depth and on approved lesson bodies.",
+    },
+    "PROJECT-MAP.md": {
+        "source_id": "SRC-PROJECT-MAP",
+        "sections": "Project strategy; problem statements; cross-project requirements; coverage matrix",
+        "conflict_decisions": ["C-005", "C-008"],
+        "open_conflicts": [],
+        "outstanding_work": "Human review of project milestone briefs before lesson authoring.",
+    },
+    "CONCEPT-DEPENDENCY-MAP.md": {
+        "source_id": "SRC-CONCEPT-MAP",
+        "sections": "Ordering principles; just-in-time introduction; readiness gates",
+        "conflict_decisions": ["C-008"],
+        "open_conflicts": [],
+        "outstanding_work": "Review prerequisite edges when planned days become authored.",
+    },
+    "TECH-STACK-STRATEGY.md": {
+        "source_id": "SRC-TECH-STACK",
+        "sections": "Primary stack; selection order; version policy; added-tool rules",
+        "conflict_decisions": [],
+        "open_conflicts": [],
+        "outstanding_work": "Verify version-specific claims at lesson-authoring time.",
+    },
+    "ASSESSMENT-STRATEGY.md": {
+        "source_id": "SRC-ASSESSMENT",
+        "sections": "Assessment layers; daily checklist; gate rubric; practical competency; capstone matrix",
+        "conflict_decisions": [],
+        "open_conflicts": [],
+        "outstanding_work": "Author rubrics and pass criteria for every module gate.",
+    },
+    "LEARNING-METHODOLOGY.md": {
+        "source_id": "SRC-METHODOLOGY",
+        "sections": "Five-hour day; teaching cycle; just-in-time depth; active recall; transfer",
+        "conflict_decisions": [],
+        "open_conflicts": [],
+        "outstanding_work": "Author recall prompts and transfer statements per lesson.",
+    },
+    "CONTRIBUTING.md": {
+        "source_id": "SRC-CONTRIBUTING",
+        "sections": "Lesson authoring; code quality; version policy; security and responsible AI; preservation policy",
+        "conflict_decisions": [],
+        "open_conflicts": [],
+        "outstanding_work": "Run format/lint/type/test checks when lesson code is authored.",
+    },
+    "README.md": {
+        "source_id": "SRC-README",
+        "sections": "Overview and navigation",
+        "conflict_decisions": ["R-001"],
+        "open_conflicts": [],
+        "outstanding_work": "Navigation only; no normative curriculum requirement.",
+    },
+}
+
+
 # Duration budget. The 430-day total is justified by these allocated blocks.
 # They are planning estimates, not calendar promises.
 DURATION_JUSTIFICATION: list[dict[str, Any]] = [
@@ -622,6 +726,11 @@ DEFECTS: list[dict[str, str]] = [
     {"id": "DEFECT-16", "defect": "SOURCE-AUDIT implied completeness and lacked per-source audit detail.", "resolution": "Generated audit declares PARTIAL status with reason, per-source scope/requirements/days, authoring counts and coverage; COMPLETE is rejected while pending work remains.", "status": "FIXED", "evidence": "SOURCE-AUDIT.md and validate_source_audit."},
     {"id": "DEFECT-17", "defect": "Milestone graph misclassified preparation/completion milestones and lacked milestone backing for project prerequisites.", "resolution": "Canonical milestone IDs with phase/preparation/completion kinds, one latest completion and at most one earliest prerequisite-free preparation per project, acyclic earlier module/day prerequisites, and milestone-level backing for project prerequisites.", "status": "FIXED", "evidence": "curriculum-registry.json project_milestones and validate_milestones."},
     {"id": "DEFECT-18", "defect": "AI-topic reinforcement used single module offsets and could be scheduled before introduction.", "resolution": "Explicit (module, day-index) reinforcement lists create many-to-many day links; validator enforces ordering after introduction, uniqueness and evidence.", "status": "FIXED", "evidence": "new-topics-traceability.csv and validate_new_topics."},
+    {"id": "DEFECT-19", "defect": "Authored-content validation accepted thin, vague, duplicated or copied instructional text and had no explicit human review lifecycle.", "resolution": "Authored days now require distinct observable outcomes aligned to day content, real practical/testing/failure/assessment/recall/integration evidence, duplicate/copy checks, and explicit review_status/reviewer/review_date; REVIEWED/APPROVED require named human metadata and planned days cannot be approved.", "status": "FIXED", "evidence": "DAY-MAP.csv review columns and validate_authored_days/validate_review_fields in validate_curriculum.py."},
+    {"id": "DEFECT-20", "defect": "Requirement traceability had no per-day requirement-evidence artifact and could present status labels without concrete day evidence.", "resolution": "reference/requirement-evidence.csv records 17 fields per selected day; validator checks authored/planned content rules, source agreement, requirement/day existence, discipline/project coverage, assessment/verification evidence and agreement with lesson_ids.", "status": "FIXED", "evidence": "reference/requirement-evidence.csv and validate_requirement_evidence in validate_curriculum.py."},
+    {"id": "DEFECT-21", "defect": "Content conservation recorded statuses without old/new instructional evidence and could pass preservation claims without checking target content; OLD-251 SPLIT had only one target day.", "resolution": "Conservation rows now carry old/new outcomes, practical and assessment evidence, decision, relationship, explanation and review state; validator checks decision/relationship coherence, authored-target content, concept sharing, SPLIT/MERGED/REORDERED semantics and OLD-221 NOT_YET_MAPPED; OLD-251 now maps to DAY-322 and DAY-323.", "status": "FIXED", "evidence": "reference/content-conservation.csv, tools/baseline_data.py and validate_conservation in validate_curriculum.py."},
+    {"id": "DEFECT-22", "defect": "Duration justification rows could be completed with generic categories and evidence not tied to a specific day, requirement or artifact.", "resolution": "Every added day row must name a known requirement, allowed category, competency, why-dedicated, why-not-existing, prerequisites, practical deliverable, independent practice, assessment method, project integration and artifact/assessment/topic evidence; day_id must equal block.", "status": "FIXED", "evidence": "reference/duration-justification.csv and validate_duration_justification in validate_curriculum.py."},
+    {"id": "DEFECT-23", "defect": "The source audit was a single prose file without machine-readable per-source state, and milestones lacked global day bounds and transfer relevance checks.", "resolution": "reference/source-audit.csv records all eight authoritative sources plus ten agent-spec documents with sections, revision, requirements, evidence-backed mapped days, conflicts, review state and reviewer/date; milestones now validate start_day/end_day offsets, prerequisite chronology and day-range project/milestone transfer references.", "status": "FIXED", "evidence": "reference/source-audit.csv, reference/SOURCE-AUDIT.md, validate_source_audit and validate_milestones in validate_curriculum.py."},
 ]
 
 
@@ -2165,6 +2274,8 @@ def build_model() -> dict[str, Any]:
         module["projects"] = projects
 
     authored_count = sum(1 for d in all_days if d["authoring_status"] == "AUTHORED")
+    requirement_evidence = _resolve_requirement_evidence(all_days, modules)
+    requirements_resolved = _resolve_requirements(all_days, requirement_evidence)
     model = {
         "schema_version": SCHEMA_VERSION,
         "stages": STAGES,
@@ -2189,10 +2300,11 @@ def build_model() -> dict[str, Any]:
         "concept_first": concept_first,
         "authored_day_count": authored_count,
         "planned_day_count": total_days - authored_count,
-        "requirements_resolved": _resolve_requirements(all_days),
+        "requirement_evidence": requirement_evidence,
+        "requirements_resolved": requirements_resolved,
         "conservation_resolved": _resolve_conservation(all_days),
-        "duration_additions": _resolve_duration_additions(all_days),
-        "source_audit": _resolve_source_audit(all_days, modules),
+        "duration_additions": _resolve_duration_additions(all_days, requirement_evidence),
+        "source_audit": _resolve_source_audit(all_days, modules, requirement_evidence),
     }
     model["sequencing"] = [
         {
@@ -2205,7 +2317,103 @@ def build_model() -> dict[str, Any]:
     return model
 
 
-def _resolve_requirements(all_days: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _requirement_evidence_days(
+    req: dict[str, Any], all_days: list[dict[str, Any]],
+    local_to_day: dict[tuple[str, int], dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Select explicit evidence days for a requirement.
+
+    Cross-cutting requirements use hand-authored anchors. Other requirements
+    select days where an explicitly declared discipline is taught or where an
+    explicitly referenced project milestone is built. Module membership alone
+    is never used as evidence.
+    """
+    anchors = PROCESS_EVIDENCE_ANCHORS.get(req["id"])
+    if anchors:
+        return [local_to_day[(module, index)] for module, index in anchors if (module, index) in local_to_day]
+    taught: list[dict[str, Any]] = []
+    # One explicit first-teaching day per declared discipline and one day per
+    # declared project, so every declared item has its own day-level row.
+    for disc in req["disciplines"]:
+        candidates = [d for d in all_days if disc in d["disciplines_taught"]]
+        if candidates and candidates[0] not in taught:
+            taught.append(candidates[0])
+    for project in req["projects"]:
+        candidates = [d for d in all_days if project in d["projects"]]
+        if candidates and candidates[0] not in taught:
+            taught.append(candidates[0])
+    if not taught:
+        return []
+    authored = [d for d in taught if d["authoring_status"] == "AUTHORED"]
+    assessed = [
+        d for d in taught
+        if d["lesson_type"] == "assessment" and d["assessment_evidence"]
+    ]
+    chosen: list[dict[str, Any]] = []
+    for day in [*taught, *authored[:1], *assessed[:1]]:
+        if day not in chosen:
+            chosen.append(day)
+    return chosen
+
+
+def _resolve_requirement_evidence(
+    all_days: list[dict[str, Any]], modules: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    local_to_day = {(d["module_id"], d["local_index"]): d for d in all_days}
+    rows: list[dict[str, Any]] = []
+    for req in REQUIREMENTS:
+        if req["id"] == "RD-01":
+            continue
+        for day in _requirement_evidence_days(req, all_days, local_to_day):
+            authored = day["authoring_status"] == "AUTHORED"
+            is_assessment = (
+                authored
+                and day["lesson_type"] == "assessment"
+                and bool(day["assessment_evidence"])
+            )
+            if is_assessment:
+                evidence_status = "ASSESSED"
+            elif authored:
+                evidence_status = "AUTHORED"
+            else:
+                evidence_status = "PLANNED"
+            outcome = (
+                (day["outcomes"][0] or day["objective"]) if authored else ""
+            )
+            practical = day["build"] if authored and day["build"] else ""
+            criterion = day["assessment_evidence"] if is_assessment else ""
+            rows.append({
+                "requirement_id": req["id"],
+                "source_document": req["source"],
+                "source_section": req["section"],
+                "requirement_description": req["text"],
+                "day_id": day["day_id"],
+                "learning_outcome": outcome,
+                "practical_activity": practical,
+                "assessment_id": day["assessment_id"] if is_assessment else "",
+                "assessment_criterion": criterion,
+                "project_milestone": day["primary_milestone_id"] or "",
+                "evidence_description": (
+                    f"{day['day_id']} ({day['module_id']}) teaches {', '.join(day['concepts'])} "
+                    f"through {day['lab_id']}; authoring={day['authoring_status'].lower()}."
+                ),
+                "authoring_status": day["authoring_status"],
+                "evidence_status": evidence_status,
+                "review_status": "NOT_REVIEWED",
+                "verification_status": "UNVERIFIED",
+                "reviewer": "",
+                "verification_evidence": "",
+            })
+    return rows
+
+
+def _resolve_requirements(
+    all_days: list[dict[str, Any]], evidence: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    by_req: dict[str, list[dict[str, Any]]] = {}
+    for row in evidence:
+        by_req.setdefault(row["requirement_id"], []).append(row)
+    day_by_id = {d["day_id"]: d for d in all_days}
     resolved: list[dict[str, Any]] = []
     for req in REQUIREMENTS:
         if req["id"] == "RD-01":
@@ -2216,34 +2424,34 @@ def _resolve_requirements(all_days: list[dict[str, Any]]) -> list[dict[str, Any]
                 "verified_by": "",
             })
             continue
-        matched = []
-        for day in all_days:
-            hit = False
-            if req["disciplines"] and set(req["disciplines"]) & set(day["disciplines_taught"]):
-                hit = True
-            if req["projects"] and set(req["projects"]) & set(day["projects"]):
-                hit = True
-            if not req["disciplines"] and not req["projects"]:
-                if day["module_id"] in req["modules"]:
-                    hit = True
-            if hit:
-                matched.append(day)
-        assessment_days = [d for d in matched if d["lesson_type"] == "assessment"]
-        evidenced = [d for d in matched if d["assessment_evidence"]]
-        if not matched:
+        rows = by_req.get(req["id"], [])
+        day_ids = _unique([r["day_id"] for r in rows])
+        assessed = [r for r in rows if r["evidence_status"] == "ASSESSED"]
+        if not rows:
             resolution = "NOT_MAPPED"
-        elif any(d["authoring_status"] != "AUTHORED" for d in matched):
+        elif any(r["evidence_status"] == "PLANNED" for r in rows):
             resolution = "PLANNED"
-        elif evidenced or assessment_days:
+        elif any(r["evidence_status"] == "ASSESSED" for r in rows):
             resolution = "ASSESSED"
         else:
             resolution = "AUTHORED"
+        if resolution in {"MAPPED", "PLANNED", "AUTHORED", "ASSESSED"} and rows:
+            # A requirement is VERIFIED only when every evidence row is both
+            # reviewed and verified against its criterion.
+            if all(
+                r["review_status"] in {"REVIEWED", "APPROVED"}
+                and r["verification_status"] == "VERIFIED"
+                and r["verification_evidence"]
+                for r in rows
+            ):
+                resolution = "VERIFIED"
         resolved.append({
             **req,
-            "day_ids": [d["day_id"] for d in matched],
-            "lab_ids": [d["lab_id"] for d in matched],
-            "assessment_ids": sorted({d["assessment_id"] for d in assessment_days}),
-            "milestone_ids": sorted({m for d in matched for m in d["milestones"]}),
+            "day_ids": day_ids,
+            "lab_ids": _unique([r["practical_activity"].split(":", 1)[0] for r in rows]),
+            "assessment_ids": sorted({r["assessment_id"] for r in assessed}),
+            "milestone_ids": sorted({r["project_milestone"] for r in rows if r["project_milestone"]}),
+            "project_ids": _unique([p for d in day_ids for p in day_by_id[d]["projects"]]) or req["projects"],
             "resolution": resolution,
             "review_status": "NOT_REVIEWED",
             "verified_by": "",
@@ -2251,21 +2459,69 @@ def _resolve_requirements(all_days: list[dict[str, Any]]) -> list[dict[str, Any]
     return resolved
 
 
+PRESERVATION_DECISION_MAP = {
+    "PRESERVED": "PRESERVED",
+    "EXPANDED": "EXPANDED",
+    "SPLIT": "SPLIT",
+    "COMBINED": "MERGED",
+    "REORDERED": "REORDERED",
+    "REPLACED": "REPLACED_WITH_JUSTIFICATION",
+    "NOT_YET_MAPPED": "NOT_YET_MAPPED",
+    "DEFECT": "NOT_YET_MAPPED",
+}
+
+MAPPING_RELATIONSHIP_MAP = {
+    "PRESERVED": "same-objective",
+    "EXPANDED": "expanded-in-place",
+    "SPLIT": "split-across-days",
+    "MERGED": "merged-with-sibling-outcome",
+    "REORDERED": "same-objective-reordered",
+    "REPLACED_WITH_JUSTIFICATION": "replaced-with-justification",
+    "NOT_YET_MAPPED": "unmapped",
+}
+
+
 def _resolve_conservation(all_days: list[dict[str, Any]]) -> list[dict[str, Any]]:
     day_by_id = {d["day_id"]: d for d in all_days}
     rows: list[dict[str, Any]] = []
     for old in BASELINE_OUTCOMES:
         new_ids = [x for x in old.get("new_days", []) if x in day_by_id]
-        status = old.get("status", "NOT_YET_MAPPED")
-        if status != "NOT_YET_MAPPED" and not new_ids:
-            status = "DEFECT"
-        statuses = {day_by_id[x]["authoring_status"] for x in new_ids}
+        raw_status = old.get("status", "NOT_YET_MAPPED")
+        decision = PRESERVATION_DECISION_MAP.get(raw_status, "NOT_YET_MAPPED")
+        if decision != "NOT_YET_MAPPED" and not new_ids:
+            decision = "NOT_YET_MAPPED"
+        target_days = [day_by_id[x] for x in new_ids]
+        targets_authored = bool(target_days) and all(
+            d["authoring_status"] == "AUTHORED" for d in target_days
+        )
         if not new_ids:
             evidence_status = "UNMAPPED"
-        elif statuses == {"AUTHORED"}:
+        elif targets_authored:
             evidence_status = "AUTHORED"
         else:
             evidence_status = "PLANNED"
+        authored_targets = [d for d in target_days if d["authoring_status"] == "AUTHORED"]
+        new_outcomes = "; ".join(
+            " | ".join(d["outcomes"]) for d in authored_targets
+        ) or (
+            " | ".join(
+                f"PLANNED - outcome not yet authored ({d['day_id']})" for d in target_days
+            ) or "UNMAPPED"
+        )
+        new_practical = "; ".join(
+            d["build"] if d["authoring_status"] == "AUTHORED" and d["build"]
+            else f"{d['lab_id']}: PLANNED practical activity ({d['day_id']})"
+            for d in target_days
+        ) or "UNMAPPED"
+        new_assessment = "; ".join(
+            (d["assessment_evidence"] or f"{d['assessment_id']} (evidence pending)")
+            for d in target_days
+        ) or "UNMAPPED"
+        explanation = (
+            f"{old.get('rationale', '').strip()} "
+            f"Decision {decision} targets {', '.join(new_ids) or 'no day'} "
+            f"with target authoring evidence state {evidence_status.lower()}."
+        ).strip()
         rows.append({
             "old_outcome_id": old["outcome_id"],
             "old_day": old.get("old_day", ""),
@@ -2273,45 +2529,141 @@ def _resolve_conservation(all_days: list[dict[str, Any]]) -> list[dict[str, Any]
             "old_module_name": old.get("old_module_name", ""),
             "old_title": old.get("old_title", ""),
             "old_objective": old.get("old_objective", ""),
+            "old_practical": old.get("old_practical", ""),
+            "old_independent": old.get("old_independent", ""),
+            "old_testing": old.get("old_testing", ""),
             "new_day_ids": ";".join(new_ids),
-            "mapping_status": status,
+            "mapping_status": decision,
+            "preservation_decision": decision,
+            "mapping_relationship": MAPPING_RELATIONSHIP_MAP[decision],
             "rationale": old.get("rationale", ""),
+            "explanation": explanation,
             "concept_overlap": ";".join(old.get("concepts", [])),
+            "new_learning_outcomes": new_outcomes,
+            "new_practical_activities": new_practical,
+            "new_assessment_evidence": new_assessment,
             "assessment_id": old.get("assessment_id", ""),
             "project_milestone": old.get("project_milestone", "") or "-",
             "instructional_evidence": evidence_status,
+            "review_status": "NOT_REVIEWED",
+            "verification_status": "UNVERIFIED",
         })
     return rows
 
 
-def _resolve_duration_additions(all_days: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _resolve_duration_additions(
+    all_days: list[dict[str, Any]], evidence: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for day in all_days:
         if day["global_index"] <= 330:
             continue
         if day["disciplines_introduced"]:
             category = "new mandatory discipline introduction"
+            requirement_id = "MC-02"
         elif day["new_topic_ids"]:
             category = "mandatory AI topic practice or assessment"
+            requirement_id = "MC-03"
         elif day["lesson_type"] == "assessment":
             category = "module gate / competency assessment"
+            requirement_id = "MC-06"
         elif day["primary_milestone_id"]:
             category = "project milestone build"
+            requirement_id = "MC-04"
         else:
             category = "sequenced practice required by a later prerequisite"
+            requirement_id = "CD-12"
+        if requirement_id not in {
+            "MC-02", "MC-03", "MC-04", "MC-06", "CD-12", "AS-01", "AS-03",
+        }:
+            requirement_id = "MC-01"
+        competency = f"{day['title']}: {', '.join(day['concepts'])}"
+        prereq_text = ", ".join(day["prerequisites"]) or "none (module entry)"
+        if day["new_topic_ids"]:
+            why_dedicated = (
+                f"{day['day_id']} is the explicit anchor where mandatory AI topic "
+                f"{', '.join(day['new_topic_ids'])} receives its {day['lesson_type']} treatment; "
+                f"the topic has no earlier dedicated day."
+            )
+            why_not_existing = (
+                f"No earlier day teaches {', '.join(day['new_topic_ids'])}; its prerequisites "
+                f"({prereq_text}) are only complete at this point in the sequence."
+            )
+        elif day["disciplines_introduced"]:
+            why_dedicated = (
+                f"{day['day_id']} is the first day that introduces mandatory discipline "
+                f"{', '.join(day['disciplines_introduced'])} with a full guided and independent build."
+            )
+            why_not_existing = (
+                f"Earlier modules do not teach {', '.join(day['disciplines_introduced'])}; "
+                f"only {prereq_text} is available before this day."
+            )
+        elif day["lesson_type"] == "assessment":
+            why_dedicated = (
+                f"{day['day_id']} is an added gate protecting {day['module_id']} after its "
+                f"scope grew with {', '.join(day['concepts'])}."
+            )
+            why_not_existing = (
+                f"An additional gate day is required because the existing {day['module_id']} "
+                f"days end with new practice content that needs independent verification."
+            )
+        elif day["primary_milestone_id"]:
+            why_dedicated = (
+                f"{day['day_id']} builds milestone {day['primary_milestone_id']} "
+                f"({day['primary_milestone_name']}), which has no base-plan day."
+            )
+            why_not_existing = (
+                f"The milestone deliverable {day['primary_milestone_deliverable']} cannot be "
+                f"produced by earlier days; it depends on {prereq_text}."
+            )
+        else:
+            why_dedicated = (
+                f"{day['day_id']} supplies prerequisite practice for {day['title']} that the "
+                f"base 330-day plan did not contain."
+            )
+            why_not_existing = (
+                f"The next dependent day needs {', '.join(day['concepts'])} after {prereq_text}; "
+                f"no existing day carries that practice."
+            )
         rows.append({
             "day_id": day["day_id"],
             "module_id": day["module_id"],
             "lesson_type": day["lesson_type"],
             "category": category,
-            "evidence": ";".join(day["new_topic_ids"] + day["disciplines_introduced"]) or day["title"],
-            "reason": f"{day['title']} is required by the sequenced curriculum and is not restated extension content.",
+            "requirement_id": requirement_id,
+            "competency": competency,
+            "why_dedicated": why_dedicated,
+            "why_not_existing": why_not_existing,
+            "prerequisite_knowledge": prereq_text,
+            "practical_deliverable": (
+                day["build"] if day["authoring_status"] == "AUTHORED" and day["build"]
+                else f"{day['lab_id']} (planned deliverable for {day['title']})"
+            ),
+            "independent_practice": (
+                day["independent"] if day["authoring_status"] == "AUTHORED" and day["independent"]
+                else f"Planned independent practice applying {', '.join(day['concepts'])}."
+            ),
+            "assessment_method": (
+                f"Module gate {day['assessment_id']} rubric plus the day's testing activity."
+                if day["lesson_type"] == "assessment"
+                else f"Formative check via {day['lab_id']} and module gate {day['assessment_id']}."
+            ),
+            "project_integration": day["primary_milestone_id"] or "No direct milestone; supports the module prerequisite chain.",
+            "evidence": "; ".join(filter(None, [
+                f"{day['lab_id']} planned practical",
+                f"{day['assessment_id']} formative or module gate",
+                f"milestone {day['primary_milestone_id']}" if day["primary_milestone_id"] else "",
+                ", ".join(day["new_topic_ids"] + day["disciplines_introduced"]),
+            ])),
+            "reason": why_dedicated,
+            "review_status": "NOT_REVIEWED",
         })
     return rows
 
 
 def _resolve_source_audit(
-    all_days: list[dict[str, Any]], modules: list[dict[str, Any]]
+    all_days: list[dict[str, Any]], modules: list[dict[str, Any]],
+    evidence: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
     sources = [
         ("MASTER-CURRICULUM.md", "scope, sequence, day allocation and stage boundaries"),
@@ -2326,19 +2678,61 @@ def _resolve_source_audit(
     requirement_by_source: dict[str, list[str]] = {}
     for req in REQUIREMENTS:
         requirement_by_source.setdefault(req["source"], []).append(req["id"])
+    day_by_id = {d["day_id"]: d for d in all_days}
     rows = []
     for path, scope in sources:
         req_ids = requirement_by_source.get(path, [])
+        meta = SOURCE_AUDIT_META[path]
+        ev_rows = [r for r in evidence if r["requirement_id"] in req_ids]
+        mapped_days = _unique([r["day_id"] for r in ev_rows])
+        mapped_milestones = sorted({r["project_milestone"] for r in ev_rows if r["project_milestone"]})
+        req_projects = _unique([
+            p for req in REQUIREMENTS if req["source"] == path for p in req["projects"]
+        ])
+        ev_projects = _unique([
+            p for day_id in mapped_days for p in day_by_id[day_id]["projects"]
+        ])
+        mapped_projects = _unique(req_projects + ev_projects)
+        if meta["open_conflicts"]:
+            status = "CONFLICTS_UNRESOLVED"
+        elif req_ids:
+            status = "REQUIREMENTS_MAPPED"
+        else:
+            status = "INSPECTED"
         rows.append({
+            "source_id": meta["source_id"],
             "source": path,
             "scope": scope,
-            "revision": "read in full for this refactor",
+            "sections": meta["sections"],
+            "revision": SOURCE_REVISION,
             "requirement_ids": ";".join(req_ids) or "-",
-            "mapped_day_count": len(all_days),
-            "mapped_module_count": len(modules),
-            "conflicts": "see reference/SOURCE-DECISIONS.md",
+            "mapped_days": ";".join(mapped_days),
+            "mapped_projects": ";".join(mapped_projects) or "-",
+            "mapped_milestones": ";".join(mapped_milestones) or "-",
+            "conflicts": ";".join(meta["open_conflicts"]) or "-",
+            "conflict_decision_ids": ";".join(meta["conflict_decisions"]) or "-",
+            "review_status": status,
             "reviewer": "",
-            "status": "PARTIAL" if not req_ids else "TRACED",
+            "review_date": "",
+            "outstanding_work": meta["outstanding_work"],
+        })
+    for source_id, path in AGENT_SPEC_SOURCES:
+        rows.append({
+            "source_id": source_id,
+            "source": path,
+            "scope": "operational authoring specification",
+            "sections": "entire document",
+            "revision": SOURCE_REVISION,
+            "requirement_ids": "-",
+            "mapped_days": "",
+            "mapped_projects": "-",
+            "mapped_milestones": "-",
+            "conflicts": "-",
+            "conflict_decision_ids": "C-002" if path.endswith("OUTPUT-MANIFEST.md") else "-",
+            "review_status": "INSPECTED",
+            "reviewer": "",
+            "review_date": "",
+            "outstanding_work": "Governs authoring quality; not a curriculum scope source.",
         })
     return rows
 
@@ -2402,7 +2796,7 @@ def _outcomes(day: dict[str, Any]) -> str:
 
 def _practical(day: dict[str, Any]) -> str:
     if day["authoring_status"] == "AUTHORED":
-        return f"{day['lab_id']}: {day['build']}"
+        return day["build"]
     return f"PLANNED - guided build not yet authored ({day['lab_id']})."
 
 
@@ -2476,7 +2870,14 @@ def write_registry(root: Path, model: dict[str, Any]) -> None:
             }
             for p in model["projects"]
         ],
-        "project_milestones": model["milestones"],
+        "project_milestones": [
+            {
+                **milestone,
+                "start_day": _module_day(model["modules"], milestone["module"], milestone["start"]),
+                "end_day": _module_day(model["modules"], milestone["module"], milestone["end"]),
+            }
+            for milestone in model["milestones"]
+        ],
         "mandatory_ai_topics": [
             {
                 "id": t["id"],
@@ -2514,6 +2915,7 @@ def write_day_map(root: Path, model: dict[str, Any]) -> None:
         "milestone_kinds", "build_context", "project_application", "transfer_from",
         "transfer_concept", "transfer_reason", "transfer_to", "recall_prompts",
         "integration_checkpoint", "study_hours", "lesson_type",
+        "review_status", "reviewer", "review_date",
     ]
     rows = []
     for day in model["days"]:
@@ -2560,6 +2962,9 @@ def write_day_map(root: Path, model: dict[str, Any]) -> None:
             "integration_checkpoint": _integration_checkpoint(day),
             "study_hours": FOCUSED_HOURS_PER_DAY,
             "lesson_type": day["lesson_type"],
+            "review_status": "NOT_REVIEWED",
+            "reviewer": "",
+            "review_date": "",
         })
     _write_csv(root / "reference" / "DAY-MAP.csv", columns, rows)
 
@@ -2917,11 +3322,26 @@ def write_requirement_traceability(root: Path, model: dict[str, Any]) -> None:
     _write_csv(root / "reference" / "requirement-traceability.csv", columns, rows)
 
 
+def write_requirement_evidence(root: Path, model: dict[str, Any]) -> None:
+    columns = [
+        "requirement_id", "source_document", "source_section", "requirement_description",
+        "day_id", "learning_outcome", "practical_activity", "assessment_id",
+        "assessment_criterion", "project_milestone", "evidence_description",
+        "authoring_status", "evidence_status", "review_status", "verification_status",
+        "reviewer", "verification_evidence",
+    ]
+    _write_csv(root / "reference" / "requirement-evidence.csv", columns,
+               model["requirement_evidence"])
+
+
 def write_content_conservation(root: Path, model: dict[str, Any]) -> None:
     columns = ["old_outcome_id", "old_day", "old_module_id", "old_module_name",
-               "old_title", "old_objective", "new_day_ids", "mapping_status",
-               "rationale", "concept_overlap", "assessment_id", "project_milestone",
-               "instructional_evidence"]
+               "old_title", "old_objective", "old_practical", "old_independent",
+               "old_testing", "new_day_ids", "mapping_status", "preservation_decision",
+               "mapping_relationship", "rationale", "explanation", "concept_overlap",
+               "new_learning_outcomes", "new_practical_activities",
+               "new_assessment_evidence", "assessment_id", "project_milestone",
+               "instructional_evidence", "review_status", "verification_status"]
     rows = list(model["conservation_resolved"])
     total_old = len(rows)
     retained = sum(1 for r in rows if r["mapping_status"] not in {"NOT_YET_MAPPED", "DEFECT"})
@@ -2937,34 +3357,82 @@ def write_content_conservation(root: Path, model: dict[str, Any]) -> None:
 
 
 def write_duration_justification(root: Path, model: dict[str, Any]) -> None:
-    columns = ["block", "days", "category", "evidence", "reason"]
+    columns = [
+        "block", "day_id", "days", "category", "requirement_id", "competency",
+        "why_dedicated", "why_not_existing", "prerequisite_knowledge",
+        "practical_deliverable", "independent_practice", "assessment_method",
+        "project_integration", "evidence", "reason", "review_status",
+    ]
     rows = [{
         "block": "BASE-330",
+        "day_id": "",
         "days": 330,
         "category": "original 330-day source content",
+        "requirement_id": "BASE-330",
+        "competency": "All original 330 baseline outcomes (see content-conservation.csv).",
+        "why_dedicated": "The 300 core plus 30 former extension days are the conserved baseline.",
+        "why_not_existing": "This block is the existing baseline, not an addition.",
+        "prerequisite_knowledge": "Not applicable to the baseline block.",
+        "practical_deliverable": "Baseline artifacts recorded in content-conservation.csv.",
+        "independent_practice": "Baseline independent practice conserved per outcome.",
+        "assessment_method": "Baseline module gates A-001..A-020 where mapped.",
+        "project_integration": "Baseline project artifacts.",
         "evidence": "MASTER-CURRICULUM.md; PROJECT-MAP.md",
         "reason": "The original core plus former extension content, conserved at outcome granularity in content-conservation.csv.",
+        "review_status": "NOT_REVIEWED",
     }]
     for row in model["duration_additions"]:
         rows.append({
             "block": row["day_id"],
+            "day_id": row["day_id"],
             "days": 1,
             "category": row["category"],
+            "requirement_id": row["requirement_id"],
+            "competency": row["competency"],
+            "why_dedicated": row["why_dedicated"],
+            "why_not_existing": row["why_not_existing"],
+            "prerequisite_knowledge": row["prerequisite_knowledge"],
+            "practical_deliverable": row["practical_deliverable"],
+            "independent_practice": row["independent_practice"],
+            "assessment_method": row["assessment_method"],
+            "project_integration": row["project_integration"],
             "evidence": row["evidence"],
             "reason": row["reason"],
+            "review_status": row["review_status"],
         })
     for row in model["duration_justification"]:
         rows.append({
             "block": "NOTE-" + row["block"],
+            "day_id": "",
             "days": 0,
             "category": "allocation note (already counted above)",
+            "requirement_id": "-",
+            "competency": row["block"],
+            "why_dedicated": row["reason"],
+            "why_not_existing": "This is a planning note, not an additional day.",
+            "prerequisite_knowledge": "See the corresponding allocation category.",
+            "practical_deliverable": "Covered by the per-day rows.",
+            "independent_practice": "Covered by the per-day rows.",
+            "assessment_method": "Covered by the per-day rows.",
+            "project_integration": "Covered by the per-day rows.",
             "evidence": "MASTER-CURRICULUM.md",
             "reason": row["reason"],
+            "review_status": "NOT_REVIEWED",
         })
     rows.append({
-        "block": "TOTAL", "days": model["total_days"], "category": "sum",
+        "block": "TOTAL", "day_id": "", "days": model["total_days"], "category": "sum",
+        "requirement_id": "-",
+        "competency": "All planned study days.",
+        "why_dedicated": "Sum of the conserved baseline and every justified additional day.",
+        "why_not_existing": "Not applicable to the total.",
+        "prerequisite_knowledge": "Not applicable to the total.",
+        "practical_deliverable": "See per-day rows.",
+        "independent_practice": "See per-day rows.",
+        "assessment_method": "See per-day rows.",
+        "project_integration": "See per-day rows.",
         "evidence": f"{model['authored_day_count']} authored days, {model['planned_day_count']} planned days",
         "reason": "330 conserved source days plus one justified row per additional day; matched against the generated day plan by the validator.",
+        "review_status": "NOT_REVIEWED",
     })
     _write_csv(root / "reference" / "duration-justification.csv", columns, rows)
 
@@ -2989,6 +3457,13 @@ def write_defect_register(root: Path, model: dict[str, Any]) -> None:
 
 
 def write_source_audit(root: Path, model: dict[str, Any]) -> None:
+    audit_columns = [
+        "source_id", "source", "scope", "sections", "revision", "requirement_ids",
+        "mapped_days", "mapped_projects", "mapped_milestones", "conflicts",
+        "conflict_decision_ids", "review_status", "reviewer", "review_date",
+        "outstanding_work",
+    ]
+    _write_csv(root / "reference" / "source-audit.csv", audit_columns, model["source_audit"])
     conservation = model["conservation_resolved"]
     mapped = sum(1 for r in conservation if r["mapping_status"] not in {"NOT_YET_MAPPED", "DEFECT"})
     unmapped = [r for r in conservation if r["mapping_status"] in {"NOT_YET_MAPPED", "DEFECT"}]
@@ -2999,7 +3474,7 @@ def write_source_audit(root: Path, model: dict[str, Any]) -> None:
         "# Source Audit",
         "",
         "```yaml",
-        "audit_date: 2026-12-15",
+        "audit_date: 2026-12-16",
         'auditor: "tools/generate_curriculum_plan.py (generated audit; human review pending)"',
         "sources_read:",
         "  - MASTER-CURRICULUM.md",
@@ -3026,14 +3501,20 @@ def write_source_audit(root: Path, model: dict[str, Any]) -> None:
         "",
         "## Per-source audit",
         "",
-        "| Source | Scope | Revision | Requirement IDs | Mapped days | Conflicts | Reviewer | Status |",
-        "|---|---|---|---|---:|---|---|---|",
+        "The machine-readable audit is `reference/source-audit.csv`. Mapped days are the",
+        "specific days that evidence a requirement from that source; a source is never",
+        "credited with all days merely by being authoritative.",
+        "",
+        "| Source | Sections | Revision | Requirement IDs | Mapped days | Mapped projects | Conflicts | Decisions | Reviewer | Status |",
+        "|---|---|---|---|---:|---|---|---|---|---|",
     ]
     for row in model["source_audit"]:
+        mapped_days = [d for d in row["mapped_days"].split(";") if d]
         lines.append(
-            f"| {row['source']} | {row['scope']} | {row['revision']} | "
-            f"{row['requirement_ids']} | {row['mapped_day_count']} | {row['conflicts']} | "
-            f"{row['reviewer'] or 'pending'} | {row['status']} |"
+            f"| {row['source']} | {row['sections']} | {row['revision']} | "
+            f"{row['requirement_ids']} | {len(mapped_days)} | {row['mapped_projects']} | "
+            f"{row['conflicts']} | {row['conflict_decision_ids']} | "
+            f"{row['reviewer'] or 'pending'} | {row['review_status']} |"
         )
     lines += [
         "",
@@ -3180,8 +3661,10 @@ ARTIFACT_FILES = [
     "reference/new-topics-traceability.csv",
     "reference/project-traceability.csv",
     "reference/requirement-traceability.csv",
+    "reference/requirement-evidence.csv",
     "reference/content-conservation.csv",
     "reference/duration-justification.csv",
+    "reference/source-audit.csv",
     "reference/DEFECT-REGISTER.md",
     "reference/SOURCE-AUDIT.md",
 ]
@@ -3197,6 +3680,7 @@ def write_all(root: Path) -> dict[str, Any]:
     write_new_topic_traceability(root, model)
     write_project_traceability(root, model)
     write_requirement_traceability(root, model)
+    write_requirement_evidence(root, model)
     write_content_conservation(root, model)
     write_duration_justification(root, model)
     write_defect_register(root, model)

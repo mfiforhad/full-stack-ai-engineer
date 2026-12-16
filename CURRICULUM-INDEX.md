@@ -154,7 +154,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** process, operating system
 - **Guided build:** Read a printed hello.py, then run it under the shell while narrating when the interpreter reads the file, when the process starts and where its variables live.
-- **Practical implementation:** LAB-001: LAB-001: draw a four-box trace of `python hello.py` (storage -> memory -> CPU -> output) and annotate each arrow with the step it represents.
+- **Practical implementation:** LAB-001: draw a four-box trace of `python hello.py` (storage -> memory -> CPU -> output) and annotate each arrow with the step it represents.
 - **Independent challenge:** Given a script that sums a CSV, predict the failing layer for a missing file, an empty file and a 2 GB file before running any of them.
 - **Testing/debugging:** Run the three cases; record the actual error layer and correct any prediction that was wrong.
 - **Assessment evidence:** The learner's four-box trace plus a three-case prediction table that correctly separates storage, memory, CPU, process and OS failures.
@@ -192,7 +192,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** relative path, file permission
 - **Guided build:** Walk a project tree in the shell, then flip one file from readable to non-readable and watch the same command fail.
-- **Practical implementation:** LAB-002: LAB-002: build a small project tree, move files using absolute and relative paths, and set permissions so read.py succeeds and write.py is denied.
+- **Practical implementation:** LAB-002: build a small project tree, move files using absolute and relative paths, and set permissions so read.py succeeds and write.py is denied.
 - **Independent challenge:** Repair a dataset script that fails only when launched from a different directory, without hard-coding an absolute path.
 - **Testing/debugging:** Run each command from two working directories, once with a hidden file and once with a permission-restricted file.
 - **Assessment evidence:** The repaired tree plus a command, working-directory and result table that accounts for every failure.
@@ -230,7 +230,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** pipe, exit code
 - **Guided build:** Chain grep, sort and wc to count error lines, then read the exit status after a success and a failure.
-- **Practical implementation:** LAB-003: LAB-003: write a shell pipeline that filters a CSV, sorts a column and writes a report, then fails with a nonzero exit code on bad input.
+- **Practical implementation:** LAB-003: write a shell pipeline that filters a CSV, sorts a column and writes a report, then fails with a nonzero exit code on bad input.
 - **Independent challenge:** Rewrite a copy-pasted command so it stops on the first failure and explains each exit code.
 - **Testing/debugging:** Run the pipeline with valid input, malformed input and a missing command; compare exit codes and stderr.
 - **Assessment evidence:** The pipeline plus an exit-code table covering success, malformed input and missing command.
@@ -268,7 +268,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** virtual environment, lockfile
 - **Guided build:** Create a virtual environment, install a pinned package set, freeze it, then rebuild the environment from the freeze in a second folder.
-- **Practical implementation:** LAB-004: LAB-004: produce a requirements or lockfile, a make setup target and a short README that rebuilds the environment from scratch.
+- **Practical implementation:** LAB-004: produce a requirements or lockfile, a make setup target and a short README that rebuilds the environment from scratch.
 - **Independent challenge:** Break the lockfile with an incompatible pin and decide whether to upgrade the pin or the code; justify the choice.
 - **Testing/debugging:** Install twice from the lockfile and diff the resolved versions; test the setup script in a clean directory.
 - **Assessment evidence:** A clean-room rebuild log plus a lockfile diff proving the environment is reproducible.
@@ -306,7 +306,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** commit, branch, merge
 - **Guided build:** Initialise a repository, commit the setup from DAY-004, then create a branch that changes one file and merge it.
-- **Practical implementation:** LAB-005: LAB-005: commit the P-001 starter with a .gitignore that excludes the virtual environment and secrets; open a branch, make a change and merge it.
+- **Practical implementation:** LAB-005: commit the P-001 starter with a .gitignore that excludes the virtual environment and secrets; open a branch, make a change and merge it.
 - **Independent challenge:** Recover a file deleted in an earlier commit without rewriting history, and explain the recovery path.
 - **Testing/debugging:** Create a deliberate conflict, resolve it, and verify the merged tree still runs the DAY-004 setup.
 - **Assessment evidence:** A clean commit graph, a resolved conflict and a secret-removal note.
@@ -344,7 +344,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** acceptance criterion, definition of done
 - **Guided build:** Rewrite make the budget app better into one problem statement, three acceptance criteria and an out-of-scope list.
-- **Practical implementation:** LAB-006: LAB-006: write the problem brief and acceptance criteria for a single P-001 feature such as adding a transaction.
+- **Practical implementation:** LAB-006: write the problem brief and acceptance criteria for a single P-001 feature such as adding a transaction.
 - **Independent challenge:** Review a peer brief and mark every criterion that cannot be tested, then rewrite it.
 - **Testing/debugging:** Check each acceptance criterion against a concrete input/output pair; reject any criterion that admits two readings.
 - **Assessment evidence:** A one-page brief whose every acceptance criterion has a matching test case.
@@ -382,7 +382,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** breakpoint, environment variable
 - **Guided build:** Run a small program under a debugger, set a breakpoint, inspect variables and step over a function call.
-- **Practical implementation:** LAB-007: LAB-007: debug a failing money-rounding function, then add a secret scan to the repository's pre-commit routine.
+- **Practical implementation:** LAB-007: debug a failing money-rounding function, then add a secret scan to the repository's pre-commit routine.
 - **Independent challenge:** Diagnose a program that works in one shell and fails in another because an environment variable is missing.
 - **Testing/debugging:** Reproduce the failure with the debugger, confirm the fix, and run the secret scan on a clean tree.
 - **Assessment evidence:** A debugger session log, the fix, and a clean secret-scan result.
@@ -420,7 +420,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** reproducibility, version control, debugging, secret hygiene
 - **Guided build:** Run the gate checklist against the P-001 starter: rebuild the environment, show the commit graph, debug one planted bug and clear the secret scan.
-- **Practical implementation:** LAB-008: LAB-008: assemble the foundations portfolio: setup script, repository, debug log and scan result in one folder.
+- **Practical implementation:** LAB-008: assemble the foundations portfolio: setup script, repository, debug log and scan result in one folder.
 - **Independent challenge:** Given a broken starter, find and fix the setup, permission, git and secret problems without a checklist.
 - **Testing/debugging:** Verify the gate checklist end to end from a clean checkout.
 - **Assessment evidence:** A signed gate checklist with reproducible commands and observed results for all four foundations.
@@ -460,7 +460,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** variable, type
 - **Guided build:** Evaluate a set of expressions by hand, then check them in the interpreter, including integer division and string concatenation.
-- **Practical implementation:** LAB-009: LAB-009: write typed variable declarations and expressions for a P-001 transaction record and assert the expected types.
+- **Practical implementation:** LAB-009: write typed variable declarations and expressions for a P-001 transaction record and assert the expected types.
 - **Independent challenge:** Find three expressions in a starter that rely on implicit coercion and make the types explicit.
 - **Testing/debugging:** Test boundary values (zero, negative, very large) for each numeric type and record the result type.
 - **Assessment evidence:** A type table for every P-001 field plus a passing assertion script.
@@ -498,7 +498,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** conditional, loop, accumulator
 - **Guided build:** Trace a loop that sums transactions by hand, then run it and compare each step with the trace.
-- **Practical implementation:** LAB-010: LAB-010: implement filter_transactions and running_balance with explicit termination and an accumulator.
+- **Practical implementation:** LAB-010: implement filter_transactions and running_balance with explicit termination and an accumulator.
 - **Independent challenge:** Rewrite a loop that can run forever so termination is provable, and add a test for the empty list.
 - **Testing/debugging:** Test empty input, one item, all items excluded and a boundary threshold.
 - **Assessment evidence:** A hand trace matched to program output plus tests for empty, single and boundary inputs.
@@ -536,7 +536,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** function, parameter, pure function
 - **Guided build:** Split a 30-line script into three functions and show that each can be tested alone.
-- **Practical implementation:** LAB-011: LAB-011: implement add_transaction, summarize and format_amount as pure functions with typed parameters.
+- **Practical implementation:** LAB-011: implement add_transaction, summarize and format_amount as pure functions with typed parameters.
 - **Independent challenge:** Refactor a function that both mutates global state and returns a value into pure input/output form.
 - **Testing/debugging:** Test each function with valid, boundary and invalid arguments.
 - **Assessment evidence:** Three pure functions with unit tests and a before/after refactor note.
@@ -574,7 +574,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** invariant, precondition, postcondition
 - **Guided build:** Annotate a money-transfer function with its precondition, postcondition and invariant, then test each.
-- **Practical implementation:** LAB-012: LAB-012: add assertions and tests for the invariants of the P-001 transaction functions.
+- **Practical implementation:** LAB-012: add assertions and tests for the invariants of the P-001 transaction functions.
 - **Independent challenge:** Break one invariant on purpose, find the failing test, and decide whether the code or the invariant is wrong.
 - **Testing/debugging:** Test the boundary that violates each precondition and confirm the postcondition still holds for valid input.
 - **Assessment evidence:** A function contract table plus tests that fail when each invariant is broken.
@@ -612,7 +612,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** list, dictionary, grouping
 - **Guided build:** Group transactions by category with a dictionary and compare the result with a list-based version.
-- **Practical implementation:** LAB-013: LAB-013: implement group_by_category and totals_by_category returning new collections.
+- **Practical implementation:** LAB-013: implement group_by_category and totals_by_category returning new collections.
 - **Independent challenge:** Rewrite an aggregation that mutates its input so the input is unchanged, and prove it with a test.
 - **Testing/debugging:** Test empty, single-group and many-group inputs; assert the input is unchanged.
 - **Assessment evidence:** Two aggregation functions plus tests that assert inputs are not mutated.
@@ -650,7 +650,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** trace, decomposition
 - **Guided build:** Trace a transaction pipeline on paper, marking the value at each function boundary.
-- **Practical implementation:** LAB-014: LAB-014: integrate the DAY-009 to DAY-013 functions into one program and record a trace for a sample input.
+- **Practical implementation:** LAB-014: integrate the DAY-009 to DAY-013 functions into one program and record a trace for a sample input.
 - **Independent challenge:** Given a wrong total, locate the first function whose output diverges from the hand trace.
 - **Testing/debugging:** Re-run the trace on an empty input and a boundary input; confirm the program stops with a clear error.
 - **Assessment evidence:** A completed trace table plus a located and fixed defect.
@@ -688,7 +688,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** algorithm, trace
 - **Concepts applied independently:** algorithm, pseudocode, complexity intuition
 - **Guided build:** Write pseudocode for finding the largest transaction, trace it, then implement it.
-- **Practical implementation:** LAB-015: LAB-015: design and implement top_n_by_amount from pseudocode, including ties and n larger than the list.
+- **Practical implementation:** LAB-015: design and implement top_n_by_amount from pseudocode, including ties and n larger than the list.
 - **Independent challenge:** Compare two algorithms for the same task by step count and choose one with a written justification.
 - **Testing/debugging:** Test ties, n=0, n greater than length and negative amounts.
 - **Assessment evidence:** Pseudocode, a step-count comparison and tests for ties and boundaries.
@@ -726,7 +726,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** percentage, rounding
 - **Guided build:** Compute a discount and a tax rate by hand, then compare with float and Decimal results.
-- **Practical implementation:** LAB-016: LAB-016: implement apply_rate and percent_of with an explicit rounding policy.
+- **Practical implementation:** LAB-016: implement apply_rate and percent_of with an explicit rounding policy.
 - **Independent challenge:** Find a percentage calculation that rounds differently from the stated policy and fix it.
 - **Testing/debugging:** Test 0%, 100%, a repeating fraction and a negative amount.
 - **Assessment evidence:** A rounding-policy note plus tests that pin the chosen rule.
@@ -764,7 +764,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** decimal, currency, bankers rounding
 - **Guided build:** Convert a float price to Decimal, add tax with the policy, and compare the two results.
-- **Practical implementation:** LAB-017: LAB-017: implement the P-001 money type with Decimal, currency and bankers rounding, and reject float inputs.
+- **Practical implementation:** LAB-017: implement the P-001 money type with Decimal, currency and bankers rounding, and reject float inputs.
 - **Independent challenge:** Audit the M02 code for float money and replace every occurrence with Decimal.
 - **Testing/debugging:** Test exact cents, half-cent boundaries, large amounts and mixed currencies.
 - **Assessment evidence:** A money-type implementation with boundary tests and a float-audit note.
@@ -802,7 +802,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** mean, median, variance
 - **Guided build:** Compute mean and median for a small ledger by hand, then compare with code and a skewed dataset.
-- **Practical implementation:** LAB-018: LAB-018: implement summary statistics for transaction amounts with tests.
+- **Practical implementation:** LAB-018: implement summary statistics for transaction amounts with tests.
 - **Independent challenge:** Explain why mean and median disagree on a skewed ledger and which to report.
 - **Testing/debugging:** Test a single value, all-equal values and a heavily skewed set.
 - **Assessment evidence:** Hand calculations matched to code plus a note on mean versus median.
@@ -840,7 +840,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** none
 - **Concepts applied independently:** regression, evaluation
 - **Guided build:** Recompute a monthly summary from the ledger by hand and compare with the program.
-- **Practical implementation:** LAB-019: LAB-019: produce a review report comparing money precision, rates and statistics against hand checks.
+- **Practical implementation:** LAB-019: produce a review report comparing money precision, rates and statistics against hand checks.
 - **Independent challenge:** Introduce a rounding regression, detect it from the report, and fix it.
 - **Testing/debugging:** Re-run all numeric tests after the fix; confirm no other figure changed.
 - **Assessment evidence:** A review report with hand calculations, a detected regression and the fix.
@@ -878,7 +878,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Concepts revisited:** statistics
 - **Concepts applied independently:** correctness, precision, statistics
 - **Guided build:** Run the gate checklist: invariants, edge cases, money precision and a statistical summary.
-- **Practical implementation:** LAB-020: LAB-020: assemble the P-001:M-01 deliverable: CLI finance logic with decimal money and summary math.
+- **Practical implementation:** LAB-020: assemble the P-001:M-01 deliverable: CLI finance logic with decimal money and summary math.
 - **Independent challenge:** Given a broken ledger implementation, find the logic, precision and statistics defects and fix them.
 - **Testing/debugging:** Run the full test suite from a clean checkout and confirm the gate checklist.
 - **Assessment evidence:** A signed gate checklist with passing tests for logic, edge cases, precision and statistics.

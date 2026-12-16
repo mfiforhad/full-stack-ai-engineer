@@ -258,6 +258,33 @@ registry. Technology-specific instructions must identify tested
 versions and a verification date. Foundational concepts should remain
 stable even as individual libraries and provider APIs change.
 
+Current validated state (2026-12-16, `validate_curriculum.py --planned`:
+0 errors, 3 expected pending-content warnings):
+
+- **Days:** 20 authored days and 410 planned days in `DAY-MAP.csv`. All 20
+  authored days carry explicit `NOT_REVIEWED` status; no day is
+  `REVIEWED` or `APPROVED`.
+- **Requirement evidence:** 44 of 45 requirements have day-level
+  evidence rows (41 `PLANNED`, 3 `AUTHORED`, 0 `VERIFIED`) and `RD-01`
+  is `NAVIGATION_ONLY`. `reference/requirement-evidence.csv` has 228
+  rows: 193 `PLANNED`, 30 `AUTHORED`, 5 `ASSESSED`, 0 `VERIFIED`.
+- **Conservation:** 330 baseline outcomes are accounted for: 212
+  `REORDERED`, 74 `MERGED`, 40 `PRESERVED`, 2 `EXPANDED`, 1 `SPLIT`,
+  and 1 `NOT_YET_MAPPED` (`OLD-221`, Kubernetes). The split outcome
+  `OLD-251` maps to `DAY-322` and `DAY-323`.
+- **Source audit:** 18 documents are audited in
+  `reference/source-audit.csv` (8 authoritative sources plus 10
+  `agent-spec` documents): 10 `INSPECTED`, 7 `REQUIREMENTS_MAPPED`, and
+  1 `CONFLICTS_UNRESOLVED` (open decision `C-006` in
+  `reference/SOURCE-DECISIONS.md`). No source is `REVIEWED_APPROVED`,
+  so `SOURCE-AUDIT.md` remains `PARTIAL`.
+- **Not yet generated:** lessons under `book/` and project
+  specifications under `projects/`; `--strict` is not yet expected to
+  pass.
+
+Human review is required to move content or evidence to `REVIEWED`,
+`APPROVED` or `VERIFIED`; validator runs never approve content.
+
 ## Mandatory engineering disciplines
 
 The pathway explicitly requires all 25 disciplines below. They are

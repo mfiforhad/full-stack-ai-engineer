@@ -11,8 +11,9 @@ registry and rules. Both use only the Python standard library.
 # Check the plan model and detect drift against committed artifacts (no writes)
 python tools/generate_curriculum_plan.py --check
 
-# Regenerate registry, day map, module allocation, index, traceability CSVs,
-# content-conservation, duration justification, defect register and source audit
+# Regenerate the registry, day map, module allocation, index and every
+# traceability/conservation/audit artifact (including requirement-evidence.csv,
+# source-audit.csv, duration-justification.csv, DEFECT-REGISTER.md and SOURCE-AUDIT.md)
 python tools/generate_curriculum_plan.py
 ```
 
@@ -63,13 +64,17 @@ Exit codes:
   per-module row counts matching the registry, valid stage/module,
   positive study hours, and valid discipline/topic/project/assessment
   references. Each day carries an `authoring_status` of `AUTHORED` or
-  `PLANNED`: authored days require non-empty objective, concepts,
-  guided build, practical activity, independent challenge, testing,
-  failure experiment, assessment evidence, integration checkpoint,
-  project application, recall prompts and transfer metadata; planned
-  days must carry an objective and concepts and explicit `PLANNED - ...`
-  markers for pending activity text. `--authored` additionally rejects
-  generic filler in planned-day instruction fields.
+  `PLANNED` plus an explicit `review_status` (`NOT_REVIEWED`,
+  `REVIEW_REQUIRED`, `REVIEWED`, `APPROVED`), `reviewer` and
+  `review_date`. Validation never promotes content: `REVIEWED`/`APPROVED`
+  require a named human reviewer and ISO date, planned days cannot be
+  approved, and reviewer metadata is rejected on unreviewed days.
+  Authored days require distinct observable learning outcomes that use
+  the day's content, content-aligned practical work (artifact id, not
+  generic text), testing/failure/assessment evidence, recall prompts
+  and integration checkpoints, with duplicate/copied template checks.
+  Planned days must carry explicit `PLANNED - ...` markers; `--authored`
+  rejects filler in planned-day fields.
 - Day dependency graph: explicit prerequisite day IDs (no implicit
   previous-day or assessment fallback), no forward references or cycles,
   and transfer targets that are real later days or milestones whose
@@ -101,22 +106,51 @@ Exit codes:
   prerequisites, and at least one milestone per project. Project
   prerequisites must be backed by milestone-level dependencies.
 - `reference/content-conservation.csv`: all 330 original outcomes are
-  accounted for at outcome level, with valid new day references, mapping
-  status, rationale for unmapped/defect rows, and instructional evidence.
+  accounted for at outcome level with the old instructional content,
+  new learning outcomes, practical activities, assessment evidence,
+  preservation decision, mapping relationship, explanation and review
+  state. `PRESERVED` targets require real outcomes/assessment evidence
+  when the target is authored and must share a listed concept; `SPLIT`
+  needs at least two targets, `MERGED` exactly one, `REORDERED` must not
+  point at its original day, `NOT_YET_MAPPED` needs a rationale and no
+  target, and `OLD-221` must remain explicitly `NOT_YET_MAPPED`.
 - `reference/duration-justification.csv`: a base 330-day block, one
-  row for every added day `DAY-331`…`DAY-430`, and notes, with no
-  duplicate day rows; evidence is required for each added day and the
-  total matches the registry.
-- `reference/requirement-traceability.csv`: source-document requirement
-  rows with resolution status, day-level lesson/practical/assessment/
-  milestone/project evidence, review status and verifier; `AUTHORED`/
-  `ASSESSED`/`VERIFIED` require evidence, `VERIFIED` requires a
-  `REVIEWED` record, and declared disciplines need day-level teaching or
-  assessment evidence (no module-level inheritance).
-- `reference/SOURCE-AUDIT.md`: generated audit naming all eight sources,
-  authoring-status counts, coverage and decision pointers. `COMPLETE`
-  is rejected while pending work remains, and an open decision is never
-  silently closed.
+  day-specific row for every added day `DAY-331`…`DAY-430`, and notes,
+  with no duplicate rows. Every added day must name a known
+  requirement, an allowed category, competency, why it is dedicated,
+  why existing days cannot carry it, prerequisites, practical
+  deliverable, independent practice, assessment method, project
+  integration and artifact/assessment/topic evidence.
+- `reference/requirement-traceability.csv` and
+  `reference/requirement-evidence.csv`: source-document requirement
+  rows plus one day-level evidence row per selected day with source
+  section, learning outcome, practical activity, assessment id and
+  criterion, milestone, evidence description, authoring/evidence/review
+  and verification states. `AUTHORED` rows must cite authored days with
+  real content; `PLANNED` rows may not fabricate outcomes; `ASSESSED`
+  needs an assessment; `VERIFIED` needs a named reviewer and
+  verification evidence; disciplines, projects and lesson ids must agree
+  with actual day content rather than module membership.
+- `reference/SOURCE-AUDIT.md` and `reference/source-audit.csv`:
+  machine-readable audit of all eight sources plus the ten `agent-spec`
+  documents, with sections, revision, requirement ids, evidence-backed
+  mapped days, projects, milestones, conflicts, review state and
+  outstanding work. Source review states advance explicitly
+  (`NOT_INSPECTED` → `INSPECTED` → `REQUIREMENTS_EXTRACTED` →
+  `REQUIREMENTS_MAPPED` → `CONFLICTS_UNRESOLVED` →
+  `REVIEWED_APPROVED`). `COMPLETE` is rejected unless every source is
+  `REVIEWED_APPROVED` with reviewer/date, all lessons exist and every
+  requirement is `VERIFIED`.
+- Registry `project_milestones`: in addition to module/day ranges,
+  `start_day`/`end_day` must agree with module start plus offsets,
+  prerequisites must finish before dependants start, and at least one
+  day in the milestone range must apply its project and name the
+  milestone for transfer.
+- Review-state workflow: generated content starts `NOT_REVIEWED`;
+  `REVIEWED` and `APPROVED` are human review decisions only and require
+  `reviewer` plus an ISO `review_date`. No validator run approves
+  content, and `NOT_REVIEWED`/`REVIEW_REQUIRED` must not carry reviewer
+  metadata.
 - Generated lessons: required YAML fields plus non-empty transfer
   metadata and template sections.
 - Generated projects: required metadata, all three stages, the

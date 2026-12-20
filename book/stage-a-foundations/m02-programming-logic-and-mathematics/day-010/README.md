@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "P-001:M-01 - apply conditions and loops to transaction filtering and running totals."
+build_context: "P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01"
 project_application: "Lets P-001 filter and total transactions without silent infinite loops."
 transfer_from: "Prior build: DAY-009"
 transfer_to: "DAY-013 - Collections, iteration and aggregation"
@@ -200,6 +200,9 @@ See resources.md. The examples use basic Python control flow; record your instal
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
+- **Project application:** Lets P-001 filter and total transactions without silent infinite loops.
 
 - **Transfer from:** Prior build: DAY-009
 - **Transfer to:** DAY-013 - Collections, iteration and aggregation

@@ -1,0 +1,157 @@
+---
+day_id: DAY-004
+title: "Editors, environments and reproducible setup"
+stage: A
+module: 1
+mandatory_disciplines: [D-012]
+prerequisites: [DAY-003]
+lesson_type: introduction
+related_projects: []
+practical_exercises: [LAB-004]
+assessment_ids: [A-001]
+effort_hours: 5
+status: DRAFTED
+review_status: NOT_REVIEWED
+reviewer: ""
+review_date: ""
+build_context: "Module M01 foundations; create an isolated and reproducible Python environment."
+project_application: "Gives P-001 a reproducible environment before its money logic is written."
+transfer_from: "Prior build: DAY-003"
+transfer_to: "DAY-005 - Git as a safety net"
+recall_prompts:
+  - "What problem does a virtual environment solve?"
+  - "Why is a floating version not reproducible?"
+  - "How do you rebuild from a lock snapshot?"
+integration_checkpoint: "Commit the lock snapshot and setup target; DAY-005 puts them under version control."
+failure_experiment: "Install a floating version, compare resolved versions, then restore the recorded dependency snapshot."
+---
+
+# DAY-004 — Editors, environments and reproducible setup
+
+## 1. Context — the problem
+
+A program can work on one computer and fail on another because the Python interpreter or installed packages differ. An editor is where you change files; an interpreter is the program that runs Python code. A virtual environment isolates project packages. A dependency declaration records what the project needs, while a lock snapshot records the exact resolved versions used for a reproducible installation. This day creates the setup baseline before P-001's finance logic grows.
+
+## 2. Measurable learning outcomes
+
+- Create and activate an isolated virtual environment.
+- Pin dependencies in a lock snapshot and reinstall from it.
+- Explain why an unpinned install is not reproducible.
+
+## 3. Prerequisites
+
+- DAY-003: terminal, shell arguments and exit statuses.
+- Python 3 installed and available as `python` (or use your platform's documented launcher).
+
+## 4. Key vocabulary
+
+| Term | Meaning |
+|---|---|
+| Interpreter | Program that executes Python source. |
+| Virtual environment | Project-local Python environment with isolated package installation. |
+| Dependency | A package required by the project. |
+| Pin | An exact version constraint, such as `package==1.2.3`. |
+| Lock snapshot | A record of the exact resolved package versions for an environment. |
+
+## 5. First-principles explanation
+
+The same Python source can behave differently if different interpreters or package versions are used. A virtual environment gives each project a separate package location and activation scripts that select its interpreter. It does not install a separate operating system or make all machine details identical. Reproducibility also depends on the Python version, platform, package index, build tools and native libraries. A requirements file with broad ranges is a dependency declaration; a frozen list of exact versions is a snapshot. Keep both the setup instructions and the snapshot under version control, then prove them by rebuilding from a clean folder.
+
+## 6. Visual model
+
+```mermaid
+flowchart TD
+    A[Clone project] --> B[Choose Python interpreter]
+    B --> C[Create virtual environment]
+    C --> D[Install pinned dependencies]
+    D --> E[Run tests]
+    E --> F[Record resolved versions]
+    F --> G[Rebuild in a clean directory]
+```
+
+The sequence is: choose the interpreter, isolate packages, install the declared versions, test, record the resolution and repeat the setup elsewhere.
+
+## 7. Small example
+
+Run `python --version`, then `python -m venv .venv`. Activate with `source .venv/bin/activate` on POSIX shells or `.venv\\Scripts\\Activate.ps1` in PowerShell. Run `python -m pip --version` and `deactivate`. Compare the interpreter path before and after activation.
+
+## 8. Five-hour learning plan
+
+| Time | Work | Evidence |
+|---|---|---|
+| 45 min | Read and inspect interpreter paths. | Version/path note. |
+| 90 min | Create and populate the environment. | Setup script and snapshot. |
+| 75 min | Rebuild in a second directory. | Clean rebuild log. |
+| 45 min | Compare installed versions and test. | Version diff and test output. |
+| 30 min | Explain pin vs lock snapshot. | Recall answers. |
+| 15 min | Commit setup files. | Git commit. |
+
+## 9. Guided implementation
+
+1. Inspect `starter/environment_tools.py` and complete the two functions.
+2. Create an environment with `python -m venv .venv`.
+3. Activate it, check the interpreter and pip paths, then install the pinned test dependency in your own practice environment if needed.
+4. Capture the resolved packages with `python -m pip freeze --all > requirements.lock.txt`.
+5. Create a second environment and install from that snapshot with `python -m pip install -r requirements.lock.txt`.
+6. Compare the package lists and run the tests. Record any platform-specific differences.
+
+## 10. Independent challenge
+
+Break a dependency pin in a disposable copy. Decide whether to change the dependency or the code. Acceptance: a clean environment can be rebuilt from your committed files; the Python version is documented; your setup script fails clearly when a required command fails; you explain what the lock snapshot does not guarantee.
+
+## 11. Testing and debugging
+
+Run `python -m unittest discover -s book/stage-a-foundations/m01-computer-and-engineering-foundations/day-004/tests -v`. Repeat setup from a clean directory. If a package cannot be installed, inspect the Python and pip paths before changing versions. Do not suppress errors to make setup appear successful.
+
+## 12. Common mistakes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Package installs globally. | Environment is not active or wrong interpreter used. | Compare `python` and `pip` paths. |
+| Setup differs on another machine. | Interpreter/platform details are missing. | Record versions and test a clean setup. |
+| Lock file is hand-edited carelessly. | Resolved dependencies may become inconsistent. | Regenerate with the chosen package tool and rerun tests. |
+
+## 13. Retrieval and explain-back
+
+1. What does a virtual environment isolate?
+2. Why is a floating version not reproducible?
+3. What evidence proves a clean rebuild?
+
+Explain the difference between a dependency declaration and a lock snapshot without using the word “same”.
+
+## 14. Completion criteria
+
+- [ ] Created and activated an environment.
+- [ ] Recorded the interpreter and package versions.
+- [ ] Rebuilt in a clean directory.
+- [ ] Ran the tests and recorded results.
+- [ ] Explained at least one limitation of a lock snapshot.
+- [ ] Committed the setup artifacts.
+
+## 15. Assessment evidence
+
+A-001: submit the setup script, lock snapshot, clean-room rebuild log and a short explanation of version drift. This is daily preparation, not a human-approved module pass.
+
+## 16. Project connection
+
+Gives P-001 a reproducible environment before its money logic is written. No project milestone is assigned to this day in the current day map.
+
+## 17. References and verification
+
+See [resources.md](resources.md). Version-specific package commands must be confirmed against the installed Python/pip version; independent review is pending.
+
+## 18. Transfer to the Next Build
+
+- **Transfer from:** Prior build: DAY-003
+- **Transfer to:** DAY-005 - Git as a safety net
+- **Recall prompts:** What problem does a virtual environment solve? Why is a floating version not reproducible? How do you rebuild from a lock snapshot?
+- **Integration checkpoint:** Commit the lock snapshot and setup target; DAY-005 puts them under version control.
+- **Failure experiment:** Install a floating version, compare resolved versions, then restore the recorded dependency snapshot.
+
+## 19. Git checkpoint
+
+Suggested commit: `learn: complete DAY-004 reproducible setup`. Include setup scripts, lock snapshot and instructions; exclude `.venv/`.
+
+## 20. Instructor solution
+
+Compare your work with `solution/environment_tools.py`. The reference solution validates exact `name==version` lines; it is deliberately a small teaching check, not a complete requirements-file parser.

@@ -262,9 +262,9 @@ states and must never be conflated.
 |---|---:|---|
 | Day-plan rows with authored activity text | 25 / 430 | DAY-001…DAY-020 and DAY-021…DAY-025 contain authored day-map activity content. This is not proof that lesson folders exist. |
 | Planned day rows | 405 / 430 | DAY-026…DAY-430 remain planned. |
-| Complete lesson folders | 5 / 430 | The M03 pilot has DAY-021…DAY-025 lesson packages. DAY-001…DAY-020 have no declared `lesson_path` in the day map and must not be counted as delivered lesson packages. |
+| Complete lesson folders | 25 / 430 | DAY-001…DAY-020 now have M01/M02 lesson packages linked from the generator-owned day map; DAY-021…DAY-025 are the M03 pilot. All 25 remain `NOT_REVIEWED`. |
 | Project specifications | 0 / 12 | The 12 projects are planned and traced, but their complete `PROJECT-SPEC.md` packages have not been delivered. |
-| Assessment packages | 1 / 33 | A-003 exists for the M03 pilot; the other module gates are not yet complete. |
+| Assessment packages | 3 / 33 | A-001 (M01), A-002 (M02) and A-003 (M03) have draft packages; 30 module gates remain. |
 | Human-approved lessons | 0 | Authored pilot content is `NOT_REVIEWED`; automated validation is not human approval. |
 | Source audit | PARTIAL | The source map exists, but no source has a `REVIEWED_APPROVED` decision and C-006 remains open. |
 | Release readiness | NOT READY | Strict release validation is not expected to pass while required lessons, projects, assessments and reviews are missing. |
@@ -277,8 +277,8 @@ are complete.
 
 ### Remaining release blockers
 
-- Reconcile the day-plan authoring state with actual lesson-package
-  paths and validate every path against the repository tree.
+- Author the remaining 405 lesson packages and continue reconciling every
+  declared lesson path against complete content, tests and review evidence.
 - Resolve C-006 by mapping the baseline Kubernetes outcome to a
   dedicated, prerequisite-appropriate lesson or by recording an
   explicit curriculum-owner-approved substitute.

@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "A numeric report is only trustworthy when its money, rates and statistical summaries agree with an independent hand calculation."
+build_context: "P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01"
 project_application: "Validates P-001's financial summary end to end."
 transfer_from: "Prior build: DAY-017, DAY-018"
 transfer_to: "DAY-020 - Module gate - programming logic and mathematics"
@@ -193,6 +193,9 @@ See resources.md. Record the Python version and test output. Independent review 
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
+- **Project application:** Validates P-001's financial summary end to end.
 
 - **Transfer from:** Prior build: DAY-017, DAY-018
 - **Transfer to:** DAY-020 - Module gate - programming logic and mathematics

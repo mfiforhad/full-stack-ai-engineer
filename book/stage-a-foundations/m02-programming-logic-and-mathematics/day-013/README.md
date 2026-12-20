@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "A finance report needs to group transactions by category and calculate totals without damaging the original records."
+build_context: "P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01"
 project_application: "Produces the per-category totals P-001 displays."
 transfer_from: "Prior build: DAY-010, DAY-011"
 transfer_to: "DAY-014 - Review and integration - programming logic"
@@ -193,6 +193,9 @@ See resources.md. Record the Python version used. Independent review is pending.
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
+- **Project application:** Produces the per-category totals P-001 displays.
 
 - **Transfer from:** Prior build: DAY-010, DAY-011
 - **Transfer to:** DAY-014 - Review and integration - programming logic

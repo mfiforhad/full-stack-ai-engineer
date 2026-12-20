@@ -45,13 +45,13 @@ Discounts, tax and percentage changes are common finance operations, but the res
 
 ## 4. Key vocabulary
 
-| Term | Meaning |
-|---|---|
-| percentage | A precise name for a numeric concept or policy used in this lesson. |
-| rate | A precise name for a numeric concept or policy used in this lesson. |
-| base amount | A precise name for a numeric concept or policy used in this lesson. |
-| rounding | A precise name for a numeric concept or policy used in this lesson. |
-| binary floating point | A precise name for a numeric concept or policy used in this lesson. |
+| Term | Meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| --- | --- | --- |
+| percentage | A precise name for a numeric concept or policy used in this lesson. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| rate | A precise name for a numeric concept or policy used in this lesson. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| base amount | A precise name for a numeric concept or policy used in this lesson. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| rounding | A precise name for a numeric concept or policy used in this lesson. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| binary floating point | A precise name for a numeric concept or policy used in this lesson. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
 
 ## 5. First-principles explanation
 
@@ -59,7 +59,11 @@ A percentage is a rate expressed per hundred. Ten percent is 10/100, or 0.10. To
 
 Write down the policy before implementing it. A calculation is not fully specified until the input units, rounding rule and boundary behaviour are clear.
 
-## 6. Visual model
+
+
+A rate must have a clear representation. Ten percent may be written as 10 when a formula divides by 100, or as 0.10 when a formula multiplies directly. Mixing those conventions creates a hundred-fold error. The base amount and resulting amount must use the same unit. Rounding is a business policy, not a cosmetic display operation: rounding each line and then summing can differ from summing exact values and rounding once. Record the required policy and apply it consistently at the correct boundary.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ~~~mermaid
 flowchart TD
@@ -75,6 +79,20 @@ Text equivalent: Check the rate representation, calculate first, apply one expli
 
 A 10% discount on 2,000 cents is 200 cents. The discounted amount is 1,800 cents. Write the formula as base × rate, then compare a float calculation with Decimal for 0.1 + 0.2.
 
+
+
+Run this tiny Python example:
+
+```python
+from decimal import Decimal
+print(Decimal("2000") * Decimal("0.10"))
+```
+
+Expected output:
+
+```text
+200.00
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -117,13 +135,16 @@ python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-an
 
 If the output differs from the hand calculation, inspect the input representation and the exact rounding step. Do not change the expected value merely to make a test pass.
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Mistake | Why it fails | Fix |
-|---|---|---|
-| Rounding at an undocumented point. | Small differences accumulate or become inconsistent. | State when and how rounding occurs. |
-| Mixing units. | A percentage, rate and amount are not interchangeable. | Name units in variables and explanations. |
-| Using binary float for exact decimal money. | Some decimal fractions have no exact binary representation. | Use integer minor units or Decimal with a policy. |
+| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Fix |
+| --- | --- | --- | --- |
+| Rounding at an undocumented point. | Small differences accumulate or become inconsistent. | This makes behaviour harder to predict, reproduce or verify. | State when and how rounding occurs. |
+| Mixing units. | A percentage, rate and amount are not interchangeable. | This makes behaviour harder to predict, reproduce or verify. | Name units in variables and explanations. |
+| Using binary float for exact decimal money. | Some decimal fractions have no exact binary representation. | This makes behaviour harder to predict, reproduce or verify. | Use integer minor units or Decimal with a policy. |
 
 ## 13. Retrieval and explain-back
 
@@ -147,6 +168,9 @@ Explain the diagram and calculate one example by hand before running the code.
 
 A-002: submit calculations, code, tests and the written policy. This is daily evidence, not a human-approved gate pass.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 Gives P-001 correct tax and discount math.
@@ -155,6 +179,13 @@ Gives P-001 correct tax and discount math.
 
 See resources.md. The numeric examples should be checked against the stated policy and the installed Python version. Independent review is pending.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-009
@@ -167,6 +198,9 @@ See resources.md. The numeric examples should be checked against the stated poli
 
 Suggested commit: learn: complete DAY-016 percentages, rates and rounding. Include the policy note, code and tests.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-016"`.
 ## 20. Instructor solution
 
 The complete reference implementation is in solution/. The solution follows the stated rounding and precision rules; alternative implementations must pass the same tests.

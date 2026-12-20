@@ -2944,11 +2944,19 @@ def validate_manifest_inventory(root: Path, registry: dict[str, Any],
     if topic_trace is not None:
         for row in topic_trace[1]:
             lab_ids.update(split_ids(row.get("practical_ids")))
-    complete_labs = sum(
-        1 for lab_id in lab_ids
-        if all((root / "labs" / lab_id.lower() / child).exists()
-               for child in ("README.md", "starter", "solution", "tests"))
-    )
+    def lab_package_complete(lab_id: str) -> bool:
+        package = root / "labs" / lab_id.lower()
+        if not (package / "README.md").is_file():
+            return False
+        # The established lab convention is flat starter.py/solution.py/test_lab.py
+        # (used by LAB-021); also accept the structured subdirectory layout.
+        flat = all((package / name).is_file()
+                   for name in ("starter.py", "solution.py", "test_lab.py"))
+        structured = all((package / name).is_dir()
+                         for name in ("starter", "solution", "tests"))
+        return flat or structured
+
+    complete_labs = sum(1 for lab_id in lab_ids if lab_package_complete(lab_id))
     report.reference(
         "MANIFEST_INVENTORY",
         "agent-spec/OUTPUT-MANIFEST.md",

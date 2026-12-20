@@ -200,6 +200,9 @@ See resources.md and the primary references from DAY-009 through DAY-019. Techni
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
+- **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
+- **Project application:** Completes P-001:M-01 (CLI finance logic with decimal money and summary math).
+
 - **Transfer from:** Prior build: DAY-012, DAY-015, DAY-017, DAY-019
 - **Transfer to:** P-001:M-02 - Validated, tested, packaged Python module
 - **Recall prompts:** Which four checks does this gate run? How do you prove money precision? What is the first sign of a logic defect?

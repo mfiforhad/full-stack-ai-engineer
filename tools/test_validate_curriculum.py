@@ -129,6 +129,14 @@ class CurriculumValidatorTests(unittest.TestCase):
         self.assertEqual(code, 1, output)
         self.assertIn("[LESSON_PACKAGE_INCOMPLETE]", output)
 
+    def test_manifest_audit_reports_missing_explicit_deliverable(self) -> None:
+        (self.root / "reference" / "SOURCE-AUDIT.md").unlink()
+        code, output = self.run_validator("--manifest-audit")
+        self.assertEqual(code, 1, output)
+        self.assertIn("[MANIFEST_FILE_MISSING]", output)
+        self.assertIn("reference/SOURCE-AUDIT.md", output)
+        self.assertIn("[MANIFEST_INVENTORY]", output)
+
     def test_auto_mode_uses_planned_for_planning_status(self) -> None:
         registry = self.read_registry()
         registry["curriculum_status"] = "planning"

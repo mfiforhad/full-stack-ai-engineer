@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "A program may fail only in one terminal because its environment differs, or it may expose a credential by printing or committing it."
+build_context: "Module M01 (Foundations and problem understanding) - no project milestone assigned."
 project_application: "Protects P-001 from committed credentials and makes its failures diagnosable."
 transfer_from: "Prior build: DAY-001, DAY-004"
 transfer_to: "DAY-008 - Module gate - foundations"
@@ -189,6 +189,9 @@ See resources.md. Official references are listed there. This lesson has not yet 
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
+- **Project application:** Protects P-001 from committed credentials and makes its failures diagnosable.
 
 - **Transfer from:** Prior build: DAY-001, DAY-004
 - **Transfer to:** DAY-008 - Module gate - foundations

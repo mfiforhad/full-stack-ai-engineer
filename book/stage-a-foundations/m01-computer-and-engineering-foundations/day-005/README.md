@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "Module M01 foundations; make changes reviewable, reversible and safe."
+build_context: "Module M01 (Foundations and problem understanding) - no project milestone assigned."
 project_application: "Makes P-001 changes reviewable and reversible before the finance logic lands."
 transfer_from: "Prior build: DAY-004"
 transfer_to: "DAY-006 - Lightweight problem framing and acceptance criteria"
@@ -189,6 +189,9 @@ See resources.md. Git command behaviour should be checked against the installed 
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
+- **Project application:** Makes P-001 changes reviewable and reversible before the finance logic lands.
 
 - **Transfer from:** Prior build: DAY-004
 - **Transfer to:** DAY-006 - Lightweight problem framing and acceptance criteria

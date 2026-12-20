@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "Money calculations must not drift because a decimal fraction was approximated in binary or because two different rounding policies were mixed."
+build_context: "P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01"
 project_application: "Makes P-001:M-01 totals exact to the cent."
 transfer_from: "Prior build: DAY-016"
 transfer_to: "DAY-020 - Module gate - programming logic and mathematics"
@@ -189,6 +189,9 @@ See resources.md. The numeric examples should be checked against the stated poli
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
+- **Project application:** Makes P-001:M-01 totals exact to the cent.
 
 - **Transfer from:** Prior build: DAY-016
 - **Transfer to:** DAY-020 - Module gate - programming logic and mathematics

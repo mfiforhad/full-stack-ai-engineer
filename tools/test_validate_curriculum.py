@@ -136,6 +136,9 @@ class CurriculumValidatorTests(unittest.TestCase):
         self.assertIn("[MANIFEST_FILE_MISSING]", output)
         self.assertIn("reference/SOURCE-AUDIT.md", output)
         self.assertIn("[MANIFEST_INVENTORY]", output)
+        self.assertIn("[MANIFEST_LESSON_COUNT]", output)
+        self.assertIn("[MANIFEST_PROJECT_COUNT]", output)
+        self.assertIn("[MANIFEST_ASSESSMENT_COUNT]", output)
 
     def test_auto_mode_uses_planned_for_planning_status(self) -> None:
         registry = self.read_registry()

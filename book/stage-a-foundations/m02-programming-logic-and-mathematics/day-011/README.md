@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "A single long script is difficult to understand and test. Small functions give each part of the finance workflow one clear job."
+build_context: "P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01"
 project_application: "Gives P-001:M-01 a testable function layer."
 transfer_from: "Prior build: DAY-009, DAY-010"
 transfer_to: "DAY-012 - Logical reasoning and invariants"
@@ -192,6 +192,9 @@ See resources.md. Record the Python version used. Independent technical and peda
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
+- **Project application:** Gives P-001:M-01 a testable function layer.
 
 - **Transfer from:** Prior build: DAY-009, DAY-010
 - **Transfer to:** DAY-012 - Logical reasoning and invariants

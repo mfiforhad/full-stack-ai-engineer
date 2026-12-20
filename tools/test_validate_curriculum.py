@@ -115,10 +115,9 @@ class CurriculumValidatorTests(unittest.TestCase):
 
     def test_delivery_audit_separates_authored_plans_from_complete_packages(self) -> None:
         code, output = self.run_validator("--delivery-audit")
-        self.assertEqual(code, 1, output)
-        self.assertIn("Delivery:   authored day plans=25 | complete lesson packages=5", output)
-        self.assertIn("[AUTHORED_DAY_WITHOUT_PACKAGE]", output)
-        self.assertIn("plan authorship is not lesson-package delivery", output)
+        self.assertEqual(code, 0, output)
+        self.assertIn("Delivery:   authored day plans=25 | complete lesson packages=25", output)
+        self.assertNotIn("[AUTHORED_DAY_WITHOUT_PACKAGE]", output)
 
     def test_delivery_audit_rejects_incomplete_declared_package(self) -> None:
         fields, rows = self.read_csv("reference/DAY-MAP.csv")
@@ -139,6 +138,11 @@ class CurriculumValidatorTests(unittest.TestCase):
         self.assertIn("[MANIFEST_LESSON_COUNT]", output)
         self.assertIn("[MANIFEST_PROJECT_COUNT]", output)
         self.assertIn("[MANIFEST_ASSESSMENT_COUNT]", output)
+
+    def test_manifest_audit_accepts_flat_lab_package_layout(self) -> None:
+        code, output = self.run_validator("--manifest-audit")
+        self.assertIn("[MANIFEST_INVENTORY]", output)
+        self.assertNotIn("[MANIFEST_LAB_COUNT]", output)
 
     def test_auto_mode_uses_planned_for_planning_status(self) -> None:
         registry = self.read_registry()

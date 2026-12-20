@@ -1,3 +1,3 @@
-def count_error_lines(lines):
-    """Return the number of lines containing ERROR, case-insensitively."""
-    raise NotImplementedError("Count matching lines without changing the input.")
+def paid_rows(rows):
+    """Return paid rows sorted by their numeric amount field."""
+    raise NotImplementedError("Filter status=paid and sort by integer amount.")

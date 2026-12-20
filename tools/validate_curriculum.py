@@ -2932,18 +2932,41 @@ def validate_manifest_inventory(root: Path, registry: dict[str, Any],
         if all((root / value / child).exists()
                for child in ("README.md", "resources.md", "starter", "solution", "tests"))
     )
+    expected_lessons = int(registry.get("counts", {}).get("total_days", 0))
     project_specs = len(list((root / "projects").glob("*/PROJECT-SPEC.md"))) if (root / "projects").is_dir() else 0
     expected_projects = int(registry.get("counts", {}).get("projects", 0))
+    assessment_dirs = [p for p in (root / "assessments").glob("A-*") if p.is_dir()] if (root / "assessments").is_dir() else []
+    expected_assessments = int(registry.get("counts", {}).get("modules", 0))
+    lab_ids: set[str] = set()
+    if parsed is not None:
+        for row in parsed[1]:
+            lab_ids.update(split_ids(row.get("lab_ids")))
+    complete_labs = sum(
+        1 for lab_id in lab_ids
+        if (root / "labs" / lab_id.lower()).is_dir()
+        and (root / "labs" / lab_id.lower() / "README.md").is_file()
+    )
     report.reference(
         "MANIFEST_INVENTORY",
         "agent-spec/OUTPUT-MANIFEST.md",
         f"explicit file entries={len(expected_files)}; missing={len(missing)}; "
-        f"complete declared lesson packages={complete_lessons}; "
-        f"project specs={project_specs}/{expected_projects}",
+        f"complete lesson packages={complete_lessons}/{expected_lessons}; "
+        f"project specs={project_specs}/{expected_projects}; "
+        f"assessment folders={len(assessment_dirs)}/{expected_assessments}; "
+        f"lab packages={complete_labs}/{len(lab_ids)}",
     )
-    if project_specs > expected_projects:
+    if complete_lessons != expected_lessons:
+        report.error("MANIFEST_LESSON_COUNT", "book/",
+                     f"found {complete_lessons} complete declared lesson packages; expected {expected_lessons}")
+    if project_specs != expected_projects:
         report.error("MANIFEST_PROJECT_COUNT", "projects/",
-                     f"found {project_specs} project specs, expected no more than {expected_projects}")
+                     f"found {project_specs} project specs; expected {expected_projects}")
+    if len(assessment_dirs) != expected_assessments:
+        report.error("MANIFEST_ASSESSMENT_COUNT", "assessments/",
+                     f"found {len(assessment_dirs)} assessment folders; expected {expected_assessments}")
+    if complete_labs != len(lab_ids):
+        report.error("MANIFEST_LAB_COUNT", "labs/",
+                     f"found {complete_labs} complete lab packages; expected {len(lab_ids)}")
     return len(expected_files), len(missing)
 
 

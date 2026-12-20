@@ -5,7 +5,7 @@ stage: A
 module: 1
 mandatory_disciplines: [D-012]
 prerequisites: [DAY-004]
-lesson_type: practice
+lesson_type: introduction
 related_projects: []
 practical_exercises: [LAB-005]
 assessment_ids: [A-001]

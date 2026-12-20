@@ -45,14 +45,14 @@ A monthly spending report needs summaries, but one unusual transaction can make 
 
 ## 4. Key vocabulary
 
-| Term | Meaning |
-|---|---|
-| sample | A statistical or review term used in the calculations. |
-| mean | A statistical or review term used in the calculations. |
-| median | A statistical or review term used in the calculations. |
-| variance | A statistical or review term used in the calculations. |
-| population variance | A statistical or review term used in the calculations. |
-| skew | A statistical or review term used in the calculations. |
+| Term | Meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| --- | --- | --- |
+| sample | A statistical or review term used in the calculations. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| mean | A statistical or review term used in the calculations. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| median | A statistical or review term used in the calculations. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| variance | A statistical or review term used in the calculations. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| population variance | A statistical or review term used in the calculations. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| skew | A statistical or review term used in the calculations. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
 
 ## 5. First-principles explanation
 
@@ -60,7 +60,11 @@ A dataset is a collection of observations. A sample is the subset you actually m
 
 A statistic is a summary of a dataset, not a replacement for the data. Always state what was measured, which records were included and what the statistic can or cannot tell you.
 
-## 6. Visual model
+
+
+Statistics summarize a dataset, but each statistic answers a different question. The mean uses every value and is sensitive to unusually large or small observations. The median depends on sorted position and is more resistant to extreme values. Variance measures squared spread around the mean, so its unit is squared; standard deviation returns to the original unit. Population variance divides by N for the complete set being described; sample variance typically divides by N-1 when estimating a larger population. State which definition is used and describe missing or empty observations.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ~~~mermaid
 flowchart TD
@@ -80,6 +84,20 @@ Text equivalent: Check that observations exist, sort them, calculate centre and 
 
 For [10, 10, 10, 100], the mean is 32.5 and the median is 10. The mean is pulled upward by the large value. Neither statistic explains why that value occurred; inspect the underlying records.
 
+
+
+Run this tiny Python example:
+
+```python
+values = [10, 10, 10, 100]
+print(sum(values) / len(values))
+```
+
+Expected output:
+
+```text
+32.5
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -122,13 +140,16 @@ python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-an
 
 If a statistic is wrong, sort or list the values and recompute by hand. Check the denominator and the empty-data policy before changing the implementation.
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Mistake | Why it fails | Fix |
-|---|---|---|
-| Reporting mean only. | A skewed dataset can pull the mean away from a typical value. | Compare mean and median. |
-| Dividing by zero on empty input. | No observations exist to summarize. | Define an explicit empty-sample result or error. |
-| Calling population variance sample variance. | The denominator and interpretation differ. | Name the variance definition in the report. |
+| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Fix |
+| --- | --- | --- | --- |
+| Reporting mean only. | A skewed dataset can pull the mean away from a typical value. | This makes behaviour harder to predict, reproduce or verify. | Compare mean and median. |
+| Dividing by zero on empty input. | No observations exist to summarize. | This makes behaviour harder to predict, reproduce or verify. | Define an explicit empty-sample result or error. |
+| Calling population variance sample variance. | The denominator and interpretation differ. | This makes behaviour harder to predict, reproduce or verify. | Name the variance definition in the report. |
 
 ## 13. Retrieval and explain-back
 
@@ -152,6 +173,9 @@ Explain the diagram and identify one question that mean cannot answer by itself.
 
 A-002: submit hand calculations, code, tests and a note choosing the statistic that best fits the question. Daily evidence is preparation, not a human-approved pass.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 Adds spending summaries to P-001.
@@ -160,6 +184,13 @@ Adds spending summaries to P-001.
 
 See resources.md. Record the Python version and test output. Independent review is pending.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-016
@@ -172,6 +203,9 @@ See resources.md. Record the Python version and test output. Independent review 
 
 Suggested commit: learn: complete DAY-018 basic probability and statistics. Include hand calculations, implementation, tests and interpretation note.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-018"`.
 ## 20. Instructor solution
 
 The reference implementation is in solution/. It states the population/sample convention explicitly; do not compare results until the convention is the same.

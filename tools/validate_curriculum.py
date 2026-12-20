@@ -2931,7 +2931,7 @@ def validate_manifest_inventory(root: Path, registry: dict[str, Any],
     complete_lessons = sum(
         1 for value in declared_paths
         if all(((root / value).parent if Path(value).name.lower() == "readme.md"
-                else root / value) .joinpath(child).exists()
+                else root / value).joinpath(child).exists()
                for child in ("README.md", "resources.md", "starter", "solution", "tests"))
     )
     expected_lessons = int(registry.get("counts", {}).get("total_days", 0))

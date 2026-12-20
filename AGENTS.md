@@ -117,6 +117,14 @@ project application and an assessment gate recorded in
 -   Do not add tools/frameworks merely to make a project look advanced.
 -   Separate stable concepts from version-specific instructions.
 
+## Visual-model and Mermaid standard
+
+- Use Mermaid for authored visual models whenever a diagram materially helps explain a concept, workflow, architecture, state transition, sequence or data flow. Prefer a clear, attractive Mermaid diagram over ASCII art for these models.
+- Diagrams must remain legible in light, dark and mixed-theme environments. Do not hard-code foreground/background colors, fills, strokes, or theme assumptions with `style`, `classDef`, `themeVariables`, or HTML styling. Let the host renderer supply theme-aware colors.
+- Use descriptive node labels, short lines, consistent direction, meaningful grouping and whitespace. Avoid crossing lines, overloaded nodes, decorative complexity and tiny text. Choose the Mermaid diagram type that best fits the idea (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `erDiagram`, `classDiagram`, `timeline`, etc.).
+- Keep syntax portable across common Mermaid renderers: use standard Mermaid constructs, quote labels containing punctuation where needed, avoid experimental features and test the fenced `mermaid` block where rendering tools are available.
+- A diagram must be accompanied by a plain-language explanation and a text equivalent or key-step summary so the lesson remains understandable when Mermaid is unavailable and is accessible to screen-reader users. Never make color the only way to distinguish meaning.
+
 ## Technical and safety rules
 
 -   Verify changing APIs, versions and cloud/provider behavior against

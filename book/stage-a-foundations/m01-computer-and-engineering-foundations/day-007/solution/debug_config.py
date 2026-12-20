@@ -2,8 +2,8 @@ import os
 import re
 
 SECRET_PATTERNS = {
-    "github_token": re.compile(r"\\bgh[pousr]_[A-Za-z0-9]{20,}\\b"),
-    "api_key": re.compile(r"\\bsk-[A-Za-z0-9]{20,}\\b"),
+    "github_token": re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\\b"),
+    "api_key": re.compile(r"\bsk-[A-Za-z0-9]{20,}\\b"),
 }
 
 def required_setting(name, environ=None):

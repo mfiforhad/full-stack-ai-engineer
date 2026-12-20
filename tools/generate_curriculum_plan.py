@@ -1986,6 +1986,22 @@ DAY_CONTENT: dict[str, dict[str, Any]] = {
     },
 }
 
+
+# Canonical package locations for the authored M01/M02 days. These paths are
+# generated into DAY-MAP.csv so lesson files cannot become disconnected from
+# the planning model.
+for _day_number in range(1, 21):
+    _day_id = f"DAY-{_day_number:03d}"
+    _module_slug = (
+        "m01-computer-and-engineering-foundations"
+        if _day_number <= 8
+        else "m02-programming-logic-and-mathematics"
+    )
+    DAY_CONTENT[_day_id]["lesson_path"] = (
+        f"book/stage-a-foundations/{_module_slug}/day-{_day_number:03d}/README.md"
+    )
+
+
 # Pilot lesson batch: DAY-021..DAY-025. These records are the canonical source
 # for the generated DAY-MAP rows and must stay in sync with the lesson files
 # under book/stage-a-foundations/m03-python-engineering/.

@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "P-001:M-01 - design and test a ranked transaction algorithm before adding it to the finance CLI."
+build_context: "P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01"
 project_application: "Adds ranked spending views to P-001."
 transfer_from: "Prior build: DAY-014"
 transfer_to: "DAY-020 - Module gate - programming logic and mathematics"
@@ -186,6 +186,9 @@ See resources.md. Python's sorting documentation describes the stable sort guara
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
+- **Project application:** Adds ranked spending views to P-001.
 
 - **Transfer from:** Prior build: DAY-014
 - **Transfer to:** DAY-020 - Module gate - programming logic and mathematics

@@ -33,7 +33,7 @@ Recompute this table from the repository before every release or major batch. Do
 | ID | Workstream | State | Closure evidence |
 |---|---|---|---|
 | R-01 | Milestone overlap validator defect (DEFECT-25) | FIXED — PR #1 | `MILESTONE_OVERLAP` validator check, negative regression test and 55-milestone registry audit. |
-| R-02 | Plan-authored vs lesson-package status reconciliation | IN_PROGRESS | Every day has separate plan and lesson-package states; all paths reconcile to actual folders; README and validator agree. |
+| R-02 | Plan-authored vs lesson-package status reconciliation | IN_PROGRESS | Added `--delivery-audit` to count authored day plans separately from complete lesson packages; it errors when an AUTHORED day has no declared package or a declared package lacks README/resources/starter/solution/tests. Remaining: restore/author packages for the 20 authored plan-only days and reconcile all 430 day states. |
 | R-03 | Output-manifest reconciliation | OPEN | Automated manifest-to-tree check reports every missing artifact and distinguishes placeholders from deliverables. |
 | R-04 | Source audit and requirement approval | OPEN | Every authoritative source and agent-spec document has extracted requirements, evidence-backed mappings, conflict disposition, named reviewer and date. |
 | R-05 | C-006 Kubernetes outcome | BLOCKED_OWNER_DECISION | OLD-221 maps to a dedicated, prerequisite-appropriate Kubernetes lesson and assessment, or a documented owner-approved substitute; conservation evidence and generator agree. |
@@ -91,4 +91,4 @@ Recompute this table from the repository before every release or major batch. Do
 
 - 2026-12-21: DEFECT-25 overlap validation and regression test added on PR #1.
 - 2026-12-21: README status wording corrected to distinguish 25 authored day-plan rows from five complete lesson folders.
-- 2026-12-21: Quality gates expanded with independent artifact states and ten assurance passes.
+- 2026-12-21: Quality gates expanded with independent artifact states and ten assurance passes.\n- 2026-12-21: Added `--delivery-audit`, a separate validator mode and regression tests to expose the 25 authored plan rows versus five complete lesson packages without conflating the two.

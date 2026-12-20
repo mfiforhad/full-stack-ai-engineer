@@ -105,6 +105,14 @@ Define jargon and note where analogies stop being accurate.
 Add a diagram, sequence, table, state machine or data/request flow where useful;
 explain it in text.
 
+## Visual model authoring standard
+
+When a visual model materially improves understanding, author it as a fenced `mermaid` block. Choose the diagram type that matches the concept (for example, `flowchart TD` for a decision/process, `sequenceDiagram` for interactions, `stateDiagram-v2` for lifecycle, and `erDiagram` for data relationships). Make it polished through clear naming, concise labels, consistent direction, sensible grouping and uncluttered layout.
+
+**Theme compatibility is mandatory:** do not set fixed colors or backgrounds, and do not use `style`, `classDef`, `themeVariables`, inline HTML/CSS or other presentation overrides that assume a light or dark canvas. Let each Mermaid host apply its theme so the same diagram remains readable in light, dark and mixed environments. Use standard, broadly supported Mermaid syntax and verify rendering when a Mermaid renderer is available.
+
+Explain the diagram in nearby prose and provide its meaning as a short text sequence or equivalent description. Do not rely on color alone to communicate status or categories. If a visual model is not useful for the lesson, do not add a decorative diagram merely to satisfy a template.
+
 ## 7. Small example
 
 Provide a minimal runnable example, expected output and tested

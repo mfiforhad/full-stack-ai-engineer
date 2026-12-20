@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "Module M01 foundations; day 3 builds shell, command, argument, standard input, standard output, standard error, exit code, pipe, redirection."
+build_context: "Module M01 (Foundations and problem understanding) - no project milestone assigned."
 project_application: "Gives P-001 a repeatable way to export and inspect ledger summaries."
 transfer_from: "Prior build: DAY-002"
 transfer_to: "DAY-004 - Editors, environments and reproducible setup"
@@ -209,6 +209,9 @@ See [resources.md](resources.md). The references are official documentation. Ver
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
+- **Project application:** Gives P-001 a repeatable way to export and inspect ledger summaries.
 
 - **Transfer from:** Prior build: DAY-002
 - **Transfer to:** DAY-004 - Editors, environments and reproducible setup

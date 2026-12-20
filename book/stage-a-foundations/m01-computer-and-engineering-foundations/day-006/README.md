@@ -45,12 +45,12 @@ A request such as “make the budget app better” does not tell an engineer wha
 
 ## 4. Key vocabulary
 
-| Term | Plain-language meaning |
-|---|---|
-| problem statement | problem statement is a named idea used to describe one part of this task. |
-| acceptance criterion | acceptance criterion is a named idea used to describe one part of this task. |
-| scope | scope is a named idea used to describe one part of this task. |
-| definition of done | definition of done is a named idea used to describe one part of this task. |
+| Term | Plain-language meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| --- | --- | --- |
+| problem statement | problem statement is a named idea used to describe one part of this task. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| acceptance criterion | acceptance criterion is a named idea used to describe one part of this task. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| scope | scope is a named idea used to describe one part of this task. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| definition of done | definition of done is a named idea used to describe one part of this task. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
 
 ## 5. First-principles explanation
 
@@ -58,7 +58,9 @@ A problem statement describes the user, the situation and the problem without de
 
 Do not treat a vague description as proof. Convert each idea into an observable input, action and result. When something fails, record the exact condition that produced the failure.
 
-## 6. Visual model
+A problem statement should describe a real user and a specific situation without prematurely prescribing a database, screen or framework. Acceptance criteria should be observable from outside the implementation: a person can provide an input, perform an action and inspect a result. Good criteria avoid words such as “better” unless a measurable comparison is defined. Scope exclusions matter because they stop a small exercise from silently expanding into import, analytics, authentication and deployment work. A traceable brief links each criterion to a test or evidence item.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ~~~mermaid
 flowchart TD
@@ -75,6 +77,20 @@ In plain language: Start with the user's problem, write measurable conditions, s
 
 Vague request: “make adding transactions better.” Measurable criterion: “When the user submits a positive amount and a non-empty description, the program stores one transaction and reports its identifier.” Out of scope: importing bank statements.
 
+
+
+Run this tiny Python example:
+
+```python
+criterion = "For 10 rows, return 10 results."
+print("10 rows" in criterion)
+```
+
+Expected output:
+
+```text
+True
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -117,13 +133,16 @@ python -m unittest discover -s book/stage-a-foundations/m01-computer-and-enginee
 
 Reproduce a failing case with the smallest input, inspect the actual value and error, state a hypothesis, change one thing, then rerun all tests.
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Mistake | Why it fails | Better approach |
-|---|---|---|
-| Using vague words as requirements. | Two people can interpret them differently. | State measurable inputs and outcomes. |
-| Guessing at a failure. | The actual cause remains unknown. | Reproduce, inspect, hypothesize and retest. |
-| Treating a passing script as proof of completeness. | Important cases may not have been tested. | Match tests to each acceptance criterion. |
+| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Better approach |
+| --- | --- | --- | --- |
+| Using vague words as requirements. | Two people can interpret them differently. | This makes behaviour harder to predict, reproduce or verify. | State measurable inputs and outcomes. |
+| Guessing at a failure. | The actual cause remains unknown. | This makes behaviour harder to predict, reproduce or verify. | Reproduce, inspect, hypothesize and retest. |
+| Treating a passing script as proof of completeness. | Important cases may not have been tested. | This makes behaviour harder to predict, reproduce or verify. | Match tests to each acceptance criterion. |
 
 ## 13. Retrieval and explain-back
 
@@ -147,6 +166,9 @@ Explain the diagram to a beginner and give one example that the diagram does not
 
 A-001: submit the artifact, test output and explain-back. Daily evidence prepares for the module gate; it is not a human-approved pass.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 Gives P-001 a testable feature brief before implementation. No project milestone is assigned unless a milestone ID appears in the metadata.
@@ -155,6 +177,13 @@ Gives P-001 a testable feature brief before implementation. No project milestone
 
 See resources.md. Official references are listed there. This lesson has not yet received independent technical or pedagogical review.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-005
@@ -167,6 +196,9 @@ See resources.md. Official references are listed there. This lesson has not yet 
 
 Suggested commit: learn: complete DAY-006 lightweight problem framing and acceptance criteria. Include source, tests and evidence; exclude secrets and local environment files.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-006"`.
 ## 20. Instructor solution
 
 The complete reference implementation is in solution/. It is one acceptable approach, not the only valid design.

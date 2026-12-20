@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[0]))
-from path_tools import is_hidden, permission_bits, resolve_data_path
+from solution import is_hidden, permission_bits, resolve_data_path
 
 
 class PathToolsTests(unittest.TestCase):

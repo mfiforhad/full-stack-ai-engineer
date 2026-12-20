@@ -46,14 +46,14 @@ A program may fail only in one terminal because its environment differs, or it m
 
 ## 4. Key vocabulary
 
-| Term | Plain-language meaning |
-|---|---|
-| debugger | debugger is a named idea used to describe one part of this task. |
-| breakpoint | breakpoint is a named idea used to describe one part of this task. |
-| stack frame | stack frame is a named idea used to describe one part of this task. |
-| environment variable | environment variable is a named idea used to describe one part of this task. |
-| secret | secret is a named idea used to describe one part of this task. |
-| secret scanning | secret scanning is a named idea used to describe one part of this task. |
+| Term | Plain-language meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| --- | --- | --- |
+| debugger | debugger is a named idea used to describe one part of this task. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| breakpoint | breakpoint is a named idea used to describe one part of this task. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| stack frame | stack frame is a named idea used to describe one part of this task. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| environment variable | environment variable is a named idea used to describe one part of this task. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| secret | secret is a named idea used to describe one part of this task. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| secret scanning | secret scanning is a named idea used to describe one part of this task. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
 
 ## 5. First-principles explanation
 
@@ -61,7 +61,9 @@ Debugging is a repeatable investigation. First reproduce the failure. A breakpoi
 
 Do not treat a vague description as proof. Convert each idea into an observable input, action and result. When something fails, record the exact condition that produced the failure.
 
-## 6. Visual model
+A debugger reveals program state at a point in time; it does not explain the cause by itself. Inspect local variables, function arguments and the call stack, then step through the smallest relevant section. Environment variables are inherited by child processes and may be visible to privileged local users or leak into logs. A scanner only recognizes patterns it has been taught to detect, so false negatives are possible. Use a maintained scanner in real projects, keep credentials out of logs, and rotate any genuine value that has been exposed.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ~~~mermaid
 flowchart TD
@@ -79,6 +81,20 @@ In plain language: Reproduce, pause, inspect, form a hypothesis, make one change
 
 Set a breakpoint on the line that computes a total in a tiny Python script. Run it with the debugger, inspect the input and result, and step over the next function call. In a separate shell, set a harmless variable such as DEMO_MODE=1 and read it with os.environ.
 
+
+
+Run this tiny Python example:
+
+```python
+setting_present = False
+print("missing configuration" if not setting_present else "ready")
+```
+
+Expected output:
+
+```text
+missing configuration
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -121,13 +137,16 @@ python -m unittest discover -s book/stage-a-foundations/m01-computer-and-enginee
 
 Reproduce a failing case with the smallest input, inspect the actual value and error, state a hypothesis, change one thing, then rerun all tests.
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Mistake | Why it fails | Better approach |
-|---|---|---|
-| Using vague words as requirements. | Two people can interpret them differently. | State measurable inputs and outcomes. |
-| Guessing at a failure. | The actual cause remains unknown. | Reproduce, inspect, hypothesize and retest. |
-| Treating a passing script as proof of completeness. | Important cases may not have been tested. | Match tests to each acceptance criterion. |
+| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Better approach |
+| --- | --- | --- | --- |
+| Using vague words as requirements. | Two people can interpret them differently. | This makes behaviour harder to predict, reproduce or verify. | State measurable inputs and outcomes. |
+| Guessing at a failure. | The actual cause remains unknown. | This makes behaviour harder to predict, reproduce or verify. | Reproduce, inspect, hypothesize and retest. |
+| Treating a passing script as proof of completeness. | Important cases may not have been tested. | This makes behaviour harder to predict, reproduce or verify. | Match tests to each acceptance criterion. |
 
 ## 13. Retrieval and explain-back
 
@@ -151,6 +170,9 @@ Explain the diagram to a beginner and give one example that the diagram does not
 
 A-001: submit the artifact, test output and explain-back. Daily evidence prepares for the module gate; it is not a human-approved pass.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 Protects P-001 from committed credentials and makes its failures diagnosable. No project milestone is assigned unless a milestone ID appears in the metadata.
@@ -159,6 +181,13 @@ Protects P-001 from committed credentials and makes its failures diagnosable. No
 
 See resources.md. Official references are listed there. This lesson has not yet received independent technical or pedagogical review.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-001, DAY-004
@@ -171,6 +200,9 @@ See resources.md. Official references are listed there. This lesson has not yet 
 
 Suggested commit: learn: complete DAY-007 debugging routines and safe secret handling. Include source, tests and evidence; exclude secrets and local environment files.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-007"`.
 ## 20. Instructor solution
 
 The complete reference implementation is in solution/. It is one acceptable approach, not the only valid design.

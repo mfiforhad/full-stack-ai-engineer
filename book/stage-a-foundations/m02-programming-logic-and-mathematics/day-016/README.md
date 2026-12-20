@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "Discounts, tax and percentage changes are common finance operations, but the result depends on the rate, units and point at which rounding occurs."
+build_context: "P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01"
 project_application: "Gives P-001 correct tax and discount math."
 transfer_from: "Prior build: DAY-009"
 transfer_to: "DAY-017 - Decimal money and precision"
@@ -187,6 +187,9 @@ See resources.md. The numeric examples should be checked against the stated poli
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
+- **Project application:** Gives P-001 correct tax and discount math.
 
 - **Transfer from:** Prior build: DAY-009
 - **Transfer to:** DAY-017 - Decimal money and precision

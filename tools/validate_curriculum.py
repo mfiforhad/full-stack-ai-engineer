@@ -2938,13 +2938,14 @@ def validate_manifest_inventory(root: Path, registry: dict[str, Any],
     assessment_dirs = [p for p in (root / "assessments").glob("A-*") if p.is_dir()] if (root / "assessments").is_dir() else []
     expected_assessments = int(registry.get("counts", {}).get("modules", 0))
     lab_ids: set[str] = set()
-    if parsed is not None:
-        for row in parsed[1]:
-            lab_ids.update(split_ids(row.get("lab_ids")))
+    topic_trace = read_csv(root / "reference" / "topic-traceability.csv")
+    if topic_trace is not None:
+        for row in topic_trace[1]:
+            lab_ids.update(split_ids(row.get("practical_ids")))
     complete_labs = sum(
         1 for lab_id in lab_ids
-        if (root / "labs" / lab_id.lower()).is_dir()
-        and (root / "labs" / lab_id.lower() / "README.md").is_file()
+        if all((root / "labs" / lab_id.lower() / child).exists()
+               for child in ("README.md", "starter", "solution", "tests"))
     )
     report.reference(
         "MANIFEST_INVENTORY",

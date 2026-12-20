@@ -1,0 +1,176 @@
+---
+day_id: DAY-007
+title: "Debugging routines and safe secret handling"
+stage: A
+module: 1
+mandatory_disciplines: [D-012]
+prerequisites: [DAY-001, DAY-004]
+lesson_type: practice
+related_projects: []
+practical_exercises: [LAB-007]
+assessment_ids: [A-001]
+effort_hours: 5
+status: DRAFTED
+review_status: NOT_REVIEWED
+reviewer: ""
+review_date: ""
+build_context: "A program may fail only in one terminal because its environment differs, or it may expose a credential by printing or committing it."
+project_application: "Protects P-001 from committed credentials and makes its failures diagnosable."
+transfer_from: "Prior build: DAY-001, DAY-004"
+transfer_to: "DAY-008 - Module gate - foundations"
+recall_prompts:
+  - "What does a breakpoint let you inspect?"
+  - "Why keep secrets out of the repository?"
+  - "What does a secret scan look for?"
+integration_checkpoint: "Commit the fix and the scan hook; DAY-008 assesses debugging and secret hygiene."
+failure_experiment: "Introduce a clearly fake API key, let a local scan catch it, then remove it and explain why a real credential would need rotation."
+---
+
+# DAY-007 — Debugging routines and safe secret handling
+
+## 1. Context — the problem
+
+A program may fail only in one terminal because its environment differs, or it may expose a credential by printing or committing it. Protects P-001 from committed credentials and makes its failures diagnosable.
+
+## 2. Measurable learning outcomes
+
+- Set a breakpoint and inspect process state step by step.
+- Use environment variables for configuration without committing secrets.
+- Scan a repository for accidental secrets.
+
+## 3. Prerequisites
+
+- DAY-001: complete the earlier lesson and retain its evidence.
+- DAY-004: complete the earlier lesson and retain its evidence.
+- A terminal, text editor and Python 3 are required.
+
+## 4. Key vocabulary
+
+| Term | Plain-language meaning |
+|---|---|
+| debugger | debugger is a named idea used to describe one part of this task. |
+| breakpoint | breakpoint is a named idea used to describe one part of this task. |
+| stack frame | stack frame is a named idea used to describe one part of this task. |
+| environment variable | environment variable is a named idea used to describe one part of this task. |
+| secret | secret is a named idea used to describe one part of this task. |
+| secret scanning | secret scanning is a named idea used to describe one part of this task. |
+
+## 5. First-principles explanation
+
+Debugging is a repeatable investigation. First reproduce the failure. A breakpoint pauses execution at a chosen line so you can inspect the current values and the call stack. Step over a function to run it as one unit; step into it to inspect its internal work. Environment variables are configuration values supplied to a process by its environment. They keep credentials out of source files, but they are not a complete secret-management system: they can still leak through logs, process inspection, crash reports or misconfigured deployment settings. A secret scan searches tracked files for patterns that resemble credentials. A clean scan is useful evidence, not proof that no secret exists.
+
+Do not treat a vague description as proof. Convert each idea into an observable input, action and result. When something fails, record the exact condition that produced the failure.
+
+## 6. Visual model
+
+~~~mermaid
+flowchart TD
+    A[Reproduce the bug] --> B[Set a breakpoint]
+    B --> C[Inspect values and call stack]
+    C --> D[Form a hypothesis]
+    D --> E[Change one thing]
+    E --> F[Run tests again]
+    F --> G[Scan repository for secrets]
+~~~
+
+In plain language: Reproduce, pause, inspect, form a hypothesis, make one change, retest, then check that no credential was added to the repository.
+
+## 7. Small example
+
+Set a breakpoint on the line that computes a total in a tiny Python script. Run it with the debugger, inspect the input and result, and step over the next function call. In a separate shell, set a harmless variable such as DEMO_MODE=1 and read it with os.environ.
+
+## 8. Five-hour learning plan
+
+| Time | Activity | Evidence |
+|---|---|---|
+| 45 min | Read the explanation and run the small example. | Prediction and observation. |
+| 90 min | Complete the guided implementation. | Working code and notes. |
+| 75 min | Attempt the independent challenge. | Your own solution and acceptance checks. |
+| 45 min | Test normal, invalid and boundary cases. | Test output and defect note. |
+| 30 min | Recall and explain the model without notes. | Written answers. |
+| 15 min | Review the diff and commit. | Focused Git checkpoint. |
+
+## 9. Guided implementation
+
+Debug a deliberately wrong total function. Add a breakpoint, inspect the input and intermediate result, correct the defect, then load a demo configuration value from an environment variable without printing it.
+
+1. Read the starter and write down the expected inputs and outputs.
+2. Implement one small behaviour at a time.
+3. Run the tests after each behaviour.
+4. Explain any failure before changing the code.
+5. Compare with the separate solution only after your attempt.
+
+## 10. Independent challenge
+
+Diagnose a script that works in one terminal but fails in another because a required environment variable is absent. Add a safe missing-configuration message and a repository scan that catches a fake credential.
+
+Acceptance criteria:
+- The normal case works.
+- Invalid and boundary cases are handled deliberately.
+- At least one additional test is written by you.
+- You can explain why the result is correct.
+
+## 11. Testing and debugging
+
+Reproduce the environment mismatch, confirm the fix in both shells, run the unit tests and scan a clean repository. Confirm the scan detects a deliberately fake token pattern.
+
+Run:
+~~~bash
+python -m unittest discover -s book/stage-a-foundations/m01-computer-and-engineering-foundations/day-007/tests -v
+~~~
+
+Reproduce a failing case with the smallest input, inspect the actual value and error, state a hypothesis, change one thing, then rerun all tests.
+
+## 12. Common mistakes
+
+| Mistake | Why it fails | Better approach |
+|---|---|---|
+| Using vague words as requirements. | Two people can interpret them differently. | State measurable inputs and outcomes. |
+| Guessing at a failure. | The actual cause remains unknown. | Reproduce, inspect, hypothesize and retest. |
+| Treating a passing script as proof of completeness. | Important cases may not have been tested. | Match tests to each acceptance criterion. |
+
+## 13. Retrieval and explain-back
+
+1. What does a breakpoint let you inspect?
+2. Why keep secrets out of the repository?
+3. What does a secret scan look for?
+
+Explain the diagram to a beginner and give one example that the diagram does not cover.
+
+## 14. Completion criteria
+
+- [ ] I can explain the learning outcomes in my own words.
+- [ ] I completed the guided implementation.
+- [ ] I attempted the independent challenge.
+- [ ] I ran normal, invalid and boundary tests.
+- [ ] I completed the failure experiment.
+- [ ] I answered the recall prompts.
+- [ ] I committed the evidence.
+
+## 15. Assessment evidence
+
+A-001: submit the artifact, test output and explain-back. Daily evidence prepares for the module gate; it is not a human-approved pass.
+
+## 16. Project connection
+
+Protects P-001 from committed credentials and makes its failures diagnosable. No project milestone is assigned unless a milestone ID appears in the metadata.
+
+## 17. References and verification
+
+See resources.md. Official references are listed there. This lesson has not yet received independent technical or pedagogical review.
+
+## 18. Transfer to the Next Build
+
+- **Transfer from:** Prior build: DAY-001, DAY-004
+- **Transfer to:** DAY-008 - Module gate - foundations
+- **Recall prompts:** What does a breakpoint let you inspect? | Why keep secrets out of the repository? | What does a secret scan look for?
+- **Integration checkpoint:** Commit the fix and the scan hook; DAY-008 assesses debugging and secret hygiene.
+- **Failure experiment:** Introduce a clearly fake API key, let a local scan catch it, then remove it and explain why a real credential would need rotation.
+
+## 19. Git checkpoint
+
+Suggested commit: learn: complete DAY-007 debugging routines and safe secret handling. Include source, tests and evidence; exclude secrets and local environment files.
+
+## 20. Instructor solution
+
+The complete reference implementation is in solution/. It is one acceptable approach, not the only valid design.

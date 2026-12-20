@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "A request such as “make the budget app better” does not tell an engineer what to build or how to know it works."
+build_context: "Module M01 (Foundations and problem understanding) - no project milestone assigned."
 project_application: "Gives P-001 a testable feature brief before implementation."
 transfer_from: "Prior build: DAY-005"
 transfer_to: "DAY-008 - Module gate - foundations"
@@ -185,6 +185,9 @@ See resources.md. Official references are listed there. This lesson has not yet 
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
+- **Project application:** Gives P-001 a testable feature brief before implementation.
 
 - **Transfer from:** Prior build: DAY-005
 - **Transfer to:** DAY-008 - Module gate - foundations

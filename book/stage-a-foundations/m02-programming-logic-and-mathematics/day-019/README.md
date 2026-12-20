@@ -46,13 +46,13 @@ A numeric report is only trustworthy when its money, rates and statistical summa
 
 ## 4. Key vocabulary
 
-| Term | Meaning |
-|---|---|
-| integration review | A statistical or review term used in the calculations. |
-| numeric regression | A statistical or review term used in the calculations. |
-| rounding policy | A statistical or review term used in the calculations. |
-| reconciliation | A statistical or review term used in the calculations. |
-| hand check | A statistical or review term used in the calculations. |
+| Term | Meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| --- | --- | --- |
+| integration review | A statistical or review term used in the calculations. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| numeric regression | A statistical or review term used in the calculations. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| rounding policy | A statistical or review term used in the calculations. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| reconciliation | A statistical or review term used in the calculations. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| hand check | A statistical or review term used in the calculations. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
 
 ## 5. First-principles explanation
 
@@ -60,7 +60,11 @@ A numeric regression is a change that makes a previously correct result wrong. A
 
 A statistic is a summary of a dataset, not a replacement for the data. Always state what was measured, which records were included and what the statistic can or cannot tell you.
 
-## 6. Visual model
+
+
+A review report should separate source data, transformation rules and calculated output. A hand check is independent only when it does not repeat the same code path or reuse the same mistaken assumption. Reconcile counts and totals before interpreting a mean or median. A rounding policy change can affect every line item, tax calculation and final balance, so it needs an explicit versioned decision and regression tests. Keep the expected policy beside the tests, then compare the result of the whole pipeline with the small hand-worked example.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ~~~mermaid
 flowchart TD
@@ -80,6 +84,21 @@ Text equivalent: Apply one stated money policy, calculate totals and statistics,
 
 For amounts 100, 200 and 300 cents, the total is 600 cents and the mean is 200 cents. If a report returns 599 cents, inspect the conversion and rounding step before changing the expected result.
 
+
+
+Run this tiny Python example:
+
+```python
+from decimal import Decimal
+values = [Decimal("1.00"), Decimal("2.00"), Decimal("3.00")]
+print(sum(values))
+```
+
+Expected output:
+
+```text
+6.00
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -122,13 +141,16 @@ python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-an
 
 If a statistic is wrong, sort or list the values and recompute by hand. Check the denominator and the empty-data policy before changing the implementation.
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Mistake | Why it fails | Fix |
-|---|---|---|
-| Reporting mean only. | A skewed dataset can pull the mean away from a typical value. | Compare mean and median. |
-| Dividing by zero on empty input. | No observations exist to summarize. | Define an explicit empty-sample result or error. |
-| Calling population variance sample variance. | The denominator and interpretation differ. | Name the variance definition in the report. |
+| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Fix |
+| --- | --- | --- | --- |
+| Reporting mean only. | A skewed dataset can pull the mean away from a typical value. | This makes behaviour harder to predict, reproduce or verify. | Compare mean and median. |
+| Dividing by zero on empty input. | No observations exist to summarize. | This makes behaviour harder to predict, reproduce or verify. | Define an explicit empty-sample result or error. |
+| Calling population variance sample variance. | The denominator and interpretation differ. | This makes behaviour harder to predict, reproduce or verify. | Name the variance definition in the report. |
 
 ## 13. Retrieval and explain-back
 
@@ -152,6 +174,9 @@ Explain the diagram and identify one question that mean cannot answer by itself.
 
 A-002: submit hand calculations, code, tests and a note choosing the statistic that best fits the question. Daily evidence is preparation, not a human-approved pass.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 Validates P-001's financial summary end to end.
@@ -160,6 +185,13 @@ Validates P-001's financial summary end to end.
 
 See resources.md. Record the Python version and test output. Independent review is pending.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-017, DAY-018
@@ -172,6 +204,9 @@ See resources.md. Record the Python version and test output. Independent review 
 
 Suggested commit: learn: complete DAY-019 review and integration - mathematics. Include hand calculations, implementation, tests and interpretation note.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-019"`.
 ## 20. Instructor solution
 
 The reference implementation is in solution/. It states the population/sample convention explicitly; do not compare results until the convention is the same.

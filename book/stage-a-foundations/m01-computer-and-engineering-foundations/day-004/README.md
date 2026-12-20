@@ -45,19 +45,21 @@ A program can work on one computer and fail on another because the Python interp
 
 ## 4. Key vocabulary
 
-| Term | Meaning |
-|---|---|
-| Interpreter | Program that executes Python source. |
-| Virtual environment | Project-local Python environment with isolated package installation. |
-| Dependency | A package required by the project. |
-| Pin | An exact version constraint, such as `package==1.2.3`. |
-| Lock snapshot | A record of the exact resolved package versions for an environment. |
+| Term | Meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| --- | --- | --- |
+| Interpreter | Program that executes Python source. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Virtual environment | Project-local Python environment with isolated package installation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Dependency | A package required by the project. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Pin | An exact version constraint, such as `package==1.2.3`. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Lock snapshot | A record of the exact resolved package versions for an environment. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
 
 ## 5. First-principles explanation
 
 The same Python source can behave differently if different interpreters or package versions are used. A virtual environment gives each project a separate package location and activation scripts that select its interpreter. It does not install a separate operating system or make all machine details identical. Reproducibility also depends on the Python version, platform, package index, build tools and native libraries. A requirements file with broad ranges is a dependency declaration; a frozen list of exact versions is a snapshot. Keep both the setup instructions and the snapshot under version control, then prove them by rebuilding from a clean folder.
 
-## 6. Visual model
+A virtual environment selects a project-specific interpreter context and package directory, but it does not freeze the operating system or every native dependency. The editor may choose a different interpreter from the terminal, so compare the interpreter path in both places. A dependency pin records an intended version; a lock snapshot records a resolved set. Reproducibility is strongest when the Python version, package versions, installation command and platform assumptions are documented and a second clean environment proves the instructions.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ```mermaid
 flowchart TD
@@ -75,6 +77,20 @@ The sequence is: choose the interpreter, isolate packages, install the declared 
 
 Run `python --version`, then `python -m venv .venv`. Activate with `source .venv/bin/activate` on POSIX shells or `.venv\\Scripts\\Activate.ps1` in PowerShell. Run `python -m pip --version` and `deactivate`. Compare the interpreter path before and after activation.
 
+
+
+Run this tiny Python example:
+
+```python
+environment_name = "project-isolated"
+print(environment_name)
+```
+
+Expected output:
+
+```text
+project-isolated
+```
 ## 8. Five-hour learning plan
 
 | Time | Work | Evidence |
@@ -103,13 +119,16 @@ Break a dependency pin in a disposable copy. Decide whether to change the depend
 
 Run `python -m unittest discover -s book/stage-a-foundations/m01-computer-and-engineering-foundations/day-004/tests -v`. Repeat setup from a clean directory. If a package cannot be installed, inspect the Python and pip paths before changing versions. Do not suppress errors to make setup appear successful.
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| Package installs globally. | Environment is not active or wrong interpreter used. | Compare `python` and `pip` paths. |
-| Setup differs on another machine. | Interpreter/platform details are missing. | Record versions and test a clean setup. |
-| Lock file is hand-edited carelessly. | Resolved dependencies may become inconsistent. | Regenerate with the chosen package tool and rerun tests. |
+| Symptom | Cause | This makes behaviour harder to predict, reproduce or verify. | Fix |
+| --- | --- | --- | --- |
+| Package installs globally. | Environment is not active or wrong interpreter used. | This makes behaviour harder to predict, reproduce or verify. | Compare `python` and `pip` paths. |
+| Setup differs on another machine. | Interpreter/platform details are missing. | This makes behaviour harder to predict, reproduce or verify. | Record versions and test a clean setup. |
+| Lock file is hand-edited carelessly. | Resolved dependencies may become inconsistent. | This makes behaviour harder to predict, reproduce or verify. | Regenerate with the chosen package tool and rerun tests. |
 
 ## 13. Retrieval and explain-back
 
@@ -132,6 +151,9 @@ Explain the difference between a dependency declaration and a lock snapshot with
 
 A-001: submit the setup script, lock snapshot, clean-room rebuild log and a short explanation of version drift. This is daily preparation, not a human-approved module pass.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 Gives P-001 a reproducible environment before its money logic is written. No project milestone is assigned to this day in the current day map.
@@ -140,6 +162,13 @@ Gives P-001 a reproducible environment before its money logic is written. No pro
 
 See [resources.md](resources.md). Version-specific package commands must be confirmed against the installed Python/pip version; independent review is pending.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-003
@@ -152,6 +181,9 @@ See [resources.md](resources.md). Version-specific package commands must be conf
 
 Suggested commit: `learn: complete DAY-004 reproducible setup`. Include setup scripts, lock snapshot and instructions; exclude `.venv/`.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-004"`.
 ## 20. Instructor solution
 
 Compare your work with `solution/environment_tools.py`. The reference solution validates exact `name==version` lines; it is deliberately a small teaching check, not a complete requirements-file parser.

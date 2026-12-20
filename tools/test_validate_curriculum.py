@@ -113,6 +113,22 @@ class CurriculumValidatorTests(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertIn("0 error(s)", output)
 
+    def test_delivery_audit_separates_authored_plans_from_complete_packages(self) -> None:
+        code, output = self.run_validator("--delivery-audit")
+        self.assertEqual(code, 1, output)
+        self.assertIn("Delivery:   authored day plans=25 | complete lesson packages=5", output)
+        self.assertIn("[AUTHORED_DAY_WITHOUT_PACKAGE]", output)
+        self.assertIn("plan authorship is not lesson-package delivery", output)
+
+    def test_delivery_audit_rejects_incomplete_declared_package(self) -> None:
+        fields, rows = self.read_csv("reference/DAY-MAP.csv")
+        row = next(item for item in rows if item.get("day_id") == "DAY-021")
+        row["lesson_path"] = "book/stage-a-foundations/m03-python-engineering/day-021"
+        self.write_csv("reference/DAY-MAP.csv", fields, rows)
+        code, output = self.run_validator("--delivery-audit")
+        self.assertEqual(code, 1, output)
+        self.assertIn("[LESSON_PACKAGE_INCOMPLETE]", output)
+
     def test_auto_mode_uses_planned_for_planning_status(self) -> None:
         registry = self.read_registry()
         registry["curriculum_status"] = "planning"

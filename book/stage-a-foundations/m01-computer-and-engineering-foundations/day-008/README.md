@@ -47,13 +47,13 @@ Before programming logic begins, you need to prove that your working environment
 
 ## 4. Key vocabulary
 
-| Term | Meaning |
-|---|---|
-| reproducibility | A basic word for one part of the task; use it precisely in your explanation. |
-| version control | A basic word for one part of the task; use it precisely in your explanation. |
-| debugging | A basic word for one part of the task; use it precisely in your explanation. |
-| secret hygiene | A basic word for one part of the task; use it precisely in your explanation. |
-| gate evidence | A basic word for one part of the task; use it precisely in your explanation. |
+| Term | Meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| --- | --- | --- |
+| reproducibility | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| version control | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| debugging | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| secret hygiene | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| gate evidence | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
 
 ## 5. First-principles explanation
 
@@ -61,7 +61,9 @@ A gate is not a reading quiz. It asks you to perform the work without step-by-st
 
 Work from observable behaviour. Predict what the program should do, run it, compare the result, and explain any difference before editing.
 
-## 6. Visual model
+A module gate checks the ability to reproduce work without relying on yesterday's shell session or a memorized command sequence. Each evidence item should be independently inspectable: setup log, commit history, debugging note and scan result. Presence checks are only structural checks; they cannot tell whether a learner's explanation is correct or whether a secret scanner is effective. An assessor must inspect the work and use the rubric. If a critical criterion fails, remediation should target that skill and a new task should be used for retesting.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ~~~mermaid
 flowchart TD
@@ -81,6 +83,20 @@ Text equivalent: Start clean, prove setup, Git, debugging and secret hygiene. If
 
 Create a folder containing setup instructions, a lock snapshot, a Git log, a short debug note and a scan result. From a fresh clone, rebuild the environment and verify each artifact rather than trusting yesterday's terminal session.
 
+
+
+Run this tiny Python example:
+
+```python
+checks = [True, True, True, True]
+print(all(checks))
+```
+
+Expected output:
+
+```text
+True
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -123,13 +139,16 @@ python -m unittest discover -s book/stage-a-foundations/m01-computer-and-enginee
 
 When a test fails, reproduce the smallest case, inspect the input and output, state a hypothesis, change one thing and rerun the complete suite.
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Mistake | Why it fails | Better approach |
-|---|---|---|
-| Skipping an edge case. | A normal example does not prove the boundary behaviour. | Test empty, one-item and boundary inputs. |
-| Relying on a vague result. | Another person cannot independently verify it. | Use observable outcomes and explicit assertions. |
-| Fixing only the visible symptom. | The same defect may remain in another path. | Add a regression test and rerun the full suite. |
+| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Better approach |
+| --- | --- | --- | --- |
+| Skipping an edge case. | A normal example does not prove the boundary behaviour. | This makes behaviour harder to predict, reproduce or verify. | Test empty, one-item and boundary inputs. |
+| Relying on a vague result. | Another person cannot independently verify it. | This makes behaviour harder to predict, reproduce or verify. | Use observable outcomes and explicit assertions. |
+| Fixing only the visible symptom. | The same defect may remain in another path. | This makes behaviour harder to predict, reproduce or verify. | Add a regression test and rerun the full suite. |
 
 ## 13. Retrieval and explain-back
 
@@ -153,6 +172,9 @@ Explain the diagram to a beginner. Give one example that would cause the process
 
 A-001: submit the code, tests, observed results and explain-back. Daily work is preparation, not a human-approved gate pass.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 Certifies the environment, version-control and secret baseline P-001 needs.
@@ -161,6 +183,13 @@ Certifies the environment, version-control and secret baseline P-001 needs.
 
 See resources.md. Confirm version-specific behaviour against your installed Python version. Independent review is pending.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-004, DAY-005, DAY-007
@@ -173,6 +202,9 @@ See resources.md. Confirm version-specific behaviour against your installed Pyth
 
 Suggested commit: learn: complete DAY-008 module gate - foundations. Commit source, tests and evidence; exclude local environment files and credentials.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-008"`.
 ## 20. Instructor solution
 
 The complete reference implementation is in solution/. It demonstrates one approach; explain any alternative that also meets the acceptance criteria.

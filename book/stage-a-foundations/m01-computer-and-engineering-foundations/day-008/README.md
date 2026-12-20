@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "Before programming logic begins, you need to prove that your working environment, version-control habits, debugging routine and secret hygiene work together."
+build_context: "Module M01 (Foundations and problem understanding) - no project milestone assigned."
 project_application: "Certifies the environment, version-control and secret baseline P-001 needs."
 transfer_from: "Prior build: DAY-004, DAY-005, DAY-007"
 transfer_to: "P-001:M-01 - CLI finance logic with decimal money and summary math"
@@ -191,6 +191,9 @@ See resources.md. Confirm version-specific behaviour against your installed Pyth
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
+- **Project application:** Certifies the environment, version-control and secret baseline P-001 needs.
 
 - **Transfer from:** Prior build: DAY-004, DAY-005, DAY-007
 - **Transfer to:** P-001:M-01 - CLI finance logic with decimal money and summary math

@@ -1140,6 +1140,24 @@ class CurriculumValidatorTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assert_error(output, "MILESTONE_CHRONOLOGY")
 
+    def test_rejects_overlapping_milestone_ranges(self) -> None:
+        registry = self.read_registry()
+        first = next(
+            m for m in registry["project_milestones"]
+            if m["project"] == "P-001" and m["phase"] == "learning"
+        )
+        second = next(
+            m for m in registry["project_milestones"]
+            if m["project"] == "P-001" and m["phase"] == "engineering"
+        )
+        # Keep the non-decreasing phase sequence but make the declared global
+        # ranges intersect. The overlap gate must reject this independently.
+        second["start_day"] = first["end_day"]
+        self.write_registry(registry)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "MILESTONE_OVERLAP")
+
     def test_rejects_milestone_phase_regression(self) -> None:
         registry = self.read_registry()
         milestone = next(

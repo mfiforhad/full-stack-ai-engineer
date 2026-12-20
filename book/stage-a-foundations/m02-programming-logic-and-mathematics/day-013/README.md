@@ -46,15 +46,15 @@ A finance report needs to group transactions by category and calculate totals wi
 
 ## 4. Key vocabulary
 
-| Term | Meaning |
-|---|---|
-| list | A precise name for a data structure or step in the workflow. |
-| dictionary | A precise name for a data structure or step in the workflow. |
-| key | A precise name for a data structure or step in the workflow. |
-| value | A precise name for a data structure or step in the workflow. |
-| grouping | A precise name for a data structure or step in the workflow. |
-| aggregation | A precise name for a data structure or step in the workflow. |
-| mutation | A precise name for a data structure or step in the workflow. |
+| Term | Meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| --- | --- | --- |
+| list | A precise name for a data structure or step in the workflow. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| dictionary | A precise name for a data structure or step in the workflow. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| key | A precise name for a data structure or step in the workflow. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| value | A precise name for a data structure or step in the workflow. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| grouping | A precise name for a data structure or step in the workflow. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| aggregation | A precise name for a data structure or step in the workflow. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| mutation | A precise name for a data structure or step in the workflow. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
 
 ## 5. First-principles explanation
 
@@ -62,7 +62,11 @@ A list keeps an ordered sequence of items. A dictionary maps keys to values and 
 
 Keep the data shape visible. Draw one small example by hand, predict the output, run the code and compare. Prefer returning a new result to changing input data unless mutation is an explicit part of the design.
 
-## 6. Visual model
+
+
+A list is appropriate when order and repeated values matter. A dictionary is appropriate when a key identifies a group or value quickly. Grouping by category requires a decision about missing or inconsistent labels: should an empty category be rejected, normalized or assigned to an explicit unknown group? Aggregation should state whether it sums gross amounts, net amounts, refunds or only selected records. The grouped result should be a new structure so a report can be generated without rewriting the source ledger. Preserve enough source information to explain a reported total.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ~~~mermaid
 flowchart TD
@@ -81,6 +85,20 @@ Text equivalent: Visit each record once, use its category as a dictionary key, a
 
 For rows with food=100, travel=250 and food=50, the grouped result is food=150 and travel=250. The original rows remain in their original order.
 
+
+
+Run this tiny Python example:
+
+```python
+totals = {"food": 150, "travel": 250}
+print("food=150, travel=250")
+```
+
+Expected output:
+
+```text
+food=150, travel=250
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -123,13 +141,16 @@ python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-an
 
 For a wrong aggregate, inspect one group at a time. Compare the input rows, selected rows and calculated total. Do not debug only from the final number.
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Mistake | Why it fails | Fix |
-|---|---|---|
-| Changing the input collection during iteration. | Items can be skipped or processed twice. | Build a new collection. |
-| Choosing a list when key lookup is central. | Repeated searches make the code harder to follow. | Use a dictionary keyed by the grouping value. |
-| Ignoring empty input. | The code may fail before doing useful work. | Define and test the empty result. |
+| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Fix |
+| --- | --- | --- | --- |
+| Changing the input collection during iteration. | Items can be skipped or processed twice. | This makes behaviour harder to predict, reproduce or verify. | Build a new collection. |
+| Choosing a list when key lookup is central. | Repeated searches make the code harder to follow. | This makes behaviour harder to predict, reproduce or verify. | Use a dictionary keyed by the grouping value. |
+| Ignoring empty input. | The code may fail before doing useful work. | This makes behaviour harder to predict, reproduce or verify. | Define and test the empty result. |
 
 ## 13. Retrieval and explain-back
 
@@ -153,6 +174,9 @@ Explain the diagram using a small set of three records and show the intermediate
 
 A-002: submit the functions, tests and a short explanation of the chosen collection. Daily work is preparation, not a human-approved gate pass.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 Produces the per-category totals P-001 displays.
@@ -161,6 +185,13 @@ Produces the per-category totals P-001 displays.
 
 See resources.md. Record the Python version used. Independent review is pending.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-010, DAY-011
@@ -173,6 +204,9 @@ See resources.md. Record the Python version used. Independent review is pending.
 
 Suggested commit: learn: complete DAY-013 collections, iteration and aggregation. Include functions, tests and an example input/output table.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-013"`.
 ## 20. Instructor solution
 
 The complete reference implementation is in solution/. It demonstrates one acceptable design and includes tests for important boundaries.

@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "Module M01 foundations; day 1 builds CPU, RAM, storage, process, operating system."
+build_context: "Module M01 (Foundations and problem understanding) - no project milestone assigned."
 project_application: "Establishes the process and storage model P-001 (Personal Finance Manager) needs before it reads or writes any ledger file."
 transfer_from: "Entry point: no earlier build; establishes the baseline the rest of the curriculum carries forward."
 transfer_to: "DAY-007 - Debugging routines and safe secret handling"
@@ -204,6 +204,9 @@ See [resources.md](resources.md). The references are official documentation. Ver
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
+- **Project application:** Establishes the process and storage model P-001 (Personal Finance Manager) needs before it reads or writes any ledger file.
 
 - **Transfer from:** Entry point: no earlier build; establishes the baseline the rest of the curriculum carries forward.
 - **Transfer to:** DAY-007 - Debugging routines and safe secret handling

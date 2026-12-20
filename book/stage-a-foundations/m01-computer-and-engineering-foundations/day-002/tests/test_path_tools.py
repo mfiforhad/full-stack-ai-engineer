@@ -17,7 +17,7 @@ class PathToolsTests(unittest.TestCase):
     def test_hidden_name_convention(self):
         self.assertTrue(is_hidden(".env"))
         self.assertFalse(is_hidden("report.csv"))
-        self.assertFalse(is_hidden("folder/.config"))
+        self.assertTrue(is_hidden("folder/.config"))
 
     def test_reads_permission_bits(self):
         with tempfile.TemporaryDirectory() as folder:

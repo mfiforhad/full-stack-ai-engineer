@@ -2722,13 +2722,14 @@ def validate_delivery_inventory(root: Path, report: Report) -> tuple[int, int]:
                 continue
         if not declared:
             continue
-        folder = root / declared
+        declared_path = root / declared
+        folder = declared_path.parent if declared_path.name.lower() == "readme.md" else declared_path
         required = [folder / "README.md", folder / "resources.md",
                     folder / "starter", folder / "solution", folder / "tests"]
         missing = [item.relative_to(root).as_posix() for item in required if not item.exists()]
         if missing:
             report.error(
-                "LESSON_PACKAGE_INCOMPLETE", declared,
+                "LESSON_PACKAGE_INCOMPLETE", folder.relative_to(root).as_posix(),
                 f"{day_id}: lesson package is missing {', '.join(missing)}",
             )
             continue

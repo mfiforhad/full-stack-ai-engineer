@@ -1,2 +1,2 @@
-def count_error_lines(lines):
-    return sum(1 for line in lines if "error" in line.lower())
+def paid_rows(rows):
+    return sorted((row for row in rows if row["status"] == "paid"), key=lambda row: int(row["amount"]))

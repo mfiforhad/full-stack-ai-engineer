@@ -78,6 +78,14 @@ Before scaling a module batch, complete and record each pass:
       decision is recorded in `reference/SOURCE-DECISIONS.md`.
 - [ ] Every source conflict recorded in `reference/SOURCE-DECISIONS.md`.
 
+## Visual models and Mermaid compatibility
+
+- [ ] Useful visual models are authored as fenced Mermaid diagrams, using the diagram type best suited to the concept.
+- [ ] Mermaid uses theme-neutral source: no hard-coded colors/backgrounds, `style`/`classDef` overrides, `themeVariables`, or inline HTML/CSS. The host renderer controls theme colors so diagrams remain readable in light, dark and mixed environments.
+- [ ] Labels are concise and descriptive; layout is uncluttered, directional and readable; syntax uses portable Mermaid features.
+- [ ] Each diagram has a nearby plain-language explanation and text equivalent; meaning is not conveyed by color alone.
+- [ ] Mermaid rendering is checked in an available renderer when possible; if it cannot be checked, record that limitation rather than claiming verification.
+
 ## Lessons
 
 - [ ] Required YAML metadata present, valid and matching the registry

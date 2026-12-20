@@ -1,0 +1,94 @@
+# Curriculum Remediation Tracker
+
+**Snapshot:** 2026-12-21  
+**Branch:** `fix/curriculum-assurance-defect-25`  
+**Purpose:** Track the repository audit findings through evidence-backed closure. This is an execution ledger, not a claim that the course is complete.
+
+## Completion rules
+
+- A row moves to `FIXED` only when the implementation exists, the relevant automated checks pass, and the evidence is linked.
+- A row moves to `CONTENT_AUTHORED` only when the actual lesson/project/assessment artifacts exist and pass their structural checks.
+- A row moves to `HUMAN_APPROVED` only after a named human reviewer records a dated decision. An automated agent must never invent this approval.
+- `BLOCKED_OWNER_DECISION` means the curriculum owner must choose between scope/sequence alternatives. The agent may prepare options but must not silently choose.
+- A planning row, registry entry, placeholder, template or traceability reference is not a delivered teaching artifact.
+- Preserve the 430-day, 33-module, 12-project, 25-discipline and 11-AI-topic scope unless the curriculum owner explicitly approves a change.
+
+## Delivery baseline
+
+| Artifact layer | Baseline | Evidence / interpretation |
+|---|---:|---|
+| Day-plan rows with authored activity text | 25 / 430 | DAY-001…DAY-025. This is planning content, not 25 complete lesson folders. |
+| Planned day rows | 405 / 430 | DAY-026…DAY-430. |
+| Complete lesson folders | 5 / 430 | M03 pilot DAY-021…DAY-025. DAY-001…DAY-020 have no declared `lesson_path`. |
+| Project specifications | 0 / 12 | Project IDs and milestone plan exist; project-spec packages are not delivered. |
+| Module assessment packages | 1 / 33 | A-003 exists for M03; the remaining module gates are outstanding. |
+| Human-approved lesson packages | 0 | Pilot lesson review state is NOT_REVIEWED. |
+| Source audit | PARTIAL | No source is REVIEWED_APPROVED; C-006 remains open. |
+| Release readiness | BLOCKED | Required lesson, project, assessment and human-review evidence is incomplete. |
+
+Recompute this table from the repository before every release or major batch. Do not treat the figures as permanent.
+
+## Workstream register
+
+| ID | Workstream | State | Closure evidence |
+|---|---|---|---|
+| R-01 | Milestone overlap validator defect (DEFECT-25) | FIXED — PR #1 | `MILESTONE_OVERLAP` validator check, negative regression test and 55-milestone registry audit. |
+| R-02 | Plan-authored vs lesson-package status reconciliation | IN_PROGRESS | Every day has separate plan and lesson-package states; all paths reconcile to actual folders; README and validator agree. |
+| R-03 | Output-manifest reconciliation | OPEN | Automated manifest-to-tree check reports every missing artifact and distinguishes placeholders from deliverables. |
+| R-04 | Source audit and requirement approval | OPEN | Every authoritative source and agent-spec document has extracted requirements, evidence-backed mappings, conflict disposition, named reviewer and date. |
+| R-05 | C-006 Kubernetes outcome | BLOCKED_OWNER_DECISION | OLD-221 maps to a dedicated, prerequisite-appropriate Kubernetes lesson and assessment, or a documented owner-approved substitute; conservation evidence and generator agree. |
+| R-06 | Full 430-day prerequisite and concept-depth audit | OPEN | All concepts have first-introduction, guided, independent and professional-application evidence; no hidden prerequisite or unjustified transfer. |
+| R-07 | Beginner-readiness and teaching-quality review | OPEN | Every lesson passes vocabulary, worked-example, command explanation, misconception, independent-practice and workload checks; pilot defects are closed. |
+| R-08 | Lesson authoring | OPEN | 430 complete lesson packages, each with resources, starter, solution, tests, transfer evidence and required metadata. |
+| R-09 | Lab authoring | OPEN | Every required lab has learner brief, starter, separate solution, runnable tests and measurable acceptance criteria. |
+| R-10 | Project specifications | OPEN | 12 complete project specs, including business requirements, domain model, architecture, milestones, security/privacy, test strategy and rubric. |
+| R-11 | Project implementation and operational evidence | OPEN | All 12 projects have staged implementations, tests, fixtures, runbooks, deployment/recovery evidence and project-defense artifacts. |
+| R-12 | Assessment packages | OPEN | 33 independent module gates plus daily/weekly retrieval, project defense, capstone, remediation and retest materials. |
+| R-13 | Mandatory discipline evidence | OPEN | All 25 disciplines are taught, practised, applied in projects and independently assessed with evidence. |
+| R-14 | Mandatory AI-topic evidence | OPEN | AT-01…AT-11 have build/measure/evaluate tasks, independent assessment and project evidence; no topic is satisfied by mention alone. |
+| R-15 | Technology reproducibility | OPEN | Verified technology matrix, exact lockfiles/versions, clean setup, tested commands, OS notes and migration guidance. |
+| R-16 | Technical correctness review | OPEN | Independent review and runnable evidence for database internals, API/auth, distributed systems, cloud/Kubernetes, ML, RAG, agents and model serving. |
+| R-17 | Security, privacy and cross-cutting assurance | OPEN | Accessibility, i18n/RTL, privacy, supply-chain, chaos, FinOps, governance and AI safety each have practical acceptance tests and project application. |
+| R-18 | CI and release gates | OPEN | CI separately gates planning, lesson artifacts/code, labs, assessments, projects, references, security, human review and release readiness. |
+| R-19 | Final traceability and release | BLOCKED | Manifest complete, strict validator passes, source conflicts resolved, technical/pedagogical reviews complete and release report signed off. |
+
+## Execution order
+
+### Batch 1 — Repository truth and integrity
+1. Reconcile day-plan and lesson-package states without deleting authored work.
+2. Add manifest-to-tree reconciliation and explicit missing-artifact reporting.
+3. Fix validator defects and regression tests.
+4. Resolve or formally block source conflicts, including C-006.
+5. Regenerate all derived planning artifacts from the generator.
+
+### Batch 2 — First complete learning stage
+1. Restore/author the actual DAY-001…DAY-020 lesson packages corresponding to their authored plan rows.
+2. Re-review DAY-021…DAY-025 against the pilot findings.
+3. Complete M01–M03 labs and independent module assessments.
+4. Verify a beginner can set up, practise, debug and complete each day without external prerequisite instruction.
+5. Run the full validator and CI; do not scale until the stage passes.
+
+### Batch 3 — Project and assessment foundation
+1. Author project specs in dependency order.
+2. Implement project milestones incrementally; do not create one giant application.
+3. Deliver module assessments with independent unseen tasks and measurable rubrics.
+4. Link each lesson's transfer step to a real project artifact and test.
+
+### Batch 4 — Remaining modules and production assurance
+1. Author modules in prerequisite order, in small reviewed batches.
+2. Complete all 25 discipline and 11 AI-topic practical evidence chains.
+3. Verify technology versions and clean environments.
+4. Add technical, security, accessibility, privacy, cost and operational review.
+
+### Batch 5 — Release
+1. Reconcile every manifest item against the repository tree.
+2. Resolve all critical defects and source conflicts.
+3. Obtain human approval for content that claims approval.
+4. Run `--planned`, `--authored`, unit tests and `--strict`.
+5. Set `curriculum_status=complete` only after every strict condition is genuinely met.
+
+## Current change log
+
+- 2026-12-21: DEFECT-25 overlap validation and regression test added on PR #1.
+- 2026-12-21: README status wording corrected to distinguish 25 authored day-plan rows from five complete lesson folders.
+- 2026-12-21: Quality gates expanded with independent artifact states and ten assurance passes.

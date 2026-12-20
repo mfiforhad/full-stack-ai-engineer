@@ -138,6 +138,34 @@ project application and an assessment gate recorded in
 -   Document data provenance, privacy, retention/deletion and licensing
     where relevant.
 
+## Remediation and delivery-state discipline
+
+Maintain `reference/REMEDIATION-TRACKER.md` as the live gap register.
+Every audit finding must have an ID, a state, a closure criterion and
+evidence. Update it in the same batch that changes the implementation.
+
+Keep these states separate:
+- day-plan content authored;
+- complete lesson package delivered;
+- lab delivered;
+- assessment delivered;
+- project specification delivered;
+- project implementation verified;
+- technical verification passed;
+- human review approved;
+- release ready.
+
+Never infer one state from another. In particular, `AUTHORED` in
+`DAY-MAP.csv` describes day-plan activity content, not a complete
+lesson folder. A traceability row, generated placeholder, template or
+directory alone is not delivery evidence.
+
+Resolve source conflicts only with documented source evidence and an
+authorized curriculum-owner decision. Do not invent missing content,
+versions, test outcomes, citations, reviewer identities or approvals.
+Do not set `curriculum_status=complete` until the strict validator and
+all human/technical release gates genuinely pass.
+
 ## Controlled workflow
 
 1.  Audit all source documents and record conflicts in

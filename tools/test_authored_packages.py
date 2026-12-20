@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LAB_RE = re.compile(r"LAB-\\d+")
+LAB_RE = re.compile(r"LAB-\d+")
 
 
 def run_suite(label: str, start_dir: Path, pattern: str = "test*.py") -> bool:
@@ -21,7 +21,7 @@ def run_suite(label: str, start_dir: Path, pattern: str = "test*.py") -> bool:
         sys.executable, "-m", "unittest", "discover",
         "-s", str(start_dir.relative_to(ROOT)), "-p", pattern, "-v",
     ]
-    print(f"\\n=== {label} ===", flush=True)
+    print(f"\n=== {label} ===", flush=True)
     result = subprocess.run(command, cwd=ROOT)
     return result.returncode == 0
 
@@ -63,7 +63,7 @@ def main() -> int:
             else:
                 tested_labs.add(lab_id)
 
-    print(f"\\nTested lesson packages: {tested_lessons}")
+    print(f"\nTested lesson packages: {tested_lessons}")
     print(f"Tested lab packages: {len(tested_labs)}")
     if failures:
         print("Package test failures:")

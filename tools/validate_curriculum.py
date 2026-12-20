@@ -1916,6 +1916,28 @@ def validate_milestones(registry: dict[str, Any], root: Path, report: Report) ->
             if not same_project:
                 report.error("MILESTONE_COMPLETION", path,
                              f"{completion.get('id')}: completion must build on a non-completion milestone")
+        # Phase order alone does not guarantee non-overlapping work. Compare
+        # inclusive global day ranges so two milestones cannot claim the same
+        # study day for one project.
+        ranged_entries = [
+            m for m in entries
+            if DAY_RE.match(str(m.get("start_day") or ""))
+            and DAY_RE.match(str(m.get("end_day") or ""))
+        ]
+        for index, earlier in enumerate(ranged_entries):
+            earlier_start = int(str(earlier["start_day"])[4:])
+            earlier_end = int(str(earlier["end_day"])[4:])
+            for later in ranged_entries[index + 1:]:
+                later_start = int(str(later["start_day"])[4:])
+                later_end = int(str(later["end_day"])[4:])
+                if earlier_start <= later_end and later_start <= earlier_end:
+                    report.error(
+                        "MILESTONE_OVERLAP", path,
+                        f"{project}: milestone ranges overlap: "
+                        f"{earlier.get('id')} ({earlier['start_day']}..{earlier['end_day']}) "
+                        f"and {later.get('id')} ({later['start_day']}..{later['end_day']})",
+                    )
+
         phase_rank = {"learning": 0, "engineering": 1, "production": 2}
         ordered = sorted(entries, key=sort_key)
         ranks = [

@@ -28,6 +28,8 @@ if str(REPO_ROOT) not in sys.path:
 import tools.validate_curriculum as validator  # noqa: E402
 
 COPY_DIRS = [
+    "book/stage-a-foundations/m01-computer-and-engineering-foundations",
+    "book/stage-a-foundations/m02-programming-logic-and-mathematics",
     "book/stage-a-foundations/m03-python-engineering",
     "labs",
     "assessments",

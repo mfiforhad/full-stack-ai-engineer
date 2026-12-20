@@ -2693,6 +2693,49 @@ def validate_generated_projects(root: Path, registry: dict[str, Any], report: Re
     return len(specs)
 
 
+def validate_delivery_inventory(root: Path, report: Report) -> tuple[int, int]:
+    """Audit real lesson packages separately from authored day-plan metadata.
+
+    A day is a delivered lesson only when DAY-MAP declares an existing lesson
+    README and its required resources/starter/solution/tests structure.
+    """
+    path = root / "reference" / "DAY-MAP.csv"
+    parsed = read_csv(path)
+    if parsed is None:
+        report.error("DELIVERY_DAY_MAP", path, "cannot read DAY-MAP.csv")
+        return 0, 0
+    _, rows = parsed
+    authored_plans = 0
+    complete_packages = 0
+    for index, row in enumerate(rows, start=2):
+        day_id = (row.get("day_id") or "").strip()
+        authoring = (row.get("authoring_status") or "").strip().upper()
+        declared = (row.get("lesson_path") or "").strip()
+        if authoring == "AUTHORED":
+            authored_plans += 1
+            if not declared:
+                report.error(
+                    "AUTHORED_DAY_WITHOUT_PACKAGE", path,
+                    f"line {index}: {day_id} is an AUTHORED day plan but has no lesson_path; "
+                    "plan authorship is not lesson-package delivery",
+                )
+                continue
+        if not declared:
+            continue
+        folder = root / declared
+        required = [folder / "README.md", folder / "resources.md",
+                    folder / "starter", folder / "solution", folder / "tests"]
+        missing = [item.relative_to(root).as_posix() for item in required if not item.exists()]
+        if missing:
+            report.error(
+                "LESSON_PACKAGE_INCOMPLETE", declared,
+                f"{day_id}: lesson package is missing {', '.join(missing)}",
+            )
+            continue
+        complete_packages += 1
+    return authored_plans, complete_packages
+
+
 # ---------------------------------------------------------------------------
 # Manifest and links
 # ---------------------------------------------------------------------------
@@ -2914,6 +2957,8 @@ def determine_mode(args: argparse.Namespace, registry: dict[str, Any]) -> str:
         return "planned"
     if getattr(args, "authored", False):
         return "authored"
+    if getattr(args, "delivery_audit", False):
+        return "delivery-audit"
     if args.strict:
         return "strict"
     if os.environ.get("CURRICULUM_STRICT", "").strip() == "1":
@@ -2939,6 +2984,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                       help="Require complete, consistent planning artifacts; tolerate ungenerated lessons.")
     mode.add_argument("--authored", action="store_true",
                       help="Planned checks plus real content for every AUTHORED day and no filler for PLANNED days.")
+    mode.add_argument("--delivery-audit", action="store_true",
+                      help="Audit actual lesson-package delivery separately from authored day-plan metadata.")
     mode.add_argument("--strict", action="store_true",
                       help="Release validation: require the complete generated curriculum.")
     parser.add_argument("--auto", action="store_true",
@@ -2974,6 +3021,9 @@ def main(argv: list[str] | None = None) -> int:
     validate_duration_justification(root, registry, report)
 
     lessons = validate_generated_lessons(root, registry, report, day_ids)
+    authored_plans = complete_packages = None
+    if mode == "delivery-audit":
+        authored_plans, complete_packages = validate_delivery_inventory(root, report)
     projects = validate_generated_projects(root, registry, report)
     if mode == "strict":
         total = registry.get("counts", {}).get("total_days")
@@ -2995,6 +3045,8 @@ def main(argv: list[str] | None = None) -> int:
           f"{registry.get('counts', {}).get('mandatory_ai_topics')} AI topics")
     print(f"Day rows:   {len(day_ids)} | labs: {len(lab_ids)} | assessments: {len(assessment_ids)}")
     print(f"Generated:  lessons={lessons} | project specs={projects}")
+    if mode == "delivery-audit":
+        print(f"Delivery:   authored day plans={authored_plans} | complete lesson packages={complete_packages}")
     print("")
 
     ordered = sorted(report.issues, key=lambda i: (i.level != "ERROR", i.code, i.path))

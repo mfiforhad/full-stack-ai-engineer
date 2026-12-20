@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "A function can return a plausible number while breaking an important rule, such as creating money or allowing a balance to become negative."
+build_context: "P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01"
 project_application: "Protects P-001 money logic with explicit invariants."
 transfer_from: "Prior build: DAY-011"
 transfer_to: "DAY-020 - Module gate - programming logic and mathematics"
@@ -192,6 +192,9 @@ See resources.md. Record the Python version used. Independent technical and peda
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
+- **Project application:** Protects P-001 money logic with explicit invariants.
 
 - **Transfer from:** Prior build: DAY-011
 - **Transfer to:** DAY-020 - Module gate - programming logic and mathematics

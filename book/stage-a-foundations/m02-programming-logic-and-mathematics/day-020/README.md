@@ -47,18 +47,22 @@ You have practised types, conditions, loops, functions, invariants, collections,
 
 ## 4. Key vocabulary
 
-| Term | Meaning |
-|---|---|
-| Gate assessment | A practical demonstration of independent competence. |
-| Evidence | A file, test result, trace or explanation that another person can inspect. |
-| Remediation | Focused practice on a failed criterion before a retest. |
-| Retest | A new task that checks the same skill without reusing the original answer. |
+| Term | Meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| --- | --- | --- |
+| Gate assessment | A practical demonstration of independent competence. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Evidence | A file, test result, trace or explanation that another person can inspect. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Remediation | Focused practice on a failed criterion before a retest. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Retest | A new task that checks the same skill without reusing the original answer. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
 
 ## 5. First-principles explanation
 
 A module gate checks whether you can transfer the ideas to a new problem. You should be able to read an unfamiliar input, identify its types, trace the logic, state invariants, choose an algorithm, calculate money under an explicit policy and summarize data without misleading the reader. Each claim needs evidence. A test result supports one behaviour; a hand calculation independently checks a numeric result; an explain-back shows that you understand why the implementation works. If a critical criterion fails, the correct outcome is remediation and a fresh retest, not a softened rubric.
 
-## 6. Visual model
+
+
+The gate is a decision based on evidence, not on the number of hours spent. The learner should be able to explain the input model, identify invalid states, justify the algorithm, state the rounding and currency policy, and interpret the statistical output. A structural checker can confirm that evidence files exist, while an assessor checks whether the evidence is correct and independent. A failed criterion should lead to a focused practice plan and a new unseen task. Record the result, assessor and date only after a real human decision.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ~~~mermaid
 flowchart TD
@@ -79,6 +83,20 @@ Text equivalent: model the task, implement it, apply numeric rules, verify with 
 
 For a ledger with 1,000, 2,500 and 500 cents, calculate the total (4,000 cents) and mean (1,333.333… cents) by hand. State how the mean will be displayed and rounded. Then compare the program's result with your independent calculation.
 
+
+
+Run this tiny Python example:
+
+```python
+checks = {"logic": True, "precision": True, "statistics": True}
+print(all(checks.values()))
+```
+
+Expected output:
+
+```text
+True
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -128,14 +146,17 @@ python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-an
 
 The helper in this package checks for required evidence files. It does not grade the correctness of the complete finance application; that requires the independent A-002 rubric and assessor review.
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Mistake | Why it fails | Fix |
-|---|---|---|
-| Passing only the happy path. | It does not prove edge-case behaviour. | Include invalid and boundary tests. |
-| Using float for money. | Decimal fractions may be approximated. | Use Decimal or integer minor units and a written policy. |
-| Reporting mean without context. | Skew can make it misleading. | Compare mean and median and describe the sample. |
-| Treating a green test suite as full competence. | Tests cover only the cases they contain. | Defend assumptions and solve an unseen task. |
+| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Fix |
+| --- | --- | --- | --- |
+| Passing only the happy path. | It does not prove edge-case behaviour. | This makes behaviour harder to predict, reproduce or verify. | Include invalid and boundary tests. |
+| Using float for money. | Decimal fractions may be approximated. | This makes behaviour harder to predict, reproduce or verify. | Use Decimal or integer minor units and a written policy. |
+| Reporting mean without context. | Skew can make it misleading. | This makes behaviour harder to predict, reproduce or verify. | Compare mean and median and describe the sample. |
+| Treating a green test suite as full competence. | Tests cover only the cases they contain. | This makes behaviour harder to predict, reproduce or verify. | Defend assumptions and solve an unseen task. |
 
 ## 13. Retrieval and explain-back
 
@@ -159,6 +180,9 @@ Explain how you would find the earliest incorrect value in a multi-function pipe
 
 A-002: submit the CLI finance logic, full tests, invariant table, pseudocode/trace, money and rounding policy, hand calculations, statistics report and debugging note. The assessment rubric sets the pass rule. This package is a draft and has not been human-approved.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 Completes P-001:M-01 (CLI finance logic with decimal money and summary math). The next milestone packages the validated logic into a reusable Python module.
@@ -167,6 +191,13 @@ Completes P-001:M-01 (CLI finance logic with decimal money and summary math). Th
 
 See resources.md and the primary references from DAY-009 through DAY-019. Technical and pedagogical review of the complete M02 sequence is pending.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-012, DAY-015, DAY-017, DAY-019
@@ -179,6 +210,9 @@ See resources.md and the primary references from DAY-009 through DAY-019. Techni
 
 Suggested commit: learn: complete DAY-020 M02 module gate. Include source, tests, policy notes and assessment evidence. Do not mark the gate passed until an assessor has applied the rubric.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-020"`.
 ## 20. Instructor solution
 
 The assessment reference is A-002. The gate helper in solution/module_gate.py checks only whether evidence files are present; it cannot certify the quality of the learner's code or explanations.

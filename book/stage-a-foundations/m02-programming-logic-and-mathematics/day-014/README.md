@@ -5,7 +5,7 @@ stage: A
 module: 2
 mandatory_disciplines: []
 prerequisites: [DAY-012, DAY-013]
-lesson_type: integration
+lesson_type: review
 related_projects: [P-001:M-01]
 practical_exercises: [LAB-014]
 assessment_ids: [A-002]

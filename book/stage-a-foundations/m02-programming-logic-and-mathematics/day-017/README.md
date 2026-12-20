@@ -45,14 +45,14 @@ Money calculations must not drift because a decimal fraction was approximated in
 
 ## 4. Key vocabulary
 
-| Term | Meaning |
-|---|---|
-| Decimal | A precise name for a numeric concept or policy used in this lesson. |
-| currency | A precise name for a numeric concept or policy used in this lesson. |
-| minor unit | A precise name for a numeric concept or policy used in this lesson. |
-| quantize | A precise name for a numeric concept or policy used in this lesson. |
-| ROUND_HALF_EVEN | A precise name for a numeric concept or policy used in this lesson. |
-| precision | A precise name for a numeric concept or policy used in this lesson. |
+| Term | Meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| --- | --- | --- |
+| Decimal | A precise name for a numeric concept or policy used in this lesson. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| currency | A precise name for a numeric concept or policy used in this lesson. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| minor unit | A precise name for a numeric concept or policy used in this lesson. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| quantize | A precise name for a numeric concept or policy used in this lesson. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| ROUND_HALF_EVEN | A precise name for a numeric concept or policy used in this lesson. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| precision | A precise name for a numeric concept or policy used in this lesson. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
 
 ## 5. First-principles explanation
 
@@ -60,7 +60,11 @@ The Decimal type represents decimal numbers using a decimal coefficient and expo
 
 Write down the policy before implementing it. A calculation is not fully specified until the input units, rounding rule and boundary behaviour are clear.
 
-## 6. Visual model
+
+
+Decimal avoids the binary approximation that affects many base-two floating-point values, but it does not choose the currency, scale or rounding policy for you. Currency codes should be explicit and validated against the product's supported list. A money amount should not silently combine BDT with USD. Quantization chooses a scale; it does not prove that the chosen scale is legally correct for every currency. Construct Decimal values from text or integers, preserve the currency alongside the amount, and reject float values before they enter an authoritative money calculation.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ~~~mermaid
 flowchart TD
@@ -77,6 +81,20 @@ Text equivalent: Parse text into Decimal, keep currency explicit, calculate with
 
 Create Decimal('0.10') and Decimal('0.20'), add them and compare with 0.1 + 0.2 as floats. Then quantize Decimal('2.345') to two places with ROUND_HALF_EVEN and explain the tie rule.
 
+
+
+Run this tiny Python example:
+
+```python
+from decimal import Decimal
+print(Decimal("0.10") + Decimal("0.20"))
+```
+
+Expected output:
+
+```text
+0.30
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -119,13 +137,16 @@ python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-an
 
 If the output differs from the hand calculation, inspect the input representation and the exact rounding step. Do not change the expected value merely to make a test pass.
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Mistake | Why it fails | Fix |
-|---|---|---|
-| Rounding at an undocumented point. | Small differences accumulate or become inconsistent. | State when and how rounding occurs. |
-| Mixing units. | A percentage, rate and amount are not interchangeable. | Name units in variables and explanations. |
-| Using binary float for exact decimal money. | Some decimal fractions have no exact binary representation. | Use integer minor units or Decimal with a policy. |
+| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Fix |
+| --- | --- | --- | --- |
+| Rounding at an undocumented point. | Small differences accumulate or become inconsistent. | This makes behaviour harder to predict, reproduce or verify. | State when and how rounding occurs. |
+| Mixing units. | A percentage, rate and amount are not interchangeable. | This makes behaviour harder to predict, reproduce or verify. | Name units in variables and explanations. |
+| Using binary float for exact decimal money. | Some decimal fractions have no exact binary representation. | This makes behaviour harder to predict, reproduce or verify. | Use integer minor units or Decimal with a policy. |
 
 ## 13. Retrieval and explain-back
 
@@ -149,6 +170,9 @@ Explain the diagram and calculate one example by hand before running the code.
 
 A-002: submit calculations, code, tests and the written policy. This is daily evidence, not a human-approved gate pass.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 Makes P-001:M-01 totals exact to the cent.
@@ -157,6 +181,13 @@ Makes P-001:M-01 totals exact to the cent.
 
 See resources.md. The numeric examples should be checked against the stated policy and the installed Python version. Independent review is pending.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-016
@@ -169,6 +200,9 @@ See resources.md. The numeric examples should be checked against the stated poli
 
 Suggested commit: learn: complete DAY-017 decimal money and precision. Include the policy note, code and tests.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-017"`.
 ## 20. Instructor solution
 
 The complete reference implementation is in solution/. The solution follows the stated rounding and precision rules; alternative implementations must pass the same tests.

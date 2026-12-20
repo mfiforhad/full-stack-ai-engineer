@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[0]))
-from execution_model import diagnose_input, execution_stages
+from solution import diagnose_input, execution_stages
 
 
 class ExecutionModelTests(unittest.TestCase):

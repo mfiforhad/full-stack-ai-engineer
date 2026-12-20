@@ -61,7 +61,9 @@ A path is a name that tells the operating system where to find a file. An absolu
 
 Start with a prediction, then run the smallest possible example. If the result differs from your prediction, write down the exact input and output before changing anything. That habit makes debugging a process of testing explanations rather than guessing.
 
-## 6. Visual model
+The current working directory belongs to the process, not to the source file. Two terminals can launch the same script with different working directories and therefore resolve the same relative path differently. A project-root strategy makes that dependency explicit. Permission bits are only one part of access control: ownership, group membership, ACLs, mount options and platform rules can also affect access. A hidden-file naming convention is not a security boundary. Test paths with temporary directories so examples do not depend on a learner's home folder.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ```mermaid
 flowchart TD
@@ -79,6 +81,20 @@ Read the model from the first node to the final outcome. Each arrow means “the
 
 In a terminal, run `pwd` (or `Get-Location` in PowerShell), list files, change into a child directory, and list again. Compare `data/ledger.csv` with an absolute path. Create a hidden test file named `.sample` on a Unix-like system and use `ls -la` to see it.
 
+
+
+Run this tiny Python example:
+
+```python
+from pathlib import Path
+print(Path("data/ledger.csv").name)
+```
+
+Expected output:
+
+```text
+ledger.csv
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence to save |
@@ -137,14 +153,17 @@ Debugging loop:
 5. Change one thing, rerun the failing case, then rerun the full test suite.
 6. Save the cause and fix in your learning log.
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Symptom | Likely cause | Better response |
-|---|---|---|
-| A command works only from one folder. | It relies on the current working directory. | Anchor paths to a known project root and test from another folder. |
-| A pipeline hides the useful error. | Standard error and standard output are being confused. | Capture each stream separately and inspect the exit status. |
-| A setup works only on one computer. | Interpreter or dependency assumptions are undocumented. | Rebuild from a clean environment and record exact versions. |
-| A change is hard to undo. | It was made without a small commit or branch. | Inspect diffs, stage intentionally and commit coherent changes. |
+| Symptom | Likely cause | This makes behaviour harder to predict, reproduce or verify. | Better response |
+| --- | --- | --- | --- |
+| A command works only from one folder. | It relies on the current working directory. | This makes behaviour harder to predict, reproduce or verify. | Anchor paths to a known project root and test from another folder. |
+| A pipeline hides the useful error. | Standard error and standard output are being confused. | This makes behaviour harder to predict, reproduce or verify. | Capture each stream separately and inspect the exit status. |
+| A setup works only on one computer. | Interpreter or dependency assumptions are undocumented. | This makes behaviour harder to predict, reproduce or verify. | Rebuild from a clean environment and record exact versions. |
+| A change is hard to undo. | It was made without a small commit or branch. | This makes behaviour harder to predict, reproduce or verify. | Inspect diffs, stage intentionally and commit coherent changes. |
 
 ## 13. Retrieval and explain-back
 
@@ -168,6 +187,9 @@ Explain the diagram to someone who has not read the lesson. Use one concrete exa
 
 **Assessment:** A-001. Submit the runnable code or command log, tests, prediction/observation table and explain-back. The module gate decides final competence; this daily evidence is preparation and is not itself a human-approved pass.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 Keeps P-001 ledger files discoverable and protected as the project tree grows. This day establishes a reusable foundation. No project milestone is formally assigned in the day map yet; do not claim that a project milestone is complete.
@@ -176,6 +198,13 @@ Keeps P-001 ledger files discoverable and protected as the project tree grows. T
 
 See [resources.md](resources.md). The references are official documentation. Version-specific commands must be checked against the learner's installed Python and shell. This lesson is authored but has not yet received independent technical or pedagogical review.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-001
@@ -188,6 +217,9 @@ See [resources.md](resources.md). The references are official documentation. Ver
 
 Suggested commit: `learn: complete DAY-002 files, paths and permissions`. Include your completed starter copy, test evidence and learning note; do not commit credentials or local virtual environments.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-002"`.
 ## 20. Instructor solution
 
 The complete reference implementation is in `solution/`. It demonstrates one acceptable approach, not the only possible approach. Read it after making your own attempt, compare the reasoning and add a regression test for any mistake you made.

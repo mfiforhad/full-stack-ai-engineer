@@ -151,6 +151,7 @@ Exit codes:
   `reviewer` plus an ISO `review_date`. No validator run approves
   content, and `NOT_REVIEWED`/`REVIEW_REQUIRED` must not carry reviewer
   metadata.
+- Manifest audit (`--manifest-audit`): checks every explicit inline-code file deliverable in `agent-spec/OUTPUT-MANIFEST.md`, reports missing files, counts complete declared lesson packages and project specs, and flags project-spec overproduction.
 - Delivery audit (`--delivery-audit`): reports authored day-plan count separately from complete lesson-package count; every AUTHORED day must declare a lesson path, and each declared package must contain README.md, resources.md, starter/, solution/ and tests/. This gate intentionally fails when authored planning rows have no delivered lesson package.
 - Generated lessons: required YAML fields, `review_status`/review metadata,
   non-empty transfer metadata that matches the body, and the full template

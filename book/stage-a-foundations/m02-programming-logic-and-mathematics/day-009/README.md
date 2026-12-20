@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "A finance record contains amounts, descriptions and counts. Choosing the wrong type can create invalid calculations or confusing data."
+build_context: "P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01"
 project_application: "Defines the typed transaction record P-001:M-01 needs before any money math."
 transfer_from: "Prior build: DAY-008"
 transfer_to: "DAY-011 - Functions and decomposition"
@@ -190,6 +190,9 @@ See resources.md. Confirm version-specific behaviour against your installed Pyth
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
+- **Project application:** Defines the typed transaction record P-001:M-01 needs before any money math.
 
 - **Transfer from:** Prior build: DAY-008
 - **Transfer to:** DAY-011 - Functions and decomposition

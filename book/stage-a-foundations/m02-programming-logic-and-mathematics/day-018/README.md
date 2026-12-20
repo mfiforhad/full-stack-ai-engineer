@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "A monthly spending report needs summaries, but one unusual transaction can make the average misleading."
+build_context: "P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01"
 project_application: "Adds spending summaries to P-001."
 transfer_from: "Prior build: DAY-016"
 transfer_to: "DAY-019 - Review and integration - mathematics"
@@ -192,6 +192,9 @@ See resources.md. Record the Python version and test output. Independent review 
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
+- **Project application:** Adds spending summaries to P-001.
 
 - **Transfer from:** Prior build: DAY-016
 - **Transfer to:** DAY-019 - Review and integration - mathematics

@@ -46,13 +46,13 @@ A function can be correct by itself while the full transaction pipeline calls it
 
 ## 4. Key vocabulary
 
-| Term | Meaning |
-|---|---|
-| integration | A precise name for a data structure or step in the workflow. |
-| pipeline | A precise name for a data structure or step in the workflow. |
-| trace table | A precise name for a data structure or step in the workflow. |
-| function boundary | A precise name for a data structure or step in the workflow. |
-| regression | A precise name for a data structure or step in the workflow. |
+| Term | Meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| --- | --- | --- |
+| integration | A precise name for a data structure or step in the workflow. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| pipeline | A precise name for a data structure or step in the workflow. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| trace table | A precise name for a data structure or step in the workflow. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| function boundary | A precise name for a data structure or step in the workflow. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| regression | A precise name for a data structure or step in the workflow. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
 
 ## 5. First-principles explanation
 
@@ -60,7 +60,11 @@ Integration connects functions that were developed and tested separately. Each f
 
 Keep the data shape visible. Draw one small example by hand, predict the output, run the code and compare. Prefer returning a new result to changing input data unless mutation is an explicit part of the design.
 
-## 6. Visual model
+
+
+Integration failures often occur at the boundary between two functions: a caller passes the wrong shape, a function assumes a field is present, or the pipeline applies a filter before validating a record. A trace table makes these transitions visible. For each stage, record the input count, output count, key fields and calculated totals. The first stage where the observed value differs from the hand calculation is the best place to investigate. A full end-to-end test complements, but does not replace, focused tests for each function contract.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ~~~mermaid
 flowchart LR
@@ -77,6 +81,20 @@ Text equivalent: Each step consumes the previous step's output. A trace records 
 
 Trace two transactions through validation, filtering and total calculation. Write the expected row count and total after every stage before running the program.
 
+
+
+Run this tiny Python example:
+
+```python
+stages = ["validate", "filter", "group", "total"]
+print(" -> ".join(stages))
+```
+
+Expected output:
+
+```text
+validate -> filter -> group -> total
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -119,13 +137,16 @@ python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-an
 
 For a wrong aggregate, inspect one group at a time. Compare the input rows, selected rows and calculated total. Do not debug only from the final number.
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Mistake | Why it fails | Fix |
-|---|---|---|
-| Changing the input collection during iteration. | Items can be skipped or processed twice. | Build a new collection. |
-| Choosing a list when key lookup is central. | Repeated searches make the code harder to follow. | Use a dictionary keyed by the grouping value. |
-| Ignoring empty input. | The code may fail before doing useful work. | Define and test the empty result. |
+| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Fix |
+| --- | --- | --- | --- |
+| Changing the input collection during iteration. | Items can be skipped or processed twice. | This makes behaviour harder to predict, reproduce or verify. | Build a new collection. |
+| Choosing a list when key lookup is central. | Repeated searches make the code harder to follow. | This makes behaviour harder to predict, reproduce or verify. | Use a dictionary keyed by the grouping value. |
+| Ignoring empty input. | The code may fail before doing useful work. | This makes behaviour harder to predict, reproduce or verify. | Define and test the empty result. |
 
 ## 13. Retrieval and explain-back
 
@@ -149,6 +170,9 @@ Explain the diagram using a small set of three records and show the intermediate
 
 A-002: submit the functions, tests and a short explanation of the chosen collection. Daily work is preparation, not a human-approved gate pass.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 Proves the P-001 logic pipeline is correct before packaging.
@@ -157,6 +181,13 @@ Proves the P-001 logic pipeline is correct before packaging.
 
 See resources.md. Record the Python version used. Independent review is pending.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-012, DAY-013
@@ -169,6 +200,9 @@ See resources.md. Record the Python version used. Independent review is pending.
 
 Suggested commit: learn: complete DAY-014 review and integration - programming logic. Include functions, tests and an example input/output table.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-014"`.
 ## 20. Instructor solution
 
 The complete reference implementation is in solution/. It demonstrates one acceptable design and includes tests for important boundaries.

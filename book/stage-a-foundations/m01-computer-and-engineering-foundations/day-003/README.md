@@ -113,7 +113,7 @@ The five hours are a planning budget, not a reason to rush. If you need longer, 
 
 ## 9. Guided implementation
 
-**Goal:** Write a shell pipeline that filters error lines, sorts them into a report file, counts the report rows and returns a non-zero status for invalid input.
+**Goal:** Write a shell pipeline that keeps the CSV header, filters rows whose status is paid, sorts those rows by numeric amount and writes report.csv. Missing files and unexpected headers must return a non-zero status.
 
 1. Open the files in `starter/` and read every function or command before editing.
 2. Write down what each TODO is expected to return or do. Use the measurable outcomes above as your checklist.
@@ -125,7 +125,7 @@ The five hours are a planning budget, not a reason to rush. If you need longer, 
 
 ## 10. Independent challenge
 
-Rewrite a copied command sequence so it stops when a required step fails. Add a short comment explaining the exit code each step produces.
+Extend the CSV report so it rejects a malformed header, preserves the header row, handles no matching rows successfully and reports the number of output rows.
 
 **Acceptance criteria**
 
@@ -137,7 +137,7 @@ Rewrite a copied command sequence so it stops when a required step fails. Add a 
 
 ## 11. Testing and debugging
 
-Run with valid input, malformed input, no matching lines and a missing input file. Record stdout, stderr, exit status and whether the report file was written.
+Run with valid CSV, malformed header, no paid rows and a missing file. Record stdout, stderr, exit status and the exact contents of report.csv.
 
 Run the lesson tests from the repository root:
 

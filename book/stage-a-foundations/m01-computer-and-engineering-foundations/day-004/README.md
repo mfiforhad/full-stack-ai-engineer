@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "Module M01 foundations; create an isolated and reproducible Python environment."
+build_context: "Module M01 (Foundations and problem understanding) - no project milestone assigned."
 project_application: "Gives P-001 a reproducible environment before its money logic is written."
 transfer_from: "Prior build: DAY-003"
 transfer_to: "DAY-005 - Git as a safety net"
@@ -170,6 +170,9 @@ See [resources.md](resources.md). Version-specific package commands must be conf
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
+- **Project application:** Gives P-001 a reproducible environment before its money logic is written.
 
 - **Transfer from:** Prior build: DAY-003
 - **Transfer to:** DAY-005 - Git as a safety net

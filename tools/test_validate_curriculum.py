@@ -123,7 +123,7 @@ class CurriculumValidatorTests(unittest.TestCase):
     def test_delivery_audit_rejects_incomplete_declared_package(self) -> None:
         fields, rows = self.read_csv("reference/DAY-MAP.csv")
         row = next(item for item in rows if item.get("day_id") == "DAY-021")
-        row["lesson_path"] = "book/stage-a-foundations/m03-python-engineering/day-021"
+        row["lesson_path"] = "book/stage-a-foundations/m03-python-engineering/day-021-missing"
         self.write_csv("reference/DAY-MAP.csv", fields, rows)
         code, output = self.run_validator("--delivery-audit")
         self.assertEqual(code, 1, output)

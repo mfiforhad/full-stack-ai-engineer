@@ -45,20 +45,22 @@ A finance program must make decisions: include a transaction only when it meets 
 
 ## 4. Key vocabulary
 
-| Term | Meaning |
-|---|---|
-| Boolean condition | An expression whose result is True or False. |
-| Branch | One possible path selected by a condition. |
-| Loop | A repeated block of instructions. |
-| Iteration | One pass through a loop body. |
-| Accumulator | A variable that collects a result over repeated steps. |
-| Termination | The condition or event that makes repetition stop. |
+| Term | Meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| --- | --- | --- |
+| Boolean condition | An expression whose result is True or False. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Branch | One possible path selected by a condition. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Loop | A repeated block of instructions. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Iteration | One pass through a loop body. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Accumulator | A variable that collects a result over repeated steps. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Termination | The condition or event that makes repetition stop. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
 
 ## 5. First-principles explanation
 
 A condition asks a yes/no question. An if/elif/else structure chooses one branch based on that result. A loop repeats a block while a condition remains true or once for each item in a collection. A correct loop needs progress: something must change so that its stopping condition can eventually become true, or the iterator must eventually run out of items. An accumulator starts with an initial value and is updated during each iteration. For a sum, the initial value is usually zero and each accepted amount is added. Always consider the empty collection: a well-designed sum of no items is zero, and the loop should finish immediately.
 
-## 6. Visual model
+A condition divides execution into paths, so list each possible outcome before writing the if statement. A loop repeats work, and every repeated process needs a stopping rule. A for loop over a finite collection naturally stops when the iterator is exhausted. A while loop needs a progress operation that eventually changes its condition. An accumulator stores a running result, so its initial value and update rule determine correctness. Empty input is not an exceptional case for every task; a sum can naturally be zero while a required average may need a clear error.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ~~~mermaid
 flowchart TD
@@ -87,6 +89,23 @@ print(total)
 
 Expected output: 425. The total changes from 0 to 100, then 350, then 425.
 
+
+
+Run this tiny Python example:
+
+```python
+amounts = [100, 250, 75]
+total = 0
+for amount in amounts:
+    total += amount
+print(total)
+```
+
+Expected output:
+
+```text
+425
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -128,14 +147,17 @@ Run:
 python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-and-mathematics/day-010/tests -v
 ~~~
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Mistake | Why it fails | Fix |
-|---|---|---|
-| Missing else branch. | Some inputs have no defined behaviour. | Decide what happens for every case. |
-| Accumulator starts with the wrong value. | The result includes an unintended offset. | For addition, start at zero. |
-| Loop variable never changes. | The stopping condition may never become true. | Identify and test the progress step. |
-| Mutating the list while iterating. | Items may be skipped or repeated. | Build a new result list. |
+| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Fix |
+| --- | --- | --- | --- |
+| Missing else branch. | Some inputs have no defined behaviour. | This makes behaviour harder to predict, reproduce or verify. | Decide what happens for every case. |
+| Accumulator starts with the wrong value. | The result includes an unintended offset. | This makes behaviour harder to predict, reproduce or verify. | For addition, start at zero. |
+| Loop variable never changes. | The stopping condition may never become true. | This makes behaviour harder to predict, reproduce or verify. | Identify and test the progress step. |
+| Mutating the list while iterating. | Items may be skipped or repeated. | This makes behaviour harder to predict, reproduce or verify. | Build a new result list. |
 
 ## 13. Retrieval and explain-back
 
@@ -159,6 +181,9 @@ Explain why the sum of an empty list is zero and show the accumulator after each
 
 A-002: submit the hand trace, filtering and total functions, and tests for empty, single and boundary inputs. This is daily evidence, not a human-approved gate pass.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 P-001:M-01 uses this logic to filter and total transactions. The functions remain small so later lessons can group and test them independently.
@@ -167,6 +192,13 @@ P-001:M-01 uses this logic to filter and total transactions. The functions remai
 
 See resources.md. The examples use basic Python control flow; record your installed Python version. Independent review is pending.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-009
@@ -179,6 +211,9 @@ See resources.md. The examples use basic Python control flow; record your instal
 
 Suggested commit: learn: complete DAY-010 conditions and loops. Include the functions, tests and trace table.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-010"`.
 ## 20. Instructor solution
 
 The complete implementation is in solution/transaction_logic.py. It returns a new filtered list and calculates a total without mutating the input.

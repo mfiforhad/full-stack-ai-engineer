@@ -18,6 +18,7 @@
 -   `projects/PROJECT-INDEX.md`
 -   `projects/PROJECT-DAY-TRACEABILITY.csv`
 -   `reference/SOURCE-DECISIONS.md` (one entry per conflict/ambiguity)
+-   `reference/REMEDIATION-TRACKER.md` (evidence-backed status for every open audit gap and release blocker)
 
 The traceability CSVs must use the columns defined in
 `agent-spec/SOURCE-AUDIT-TEMPLATE.md`. `topic-traceability.csv` needs a row for

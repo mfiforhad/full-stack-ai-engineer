@@ -45,19 +45,23 @@ A finance report may need to show the largest transactions. Before writing code,
 
 ## 4. Key vocabulary
 
-| Term | Meaning |
-|---|---|
-| Algorithm | A finite, ordered set of steps that solves a problem. |
-| Pseudocode | A readable description of steps that is not tied to one programming language. |
-| Trace | A record of how values change as the steps run. |
-| Complexity | How resource use grows as input size grows. |
-| Boundary case | An input at the edge of the allowed range. |
+| Term | Meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| --- | --- | --- |
+| Algorithm | A finite, ordered set of steps that solves a problem. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Pseudocode | A readable description of steps that is not tied to one programming language. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Trace | A record of how values change as the steps run. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Complexity | How resource use grows as input size grows. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| Boundary case | An input at the edge of the allowed range. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
 
 ## 5. First-principles explanation
 
 An algorithm is a plan for solving a problem. Pseudocode lets you check the plan before worrying about Python syntax. A trace follows one example through the plan and records intermediate values. Complexity is about growth, not an exact stopwatch time. Sorting n items typically takes a number of comparisons proportional to n log n; a simple nested comparison may grow closer to n squared. For a small list, either may be fast enough. The useful skill is to state the trade-off and measure when the input size makes it matter. A top-n function must define ties, n=0, n larger than the list and empty input before implementation.
 
-## 6. Visual model
+
+
+An algorithm must have a finite stopping rule and produce the required result for every valid input. Pseudocode separates the problem-solving plan from language syntax, which makes mistakes easier to spot. A trace records the algorithm's state after each step. Complexity describes how the amount of work grows with input size; it does not predict the exact runtime on a particular computer. Sorting is often a good default because it is clear and reliable. Measure real workloads before choosing a more complicated optimization, and state tie behaviour explicitly.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ~~~mermaid
 flowchart TD
@@ -75,6 +79,20 @@ Text equivalent: define the task, plan the steps, trace a small input, decide bo
 
 Pseudocode for finding the largest value: start with no best value; visit each item; if it is larger than the current best, replace the best; after the loop, return the best value. Before coding, decide what happens when the list is empty and when two items tie.
 
+
+
+Run this tiny Python example:
+
+```python
+amounts = [100, 50, 200]
+print(sorted(amounts, reverse=True)[:2])
+```
+
+Expected output:
+
+```text
+[200, 100]
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -116,13 +134,16 @@ Run:
 python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-and-mathematics/day-015/tests -v
 ~~~
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Mistake | Why it fails | Fix |
-|---|---|---|
-| Coding before defining ties. | Equal values may produce surprising order. | State and test a tie policy. |
-| Treating runtime as complexity. | One timing result does not show growth. | Count operations or compare multiple input sizes. |
-| Forgetting n=0. | Slicing and loop logic can behave unexpectedly. | Define the boundary before implementation. |
+| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Fix |
+| --- | --- | --- | --- |
+| Coding before defining ties. | Equal values may produce surprising order. | This makes behaviour harder to predict, reproduce or verify. | State and test a tie policy. |
+| Treating runtime as complexity. | One timing result does not show growth. | This makes behaviour harder to predict, reproduce or verify. | Count operations or compare multiple input sizes. |
+| Forgetting n=0. | Slicing and loop logic can behave unexpectedly. | This makes behaviour harder to predict, reproduce or verify. | Define the boundary before implementation. |
 
 ## 13. Retrieval and explain-back
 
@@ -146,6 +167,9 @@ Explain the difference between O(n log n) and O(n squared) in terms of how work 
 
 A-002: submit pseudocode, trace, step-count comparison and tests for ties and boundaries. Daily evidence is preparation, not a human-approved gate pass.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 Adds ranked spending views to P-001. The function is small and reusable so the later CLI can call it without embedding the algorithm in the display layer.
@@ -154,6 +178,13 @@ Adds ranked spending views to P-001. The function is small and reusable so the l
 
 See resources.md. Python's sorting documentation describes the stable sort guarantee used in the solution. Independent review is pending.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-014
@@ -166,6 +197,9 @@ See resources.md. Python's sorting documentation describes the stable sort guara
 
 Suggested commit: learn: complete DAY-015 top-n algorithm. Include pseudocode, trace, implementation, tests and step-count note.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-015"`.
 ## 20. Instructor solution
 
 The reference implementation uses a stable sort. It is concise and appropriate for this learning stage; a later data-structures lesson can compare alternative approaches in more depth.

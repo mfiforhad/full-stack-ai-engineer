@@ -45,13 +45,13 @@ A function can return a plausible number while breaking an important rule, such 
 
 ## 4. Key vocabulary
 
-| Term | Meaning |
-|---|---|
-| precondition | A precise name for a part of the program or reasoning process. |
-| postcondition | A precise name for a part of the program or reasoning process. |
-| invariant | A precise name for a part of the program or reasoning process. |
-| edge case | A precise name for a part of the program or reasoning process. |
-| assertion | A precise name for a part of the program or reasoning process. |
+| Term | Meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| --- | --- | --- |
+| precondition | A precise name for a part of the program or reasoning process. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| postcondition | A precise name for a part of the program or reasoning process. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| invariant | A precise name for a part of the program or reasoning process. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| edge case | A precise name for a part of the program or reasoning process. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| assertion | A precise name for a part of the program or reasoning process. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
 
 ## 5. First-principles explanation
 
@@ -59,7 +59,11 @@ A precondition is something that must be true before a function runs. A postcond
 
 Use the smallest example that demonstrates the rule. Write down the expected result before running it. A good design makes the rule visible in code and easy to test.
 
-## 6. Visual model
+
+
+A precondition protects a function from invalid starting states. A postcondition describes what the caller may rely on after a successful return. An invariant is a rule that must remain true throughout a sequence of state changes. For a transfer, the total of sender and receiver balances is conserved, and neither balance becomes negative. Validate external input before performing a state transition. Use explicit exceptions for invalid user data; reserve assertions for internal conditions that should be impossible after validation. Test the rule itself, not only the example result.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ~~~mermaid
 flowchart TD
@@ -79,6 +83,21 @@ Text equivalent: Check the preconditions first, calculate new values, then verif
 
 If the sender has 900 cents and the receiver has 100 cents, transferring 250 cents should produce 650 and 350. The total before and after is 1,000 cents. A transfer of -50 or 950 cents must be rejected.
 
+
+
+Run this tiny Python example:
+
+```python
+before = 900 + 100
+after = 650 + 350
+print(before == after)
+```
+
+Expected output:
+
+```text
+True
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -121,13 +140,16 @@ python -m unittest discover -s book/stage-a-foundations/undefined/day-012/tests 
 
 When a test fails, reproduce it with the smallest input, inspect intermediate values, state a hypothesis and change one thing at a time.
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Mistake | Why it fails | Fix |
-|---|---|---|
-| Hidden shared state. | Results depend on earlier calls or test order. | Pass inputs explicitly and return results. |
-| Unstated assumptions. | Callers cannot know which inputs are valid. | Write preconditions and postconditions. |
-| Testing only one example. | Edge cases remain unexamined. | Add boundary and invalid-input tests. |
+| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Fix |
+| --- | --- | --- | --- |
+| Hidden shared state. | Results depend on earlier calls or test order. | This makes behaviour harder to predict, reproduce or verify. | Pass inputs explicitly and return results. |
+| Unstated assumptions. | Callers cannot know which inputs are valid. | This makes behaviour harder to predict, reproduce or verify. | Write preconditions and postconditions. |
+| Testing only one example. | Edge cases remain unexamined. | This makes behaviour harder to predict, reproduce or verify. | Add boundary and invalid-input tests. |
 
 ## 13. Retrieval and explain-back
 
@@ -151,6 +173,9 @@ Explain the diagram and show how one test proves the key rule.
 
 A-002: submit code, tests, a trace or contract table and an explain-back. Daily work is preparation, not a human-approved gate pass.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 Protects P-001 money logic with explicit invariants.
@@ -159,6 +184,13 @@ Protects P-001 money logic with explicit invariants.
 
 See resources.md. Record the Python version used. Independent technical and pedagogical review is pending.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-011
@@ -171,6 +203,9 @@ See resources.md. Record the Python version used. Independent technical and peda
 
 Suggested commit: learn: complete DAY-012 logical reasoning and invariants. Include code, tests and a short learning note.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-012"`.
 ## 20. Instructor solution
 
 The reference implementation is in solution/. It demonstrates one acceptable design; compare the reasoning and test coverage, not only the final output.

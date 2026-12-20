@@ -2912,6 +2912,41 @@ def validate_source_audit(root: Path, registry: dict[str, Any], report: Report,
                          f"audit claims COMPLETE while requirements are unresolved: {unresolved}")
 
 
+def validate_manifest_inventory(root: Path, registry: dict[str, Any],
+                                report: Report) -> tuple[int, int]:
+    """Strictly reconcile explicit manifest file entries and core package counts."""
+    expected_files = manifest_files(root)
+    missing = [name for name in expected_files if not (root / name).is_file()]
+    for name in missing:
+        report.error("MANIFEST_FILE_MISSING", name,
+                     "explicit manifest deliverable does not exist")
+    parsed = read_csv(root / "reference" / "DAY-MAP.csv")
+    declared_paths: set[str] = set()
+    if parsed is not None:
+        for row in parsed[1]:
+            value = (row.get("lesson_path") or "").strip()
+            if value:
+                declared_paths.add(value)
+    complete_lessons = sum(
+        1 for value in declared_paths
+        if all((root / value / child).exists()
+               for child in ("README.md", "resources.md", "starter", "solution", "tests"))
+    )
+    project_specs = len(list((root / "projects").glob("*/PROJECT-SPEC.md"))) if (root / "projects").is_dir() else 0
+    expected_projects = int(registry.get("counts", {}).get("projects", 0))
+    report.reference(
+        "MANIFEST_INVENTORY",
+        "agent-spec/OUTPUT-MANIFEST.md",
+        f"explicit file entries={len(expected_files)}; missing={len(missing)}; "
+        f"complete declared lesson packages={complete_lessons}; "
+        f"project specs={project_specs}/{expected_projects}",
+    )
+    if project_specs > expected_projects:
+        report.error("MANIFEST_PROJECT_COUNT", "projects/",
+                     f"found {project_specs} project specs, expected no more than {expected_projects}")
+    return len(expected_files), len(missing)
+
+
 def validate_manifest(root: Path, report: Report) -> None:
     missing = [name for name in manifest_files(root) if not (root / name).is_file()]
     if missing:
@@ -2959,6 +2994,8 @@ def determine_mode(args: argparse.Namespace, registry: dict[str, Any]) -> str:
         return "authored"
     if getattr(args, "delivery_audit", False):
         return "delivery-audit"
+    if getattr(args, "manifest_audit", False):
+        return "manifest-audit"
     if args.strict:
         return "strict"
     if os.environ.get("CURRICULUM_STRICT", "").strip() == "1":
@@ -2986,6 +3023,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                       help="Planned checks plus real content for every AUTHORED day and no filler for PLANNED days.")
     mode.add_argument("--delivery-audit", action="store_true",
                       help="Audit actual lesson-package delivery separately from authored day-plan metadata.")
+    mode.add_argument("--manifest-audit", action="store_true",
+                      help="Report missing explicit manifest files and actual lesson/project package counts.")
     mode.add_argument("--strict", action="store_true",
                       help="Release validation: require the complete generated curriculum.")
     parser.add_argument("--auto", action="store_true",
@@ -3024,6 +3063,8 @@ def main(argv: list[str] | None = None) -> int:
     authored_plans = complete_packages = None
     if mode == "delivery-audit":
         authored_plans, complete_packages = validate_delivery_inventory(root, report)
+    if mode == "manifest-audit":
+        validate_manifest_inventory(root, registry, report)
     projects = validate_generated_projects(root, registry, report)
     if mode == "strict":
         total = registry.get("counts", {}).get("total_days")

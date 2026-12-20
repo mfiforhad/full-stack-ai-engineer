@@ -45,14 +45,14 @@ A finance record contains amounts, descriptions and counts. Choosing the wrong t
 
 ## 4. Key vocabulary
 
-| Term | Meaning |
-|---|---|
-| variable | A basic word for one part of the task; use it precisely in your explanation. |
-| value | A basic word for one part of the task; use it precisely in your explanation. |
-| type | A basic word for one part of the task; use it precisely in your explanation. |
-| expression | A basic word for one part of the task; use it precisely in your explanation. |
-| assignment | A basic word for one part of the task; use it precisely in your explanation. |
-| comparison | A basic word for one part of the task; use it precisely in your explanation. |
+| Term | Meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| --- | --- | --- |
+| variable | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| value | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| type | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| expression | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| assignment | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
+| comparison | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
 
 ## 5. First-principles explanation
 
@@ -60,7 +60,9 @@ A variable is a name that refers to a value. The value has a type, and that type
 
 Work from observable behaviour. Predict what the program should do, run it, compare the result, and explain any difference before editing.
 
-## 6. Visual model
+A value's type determines which operations are valid and how the result behaves. Python's bool is a subclass of int, so a simple isinstance(value, int) check can accidentally accept True as a monetary amount. Field names should carry units: amount_cents is safer than amount when the stored value is an integer minor unit. Strings should be validated before trimming or formatting, and a missing field should not silently become a plausible default. Type decisions should follow domain meaning rather than whichever conversion happens to work.
+
+A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
 ~~~mermaid
 flowchart TD
@@ -80,6 +82,20 @@ Text equivalent: Choose a type based on the meaning of the field, combine values
 
 Run a short interpreter session: set amount_cents = 1250, description = 'Coffee', count = 2, and active = True. Print type(amount_cents), type(description), and amount_cents * count. Compare assignment (=) with equality (==).
 
+
+
+Run this tiny Python example:
+
+```python
+amount_cents = 1250
+print(type(amount_cents).__name__)
+```
+
+Expected output:
+
+```text
+int
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -122,13 +138,16 @@ python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-an
 
 When a test fails, reproduce the smallest case, inspect the input and output, state a hypothesis, change one thing and rerun the complete suite.
 
+
+
+Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
 ## 12. Common mistakes
 
-| Mistake | Why it fails | Better approach |
-|---|---|---|
-| Skipping an edge case. | A normal example does not prove the boundary behaviour. | Test empty, one-item and boundary inputs. |
-| Relying on a vague result. | Another person cannot independently verify it. | Use observable outcomes and explicit assertions. |
-| Fixing only the visible symptom. | The same defect may remain in another path. | Add a regression test and rerun the full suite. |
+| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Better approach |
+| --- | --- | --- | --- |
+| Skipping an edge case. | A normal example does not prove the boundary behaviour. | This makes behaviour harder to predict, reproduce or verify. | Test empty, one-item and boundary inputs. |
+| Relying on a vague result. | Another person cannot independently verify it. | This makes behaviour harder to predict, reproduce or verify. | Use observable outcomes and explicit assertions. |
+| Fixing only the visible symptom. | The same defect may remain in another path. | This makes behaviour harder to predict, reproduce or verify. | Add a regression test and rerun the full suite. |
 
 ## 13. Retrieval and explain-back
 
@@ -152,6 +171,9 @@ Explain the diagram to a beginner. Give one example that would cause the process
 
 A-002: submit the code, tests, observed results and explain-back. Daily work is preparation, not a human-approved gate pass.
 
+
+
+**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
 Defines the typed transaction record P-001:M-01 needs before any money math.
@@ -160,6 +182,13 @@ Defines the typed transaction record P-001:M-01 needs before any money math.
 
 See resources.md. Confirm version-specific behaviour against your installed Python version. Independent review is pending.
 
+
+
+| Reference | Runtime / snapshot | Verification note |
+|---|---|---|
+| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
+
+The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
 
 - **Transfer from:** Prior build: DAY-008
@@ -172,6 +201,9 @@ See resources.md. Confirm version-specific behaviour against your installed Pyth
 
 Suggested commit: learn: complete DAY-009 variables, types and expressions. Commit source, tests and evidence; exclude local environment files and credentials.
 
+
+
+Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-009"`.
 ## 20. Instructor solution
 
 The complete reference implementation is in solution/. It demonstrates one approach; explain any alternative that also meets the acceptance criteria.

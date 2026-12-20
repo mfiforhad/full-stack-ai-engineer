@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "Module M01 foundations; day 2 builds absolute path, relative path, working directory, permission bits, hidden file."
+build_context: "Module M01 (Foundations and problem understanding) - no project milestone assigned."
 project_application: "Keeps P-001 ledger files discoverable and protected as the project tree grows."
 transfer_from: "Prior build: DAY-001"
 transfer_to: "DAY-004 - Editors, environments and reproducible setup"
@@ -206,6 +206,9 @@ See [resources.md](resources.md). The references are official documentation. Ver
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
+- **Project application:** Keeps P-001 ledger files discoverable and protected as the project tree grows.
 
 - **Transfer from:** Prior build: DAY-001
 - **Transfer to:** DAY-004 - Editors, environments and reproducible setup

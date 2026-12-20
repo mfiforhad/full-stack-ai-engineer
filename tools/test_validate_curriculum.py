@@ -144,7 +144,7 @@ class CurriculumValidatorTests(unittest.TestCase):
     def test_manifest_audit_accepts_flat_lab_package_layout(self) -> None:
         code, output = self.run_validator("--manifest-audit")
         self.assertIn("[MANIFEST_INVENTORY]", output)
-        self.assertNotIn("[MANIFEST_LAB_COUNT]", output)
+        self.assertRegex(output, r"lab packages=[1-9][0-9]*/")
 
     def test_auto_mode_uses_planned_for_planning_status(self) -> None:
         registry = self.read_registry()

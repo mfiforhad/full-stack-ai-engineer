@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "A function can be correct by itself while the full transaction pipeline calls it in the wrong order or passes the wrong shape of data."
+build_context: "P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01"
 project_application: "Proves the P-001 logic pipeline is correct before packaging."
 transfer_from: "Prior build: DAY-012, DAY-013"
 transfer_to: "DAY-015 - Algorithms and step-by-step reasoning"
@@ -189,6 +189,9 @@ See resources.md. Record the Python version used. Independent review is pending.
 
 The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
 ## 18. Transfer to the Next Build
+
+- **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
+- **Project application:** Proves the P-001 logic pipeline is correct before packaging.
 
 - **Transfer from:** Prior build: DAY-012, DAY-013
 - **Transfer to:** DAY-015 - Algorithms and step-by-step reasoning

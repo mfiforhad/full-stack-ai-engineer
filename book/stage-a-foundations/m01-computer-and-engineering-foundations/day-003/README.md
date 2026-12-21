@@ -7,8 +7,8 @@ mandatory_disciplines: []
 prerequisites: ["DAY-002"]
 lesson_type: practice
 related_projects: []
-practical_exercises: [LAB-003]
-assessment_ids: [A-001]
+practical_exercises: ["LAB-003"]
+assessment_ids: ["A-001"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -19,11 +19,11 @@ project_application: "Gives P-001 a repeatable way to export and inspect ledger 
 transfer_from: "Prior build: DAY-002"
 transfer_to: "DAY-004 - Editors, environments and reproducible setup"
 recall_prompts:
-  - "What is a command and what are its arguments?"
-  - "What does exit status zero normally mean?"
-  - "What does a pipe connect?"
-integration_checkpoint: "Commit `report.sh` and a result table covering success and failure. DAY-004 uses the same shell and exit-code discipline to rebuild an environment."
-failure_experiment: "Remove the pipe and compare the downstream command's input. Then redirect standard error to a file and explain why it is not part of the normal output stream."
+  - "What is the difference between a command and its arguments?"
+  - "What does exit code 0 mean?"
+  - "How do pipes move data between commands?"
+integration_checkpoint: "Commit report.sh; the next day wraps it in a reproducible environment."
+failure_experiment: "Drop the pipe and watch a downstream command read the wrong stream; explain the difference between stdout and stderr."
 ---
 
 # DAY-003 — Terminal and shell fundamentals
@@ -212,12 +212,13 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
 - **Project application:** Gives P-001 a repeatable way to export and inspect ledger summaries.
-
 - **Transfer from:** Prior build: DAY-002
+- **Transfer concept:** shell
+- **Transfer reason:** DAY-004 drives virtual-environment setup from the same shell and exit-code discipline.
 - **Transfer to:** DAY-004 - Editors, environments and reproducible setup
-- **Recall prompts:** What is a command and what are its arguments? | What does exit status zero normally mean? | What does a pipe connect?
-- **Integration checkpoint:** Commit `report.sh` and a result table covering success and failure. DAY-004 uses the same shell and exit-code discipline to rebuild an environment.
-- **Failure experiment:** Remove the pipe and compare the downstream command's input. Then redirect standard error to a file and explain why it is not part of the normal output stream.
+- **Recall prompts:** What is the difference between a command and its arguments? | What does exit code 0 mean? | How do pipes move data between commands?
+- **Integration checkpoint:** Commit report.sh; the next day wraps it in a reproducible environment.
+- **Failure experiment:** Drop the pipe and watch a downstream command read the wrong stream; explain the difference between stdout and stderr.
 
 ## 19. Git checkpoint
 

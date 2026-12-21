@@ -14,16 +14,16 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "P-001 - Python engineering; module M03; milestone P-001:M-02."
-project_application: "Extends the P-001 validated Python module with modules, packages and imports."
+build_context: "P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02"
+project_application: "Creates the first maintainable module boundary for P-001, separating ledger operations from report formatting."
 transfer_from: "Prior build: DAY-026"
-transfer_to: "P-001:M-02"
+transfer_to: "DAY-093 - Modules and bundling concepts"
 recall_prompts:
-  - "What is the main contract or behaviour introduced in this lesson?"
-  - "Which failure case did your tests cover, and how did you diagnose it?"
-  - "How does this day's work improve the P-001 Python module?"
-integration_checkpoint: "Commit the DAY-027 implementation and tests; keep the public interface stable for DAY-028."
-failure_experiment: "Introduce one deliberate defect described in the lesson, observe the failing test or runtime behaviour, then restore the correct implementation."
+  - "What happens when Python imports a module for the first time?"
+  - "Why use the __main__ guard?"
+  - "How can a circular import be removed by changing dependency direction?"
+integration_checkpoint: "Commit ledger.py, reporting.py and main.py; DAY-028 adds explicit domain errors at the module boundaries."
+failure_experiment: "Add a top-level print to main.py and import it from a test; observe the unexpected output and move application work behind the __main__ guard."
 ---
 
 # DAY-027 — Modules, packages and imports
@@ -36,9 +36,9 @@ You will create a ledger module for data operations, a reporting module for pres
 
 ## 2. Measurable learning outcomes
 
-- Split related finance functions into modules with clear responsibilities.
-- Import a public function without triggering the program's command-line entry point.
-- Explain module search paths, package boundaries and how to avoid circular imports.
+- Organize related finance functions into modules with clear responsibilities
+- Use a public function without triggering the program's command-line entry point
+- Explain module search paths, package boundaries and how to avoid circular imports
 
 ## 3. Prerequisites
 
@@ -132,33 +132,31 @@ Add a `validation.py` module and move transaction validation into it. Make both 
 
 Your challenge is independent work. Record the assumptions you made, the test cases you chose and one design alternative you rejected. The reference solution is evidence of one acceptable approach, not the only possible implementation.
 
+**Acceptance criteria**
+- The new function or module passes the documented tests for normal, invalid and boundary inputs.
+- The independent implementation preserves the public interface and does not mutate caller-owned data unexpectedly.
+
 ## 11. Testing and debugging
 
-Test the public functions through their module imports. Add a test that imports the entry-point module while capturing stdout and confirms no application output occurs. Test one missing import from an incorrect working directory and explain the relevant `sys.path` entry. Run the package using `python -m finance` only after creating a correct `__main__.py`; do not assume that every directory is automatically executable as a package.
+Test normal imports, valid ledger updates, invalid transaction inputs, stable report output and the entry point's import behaviour. Reproduce the failure from the documented project root. State a hypothesis about sys.path or top-level execution, then debug the import graph and rerun the tests.
 
-Run:
-
-```bash
-python -m unittest discover -s book/stage-a-foundations/m03-python-engineering/day-027/tests -v
-```
-
-When a test fails, read the assertion and traceback, reproduce the smallest failing case, inspect the value at the function boundary and change one thing at a time. Never weaken a test simply to make the suite green.
+Use the tests as a debugging tool, not merely as a final checkbox. Record the failing input, expected result, actual result and the smallest correction.
 
 ## 12. Common mistakes
 
-- Naming a file after a standard-library module such as `json.py` or `email.py`.
-- Running application work at module import time.
-- Assuming an import path is relative to the file that contains the import in every launch mode.
-- Creating circular imports between business logic and reporting.
-- Confusing a directory with a regular package; use `__init__.py` in this lesson.
-- Importing many names with `from module import *`, which hides where names came from.
+| Symptom | Likely cause | Repair | Verification |
+|---|---|---|---|
+| A call returns an unexpected value. | The caller supplied arguments in the wrong order or with the wrong type. | Check the function contract and prefer keyword arguments for ambiguous values. | Add a test for the exact call. |
+| Importing a helper starts the application. | Work runs at module top level. | Move work into main() and use the __main__ guard. | Import the module while capturing standard output. |
+| A file or iterator behaves differently on a second use. | The resource or iterator has already been consumed or closed. | Make lifetime and one-pass behaviour explicit. | Test exhaustion and reopen the source deliberately. |
+| An invalid row disappears without explanation. | A broad exception handler hides the failure. | Catch only expected domain errors and report rejected rows. | Assert the exception type and rejection details. |
 
 ## 13. Retrieval and explain-back
 
-1. Explain the central concept without reading the lesson.
-2. Trace one concrete input through the visual model.
-3. Name one incorrect approach and explain why it fails.
-4. Describe how this day's implementation is used by P-001.
+1. What is the key contract or protocol introduced in this lesson?
+2. Which normal, invalid and boundary case did your tests cover?
+3. What failure did you reproduce, what was your hypothesis, and how did you debug it?
+4. How does the result improve the P-001 module?
 
 ## 14. Completion criteria
 
@@ -173,17 +171,34 @@ When a test fails, read the assertion and traceback, reproduce the smallest fail
 
 Submit the three-module application, its dependency diagram, tests for imports and entry-point behavior, and a short note explaining the module search path. The program must run from the documented project root and importing its modules must not unexpectedly start the report.
 
+**Observable pass rule:** Pass only when the implementation meets every stated acceptance criterion, all supplied tests pass, and the learner can explain one invalid-input path without reading the solution.
+
 ## 16. Project connection
 
 The work contributes to **P-001 Personal Finance Manager, milestone P-001:M-02 — Validated, tested, packaged Python module**. Keep the interface small and testable; later project work will reuse these functions rather than rewriting the same behaviour.
 
 ## 17. References and verification
 
-See `resources.md` for official Python documentation.
+Use the official references in `resources.md` before relying on third-party tutorials.
+
+| Source | Version or section | Why it is relevant |
+|---|---|---|
+| docs.python.org | Python 3.13.7 documentation | Defines the language and standard-library behaviour used in this lesson. |
+
+Reference baseline checked: Python 3.13.7 documentation, 2026-12-16.
 
 ## 18. Transfer to the Next Build
 
-The finance application now has explicit module boundaries. DAY-028 makes those boundaries safer by defining which errors each module raises and which failures the caller is allowed to handle.
+
+
+**Canonical transfer metadata**
+- Build context: P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
+- Project application: Creates the first maintainable module boundary for P-001, separating ledger operations from report formatting.
+- Transfer from: Prior build: DAY-026
+- Transfer to: DAY-093 - Modules and bundling concepts
+- Recall prompts: What happens when Python imports a module for the first time? | Why use the __main__ guard? | How can a circular import be removed by changing dependency direction?
+- Integration checkpoint: Commit ledger.py, reporting.py and main.py; DAY-028 adds explicit domain errors at the module boundaries.
+- Failure experiment: Add a top-level print to main.py and import it from a test; observe the unexpected output and move application work behind the __main__ guard.
 
 ## 19. Git checkpoint
 

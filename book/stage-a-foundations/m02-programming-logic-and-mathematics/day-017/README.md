@@ -3,12 +3,12 @@ day_id: DAY-017
 title: "Decimal money and precision"
 stage: A
 module: 2
-mandatory_disciplines: [D-003]
-prerequisites: [DAY-016]
+mandatory_disciplines: ["D-003"]
+prerequisites: ["DAY-016"]
 lesson_type: introduction
-related_projects: [P-001:M-01]
-practical_exercises: [LAB-017]
-assessment_ids: [A-002]
+related_projects: ["P-001","P-001:M-01"]
+practical_exercises: ["LAB-017"]
+assessment_ids: ["A-002"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -23,7 +23,7 @@ recall_prompts:
   - "What is bankers rounding?"
   - "Where can a float sneak into a total?"
 integration_checkpoint: "Commit the money type; DAY-019 reviews the maths."
-failure_experiment: "Mix a float into a Decimal sum and show the type error or precision loss."
+failure_experiment: "Mix a float into a Decimal sum and show the type error or silent precision loss."
 ---
 
 # DAY-017 — Decimal money and precision
@@ -192,12 +192,13 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
 - **Project application:** Makes P-001:M-01 totals exact to the cent.
-
 - **Transfer from:** Prior build: DAY-016
+- **Transfer concept:** decimal
+- **Transfer reason:** DAY-020's gate checks money precision.
 - **Transfer to:** DAY-020 - Module gate - programming logic and mathematics
 - **Recall prompts:** Why use Decimal for money? | What is bankers rounding? | Where can a float sneak into a total?
 - **Integration checkpoint:** Commit the money type; DAY-019 reviews the maths.
-- **Failure experiment:** Mix a float into a Decimal sum and show the type error or precision loss.
+- **Failure experiment:** Mix a float into a Decimal sum and show the type error or silent precision loss.
 
 ## 19. Git checkpoint
 

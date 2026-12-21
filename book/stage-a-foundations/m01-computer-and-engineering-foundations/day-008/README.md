@@ -67,7 +67,7 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart TD
     A[Start from a clean checkout] --> B[Rebuild the environment]
     B --> C[Inspect Git history and diff]
@@ -77,7 +77,7 @@ flowchart TD
     F -->|Yes| G[Submit gate evidence]
     F -->|No| H[Record gap and remediate]
     H --> B
-~~~
+```
 
 Text equivalent: Start clean, prove setup, Git, debugging and secret hygiene. If any check fails, fix it and repeat the affected checks before submission.
 
@@ -114,9 +114,9 @@ True
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 Run the gate checklist against the P-001 starter: rebuild the environment, show the commit graph, debug one planted bug and clear the secret scan.
 
@@ -142,9 +142,9 @@ Acceptance criteria:
 Verify the gate checklist end to end from a clean checkout. Remove one foundation, such as the lock snapshot, and confirm the correct check fails instead of reporting a false pass.
 
 Run:
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/m01-computer-and-engineering-foundations/day-008/tests -v
-~~~
+```
 
 When a test fails, reproduce the smallest case, inspect the input and output, state a hypothesis, change one thing and rerun the complete suite.
 

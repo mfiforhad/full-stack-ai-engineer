@@ -121,6 +121,9 @@ Demonstrate that the M01 foundations work together in a clean, independently rep
 
 A module gate is a practical check that several earlier skills work together. A checklist can show whether required evidence is present, but a checkbox alone does not prove competence. A clean environment rebuild demonstrates reproducibility; a Git graph demonstrates version-control activity; a debugging note shows a defect was reproduced and diagnosed; and a scan result shows how a fake credential pattern is detected. Each item needs an observable artifact or repeatable command. A gate should fail closed: if required evidence is missing or explicitly false, the result must not be reported as a pass. The assessor should inspect the work, vary an input and ask the learner to explain the choices. Automated checks can confirm structure and test results, while human review is still needed to judge understanding and independent problem solving.
 
+
+A rubric defines criteria, weights and the evidence required for a pass. A gate should fail closed: missing evidence or a critical failed criterion cannot be silently counted as success. A clean checkout and repeatable command make setup evidence reproducible. A separate assessor checks whether the learner can explain the work and adapt it to an unseen input. If a criterion fails, targeted remediation identifies the missing skill; a retest uses a different case to check transfer rather than memorization. This distinguishes artifact presence, automated test success and demonstrated competence. Record the candidate's artifacts, test output, assessor decision and any retest result so the gate remains auditable.
+
 ## Visual model
 
 The diagram shows the main idea in a small number of steps. It is a learning model, not a complete map of every internal operation.

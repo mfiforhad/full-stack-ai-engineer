@@ -4,11 +4,11 @@ title: "Algorithms and step-by-step reasoning"
 stage: A
 module: 2
 mandatory_disciplines: []
-prerequisites: [DAY-014]
+prerequisites: ["DAY-014"]
 lesson_type: introduction
-related_projects: [P-001:M-01]
-practical_exercises: [LAB-015]
-assessment_ids: [A-002]
+related_projects: ["P-001","P-001:M-01"]
+practical_exercises: ["LAB-015"]
+assessment_ids: ["A-002"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -23,7 +23,7 @@ recall_prompts:
   - "What is a rough cost estimate?"
   - "Which boundary breaks a top-n function?"
 integration_checkpoint: "Commit the algorithm; DAY-020's gate checks edge-case coverage."
-failure_experiment: "Use a comparison that ignores ties and show the wrong output; fix it and add a regression test."
+failure_experiment: "Use a comparison that ignores ties and show the wrong output; fix it and add a test."
 ---
 
 # DAY-015 — Algorithms and step-by-step reasoning
@@ -189,12 +189,13 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
 - **Project application:** Adds ranked spending views to P-001.
-
 - **Transfer from:** Prior build: DAY-014
+- **Transfer concept:** algorithm
+- **Transfer reason:** DAY-020's gate tests the edge cases of the algorithms built in M02.
 - **Transfer to:** DAY-020 - Module gate - programming logic and mathematics
-- **Recall prompts:** Why write pseudocode first? What is a rough cost estimate? Which boundary breaks a top-n function?
+- **Recall prompts:** Why write pseudocode first? | What is a rough cost estimate? | Which boundary breaks a top-n function?
 - **Integration checkpoint:** Commit the algorithm; DAY-020's gate checks edge-case coverage.
-- **Failure experiment:** Use a comparison that ignores ties and show the wrong output; fix it and add a regression test.
+- **Failure experiment:** Use a comparison that ignores ties and show the wrong output; fix it and add a test.
 
 ## 19. Git checkpoint
 

@@ -89,6 +89,8 @@ Change the rounding mode and observe which boundary values change. Explain why t
 
 ## Context — the problem
 
+**Canonical day-map title:** Percentages, rates and rounding
+
 This lesson advances the M02 programming-logic sequence and prepares the learner to apply numeric reasoning in P-001. Work through the small example first; then implement the idea with tests and a hand calculation.
 
 ## Measurable learning outcomes

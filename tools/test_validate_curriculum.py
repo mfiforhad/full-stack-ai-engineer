@@ -367,6 +367,18 @@ class CurriculumValidatorTests(unittest.TestCase):
         row = self.first_row("reference/DAY-MAP.csv", lambda r: r["day_id"] == day_id)
         return self.root / row["lesson_path"]
 
+    def test_rejects_repetitive_first_principles_explanation(self) -> None:
+        lesson = self.lesson_file()
+        text = lesson.read_text(encoding="utf-8")
+        start = text.index("## First-principles explanation")
+        end = text.index("\n## ", start + 4)
+        repetitive = "A program uses a value and a function to make a result. " * 45
+        replacement = "## First-principles explanation\n\n" + repetitive
+        lesson.write_text(text[:start] + replacement + text[end:], encoding="utf-8")
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "LESSON_EXPLANATION_WEAK")
+
     def test_rejects_lesson_missing_review_status(self) -> None:
         lesson = self.lesson_file()
         text = lesson.read_text(encoding="utf-8")

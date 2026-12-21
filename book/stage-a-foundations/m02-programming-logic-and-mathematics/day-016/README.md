@@ -3,12 +3,12 @@ day_id: DAY-016
 title: "Percentages, rates and rounding"
 stage: A
 module: 2
-mandatory_disciplines: [D-003]
-prerequisites: [DAY-009]
+mandatory_disciplines: ["D-003"]
+prerequisites: ["DAY-009"]
 lesson_type: practice
-related_projects: [P-001:M-01]
-practical_exercises: [LAB-016]
-assessment_ids: [A-002]
+related_projects: ["P-001","P-001:M-01"]
+practical_exercises: ["LAB-016"]
+assessment_ids: ["A-002"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -190,8 +190,9 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
 - **Project application:** Gives P-001 correct tax and discount math.
-
 - **Transfer from:** Prior build: DAY-009
+- **Transfer concept:** rounding
+- **Transfer reason:** DAY-017 applies the rounding policy to decimal money.
 - **Transfer to:** DAY-017 - Decimal money and precision
 - **Recall prompts:** Why does 0.1 + 0.2 differ from 0.3? | When do you round? | How do percentage and rate differ?
 - **Integration checkpoint:** Commit the rate functions; DAY-017 replaces float money with Decimal.

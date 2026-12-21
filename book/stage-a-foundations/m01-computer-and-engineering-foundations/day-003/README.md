@@ -163,6 +163,9 @@ Use a terminal to run commands, combine their output and detect failure without 
 
 A shell reads a command line, separates the command from its arguments, and starts the requested program or runs a built-in operation. A process normally has standard input, standard output and standard error streams. Standard output carries ordinary results; standard error carries diagnostics. A pipeline connects the output stream of one process to the input stream of another, allowing small programs to be combined. Redirection sends a stream to or from a file. When a process finishes, it returns an exit status to its caller. Zero conventionally means success, while non-zero values indicate some kind of failure. The exact meaning depends on the command. Shells also differ: Bash and PowerShell have different syntax and sometimes different status semantics. Record which shell you use, and inspect both the output and exit status instead of assuming a command succeeded because it printed something.
 
+
+Command lines have parsing rules. Quoting keeps spaces inside one argument; escaping gives special characters a literal meaning; globbing expands patterns; and the PATH environment variable controls where executable names are searched. A process receives arguments through argv and can read stdin, write stdout and report diagnostics on stderr. Redirection can overwrite or append to a file. A pipeline connects a producer to a consumer, and a shell may expose only the last command's status unless a pipeline-failure option is enabled. Signals can interrupt a process. These details matter when a script must stop safely after an earlier command fails.
+
 ## Visual model
 
 The diagram shows the main idea in a small number of steps. It is a learning model, not a complete map of every internal operation.

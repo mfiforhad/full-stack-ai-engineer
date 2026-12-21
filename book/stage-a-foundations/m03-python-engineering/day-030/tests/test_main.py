@@ -39,6 +39,15 @@ class IteratorLessonTests(unittest.TestCase):
         self.assertEqual(take(iter([1, 2, 3]), 2), [1, 2])
         self.assertEqual(take(iter([1, 2]), 0), [])
 
+    def test_take_does_not_overconsume_source(self):
+        visited = []
+        def source():
+            for value in range(5):
+                visited.append(value)
+                yield value
+        self.assertEqual(take(source(), 2), [0, 1])
+        self.assertEqual(visited, [0, 1])
+
     def test_take_rejects_negative_limit(self):
         with self.assertRaises(ValueError):
             take(iter([1]), -1)

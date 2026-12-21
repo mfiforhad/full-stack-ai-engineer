@@ -3,12 +3,12 @@ day_id: DAY-007
 title: "Debugging routines and safe secret handling"
 stage: A
 module: 1
-mandatory_disciplines: [D-012]
-prerequisites: [DAY-001, DAY-004]
+mandatory_disciplines: ["D-012"]
+prerequisites: ["DAY-001","DAY-004"]
 lesson_type: practice
 related_projects: []
-practical_exercises: [LAB-007]
-assessment_ids: [A-001]
+practical_exercises: ["LAB-007"]
+assessment_ids: ["A-001"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -23,7 +23,7 @@ recall_prompts:
   - "Why keep secrets out of the repository?"
   - "What does a secret scan look for?"
 integration_checkpoint: "Commit the fix and the scan hook; DAY-008 assesses debugging and secret hygiene."
-failure_experiment: "Introduce a clearly fake API key, let a local scan catch it, then remove it and explain why a real credential would need rotation."
+failure_experiment: "Introduce a fake API key, let the scan catch it, and explain the difference between a secret in code and a secret in the environment."
 ---
 
 # DAY-007 — Debugging routines and safe secret handling
@@ -192,12 +192,13 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
 - **Project application:** Protects P-001 from committed credentials and makes its failures diagnosable.
-
 - **Transfer from:** Prior build: DAY-001, DAY-004
+- **Transfer concept:** secret scanning
+- **Transfer reason:** DAY-008 assesses secret hygiene using the scan added here.
 - **Transfer to:** DAY-008 - Module gate - foundations
 - **Recall prompts:** What does a breakpoint let you inspect? | Why keep secrets out of the repository? | What does a secret scan look for?
 - **Integration checkpoint:** Commit the fix and the scan hook; DAY-008 assesses debugging and secret hygiene.
-- **Failure experiment:** Introduce a clearly fake API key, let a local scan catch it, then remove it and explain why a real credential would need rotation.
+- **Failure experiment:** Introduce a fake API key, let the scan catch it, and explain the difference between a secret in code and a secret in the environment.
 
 ## 19. Git checkpoint
 

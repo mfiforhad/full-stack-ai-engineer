@@ -111,6 +111,9 @@ Complete DAY-016 before beginning. You need Python 3 and a terminal.
 
 Statistics describes and summarizes observations. The mean is the sum of the values divided by their count. The median is the middle value after sorting; for an even number of observations, it is commonly the average of the two middle values. Variance measures how spread out values are around the mean by averaging squared differences from that mean. Population variance divides by the number of observations because the data represents the full population being described. Sample variance divides by one fewer because it is used as an estimate of population variance from a sample. The choice must be stated. A large unusual value can pull the mean away from the middle of the data, while the median is less affected by extreme values. Empty input has no mean or median, so the program should define a clear error policy instead of dividing by zero.
 
+
+An observation is one recorded value. A population is the full group of interest; a sample is a subset used to learn about that group. A statistic summarizes observed data, while a population parameter describes the full population. Mean and median describe central tendency; variance and standard deviation describe spread. An outlier can strongly affect the mean and variance. Skewness describes asymmetry in a distribution. Population variance divides by the number of observations; sample variance uses one fewer in its denominator. Missing values and empty samples require explicit handling because they can change both the denominator and interpretation. Always explain what the dataset represents before interpreting a statistic.
+
 ## Visual model
 
 ```mermaid

@@ -114,6 +114,9 @@ Complete DAY-009 before beginning. You need Python 3 and a terminal.
 
 A percentage expresses a ratio out of one hundred. To calculate a percentage of an amount, convert the percentage into a ratio by dividing it by one hundred, then multiply. A rate can also represent a fee or tax applied to a base amount. The calculation may produce more fractional digits than the currency supports, so the program needs an explicit rounding policy. Rounding too early at each intermediate step can change the final result. Binary floating-point numbers store values using powers of two, so many decimal fractions such as one tenth cannot be represented exactly. The displayed result may look familiar while the stored value is slightly different. For financial calculations, use a representation and policy designed for decimal values, such as Decimal, and make the rounding mode and rounding point part of the business rule.
 
+
+The base amount is the quantity to which a rate is applied. A percentage divides a numerator by a denominator of one hundred; percentage points describe the direct difference between two percentage values and are not the same as a relative percent change. Fees, taxes and discounts may have different rounding rules. Binary floating point stores a nearby representable value for many decimal fractions, while Decimal is designed for decimal arithmetic. Quantization chooses a fixed exponent, and the rounding mode determines how halfway values are resolved. Rounding stage matters: rounding each line item can differ from rounding only the final total. Record the base, rate, units, precision, mode and point of rounding so another person can reproduce the result.
+
 ## Visual model
 
 ```mermaid

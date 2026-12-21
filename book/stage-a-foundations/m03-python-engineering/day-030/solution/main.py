@@ -26,9 +26,11 @@ def running_category_totals(rows):
 def take(items, limit):
     if not isinstance(limit, int) or isinstance(limit, bool) or limit < 0:
         raise ValueError("limit must be a non-negative integer")
+    iterator = iter(items)
     result = []
-    for item in items:
-        if len(result) == limit:
+    while len(result) < limit:
+        try:
+            result.append(next(iterator))
+        except StopIteration:
             break
-        result.append(item)
     return result

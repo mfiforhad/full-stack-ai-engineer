@@ -260,12 +260,12 @@ states and must never be conflated.
 
 | Deliverable | Current state | Meaning |
 |---|---:|---|
-| Day-plan rows with authored activity text | 25 / 430 | DAY-001…DAY-020 and DAY-021…DAY-025 contain authored day-map activity content. This is not proof that lesson folders exist. |
-| Planned day rows | 405 / 430 | DAY-026…DAY-430 remain planned. |
-| Complete lesson folders | 25 / 430 | DAY-001…DAY-020 now have M01/M02 lesson packages linked from the generator-owned day map; DAY-021…DAY-025 are the M03 pilot. All 25 remain `NOT_REVIEWED`. |
+| Day-plan rows with authored activity text | 30 / 430 | DAY-001…DAY-030 contain authored day-map activity content. This is not proof that every planned day has a lesson folder. |
+| Planned day rows | 400 / 430 | DAY-031…DAY-430 remain planned. |
+| Complete lesson folders | 30 / 430 | DAY-001…DAY-020 have M01/M02 lesson packages; DAY-021…DAY-030 have M03 lesson packages. All 30 are linked from the generator-owned day map and remain `NOT_REVIEWED`. |
 | Project specifications | 0 / 12 | The 12 projects are planned and traced, but their complete `PROJECT-SPEC.md` packages have not been delivered. |
 | Assessment packages | 3 / 33 | A-001 (M01), A-002 (M02) and A-003 (M03) have draft packages; 30 module gates remain. |
-| Human-approved lessons | 0 | Authored pilot content is `NOT_REVIEWED`; automated validation is not human approval. |
+| Human-approved lessons | 0 | All 30 authored lesson packages are `NOT_REVIEWED`; automated validation is not human approval. |
 | Source audit | PARTIAL | The source map exists, but no source has a `REVIEWED_APPROVED` decision and C-006 remains open. |
 | Release readiness | NOT READY | Strict release validation is not expected to pass while required lessons, projects, assessments and reviews are missing. |
 

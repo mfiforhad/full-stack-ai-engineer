@@ -117,6 +117,9 @@ Complete DAY-012, DAY-015, DAY-017, DAY-019 before beginning. You need Python 3 
 
 A module gate checks whether a learner can use several ideas together without being guided through every step. A transaction program must validate its inputs, apply clear conditions, aggregate values correctly and preserve its invariants. Financial calculations need a stated representation and rounding policy. Statistical summaries need a defined dataset and an explanation of what each measure means. The assessor should provide an unseen dataset so the learner cannot pass only by repeating a memorized example. Evidence includes source code, tests, a clean test run, hand calculations and an explanation of edge cases. A gate is not passed merely because files exist or a script runs once. The pass rule must define which criteria are critical, what evidence is observable and how a failed criterion can be retested. This separates structural completion from demonstrated competence.
 
+
+A competency gate is an assessment decision based on stated criteria and evidence. A rubric explains what counts as sufficient performance. An unseen dataset tests transfer: the learner must apply the idea rather than repeat the worked example. A pass rule identifies critical requirements and the threshold; a missing artifact or failed critical criterion should block a pass. Remediation targets the specific gap, and a retest uses a different case to check whether the skill has been learned. Evidence may include code, tests, hand calculations, a trace, a policy note and an oral explanation. The existence of files is only structural evidence; an assessor must still judge correctness, reasoning and independent performance.
+
 ## Visual model
 
 ```mermaid

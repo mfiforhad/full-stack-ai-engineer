@@ -133,6 +133,9 @@ Complete DAY-009 before beginning. You need Python 3 and a terminal.
 
 A condition is an expression that Python evaluates as true or false. An if statement chooses which block runs based on that result. A loop repeats a block, and each repetition is called an iteration. A for loop takes values from an iterable one at a time; a while loop repeats while its condition remains true. A running total is an accumulator: it begins with a starting value and is updated as each record is processed. A correct loop needs both a stopping condition and progress toward that condition. If the condition never becomes false, the loop may not terminate. Empty input is a useful boundary case because the loop body runs zero times and the accumulator should still have a meaningful initial value. Tracing index, current item and total makes each iteration understandable.
 
+
+An iterable supplies values to an iterator, and each call to next obtains the next value until iteration is complete. A for loop handles that protocol for you. A while loop relies on a guard expression, so the body must update state or move toward termination. Off-by-one errors often appear at the first or last index. Break exits a loop; continue skips to the next iteration. Short-circuit boolean expressions can avoid evaluating later conditions. A list comprehension can build a new collection without mutating the source. State whether a threshold is inclusive or exclusive, and test empty collections, exact boundaries and all-filtered input.
+
 ## Visual model
 
 ```mermaid

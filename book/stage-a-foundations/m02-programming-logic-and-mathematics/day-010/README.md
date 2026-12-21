@@ -64,7 +64,7 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart TD
     A[Start with empty total] --> B[Get next transaction]
     B --> C{Another item exists?}
@@ -75,19 +75,19 @@ flowchart TD
     F --> H[Advance to next item]
     G --> H
     H --> B
-~~~
+```
 
 The program starts with a total, examines one item, optionally adds its amount, and advances. It stops when no item remains. The advance step is essential.
 
 ## 7. Small example
 
-~~~python
+```python
 amounts = [100, 250, 75]
 total = 0
 for amount in amounts:
     total = total + amount
 print(total)
-~~~
+```
 
 Expected output: 425. The total changes from 0 to 100, then 350, then 425.
 
@@ -123,9 +123,9 @@ Expected output:
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 
 1. Open starter/transaction_logic.py.
@@ -152,9 +152,9 @@ Acceptance criteria:
 Test empty input, one item, all items excluded and a boundary threshold. The failure experiment removes the loop's update step. Do not leave a runaway loop running: use a small timeout or stop it safely, then restore the progress step.
 
 Run:
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-and-mathematics/day-010/tests -v
-~~~
+```
 
 
 

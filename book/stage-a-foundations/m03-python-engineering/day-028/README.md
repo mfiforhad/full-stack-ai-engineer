@@ -107,6 +107,10 @@ print(parse_amount("450"))
 
 Expected output: `450`. Calling `parse_amount("four")` raises `InvalidTransactionError` whose cause is the original `ValueError`.
 
+
+```text
+450
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -140,9 +144,9 @@ Your challenge is independent work. Record the assumptions you made, the test ca
 
 ## 11. Testing and debugging
 
-Test normal valid records, invalid field counts, empty values, non-integer and negative amounts, exception causes, strict failure and safe rejection reports. Reproduce each failing input as a one-line case. State a hypothesis about the violated input contract, then debug the exception boundary without catching unexpected errors.
+Test normal valid records, invalid field counts, empty values, non-integer and negative amounts, boundary amounts, exception causes, strict failure and safe rejection reports. Reproduce each failing input as a one-line case. State a hypothesis about the violated input contract, then debug the exception boundary without catching unexpected errors.
 
-Use the tests as a debugging tool, not merely as a final checkbox. Record the failing input, expected result, actual result and the smallest correction.
+When a test fails, reproduce the smallest failing input, state a hypothesis, debug the relevant boundary and rerun the test. Record expected and actual results.
 
 ## 12. Common mistakes
 

@@ -66,6 +66,8 @@ Integration failures often occur at the boundary between two functions: a caller
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
+### Visual model
+
 ~~~mermaid
 flowchart LR
     A[Raw transaction rows] --> B[Validate records]
@@ -107,6 +109,13 @@ validate -> filter -> group -> total
 | 15 min | Review and commit. | Git checkpoint. |
 
 ## 9. Guided implementation
+
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 
 Integrate the DAY-009 to DAY-013 functions into one small program. Record a trace for a sample input and identify the first function whose output differs from the hand calculation.
 
@@ -176,6 +185,9 @@ A-002: submit the functions, tests and a short explanation of the chosen collect
 ## 16. Project connection
 
 Proves the P-001 logic pipeline is correct before packaging.
+Project ID(s): P-001
+Milestone: P-001:M-01
+
 
 ## 17. References and verification
 

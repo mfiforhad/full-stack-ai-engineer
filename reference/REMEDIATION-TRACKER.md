@@ -35,7 +35,7 @@ Recompute this table from the repository before every release or major batch. Do
 - Added lesson-local `starter/`, `solution/` and `tests/` files for all 20 days, and curated day-specific `resources.md` references. The separate `labs/lab-001`…`lab-020` packages already exist and remain linked through the day map's practical activity IDs.
 - Strengthened four short M02 learning outcomes in `tools/generate_curriculum_plan.py` and synchronized the generated `reference/DAY-MAP.csv` values.
 - Adjusted the explanation quality gate to require at least 180 words and 80 distinct non-stopword terms, rather than 120 distinct terms; added a regression test to reject repetitive filler.
-- CI run `50701236478` on the preceding commit failed the validator unit-test step with 23 lesson-content errors. The source, day-map, validator and lesson corrections above were made after that run. **A fresh CI run is still required; no passing test result is claimed.**
+- CI run `50702133475` on commit `8fb15797f533c58902796166ff5c4178064e6205` passed. Evidence: 113 validator unit tests; 25 authored lesson test suites; 25 lab test suites; generator plan-model check; generated-artifact synchronization; planned-artifact validation; authored metadata validation; and automatic curriculum validation. The preceding run had exposed and led to correction of the LAB-002 nested hidden-file expectation and stale generated outcomes.
 - All 20 lessons remain `NOT_REVIEWED`; technical verification and independent human review are outstanding.
 
 ## Workstream register

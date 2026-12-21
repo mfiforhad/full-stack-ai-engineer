@@ -68,14 +68,14 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart LR
     A[Raw transaction rows] --> B[Validate records]
     B --> C[Filter records]
     C --> D[Group by category]
     D --> E[Calculate totals]
     E --> F[Format report]
-~~~
+```
 
 Text equivalent: Each step consumes the previous step's output. A trace records the input and output at each arrow so the first incorrect stage can be found.
 
@@ -112,9 +112,9 @@ validate -> filter -> group -> total
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 
 Integrate the DAY-009 to DAY-013 functions into one small program. Record a trace for a sample input and identify the first function whose output differs from the hand calculation.
@@ -140,9 +140,9 @@ Acceptance criteria:
 Re-run the trace on empty input and a boundary input. Confirm the program stops with a clear error for malformed data and does not silently change the source records.
 
 Run:
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-and-mathematics/day-014/tests -v
-~~~
+```
 
 For a wrong aggregate, inspect one group at a time. Compare the input rows, selected rows and calculated total. Do not debug only from the final number.
 

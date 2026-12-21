@@ -144,7 +144,7 @@ Your challenge is independent work. Record the assumptions you made, the test ca
 
 Test normal streams, invalid rows, boundary inputs, empty and one-pass iterators, generator exhaustion, running totals and zero limits. Reproduce a lazy-consumption failure using a source that records each requested item. State a hypothesis about the first unexpected next() call, then debug the consumer and assert the exact number of source items consumed.
 
-Use the tests as a debugging tool, not merely as a final checkbox. Record the failing input, expected result, actual result and the smallest correction.
+When a test fails, reproduce the smallest failing input, state a hypothesis, debug the relevant boundary and rerun the test. Record expected and actual results.
 
 ## 12. Common mistakes
 

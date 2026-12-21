@@ -3,12 +3,12 @@ day_id: DAY-004
 title: "Editors, environments and reproducible setup"
 stage: A
 module: 1
-mandatory_disciplines: [D-012]
-prerequisites: [DAY-003]
+mandatory_disciplines: ["D-012"]
+prerequisites: ["DAY-003"]
 lesson_type: introduction
 related_projects: []
-practical_exercises: [LAB-004]
-assessment_ids: [A-001]
+practical_exercises: ["LAB-004"]
+assessment_ids: ["A-001"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -21,9 +21,9 @@ transfer_to: "DAY-005 - Git as a safety net"
 recall_prompts:
   - "What problem does a virtual environment solve?"
   - "Why is a floating version not reproducible?"
-  - "How do you rebuild from a lock snapshot?"
-integration_checkpoint: "Commit the lock snapshot and setup target; DAY-005 puts them under version control."
-failure_experiment: "Install a floating version, compare resolved versions, then restore the recorded dependency snapshot."
+  - "How do you rebuild from a lockfile?"
+integration_checkpoint: "Commit the lockfile and setup target; DAY-005 puts them under version control."
+failure_experiment: "Install a floating version, show the resolved version changes over time, then restore the pinned lockfile."
 ---
 
 # DAY-004 — Editors, environments and reproducible setup
@@ -173,12 +173,13 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
 - **Project application:** Gives P-001 a reproducible environment before its money logic is written.
-
 - **Transfer from:** Prior build: DAY-003
+- **Transfer concept:** lockfile
+- **Transfer reason:** DAY-005 commits the lockfile and treats environment changes as reviewable diffs.
 - **Transfer to:** DAY-005 - Git as a safety net
-- **Recall prompts:** What problem does a virtual environment solve? Why is a floating version not reproducible? How do you rebuild from a lock snapshot?
-- **Integration checkpoint:** Commit the lock snapshot and setup target; DAY-005 puts them under version control.
-- **Failure experiment:** Install a floating version, compare resolved versions, then restore the recorded dependency snapshot.
+- **Recall prompts:** What problem does a virtual environment solve? | Why is a floating version not reproducible? | How do you rebuild from a lockfile?
+- **Integration checkpoint:** Commit the lockfile and setup target; DAY-005 puts them under version control.
+- **Failure experiment:** Install a floating version, show the resolved version changes over time, then restore the pinned lockfile.
 
 ## 19. Git checkpoint
 

@@ -99,6 +99,8 @@ Take one vague criterion and ask two people what it means. Record their differen
 
 ## Context — the problem
 
+**Canonical day-map title:** Lightweight problem framing and acceptance criteria
+
 Turn a vague request into a small problem brief that another person can test. This lesson is part of the sequenced foundation stage. Use the prerequisite work already completed; do not skip the small observations and jump straight to the reference solution.
 
 ## Measurable learning outcomes

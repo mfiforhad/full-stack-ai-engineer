@@ -150,6 +150,9 @@ Find files reliably from different starting folders and understand the access ru
 
 A filesystem stores files inside folders, and a path names a location in that structure. An absolute path starts from the filesystem root; a relative path needs a starting folder. For a running program, that starting folder is often the current working directory, which is set by the shell or launcher. It is not automatically the folder containing the Python file. Permissions determine whether a user or process may read, change or traverse a location. On Unix-like systems, directory execute permission usually means permission to search or traverse it; Windows commonly uses access-control lists and attributes instead. Hidden-file behaviour also differs: a leading dot is a convention on many Unix-like systems, while Windows has a separate hidden attribute. Resolve paths deliberately and test permission behaviour on the operating system you use.
 
+
+Path handling has platform details. A symbolic link can redirect a path; a mount point connects a filesystem; a drive letter or UNC path identifies a Windows location. Unix-like filesystems commonly track ownership, group membership, mode bits and inode metadata, while Windows access-control lists can grant more detailed rights. Canonicalization resolves dot segments and symbolic links, but a path can still change between checking and opening it. That race is one reason a security-sensitive file operation must combine validation with safe operating-system APIs. Case sensitivity, path separators and Unicode normalization can also affect whether two path strings identify the same file.
+
 ## Visual model
 
 The diagram shows the main idea in a small number of steps. It is a learning model, not a complete map of every internal operation.

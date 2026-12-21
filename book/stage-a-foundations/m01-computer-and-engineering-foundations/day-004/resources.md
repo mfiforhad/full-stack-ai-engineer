@@ -1,8 +1,19 @@
 # DAY-004 resources
 
-- [Python `venv`](https://docs.python.org/3/library/venv.html): create and manage virtual environments.
-- [Python command line](https://docs.python.org/3/using/cmdline.html): interpreter invocation and command options.
-- [pip user guide](https://pip.pypa.io/en/stable/user_guide/): install packages and manage requirements.
-- [pip freeze](https://pip.pypa.io/en/stable/cli/pip_freeze/): record installed package versions.
+## Primary reference
 
-Record the Python and pip versions used on your machine. A frozen package list does not by itself capture the operating system, interpreter build or external system libraries. These instructions have not yet received independent version verification.
+- [Python venv](https://docs.python.org/3/library/venv.html)
+
+## How to use this reference
+
+1. Read the lesson first and write down the question you need the reference to answer.
+2. Open the relevant section; do not try to read the entire documentation site.
+3. Run the smallest example from the lesson in your own environment.
+4. Record the exact command, version and observed result when behaviour can vary by operating system or runtime.
+
+## Additional course material
+
+- [Python tutorial](https://docs.python.org/3/tutorial/index.html) — use the section linked from the lesson for the concept being practised.
+- [Python standard library reference](https://docs.python.org/3/library/) — confirm the exact behaviour of standard-library functions used in the starter and solution.
+
+These references support the lesson; they do not replace its explanations or guided practice. The package is drafted and has not yet received independent technical or pedagogical approval.

@@ -117,9 +117,9 @@ The five hours are a planning budget, not a reason to rush. If you need longer, 
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 **Goal:** Write a shell pipeline that keeps the CSV header, filters rows whose status is paid, sorts those rows by numeric amount and writes report.csv. Missing files and unexpected headers must return a non-zero status.
 
@@ -129,7 +129,7 @@ python -m unittest discover -s tests -v
 4. Compare the result with the expected behaviour in the tests. If it fails, reproduce the issue with the smallest input.
 5. Move your completed work into a separate copy of the solution area only after you have attempted the exercise. The `solution/` directory is the reference answer, not the starting point.
 
-**Guided activity:** Run `grep`, `sort` and `wc` against a sample log. Inspect standard output, standard error and the exit status after both a successful search and a search with no match.
+**Guided activity:** Run the Bash script against the sample CSV. Inspect how `tail`, `awk`, `sort`, output redirection and the exit status work together. Try a valid file, a header-only file, a file with no paid rows and an unexpected header.
 
 
 ## 10. Independent challenge

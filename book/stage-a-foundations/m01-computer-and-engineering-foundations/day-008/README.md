@@ -65,6 +65,8 @@ A module gate checks the ability to reproduce work without relying on yesterday'
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
+### Visual model
+
 ~~~mermaid
 flowchart TD
     A[Start from a clean checkout] --> B[Rebuild the environment]
@@ -110,6 +112,12 @@ True
 
 ## 9. Guided implementation
 
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 Run the gate checklist against the P-001 starter: rebuild the environment, show the commit graph, debug one planted bug and clear the secret scan.
 
 1. Read the starter and describe its inputs and outputs.
@@ -117,6 +125,7 @@ Run the gate checklist against the P-001 starter: rebuild the environment, show 
 3. Run one normal case, then one edge case.
 4. Run the full test suite and fix the first failing assertion.
 5. Compare with the reference solution only after your attempt.
+
 
 ## 10. Independent challenge
 
@@ -178,6 +187,7 @@ A-001: submit the code, tests, observed results and explain-back. Daily work is 
 ## 16. Project connection
 
 Certifies the environment, version-control and secret baseline P-001 needs.
+No project milestone is assigned to this day in the current day map.
 
 ## 17. References and verification
 

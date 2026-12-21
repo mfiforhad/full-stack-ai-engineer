@@ -34,7 +34,7 @@ A finance report may need to show the largest transactions. Before writing code,
 
 ## 2. Measurable learning outcomes
 
-- Write pseudocode before code.
+- Write pseudocode before implementing a top-n ranking algorithm.
 - Reason about an algorithm's steps and rough cost.
 - Translate pseudocode into tested code.
 
@@ -55,13 +55,15 @@ A finance report may need to show the largest transactions. Before writing code,
 
 ## 5. First-principles explanation
 
-An algorithm is a plan for solving a problem. Pseudocode lets you check the plan before worrying about Python syntax. A trace follows one example through the plan and records intermediate values. Complexity is about growth, not an exact stopwatch time. Sorting n items typically takes a number of comparisons proportional to n log n; a simple nested comparison may grow closer to n squared. For a small list, either may be fast enough. The useful skill is to state the trade-off and measure when the input size makes it matter. A top-n function must define ties, n=0, n larger than the list and empty input before implementation.
+An algorithm is a plan for solving a problem. Pseudocode lets you check the plan before worrying about Python syntax. Build complexity intuition by comparing how the number of steps grows when the input doubles. A trace follows one example through the plan and records intermediate values. Complexity is about growth, not an exact stopwatch time. Sorting n items typically takes a number of comparisons proportional to n log n; a simple nested comparison may grow closer to n squared. For a small list, either may be fast enough. The useful skill is to state the trade-off and measure when the input size makes it matter. A top-n function must define ties, n=0, n larger than the list and empty input before implementation.
 
 
 
 An algorithm must have a finite stopping rule and produce the required result for every valid input. Pseudocode separates the problem-solving plan from language syntax, which makes mistakes easier to spot. A trace records the algorithm's state after each step. Complexity describes how the amount of work grows with input size; it does not predict the exact runtime on a particular computer. Sorting is often a good default because it is clear and reliable. Measure real workloads before choosing a more complicated optimization, and state tie behaviour explicitly.
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
+
+### Visual model
 
 ~~~mermaid
 flowchart TD
@@ -105,6 +107,13 @@ Expected output:
 | 15 min | Commit code and trace. | Git checkpoint. |
 
 ## 9. Guided implementation
+
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 
 1. Write pseudocode for selecting the n largest transactions by amount.
 2. Decide whether equal amounts keep their original order.
@@ -172,7 +181,10 @@ A-002: submit pseudocode, trace, step-count comparison and tests for ties and bo
 **Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
-Adds ranked spending views to P-001. The function is small and reusable so the later CLI can call it without embedding the algorithm in the display layer.
+Adds ranked spending views to P-001.
+Project ID(s): P-001
+Milestone: P-001:M-01
+
 
 ## 17. References and verification
 

@@ -3,12 +3,12 @@ day_id: DAY-018
 title: "Basic probability and statistics"
 stage: A
 module: 2
-mandatory_disciplines: [D-016]
-prerequisites: [DAY-016]
+mandatory_disciplines: ["D-016"]
+prerequisites: ["DAY-016"]
 lesson_type: introduction
-related_projects: [P-001:M-01]
-practical_exercises: [LAB-018]
-assessment_ids: [A-002]
+related_projects: ["P-001","P-001:M-01"]
+practical_exercises: ["LAB-018"]
+assessment_ids: ["A-002"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -23,7 +23,7 @@ recall_prompts:
   - "What is a sample?"
   - "What does variance measure?"
 integration_checkpoint: "Commit the statistics; DAY-019 reviews the maths module."
-failure_experiment: "Try to calculate a mean for an empty sample and define the intended behaviour."
+failure_experiment: "Divide by zero for an empty sample and define the intended behaviour."
 ---
 
 # DAY-018 — Basic probability and statistics
@@ -195,12 +195,13 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
 - **Project application:** Adds spending summaries to P-001.
-
 - **Transfer from:** Prior build: DAY-016
+- **Transfer concept:** variance
+- **Transfer reason:** DAY-019 reviews variance and the other summary statistics with the money and rate work.
 - **Transfer to:** DAY-019 - Review and integration - mathematics
 - **Recall prompts:** When does the median beat the mean? | What is a sample? | What does variance measure?
 - **Integration checkpoint:** Commit the statistics; DAY-019 reviews the maths module.
-- **Failure experiment:** Try to calculate a mean for an empty sample and define the intended behaviour.
+- **Failure experiment:** Divide by zero for an empty sample and define the intended behaviour.
 
 ## 19. Git checkpoint
 

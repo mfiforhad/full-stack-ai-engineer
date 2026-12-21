@@ -90,6 +90,8 @@ Complete LAB-019 with hand calculations, a comparison report, a detected regress
 
 ## Context — the problem
 
+**Canonical day-map title:** Review and integration - mathematics
+
 This lesson advances the M02 programming-logic sequence and prepares the learner to apply numeric reasoning in P-001. Work through the small example first; then implement the idea with tests and a hand calculation.
 
 ## Measurable learning outcomes
@@ -109,6 +111,8 @@ Complete DAY-017, DAY-018 before beginning. You need Python 3 and a terminal.
 | regression | A previously correct result becoming wrong after a change. | A defect introduced by a code or configuration change. |
 | evaluation | Checking a result against a stated standard. | A systematic comparison of observed outcomes with expected criteria. |
 | statistics | Methods for summarizing and reasoning about data. | A mathematical discipline for describing samples and populations. |
+
+| numeric baseline | A known result used for comparison. | A deterministic expected output and input fixture used to detect later regressions. |
 
 ## First-principles explanation
 

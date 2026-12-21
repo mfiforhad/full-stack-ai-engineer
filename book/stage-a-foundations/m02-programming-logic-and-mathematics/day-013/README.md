@@ -111,6 +111,9 @@ Complete DAY-010, DAY-011 before beginning. You need Python 3 and a terminal.
 
 A list stores an ordered sequence of values. It is useful when the program must preserve order or process every item. A dictionary stores key-value pairs and is useful when a program needs to find a value by a key, such as a category name. Aggregation combines multiple records into a smaller summary. For example, a program can walk through transaction records and add each amount to the total for that record's category. The dictionary begins empty; when a category appears for the first time, its total begins at zero. Each matching record updates the total. Avoid changing a list while iterating over it because removing an item can shift later items and cause the loop to skip work. A safer approach is to build a new collection and leave the original input unchanged.
 
+
+Lists preserve sequence; dictionaries provide mapping-based lookup. Dictionary keys must be hashable, and a key identifies one value in the mapping. Grouping creates a collection for each category; aggregation reduces each group to a summary such as a total or count. Insertion order is preserved in modern Python dictionaries, but a report may still need explicit sorting for a stable display. Mutation can create aliasing: two names may refer to the same list or dictionary. A shallow copy duplicates only the outer container, not nested records. Build new result collections when the task promises not to change its input. For larger datasets, the choice of lookup and aggregation strategy affects memory use and runtime.
+
 ## Visual model
 
 ```mermaid

@@ -370,10 +370,13 @@ class CurriculumValidatorTests(unittest.TestCase):
     def test_rejects_repetitive_first_principles_explanation(self) -> None:
         lesson = self.lesson_file()
         text = lesson.read_text(encoding="utf-8")
-        start = text.index("## First-principles explanation")
-        end = text.index("\n## ", start + 4)
+        marker = "First-principles explanation"
+        marker_position = text.index(marker)
+        start = text.rfind("## ", 0, marker_position)
+        end = text.index("\n## ", marker_position)
+        heading = text[start:text.index("\n", start)]
         repetitive = "A program uses a value and a function to make a result. " * 45
-        replacement = "## First-principles explanation\n\n" + repetitive
+        replacement = heading + "\n\n" + repetitive
         lesson.write_text(text[:start] + replacement + text[end:], encoding="utf-8")
         code, output = self.run_validator("--authored")
         self.assertEqual(code, 1)

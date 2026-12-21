@@ -68,14 +68,14 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart TD
     A[Read amount text] --> B[Create Decimal from text]
     B --> C[Attach currency policy]
     C --> D[Calculate using Decimal]
     D --> E[Quantize at stated point]
     E --> F[Store and display result]
-~~~
+```
 
 Text equivalent: Parse text into Decimal, keep currency explicit, calculate with Decimal, round at the documented point and preserve the result.
 
@@ -112,9 +112,9 @@ Expected output:
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 
 Implement a money helper that accepts Decimal values and a three-letter currency code, applies the stated rounding policy and rejects float inputs. Test exact cents and half-cent boundaries.
@@ -140,9 +140,9 @@ Acceptance criteria:
 Test exact cents, half-cent boundaries, large amounts and mixed currencies. Try adding a float to Decimal and explain why the operation is rejected or unsafe.
 
 Run:
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-and-mathematics/day-017/tests -v
-~~~
+```
 
 If the output differs from the hand calculation, inspect the input representation and the exact rounding step. Do not change the expected value merely to make a test pass.
 

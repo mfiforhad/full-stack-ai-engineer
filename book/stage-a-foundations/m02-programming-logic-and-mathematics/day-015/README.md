@@ -98,7 +98,7 @@ This lesson advances the M02 programming-logic sequence. It reuses the earlier t
 
 ## Measurable learning outcomes
 
-- Write pseudocode before code
+- Write clear pseudocode that lists algorithm steps before implementation
 - Reason about an algorithm's steps and rough cost
 - Translate pseudocode into tested code
 

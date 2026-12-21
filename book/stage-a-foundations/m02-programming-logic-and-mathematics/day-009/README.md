@@ -66,7 +66,7 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart TD
     A[Choose a field] --> B{What kind of information?}
     B -->|Whole count or cents| C[Integer]
@@ -76,7 +76,7 @@ flowchart TD
     D --> F
     E --> F
     F --> G[Inspect the result type]
-~~~
+```
 
 Text equivalent: Choose a type based on the meaning of the field, combine values in an expression, then inspect the result rather than guessing.
 
@@ -113,9 +113,9 @@ int
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 Evaluate expressions by hand, then check them in the interpreter, including integer division and string concatenation. Create a typed transaction record and assert the expected type of each field.
 
@@ -141,9 +141,9 @@ Acceptance criteria:
 Test zero, negative and very large integer cents; empty and non-empty descriptions; and expression results. Divide by zero and concatenate text with an integer in a controlled example, then explain the exception.
 
 Run:
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-and-mathematics/day-009/tests -v
-~~~
+```
 
 When a test fails, reproduce the smallest case, inspect the input and output, state a hypothesis, change one thing and rerun the complete suite.
 

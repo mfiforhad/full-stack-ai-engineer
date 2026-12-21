@@ -1,8 +1,19 @@
 # DAY-010 resources
 
-- [Python tutorial: if statements](https://docs.python.org/3/tutorial/controlflow.html#if-statements): conditional branches.
-- [Python tutorial: for statements](https://docs.python.org/3/tutorial/controlflow.html#for-statements): iteration over sequences.
-- [Python tutorial: break and continue](https://docs.python.org/3/tutorial/controlflow.html#break-and-continue-statements): loop control.
-- [Python unittest](https://docs.python.org/3/library/unittest.html): repeatable checks.
+## Primary reference
 
-Read the lesson before using the references. Record your Python version and test output. Independent review is pending.
+- [Python control flow](https://docs.python.org/3/tutorial/controlflow.html)
+
+## How to use this reference
+
+1. Read the lesson first and write down the question you need the reference to answer.
+2. Open the relevant section; do not try to read the entire documentation site.
+3. Run the smallest example from the lesson in your own environment.
+4. Record the exact command, version and observed result when behaviour can vary by operating system or runtime.
+
+## Additional course material
+
+- [Python tutorial](https://docs.python.org/3/tutorial/index.html) — use the section linked from the lesson for the concept being practised.
+- [Python standard library reference](https://docs.python.org/3/library/) — confirm the exact behaviour of standard-library functions used in the starter and solution.
+
+These references support the lesson; they do not replace its explanations or guided practice. The package is drafted and has not yet received independent technical or pedagogical approval.

@@ -83,6 +83,12 @@ In plain language: Reproduce, pause, inspect, form a hypothesis, make one change
 
 Run naive_round(2.675) and observe the surprising result. Use a debugger breakpoint inside the function to inspect the input and return value. In a separate shell, set a harmless variable such as DEMO_MODE=1 and read it with os.environ.
 
+~~~python
+print(round(2.675, 2))
+~~~
+
+Expected output: 2.67. The value is a binary floating-point approximation, so this result may differ from the decimal expectation.
+
 
 
 Run this tiny Python example:

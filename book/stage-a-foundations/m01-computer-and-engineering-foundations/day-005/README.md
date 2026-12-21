@@ -155,6 +155,9 @@ Use Git to make changes reviewable, reversible and safe to share. This lesson is
 
 Git stores project history as a sequence of commits. A commit points to a snapshot of tracked files and records metadata such as its parent commit and message. A branch is a movable name pointing to a commit; it lets you develop a change without moving the main line forward immediately. A diff shows how content differs between versions, which makes it possible to review the exact change before saving it. A merge combines histories and may require a person to resolve conflicting edits. Git tracks only the files you add; a .gitignore rule does not remove a file already tracked. A committed credential can remain in earlier history and in clones, so deleting the latest copy is not sufficient. Use fake values in exercises, prevent secrets from being committed, and rotate any real credential that is exposed.
 
+
+Git's working tree contains your current files; the staging area records the exact changes prepared for the next commit. Git stores content as objects: blobs represent file contents, trees represent directories, and commits point to trees and parent commits. HEAD identifies the current checkout. A branch is a reference that moves as new commits are created. Merge uses shared history to combine branches; conflicts occur when Git cannot safely choose between edits. Restore, revert, reset, rebase and cherry-pick have different history effects. The reflog can help locate recently moved references. Review the staged diff, not only the working-tree diff, before committing.
+
 ## Visual model
 
 The diagram shows the main idea in a small number of steps. It is a learning model, not a complete map of every internal operation.

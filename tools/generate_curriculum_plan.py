@@ -2149,7 +2149,7 @@ DAY_CONTENT.update({
     "DAY-026": {
         "learning_objective": "Design function interfaces and avoid scope pitfalls.",
         "outcomes": [
-            "Define a function with required positional parameters and a deliberate default argument",
+            "Create a function with required positional parameters and a deliberate default argument",
             "Choose positional and keyword calls so that values cannot be confused",
             "Explain local scope and use a closure to create a reusable category-specific report function",
         ],
@@ -2229,7 +2229,7 @@ DAY_CONTENT.update({
         "build": "LAB-029: implement UTF-8 file read and write helpers with context managers and tests for normal, empty, missing and exceptional paths.",
         "independent": "Write a report to a temporary sibling file and replace the destination only after the write succeeds; explain resource cleanup versus atomic replacement.",
         "testing": "Test UTF-8 text, empty files, multiple lines, missing files, exceptions during writing and preservation of the previous report on a failed atomic write.",
-        "failure": "Return from inside a manually opened file operation before closing the handle; refactor to a with block and prove the file can be reopened.",
+        "failure": "Remove the with block, observe the file remains open after an early return, then restore the context manager and verify the handle is released.",
         "assessment_evidence": "Tested read and write helpers, exceptional-exit evidence and a short explanation of the context-manager protocol.",
         "integration_checkpoint": "Commit file helpers and tests; DAY-030 streams records without materializing a complete input list.",
         "project_application": "Ensures P-001 ledger and report files are closed reliably and their encoding is explicit.",
@@ -2253,7 +2253,7 @@ DAY_CONTENT.update({
         "build": "LAB-030: stream valid finance transactions and cumulative category totals while consuming only the requested number of source records.",
         "independent": "Create iter_csv_transactions(path) that yields parsed rows under a context manager and can be closed safely when a consumer stops early.",
         "testing": "Test empty and one-pass inputs, invalid rows, generator exhaustion, running totals, zero limit and exact source-consumption counts.",
-        "failure": "Replace yield with a list-building implementation and compare peak memory behaviour conceptually; then make take consume one extra item and fix its stopping boundary.",
+        "failure": "Replace yield with a list-building implementation and observe the eager allocation; then make take consume one extra item, observe the extra source read and restore the stopping boundary.",
         "assessment_evidence": "A lazy transaction pipeline, tests proving bounded consumption and a comparison of list materialization with generator processing.",
         "integration_checkpoint": "Commit the streaming helpers and tests; DAY-031 integrates functions, modules, errors, files and iteration into the Python structure review.",
         "project_application": "Prepares P-001 to process larger transaction imports without keeping every intermediate collection in memory.",

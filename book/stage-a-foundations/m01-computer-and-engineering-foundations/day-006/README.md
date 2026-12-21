@@ -62,6 +62,8 @@ A problem statement should describe a real user and a specific situation without
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
+### Visual model
+
 ~~~mermaid
 flowchart TD
     A[Vague request] --> B[Identify user and problem]
@@ -104,6 +106,12 @@ True
 
 ## 9. Guided implementation
 
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 Rewrite the vague request “make the budget app better” as a problem statement, three measurable acceptance criteria and an explicit out-of-scope list. Use the starter helper to flag vague words.
 
 1. Read the starter and write down the expected inputs and outputs.
@@ -111,6 +119,7 @@ Rewrite the vague request “make the budget app better” as a problem statemen
 3. Run the tests after each behaviour.
 4. Explain any failure before changing the code.
 5. Compare with the separate solution only after your attempt.
+
 
 ## 10. Independent challenge
 
@@ -171,7 +180,8 @@ A-001: submit the artifact, test output and explain-back. Daily evidence prepare
 **Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
-Gives P-001 a testable feature brief before implementation. No project milestone is assigned unless a milestone ID appears in the metadata.
+Gives P-001 a testable feature brief before implementation.
+No project milestone is assigned to this day in the current day map.
 
 ## 17. References and verification
 

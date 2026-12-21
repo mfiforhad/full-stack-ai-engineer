@@ -1,0 +1,25 @@
+def valid_rows(rows):
+    for row in rows:
+        if (isinstance(row, tuple) and len(row) == 3
+                and isinstance(row[0], str)
+                and isinstance(row[1], int) and not isinstance(row[1], bool)
+                and row[1] >= 0 and isinstance(row[2], str)):
+            yield row
+
+
+def running_category_totals(rows):
+    totals = {}
+    for category, amount, _account in valid_rows(rows):
+        totals[category] = totals.get(category, 0) + amount
+        yield category, totals[category]
+
+
+def take(items, limit):
+    if not isinstance(limit, int) or isinstance(limit, bool) or limit < 0:
+        raise ValueError("limit must be a non-negative integer")
+    result = []
+    for item in items:
+        if len(result) >= limit:
+            break
+        result.append(item)
+    return result

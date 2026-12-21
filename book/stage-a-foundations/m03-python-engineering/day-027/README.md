@@ -105,6 +105,10 @@ if __name__ == "__main__":
 
 Run `python main.py` from the folder containing both files. Expected output: `450`. Importing `main` should define `main` without printing the report.
 
+
+```text
+450
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -138,9 +142,9 @@ Your challenge is independent work. Record the assumptions you made, the test ca
 
 ## 11. Testing and debugging
 
-Test normal imports, valid ledger updates, invalid transaction inputs, stable report output and the entry point's import behaviour. Reproduce the failure from the documented project root. State a hypothesis about sys.path or top-level execution, then debug the import graph and rerun the tests.
+Test normal imports, valid ledger updates, invalid transaction inputs, boundary amounts, stable report output and the entry point's import behaviour. Reproduce the failure from the documented project root. State a hypothesis about sys.path or top-level execution, then debug the import graph and rerun the tests.
 
-Use the tests as a debugging tool, not merely as a final checkbox. Record the failing input, expected result, actual result and the smallest correction.
+When a test fails, reproduce the smallest failing input, state a hypothesis, debug the relevant boundary and rerun the test. Record expected and actual results.
 
 ## 12. Common mistakes
 

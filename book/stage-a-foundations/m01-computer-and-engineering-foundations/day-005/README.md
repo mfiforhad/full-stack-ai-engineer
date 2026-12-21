@@ -129,6 +129,8 @@ Complete LAB-005: commit the environment setup, add a suitable `.gitignore`, cre
 
 ## Context — the problem
 
+**Canonical day-map title:** Git as a safety net
+
 Use Git to make changes reviewable, reversible and safe to share. This lesson is part of the sequenced foundation stage. Use the prerequisite work already completed; do not skip the small observations and jump straight to the reference solution.
 
 ## Measurable learning outcomes

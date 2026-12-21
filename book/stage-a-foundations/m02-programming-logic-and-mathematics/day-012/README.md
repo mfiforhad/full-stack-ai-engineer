@@ -112,6 +112,9 @@ Complete DAY-011 before beginning. You need Python 3 and a terminal.
 
 A function contract states the rules around an operation. A precondition is something the caller must make true before calling the function. A postcondition is something the function guarantees when it succeeds. An invariant is a rule that must remain true as the system changes state. For a transfer between two balances, the amount must be positive and the source must contain enough funds. If the transfer succeeds, the source decreases by exactly the amount that the destination increases. Therefore the combined total is unchanged. Writing these rules before coding helps identify missing cases, such as a negative transfer or a transfer larger than the source balance. Tests can then check each rule directly. An assertion can document an internal assumption, but input validation should use explicit exceptions because callers may supply invalid data.
 
+
+State transitions describe how an operation changes data from one valid state to another. Preconditions protect the transition from invalid input; postconditions describe the guarantee after success; invariants must remain true across every allowed transition. A balance transfer is a conservation rule: the source decreases by the amount that the destination increases. Validation should occur before mutation so a rejected operation does not leave partial changes. Atomicity becomes important when multiple updates must succeed together. Assertions can check internal assumptions during development, but they may be disabled and should not replace explicit input validation. Tests should cover negative values, zero, insufficient funds, wrong types and values at the boundary.
+
 ## Visual model
 
 ```mermaid

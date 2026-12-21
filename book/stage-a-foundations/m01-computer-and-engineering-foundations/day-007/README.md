@@ -67,7 +67,7 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart TD
     A[Reproduce the bug] --> B[Set a breakpoint]
     B --> C[Inspect values and call stack]
@@ -75,7 +75,7 @@ flowchart TD
     D --> E[Change one thing]
     E --> F[Run tests again]
     F --> G[Scan repository for secrets]
-~~~
+```
 
 In plain language: Reproduce, pause, inspect, form a hypothesis, make one change, retest, then check that no credential was added to the repository.
 
@@ -83,9 +83,9 @@ In plain language: Reproduce, pause, inspect, form a hypothesis, make one change
 
 Run naive_round(2.675) and observe the surprising result. Use a debugger breakpoint inside the function to inspect the input and return value. In a separate shell, set a harmless variable such as DEMO_MODE=1 and read it with os.environ.
 
-~~~python
+```python
 print(round(2.675, 2))
-~~~
+```
 
 Expected output: 2.67. The value is a binary floating-point approximation, so this result may differ from the decimal expectation.
 
@@ -118,9 +118,9 @@ missing configuration
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 Debug the deliberately surprising rounding call in naive_round(2.675). Set a breakpoint, inspect the input and returned value, and explain why the observed 2.67 differs from a hand expectation of 2.68. Then run solution/scan_staged.py against a file containing a clearly fake token, copy solution/pre-commit to .git/hooks/pre-commit in a disposable repository, and confirm the hook blocks the fake token.
 
@@ -146,9 +146,9 @@ Acceptance criteria:
 Reproduce the environment mismatch, confirm the fix in both shells, run the unit tests and scan a clean repository. Confirm the scan detects a deliberately fake token pattern.
 
 Run:
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/m01-computer-and-engineering-foundations/day-007/tests -v
-~~~
+```
 
 Reproduce a failing case with the smallest input, inspect the actual value and error, state a hypothesis, change one thing, then rerun all tests.
 

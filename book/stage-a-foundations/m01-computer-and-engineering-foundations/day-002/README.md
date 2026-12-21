@@ -125,6 +125,8 @@ Complete LAB-002 and record the working directory, requested path, resolved path
 
 ## Context — the problem
 
+**Canonical day-map title:** Files, paths and permissions
+
 Find files reliably from different starting folders and understand the access rules that can allow or deny an operation. This lesson is part of the sequenced foundation stage. Use the prerequisite work already completed; do not skip the small observations and jump straight to the reference solution.
 
 ## Measurable learning outcomes

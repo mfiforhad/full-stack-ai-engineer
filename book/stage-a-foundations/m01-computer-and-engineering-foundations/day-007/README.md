@@ -203,6 +203,9 @@ Test a normal case first so you know what success looks like. Then test an inval
 
 ## Assessment evidence
 
+**Assessment package:** A-001
+
+
 **Pass rule:** the learner must provide observable artifacts for every listed outcome, and all required tests for normal, invalid and boundary cases must pass. A screenshot or a copied solution alone is not sufficient. The assessor may change the input and ask the learner to explain the result.
 
 ## Project connection

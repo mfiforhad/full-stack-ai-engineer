@@ -65,7 +65,7 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart TD
     A[State the problem] --> B[Write pseudocode]
     B --> C[Trace a small example]
@@ -73,7 +73,7 @@ flowchart TD
     D --> E[Implement in Python]
     E --> F[Compare with expected output]
     F --> G[Measure and explain rough cost]
-~~~
+```
 
 Text equivalent: define the task, plan the steps, trace a small input, decide boundary behaviour, implement, test and explain the algorithm's growth.
 
@@ -110,9 +110,9 @@ Expected output:
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 
 1. Write pseudocode for selecting the n largest transactions by amount.
@@ -139,9 +139,9 @@ Acceptance criteria:
 Test ties, n=0, n greater than length and negative amounts. Use a hand trace to confirm which items should appear. If the result is wrong, inspect the comparison and tie policy before changing the sort.
 
 Run:
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-and-mathematics/day-015/tests -v
-~~~
+```
 
 
 

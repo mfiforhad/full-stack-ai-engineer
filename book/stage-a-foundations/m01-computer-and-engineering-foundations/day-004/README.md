@@ -125,6 +125,8 @@ Complete LAB-004 with a setup script, dependency declaration, `.gitignore` and c
 
 ## Context — the problem
 
+**Canonical day-map title:** Editors, environments and reproducible setup
+
 Prepare a Python project so another learner can recreate its interpreter and dependency setup. This lesson is part of the sequenced foundation stage. Use the prerequisite work already completed; do not skip the small observations and jump straight to the reference solution.
 
 ## Measurable learning outcomes

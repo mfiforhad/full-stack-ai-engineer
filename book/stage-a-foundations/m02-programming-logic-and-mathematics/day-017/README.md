@@ -61,6 +61,12 @@ The code is intentionally small; a production money library must also define cur
 
 ## Independent challenge
 
+**Acceptance criteria**
+
+- Acceptance criteria: money values are constructed from text and rounded by an explicit policy.
+- Tests cover exact cents, half-cent ties, large values and currency mismatch.
+
+
 Test exact cents, half-cent boundaries, a large amount and an attempt to add two different currencies. Search the code for any conversion from float to Decimal and explain why it is unsafe.
 
 ## Failure experiment
@@ -77,3 +83,152 @@ Complete LAB-017 with a money implementation, boundary tests and a short float-a
 - [Python `Decimal.quantize`](https://docs.python.org/3/library/decimal.html#decimal.Decimal.quantize)
 
 **Review state:** drafted; technical and pedagogical review still required.
+
+
+## Context — the problem
+
+This lesson advances the M02 programming-logic sequence and prepares the learner to apply numeric reasoning in P-001. Work through the small example first; then implement the idea with tests and a hand calculation.
+
+## Measurable learning outcomes
+
+- Represent money with Decimal and a currency
+- Apply a stated rounding policy consistently
+- Avoid mixing float and Decimal
+
+## Prerequisites
+
+Complete DAY-016 before beginning. You need Python 3 and a terminal.
+
+## Key vocabulary
+
+| Term | Plain-language meaning | Precise meaning |
+|---|---|---|
+| decimal | A number represented with base-ten arithmetic rules. | Python's Decimal type for decimal floating-point arithmetic. |
+| currency | The unit in which money is expressed. | A standardized monetary unit identified by a currency code. |
+| bankers rounding | A rounding rule that chooses the nearest even last digit on ties. | ROUND_HALF_EVEN, which resolves exact halfway cases toward an even retained digit. |
+| rounding policy | The rule that determines how fractions are rounded. | A declared choice of rounding mode, precision and rounding point. |
+
+## First-principles explanation
+
+Decimal is a Python type for decimal arithmetic. It is useful when the decimal representation of a value matters, as it often does for money. Construct Decimal values from strings such as "12.30"; constructing from a float carries the float's binary approximation into the Decimal value. A money amount also needs a currency code because the same numeric value in two currencies is not the same amount. Quantize reduces a Decimal to a specified exponent, often two decimal places for a currency that uses hundredths. The rounding mode determines how exact halfway cases are handled. ROUND_HALF_EVEN selects the nearest value and resolves ties toward an even final retained digit. Currency minor-unit rules vary, so two decimal places are only the explicit assumption for this exercise. A real financial system must define currency metadata and conversion rules too.
+
+## Visual model
+
+```mermaid
+flowchart TD
+    A["Read decimal text and currency"] --> B["Construct Decimal"]
+    B --> C["Validate currency"]
+    C --> D["Calculate with Decimal"]
+    D --> E["Quantize with stated rounding"]
+    E --> F["Format amount"]
+```
+
+## Small example
+
+```python
+from decimal import Decimal
+print(Decimal("0.10") + Decimal("0.20"))
+# Expected output: 0.30
+```
+
+**Expected output**
+
+```text
+0.30
+```
+
+## Learning plan
+
+| Time | Activity | Evidence |
+|---|---|---|
+| 30 min | Recall prerequisite concepts | Three written predictions |
+| 60 min | Work through the small example | Command and observed output |
+| 90 min | Guided implementation | Working functions |
+| 90 min | Independent challenge | Tests and acceptance evidence |
+| 30 min | Review and explain-back | Learning note |
+
+## Guided implementation
+
+1. Create money from decimal text and a currency code.
+2. Quantize to the stated minor unit using ROUND_HALF_EVEN.
+3. Reject float input and reject adding values with different currencies.
+
+Run the lesson package tests from this folder:
+
+```bash
+PYTHONPATH=solution python -m unittest discover -s tests -v
+```
+
+## Independent challenge
+
+**Acceptance criteria**
+
+- Acceptance criteria: money values are constructed from text and rounded by an explicit policy.
+- Tests cover exact cents, half-cent ties, large values and currency mismatch.
+
+## Testing and debugging
+
+Test a normal case, an invalid case and a boundary case. If a result is wrong, reproduce it with the smallest input, record the output, state one hypothesis and use a focused print or breakpoint to debug the responsible step. Change one thing at a time, rerun the failing case and then run the regression tests.
+
+## Common mistakes
+
+| Symptom | Likely cause | Correction | Verification |
+|---|---|---|---|
+| Output differs from the hand calculation | A rounding or dataset assumption was skipped | Record the exact inputs and policy | Recalculate the same case |
+| A result looks plausible but is wrong | Only the final output was checked | Compare intermediate values | Find the first mismatch |
+| Empty input causes a crash | No empty-input policy was defined | Raise a clear exception or return a documented result | Add an empty-input test |
+
+## Retrieval and explain-back
+
+- Why construct Decimal from a string?
+- What does quantize do?
+- How does ROUND_HALF_EVEN handle a tie?
+
+## Completion criteria
+
+- [ ] I can explain the concept in my own words.
+- [ ] I completed the guided implementation.
+- [ ] I met the independent challenge acceptance criteria.
+- [ ] I tested normal, invalid and boundary inputs.
+- [ ] I recorded a failure, hypothesis, correction and regression result.
+
+## Assessment evidence
+
+**Pass rule:** all stated outcomes must have observable evidence, and the normal, invalid and boundary tests must pass. A copied solution or screenshot alone is not sufficient; the learner must explain the result and adapt it to a changed input.
+
+## Project connection
+
+P-001 and P-001:M-01 — Makes P-001:M-01 totals exact to the cent.
+
+## References and verification
+
+| Source | Version / date | Use |
+|---|---|---|
+| Python official documentation — https://docs.python.org/ | Python 3.13.7 compatibility target; reference snapshot 2026-12-16 | Confirm language and standard-library behaviour; this authoring pass does not claim runtime verification. |
+| Python tutorial — https://docs.python.org/3/tutorial/ | Same baseline; not independently re-verified in this authoring pass | Read the linked concept section after the lesson. |
+
+## Transfer to the next build
+
+**build_context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
+
+**project_application:** Makes P-001:M-01 totals exact to the cent.
+
+**transfer_from:** Prior build: DAY-016
+
+**transfer_to:** DAY-020 - Module gate - programming logic and mathematics
+
+**recall_prompts:**
+- Why use Decimal for money?
+- What is bankers rounding?
+- Where can a float sneak into a total?
+
+**integration_checkpoint:** Commit the money type; DAY-019 reviews the maths.
+
+**failure_experiment:** Mix a float into a Decimal sum and show the type error or silent precision loss.
+
+## Git checkpoint
+
+```bash
+git add .
+git commit -m "learn: complete DAY-017 practice"
+```

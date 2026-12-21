@@ -114,6 +114,9 @@ Complete DAY-017, DAY-018 before beginning. You need Python 3 and a terminal.
 
 A numeric report combines several calculations, and each calculation depends on assumptions. A money total depends on the input values and currency. A fee depends on the rate and the point at which rounding occurs. A statistical summary depends on which observations are included and whether the calculation describes a population or a sample. A numeric regression occurs when a code or configuration change makes a previously correct result wrong. To find it, calculate a small expected result independently, run the program, and compare intermediate values. The first mismatch identifies the earliest stage that needs investigation. Do not change several formulas at once because that hides which change fixed or broke the result. Keep the rounding policy and dataset assumptions visible, and add a regression test that protects the corrected behaviour.
 
+
+A numeric baseline is a known result calculated from a known dataset and policy. A regression is a change that makes a previously correct result incorrect. Compare the current output with the baseline and inspect intermediate values before changing formulas. A tolerance may be appropriate for approximate measurements, but exact money comparisons should follow the declared currency and rounding rules. A deterministic fixture makes the test repeatable. Record the dataset, code change, rounding policy and expected output in the report. A hypothesis should predict which intermediate value will differ; the observed delta either supports or rejects it. A regression test then protects the corrected behaviour against later changes.
+
 ## Visual model
 
 ```mermaid

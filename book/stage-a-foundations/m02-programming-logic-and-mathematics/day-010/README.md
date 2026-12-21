@@ -4,11 +4,11 @@ title: "Conditions and loops"
 stage: A
 module: 2
 mandatory_disciplines: []
-prerequisites: [DAY-009]
+prerequisites: ["DAY-009"]
 lesson_type: practice
-related_projects: [P-001:M-01]
-practical_exercises: [LAB-010]
-assessment_ids: [A-002]
+related_projects: ["P-001","P-001:M-01"]
+practical_exercises: ["LAB-010"]
+assessment_ids: ["A-002"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -23,7 +23,7 @@ recall_prompts:
   - "How does an accumulator change across iterations?"
   - "Which branch is missed by an if without else?"
 integration_checkpoint: "Commit the loop functions; DAY-013 aggregates with them."
-failure_experiment: "Remove the loop's update step in a disposable copy and observe why the termination condition is never reached; stop the run safely and restore the update."
+failure_experiment: "Remove the loop's update step and observe the hang; explain why the guard alone is insufficient."
 ---
 
 # DAY-010 — Conditions and loops
@@ -203,12 +203,13 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
 - **Project application:** Lets P-001 filter and total transactions without silent infinite loops.
-
 - **Transfer from:** Prior build: DAY-009
+- **Transfer concept:** loop
+- **Transfer reason:** DAY-013 builds collection aggregation on the same iteration and accumulator pattern.
 - **Transfer to:** DAY-013 - Collections, iteration and aggregation
-- **Recall prompts:** What guarantees a loop terminates? How does an accumulator change across iterations? Which branch is missed by an if without else?
+- **Recall prompts:** What guarantees a loop terminates? | How does an accumulator change across iterations? | Which branch is missed by an if without else?
 - **Integration checkpoint:** Commit the loop functions; DAY-013 aggregates with them.
-- **Failure experiment:** Remove the loop's update step in a disposable copy and observe why the termination condition is never reached; stop the run safely and restore the update.
+- **Failure experiment:** Remove the loop's update step and observe the hang; explain why the guard alone is insufficient.
 
 ## 19. Git checkpoint
 

@@ -112,6 +112,9 @@ Complete DAY-009, DAY-010 before beginning. You need Python 3 and a terminal.
 
 A function gives a name to a piece of work. It can receive information through parameters and send a result back through a return value. A caller does not need to know every line inside the function; it needs to know what inputs are accepted and what output is promised. Decomposition means splitting a larger task into smaller functions with clear responsibilities. A pure function is especially easy to test because it depends only on its inputs and does not change data outside itself. Hidden global state makes behaviour harder to predict: one test may change a value that affects another test. Passing data as an argument and returning a new result makes dependencies visible. Functions should be small enough to explain, but not so tiny that their names hide the actual work.
 
+
+A function has a signature: its name, parameters and calling conventions. Arguments can be positional or keyword-based, and default values make some inputs optional. Returning a value makes the result available to the caller; printing is a side effect and is not a substitute for returning data. Pure functions improve composability because one result can be passed to the next function without hidden state. Cohesion means the function's operations belong together; coupling describes how strongly it depends on other components. Prefer clear contracts and immutable inputs where practical. Be aware of aliasing and shallow copies: a new outer list can still contain references to the same mutable dictionaries.
+
 ## Visual model
 
 ```mermaid

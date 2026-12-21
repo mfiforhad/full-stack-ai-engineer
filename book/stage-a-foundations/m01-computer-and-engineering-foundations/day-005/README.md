@@ -3,12 +3,12 @@ day_id: DAY-005
 title: "Git as a safety net"
 stage: A
 module: 1
-mandatory_disciplines: [D-012]
-prerequisites: [DAY-004]
+mandatory_disciplines: ["D-012"]
+prerequisites: ["DAY-004"]
 lesson_type: introduction
 related_projects: []
-practical_exercises: [LAB-005]
-assessment_ids: [A-001]
+practical_exercises: ["LAB-005"]
+assessment_ids: ["A-001"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -21,9 +21,9 @@ transfer_to: "DAY-006 - Lightweight problem framing and acceptance criteria"
 recall_prompts:
   - "What does a commit capture?"
   - "How does a branch isolate an experiment?"
-  - "Why does deleting a committed secret not erase its history?"
+  - "Why is deleting a committed secret insufficient?"
 integration_checkpoint: "Commit the repository with .gitignore and a merge; DAY-006 treats commits as scope records."
-failure_experiment: "Commit a clearly fake secret in a disposable practice repository, remove it later, and explain why a real exposed credential must be rotated."
+failure_experiment: "Commit a fake secret, show it in history, then remove it and explain why rotation, not just deletion, is required."
 ---
 
 # DAY-005 — Git as a safety net
@@ -192,12 +192,13 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
 - **Project application:** Makes P-001 changes reviewable and reversible before the finance logic lands.
-
 - **Transfer from:** Prior build: DAY-004
+- **Transfer concept:** commit
+- **Transfer reason:** DAY-006 uses commit history as the record of scope and acceptance decisions.
 - **Transfer to:** DAY-006 - Lightweight problem framing and acceptance criteria
-- **Recall prompts:** What does a commit capture? How does a branch isolate an experiment? Why does deleting a committed secret not erase its history?
+- **Recall prompts:** What does a commit capture? | How does a branch isolate an experiment? | Why is deleting a committed secret insufficient?
 - **Integration checkpoint:** Commit the repository with .gitignore and a merge; DAY-006 treats commits as scope records.
-- **Failure experiment:** Commit a clearly fake secret in a disposable practice repository, remove it later, and explain why a real exposed credential must be rotated.
+- **Failure experiment:** Commit a fake secret, show it in history, then remove it and explain why rotation, not just deletion, is required.
 
 ## 19. Git checkpoint
 

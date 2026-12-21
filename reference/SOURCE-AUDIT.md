@@ -55,8 +55,8 @@ credited with all days merely by being authoritative.
 
 ## Authoring status
 
-- Authored days (lesson activity text present): **25**
-- Planned days (objective and concepts present, activity text pending): **405**
+- Authored days (lesson activity text present): **30**
+- Planned days (objective and concepts present, activity text pending): **400**
 
 ## Non-negotiable counts
 

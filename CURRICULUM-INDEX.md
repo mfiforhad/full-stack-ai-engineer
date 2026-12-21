@@ -1096,22 +1096,22 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 
 - **Stage:** A - Foundations and problem understanding
 - **Module:** M03 - Python engineering
-- **Authoring status:** PLANNED
+- **Authoring status:** AUTHORED
 - **Main learning objective:** Design function interfaces and avoid scope pitfalls.
-- **Specific learning outcomes:** PLANNED - learning outcomes not yet authored (DAY-026).
-- **Prerequisites:** DAY-006
+- **Specific learning outcomes:** Define a function with required positional parameters and a deliberate default argument | Choose positional and keyword calls so that values cannot be confused | Explain local scope and use a closure to create a reusable category-specific report function
+- **Prerequisites:** DAY-025
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none
 - **Mandatory AI topics:** none
 - **Topic roles:** none
 - **Concepts introduced:** positional argument, keyword argument, default argument, scope, closure
 - **Concepts revisited:** scope
-- **Concepts applied independently:** none
-- **Guided build:** PLANNED - guided build not yet authored (LAB-026).
-- **Practical implementation:** PLANNED - guided build not yet authored (LAB-026).
-- **Independent challenge:** PLANNED - independent challenge not yet authored (DAY-026).
-- **Testing/debugging:** PLANNED - testing activity not yet authored (DAY-026).
-- **Assessment evidence:** A-003
+- **Concepts applied independently:** positional argument, keyword argument, default argument, scope, closure
+- **Guided build:** Build format_amount, make_transaction, category_total and only_account; then create two category reporters with closures and compare positional, keyword and default argument calls.
+- **Practical implementation:** LAB-026: implement explicit finance function contracts, non-mutating queries and a closure that remembers a selected category.
+- **Independent challenge:** Add a keyword-only include_pending flag and a currency-aware formatter; explain why public function defaults are part of an interface contract.
+- **Testing/debugging:** Test zero, negative and boolean cents, missing text, default and explicit arguments, category totals, account filtering, empty inputs and two independent closures.
+- **Assessment evidence:** A tested function module, tests for invalid and boundary inputs, two independent category reporters and an explain-back of local scope and closures.
 - **Related project(s):** P-001
 - **Project milestone:** P-001:M-02
 - **Milestone kind:** phase
@@ -1121,35 +1121,35 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 **Transfer to the Next Build**
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
-- **Project application:** P-001:M-02 (P-001) - Tested Python module: day evidence contributes to Validated, tested, packaged Python module.
-- **Transfer from:** Prior build: DAY-006
+- **Project application:** Decomposes P-001 transaction validation and reporting into small reusable functions with explicit input and output contracts.
+- **Transfer from:** Prior build: DAY-025
 - **Transfer concept:** positional argument
-- **Transfer reason:** Concept 'positional argument' is reused when Review and integration - Python structure is built.
+- **Transfer reason:** DAY-031 integrates the function interfaces into a coherent Python package and keeps their public contracts stable.
 - **Transfer to:** DAY-031 - Review and integration - Python structure
-- **Recall prompts:** PLANNED - recall prompts not yet authored (DAY-026).
-- **Integration checkpoint:** PLANNED - integration checkpoint not yet authored (DAY-026).
-- **Failure experiment:** PLANNED - failure experiment not yet authored (DAY-026).
+- **Recall prompts:** What is the difference between a parameter and an argument? | Why should mutable objects not be used as default arguments? | How can a closure remember a value after its outer function returns?
+- **Integration checkpoint:** Commit the function module and tests; DAY-027 separates reusable ledger and reporting functions into importable modules.
+- **Failure experiment:** Swap two same-typed positional arguments and observe the wrong result; restore a keyword call and verify the contract with tests.
 
 #### DAY-027 - Modules, packages and imports
 
 - **Stage:** A - Foundations and problem understanding
 - **Module:** M03 - Python engineering
-- **Authoring status:** PLANNED
+- **Authoring status:** AUTHORED
 - **Main learning objective:** Structure code into importable modules with clear boundaries.
-- **Specific learning outcomes:** PLANNED - learning outcomes not yet authored (DAY-027).
-- **Prerequisites:** none
+- **Specific learning outcomes:** Split related finance functions into modules with clear responsibilities | Import a public function without triggering the program's command-line entry point | Explain module search paths, package boundaries and how to avoid circular imports
+- **Prerequisites:** DAY-026
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none
 - **Mandatory AI topics:** none
 - **Topic roles:** none
 - **Concepts introduced:** module, package, import, namespace
 - **Concepts revisited:** none
-- **Concepts applied independently:** none
-- **Guided build:** PLANNED - guided build not yet authored (LAB-027).
-- **Practical implementation:** PLANNED - guided build not yet authored (LAB-027).
-- **Independent challenge:** PLANNED - independent challenge not yet authored (DAY-027).
-- **Testing/debugging:** PLANNED - testing activity not yet authored (DAY-027).
-- **Assessment evidence:** A-003
+- **Concepts applied independently:** module, package, import, namespace
+- **Guided build:** Create ledger.py for data operations, reporting.py for presentation and main.py as the entry point; add an __init__.py package boundary and inspect imports from the repository root.
+- **Practical implementation:** LAB-027: split a finance script into ledger, reporting and entry-point modules with one-directional imports and stable public functions.
+- **Independent challenge:** Add validation.py and a package-level public API; make both ledger and reporting depend on validation without importing each other.
+- **Testing/debugging:** Test module imports, stable public function results, non-mutating ledger updates and that importing main does not print or run the application.
+- **Assessment evidence:** A three-module application, dependency diagram, import and entry-point tests, and a note explaining the module search path.
 - **Related project(s):** P-001
 - **Project milestone:** P-001:M-02
 - **Milestone kind:** phase
@@ -1159,35 +1159,35 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 **Transfer to the Next Build**
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
-- **Project application:** P-001:M-02 (P-001) - Tested Python module: day evidence contributes to Validated, tested, packaged Python module.
-- **Transfer from:** 
+- **Project application:** Creates the first maintainable module boundary for P-001, separating ledger operations from report formatting.
+- **Transfer from:** Prior build: DAY-026
 - **Transfer concept:** module
-- **Transfer reason:** Concept 'module' is reused when Modules and bundling concepts is built.
+- **Transfer reason:** DAY-093 revisits module and package organization when the course builds more advanced Python application boundaries.
 - **Transfer to:** DAY-093 - Modules and bundling concepts
-- **Recall prompts:** PLANNED - recall prompts not yet authored (DAY-027).
-- **Integration checkpoint:** PLANNED - integration checkpoint not yet authored (DAY-027).
-- **Failure experiment:** PLANNED - failure experiment not yet authored (DAY-027).
+- **Recall prompts:** What happens when Python imports a module for the first time? | Why use the __main__ guard? | How can a circular import be removed by changing dependency direction?
+- **Integration checkpoint:** Commit ledger.py, reporting.py and main.py; DAY-028 adds explicit domain errors at the module boundaries.
+- **Failure experiment:** Add a top-level print to main.py and import it from a test; observe the unexpected output and move application work behind the __main__ guard.
 
 #### DAY-028 - Exceptions and error handling
 
 - **Stage:** A - Foundations and problem understanding
 - **Module:** M03 - Python engineering
-- **Authoring status:** PLANNED
+- **Authoring status:** AUTHORED
 - **Main learning objective:** Handle failures precisely without swallowing errors.
-- **Specific learning outcomes:** PLANNED - learning outcomes not yet authored (DAY-028).
-- **Prerequisites:** none
+- **Specific learning outcomes:** Raise a specific exception when transaction input violates its contract | Catch only expected failures and preserve useful error context with exception chaining | Choose between fail-fast loading and collecting rejected input records
+- **Prerequisites:** DAY-026, DAY-027
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none
 - **Mandatory AI topics:** none
 - **Topic roles:** none
 - **Concepts introduced:** exception, try/except, raise, custom exception
 - **Concepts revisited:** none
-- **Concepts applied independently:** none
-- **Guided build:** PLANNED - guided build not yet authored (LAB-028).
-- **Practical implementation:** PLANNED - guided build not yet authored (LAB-028).
-- **Independent challenge:** PLANNED - independent challenge not yet authored (DAY-028).
-- **Testing/debugging:** PLANNED - testing activity not yet authored (DAY-028).
-- **Assessment evidence:** A-003
+- **Concepts applied independently:** exception, try/except, raise, custom exception
+- **Guided build:** Implement InvalidTransactionError and a parser for category, integer cents and account ID; compare a strict loader with a safe loader that records rejected line numbers.
+- **Practical implementation:** LAB-028: parse transaction rows, raise a domain-specific error, chain conversion causes and implement strict and collect-errors loading policies.
+- **Independent challenge:** Add optional line-number context and a batch rejection threshold while ensuring unexpected programming errors remain visible.
+- **Testing/debugging:** Test valid rows, missing and extra fields, empty values, non-integer and negative amounts, exception causes, strict failure and safe rejection reports.
+- **Assessment evidence:** A parser, custom exception, strict and safe loaders, tests for expected and unexpected failures and a written policy comparison.
 - **Related project(s):** P-001
 - **Project milestone:** P-001:M-02
 - **Milestone kind:** phase
@@ -1197,35 +1197,35 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 **Transfer to the Next Build**
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
-- **Project application:** P-001:M-02 (P-001) - Tested Python module: day evidence contributes to Validated, tested, packaged Python module.
-- **Transfer from:** 
+- **Project application:** Makes P-001 imports report invalid transactions precisely instead of silently corrupting or discarding ledger data.
+- **Transfer from:** Prior build: DAY-026 and DAY-027
 - **Transfer concept:** exception
-- **Transfer reason:** Day evidence feeds P-001:M-02 (Tested Python module).
+- **Transfer reason:** The P-001 module needs explicit failure contracts before its file and persistence boundaries are expanded.
 - **Transfer to:** P-001:M-02 - Validated, tested, packaged Python module
-- **Recall prompts:** PLANNED - recall prompts not yet authored (DAY-028).
-- **Integration checkpoint:** PLANNED - integration checkpoint not yet authored (DAY-028).
-- **Failure experiment:** PLANNED - failure experiment not yet authored (DAY-028).
+- **Recall prompts:** When should a function raise rather than return a sentinel? | What information does exception chaining preserve? | When is collecting invalid rows safer than stopping immediately?
+- **Integration checkpoint:** Commit the parser and loader tests; DAY-029 uses context managers to manage the files those loaders consume.
+- **Failure experiment:** Catch Exception around the entire loader and hide a seeded KeyError; replace the broad handler with the exact expected exception types.
 
 #### DAY-029 - Context managers and resources
 
 - **Stage:** A - Foundations and problem understanding
 - **Module:** M03 - Python engineering
-- **Authoring status:** PLANNED
+- **Authoring status:** AUTHORED
 - **Main learning objective:** Release files and connections reliably under failure.
-- **Specific learning outcomes:** PLANNED - learning outcomes not yet authored (DAY-029).
-- **Prerequisites:** none
+- **Specific learning outcomes:** Open text files with a context manager and an explicit encoding | Explain how the with statement guarantees cleanup when an exception occurs | Implement reliable read and write helpers without swallowing file errors
+- **Prerequisites:** DAY-028
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none
 - **Mandatory AI topics:** none
 - **Topic roles:** none
 - **Concepts introduced:** context manager, with statement, resource leak
 - **Concepts revisited:** none
-- **Concepts applied independently:** none
-- **Guided build:** PLANNED - guided build not yet authored (LAB-029).
-- **Practical implementation:** PLANNED - guided build not yet authored (LAB-029).
-- **Independent challenge:** PLANNED - independent challenge not yet authored (DAY-029).
-- **Testing/debugging:** PLANNED - testing activity not yet authored (DAY-029).
-- **Assessment evidence:** A-003
+- **Concepts applied independently:** context manager, with statement, resource leak
+- **Guided build:** Use pathlib.Path.open inside with blocks to read UTF-8 transaction lines, write a report and count lines without retaining an open handle.
+- **Practical implementation:** LAB-029: implement UTF-8 file read and write helpers with context managers and tests for normal, empty, missing and exceptional paths.
+- **Independent challenge:** Write a report to a temporary sibling file and replace the destination only after the write succeeds; explain resource cleanup versus atomic replacement.
+- **Testing/debugging:** Test UTF-8 text, empty files, multiple lines, missing files, exceptions during writing and preservation of the previous report on a failed atomic write.
+- **Assessment evidence:** Tested read and write helpers, exceptional-exit evidence and a short explanation of the context-manager protocol.
 - **Related project(s):** P-001
 - **Project milestone:** P-001:M-02
 - **Milestone kind:** phase
@@ -1235,35 +1235,35 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 **Transfer to the Next Build**
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
-- **Project application:** P-001:M-02 (P-001) - Tested Python module: day evidence contributes to Validated, tested, packaged Python module.
-- **Transfer from:** 
+- **Project application:** Ensures P-001 ledger and report files are closed reliably and their encoding is explicit.
+- **Transfer from:** Prior build: DAY-028
 - **Transfer concept:** context manager
-- **Transfer reason:** Day evidence feeds P-001:M-02 (Tested Python module).
+- **Transfer reason:** The P-001 module uses the same resource-lifetime rule for every file boundary.
 - **Transfer to:** P-001:M-02 - Validated, tested, packaged Python module
-- **Recall prompts:** PLANNED - recall prompts not yet authored (DAY-029).
-- **Integration checkpoint:** PLANNED - integration checkpoint not yet authored (DAY-029).
-- **Failure experiment:** PLANNED - failure experiment not yet authored (DAY-029).
+- **Recall prompts:** When does __exit__ run? | Why should a file encoding be explicit? | Why is a missing file different from an empty file?
+- **Integration checkpoint:** Commit file helpers and tests; DAY-030 streams records without materializing a complete input list.
+- **Failure experiment:** Return from inside a manually opened file operation before closing the handle; refactor to a with block and prove the file can be reopened.
 
 #### DAY-030 - Iterators and generators
 
 - **Stage:** A - Foundations and problem understanding
 - **Module:** M03 - Python engineering
-- **Authoring status:** PLANNED
+- **Authoring status:** AUTHORED
 - **Main learning objective:** Process large sequences without unnecessary memory use.
-- **Specific learning outcomes:** PLANNED - learning outcomes not yet authored (DAY-030).
-- **Prerequisites:** none
+- **Specific learning outcomes:** Explain the iterable and iterator protocols and recognize iterator exhaustion | Write a generator that yields valid transaction rows without building a second list | Use lazy iteration to calculate running totals and limit how much input is consumed
+- **Prerequisites:** DAY-023, DAY-029
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none
 - **Mandatory AI topics:** none
 - **Topic roles:** none
 - **Concepts introduced:** iterator, generator, lazy evaluation
 - **Concepts revisited:** none
-- **Concepts applied independently:** none
-- **Guided build:** PLANNED - guided build not yet authored (LAB-030).
-- **Practical implementation:** PLANNED - guided build not yet authored (LAB-030).
-- **Independent challenge:** PLANNED - independent challenge not yet authored (DAY-030).
-- **Testing/debugging:** PLANNED - testing activity not yet authored (DAY-030).
-- **Assessment evidence:** A-003
+- **Concepts applied independently:** iterator, generator, lazy evaluation
+- **Guided build:** Implement a valid-row generator, a running category-total generator and a take helper; pass a one-pass iterator and observe each yielded value.
+- **Practical implementation:** LAB-030: stream valid finance transactions and cumulative category totals while consuming only the requested number of source records.
+- **Independent challenge:** Create iter_csv_transactions(path) that yields parsed rows under a context manager and can be closed safely when a consumer stops early.
+- **Testing/debugging:** Test empty and one-pass inputs, invalid rows, generator exhaustion, running totals, zero limit and exact source-consumption counts.
+- **Assessment evidence:** A lazy transaction pipeline, tests proving bounded consumption and a comparison of list materialization with generator processing.
 - **Related project(s):** P-001
 - **Project milestone:** P-001:M-02
 - **Milestone kind:** phase
@@ -1273,14 +1273,14 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 **Transfer to the Next Build**
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
-- **Project application:** P-001:M-02 (P-001) - Tested Python module: day evidence contributes to Validated, tested, packaged Python module.
-- **Transfer from:** 
+- **Project application:** Prepares P-001 to process larger transaction imports without keeping every intermediate collection in memory.
+- **Transfer from:** Prior build: DAY-023 and DAY-029
 - **Transfer concept:** iterator
-- **Transfer reason:** Concept 'iterator' is reused when Review and integration - Python structure is built.
+- **Transfer reason:** DAY-031 combines the streaming data flow with the earlier module, validation and resource-management boundaries.
 - **Transfer to:** DAY-031 - Review and integration - Python structure
-- **Recall prompts:** PLANNED - recall prompts not yet authored (DAY-030).
-- **Integration checkpoint:** PLANNED - integration checkpoint not yet authored (DAY-030).
-- **Failure experiment:** PLANNED - failure experiment not yet authored (DAY-030).
+- **Recall prompts:** What does next() return when an iterator is exhausted? | When does a generator function execute its body? | Why can a one-pass iterator not be restarted?
+- **Integration checkpoint:** Commit the streaming helpers and tests; DAY-031 integrates functions, modules, errors, files and iteration into the Python structure review.
+- **Failure experiment:** Replace yield with a list-building implementation and compare peak memory behaviour conceptually; then make take consume one extra item and fix its stopping boundary.
 
 #### DAY-031 - Review and integration - Python structure
 

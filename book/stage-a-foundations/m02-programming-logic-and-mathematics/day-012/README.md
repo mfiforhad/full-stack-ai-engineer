@@ -4,11 +4,11 @@ title: "Logical reasoning and invariants"
 stage: A
 module: 2
 mandatory_disciplines: []
-prerequisites: [DAY-011]
+prerequisites: ["DAY-011"]
 lesson_type: practice
-related_projects: [P-001:M-01]
-practical_exercises: [LAB-012]
-assessment_ids: [A-002]
+related_projects: ["P-001","P-001:M-01"]
+practical_exercises: ["LAB-012"]
+assessment_ids: ["A-002"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -195,8 +195,9 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
 - **Project application:** Protects P-001 money logic with explicit invariants.
-
 - **Transfer from:** Prior build: DAY-011
+- **Transfer concept:** invariant
+- **Transfer reason:** DAY-020's gate grades correctness against the invariants defined here.
 - **Transfer to:** DAY-020 - Module gate - programming logic and mathematics
 - **Recall prompts:** What is the difference between a precondition and a postcondition? | What is an invariant? | Which edge case breaks a typical balance invariant?
 - **Integration checkpoint:** Commit the contracts; DAY-020's gate reuses them as correctness criteria.

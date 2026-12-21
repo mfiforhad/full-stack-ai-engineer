@@ -4,11 +4,11 @@ title: "Lightweight problem framing and acceptance criteria"
 stage: A
 module: 1
 mandatory_disciplines: []
-prerequisites: [DAY-005]
+prerequisites: ["DAY-005"]
 lesson_type: introduction
 related_projects: []
-practical_exercises: [LAB-006]
-assessment_ids: [A-001]
+practical_exercises: ["LAB-006"]
+assessment_ids: ["A-001"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -20,10 +20,10 @@ transfer_from: "Prior build: DAY-005"
 transfer_to: "DAY-008 - Module gate - foundations"
 recall_prompts:
   - "What makes an acceptance criterion testable?"
-  - "Why state what is out of scope?"
+  - "Why state out-of-scope items?"
   - "How does a problem statement differ from a solution?"
 integration_checkpoint: "Commit the brief; DAY-008's gate checks the definition of done against it."
-failure_experiment: "Accept a vague criterion such as “works well” and show the ambiguity it creates during testing."
+failure_experiment: "Accept a vague criterion (works well) and show the ambiguity it creates during testing."
 ---
 
 # DAY-006 — Lightweight problem framing and acceptance criteria
@@ -188,12 +188,13 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
 - **Project application:** Gives P-001 a testable feature brief before implementation.
-
 - **Transfer from:** Prior build: DAY-005
+- **Transfer concept:** definition of done
+- **Transfer reason:** DAY-008's module gate grades against an explicit definition of done.
 - **Transfer to:** DAY-008 - Module gate - foundations
-- **Recall prompts:** What makes an acceptance criterion testable? | Why state what is out of scope? | How does a problem statement differ from a solution?
+- **Recall prompts:** What makes an acceptance criterion testable? | Why state out-of-scope items? | How does a problem statement differ from a solution?
 - **Integration checkpoint:** Commit the brief; DAY-008's gate checks the definition of done against it.
-- **Failure experiment:** Accept a vague criterion such as “works well” and show the ambiguity it creates during testing.
+- **Failure experiment:** Accept a vague criterion (works well) and show the ambiguity it creates during testing.
 
 ## 19. Git checkpoint
 

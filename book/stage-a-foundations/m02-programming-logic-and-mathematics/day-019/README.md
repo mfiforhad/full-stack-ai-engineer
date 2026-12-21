@@ -56,7 +56,7 @@ A numeric report is only trustworthy when its money, rates and statistical summa
 
 ## 5. First-principles explanation
 
-A numeric regression is a change that makes a previously correct result wrong. A review compares the program's output with an independent calculation and checks that the policy has not changed silently. Use the same input records and the same rounding point for both calculations. Compare totals, counts and summary statistics separately so you can identify which part drifted. If a number changes, inspect the source records and policy before assuming the new result is correct.
+A numeric regression is a change that makes a previously correct result wrong. Evaluation compares the output against an explicit expectation and the documented policy. A review compares the program's output with an independent calculation and checks that the policy has not changed silently. Use the same input records and the same rounding point for both calculations. Compare totals, counts and summary statistics separately so you can identify which part drifted. If a number changes, inspect the source records and policy before assuming the new result is correct.
 
 A statistic is a summary of a dataset, not a replacement for the data. Always state what was measured, which records were included and what the statistic can or cannot tell you.
 
@@ -65,6 +65,8 @@ A statistic is a summary of a dataset, not a replacement for the data. Always st
 A review report should separate source data, transformation rules and calculated output. A hand check is independent only when it does not repeat the same code path or reuse the same mistaken assumption. Reconcile counts and totals before interpreting a mean or median. A rounding policy change can affect every line item, tax calculation and final balance, so it needs an explicit versioned decision and regression tests. Keep the expected policy beside the tests, then compare the result of the whole pipeline with the small hand-worked example.
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
+
+### Visual model
 
 ~~~mermaid
 flowchart TD
@@ -111,6 +113,13 @@ Expected output:
 | 15 min | Commit code and the report. | Git checkpoint. |
 
 ## 9. Guided implementation
+
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 
 Recompute a monthly summary from the ledger by hand and compare with the program. Produce a review report covering precision, rates and statistics.
 
@@ -180,6 +189,9 @@ A-002: submit hand calculations, code, tests and a note choosing the statistic t
 ## 16. Project connection
 
 Validates P-001's financial summary end to end.
+Project ID(s): P-001
+Milestone: P-001:M-01
+
 
 ## 17. References and verification
 

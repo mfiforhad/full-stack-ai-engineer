@@ -14,16 +14,16 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "P-001 - Python engineering; module M03; milestone P-001:M-02."
-project_application: "Extends the P-001 validated Python module with iterators and generators."
-transfer_from: "Prior build: DAY-023, DAY-029"
-transfer_to: "DAY-031"
+build_context: "P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02"
+project_application: "Prepares P-001 to process larger transaction imports without keeping every intermediate collection in memory."
+transfer_from: "Prior build: DAY-023 and DAY-029"
+transfer_to: "DAY-031 - Review and integration - Python structure"
 recall_prompts:
-  - "What is the main contract or behaviour introduced in this lesson?"
-  - "Which failure case did your tests cover, and how did you diagnose it?"
-  - "How does this day's work improve the P-001 Python module?"
-integration_checkpoint: "Commit the DAY-030 implementation and tests; keep the public interface stable for DAY-031."
-failure_experiment: "Introduce one deliberate defect described in the lesson, observe the failing test or runtime behaviour, then restore the correct implementation."
+  - "What does next() return when an iterator is exhausted?"
+  - "When does a generator function execute its body?"
+  - "Why can a one-pass iterator not be restarted?"
+integration_checkpoint: "Commit the streaming helpers and tests; DAY-031 integrates functions, modules, errors, files and generators into the Python structure review."
+failure_experiment: "Replace yield with a list-building implementation and compare peak memory behaviour conceptually; then make take consume one extra item and fix its stopping boundary."
 ---
 
 # DAY-030 — Iterators and generators
@@ -36,9 +36,9 @@ Python's iterator protocol provides this behaviour. A generator function uses `y
 
 ## 2. Measurable learning outcomes
 
-- Explain the iterable and iterator protocols and recognize iterator exhaustion.
-- Write a generator that yields valid transaction rows without building a second list.
-- Use lazy iteration to calculate running totals and limit how much input is consumed.
+- Explain the iterable and iterator protocols and recognize iterator exhaustion
+- Write a generator that yields valid transaction rows without building a second list
+- Use lazy iteration to calculate running totals and limit how much input is consumed
 
 ## 3. Prerequisites
 
@@ -136,33 +136,31 @@ Create `iter_csv_transactions(path)` that opens the file with a context manager 
 
 Your challenge is independent work. Record the assumptions you made, the test cases you chose and one design alternative you rejected. The reference solution is evidence of one acceptable approach, not the only possible implementation.
 
+**Acceptance criteria**
+- The new function or module passes the documented tests for normal, invalid and boundary inputs.
+- The independent implementation preserves the public interface and does not mutate caller-owned data unexpectedly.
+
 ## 11. Testing and debugging
 
-Test an empty source, a single row, invalid rows, a one-pass iterator, running totals and a zero limit. Use a source generator that records every item requested; assert that `take(source, 2)` consumes exactly two values. Test exhaustion with `next` and a default sentinel. Confirm that lazy errors occur during iteration and are not hidden at generator creation time.
+Test normal streams, invalid rows, boundary inputs, empty and one-pass iterators, generator exhaustion, running totals and zero limits. Reproduce a lazy-consumption failure using a source that records each requested item. State a hypothesis about the first unexpected next() call, then debug the consumer and assert the exact number of source items consumed.
 
-Run:
-
-```bash
-python -m unittest discover -s book/stage-a-foundations/m03-python-engineering/day-030/tests -v
-```
-
-When a test fails, read the assertion and traceback, reproduce the smallest failing case, inspect the value at the function boundary and change one thing at a time. Never weaken a test simply to make the suite green.
+Use the tests as a debugging tool, not merely as a final checkbox. Record the failing input, expected result, actual result and the smallest correction.
 
 ## 12. Common mistakes
 
-- Calling an iterator “a list”; an iterator has a current position and is often one-pass.
-- Expecting a generator function to execute fully when called.
-- Trying to reuse an exhausted generator.
-- Building a list inside a generator and assuming that makes it memory efficient.
-- Consuming more source items than a limit requires.
-- Forgetting that a generator that owns a file also owns its lifetime while it is active.
+| Symptom | Likely cause | Repair | Verification |
+|---|---|---|---|
+| A call returns an unexpected value. | The caller supplied arguments in the wrong order or with the wrong type. | Check the function contract and prefer keyword arguments for ambiguous values. | Add a test for the exact call. |
+| Importing a helper starts the application. | Work runs at module top level. | Move work into main() and use the __main__ guard. | Import the module while capturing standard output. |
+| A file or iterator behaves differently on a second use. | The resource or iterator has already been consumed or closed. | Make lifetime and one-pass behaviour explicit. | Test exhaustion and reopen the source deliberately. |
+| An invalid row disappears without explanation. | A broad exception handler hides the failure. | Catch only expected domain errors and report rejected rows. | Assert the exception type and rejection details. |
 
 ## 13. Retrieval and explain-back
 
-1. Explain the central concept without reading the lesson.
-2. Trace one concrete input through the visual model.
-3. Name one incorrect approach and explain why it fails.
-4. Describe how this day's implementation is used by P-001.
+1. What is the key contract or protocol introduced in this lesson?
+2. Which normal, invalid and boundary case did your tests cover?
+3. What failure did you reproduce, what was your hypothesis, and how did you debug it?
+4. How does the result improve the P-001 module?
 
 ## 14. Completion criteria
 
@@ -177,17 +175,34 @@ When a test fails, read the assertion and traceback, reproduce the smallest fail
 
 Submit the valid-row generator, running totals generator and bounded consumer, with tests proving lazy consumption and correct exhaustion. Include a short comparison of list and generator memory behaviour and identify when a generator must be closed or fully consumed to release its resources.
 
+**Observable pass rule:** Pass only when the implementation meets every stated acceptance criterion, all supplied tests pass, and the learner can explain one invalid-input path without reading the solution.
+
 ## 16. Project connection
 
 The work contributes to **P-001 Personal Finance Manager, milestone P-001:M-02 — Validated, tested, packaged Python module**. Keep the interface small and testable; later project work will reuse these functions rather than rewriting the same behaviour.
 
 ## 17. References and verification
 
-See `resources.md` for official Python documentation.
+Use the official references in `resources.md` before relying on third-party tutorials.
+
+| Source | Version or section | Why it is relevant |
+|---|---|---|
+| docs.python.org | Python 3.13.7 documentation | Defines the language and standard-library behaviour used in this lesson. |
+
+Reference baseline checked: Python 3.13.7 documentation, 2026-12-16.
 
 ## 18. Transfer to the Next Build
 
-The learner can now stream validated transactions with predictable resource lifetime. The next integration day, DAY-031, combines these functions, modules, exceptions, files and generators into a coherent Python structure.
+
+
+**Canonical transfer metadata**
+- Build context: P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
+- Project application: Prepares P-001 to process larger transaction imports without keeping every intermediate collection in memory.
+- Transfer from: Prior build: DAY-023 and DAY-029
+- Transfer to: DAY-031 - Review and integration - Python structure
+- Recall prompts: What does next() return when an iterator is exhausted? | When does a generator function execute its body? | Why can a one-pass iterator not be restarted?
+- Integration checkpoint: Commit the streaming helpers and tests; DAY-031 integrates functions, modules, errors, files and generators into the Python structure review.
+- Failure experiment: Replace yield with a list-building implementation and compare peak memory behaviour conceptually; then make take consume one extra item and fix its stopping boundary.
 
 ## 19. Git checkpoint
 

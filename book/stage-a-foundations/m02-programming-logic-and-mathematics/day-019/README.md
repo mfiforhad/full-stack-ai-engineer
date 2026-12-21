@@ -3,12 +3,12 @@ day_id: DAY-019
 title: "Review and integration - mathematics"
 stage: A
 module: 2
-mandatory_disciplines: [D-003, D-016]
-prerequisites: [DAY-017, DAY-018]
+mandatory_disciplines: ["D-003","D-016"]
+prerequisites: ["DAY-017","DAY-018"]
 lesson_type: review
-related_projects: [P-001:M-01]
-practical_exercises: [LAB-019]
-assessment_ids: [A-002]
+related_projects: ["P-001","P-001:M-01"]
+practical_exercises: ["LAB-019"]
+assessment_ids: ["A-002"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -196,8 +196,9 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
 - **Project application:** Validates P-001's financial summary end to end.
-
 - **Transfer from:** Prior build: DAY-017, DAY-018
+- **Transfer concept:** statistics
+- **Transfer reason:** DAY-020's gate uses the review evidence.
 - **Transfer to:** DAY-020 - Module gate - programming logic and mathematics
 - **Recall prompts:** How do you check a reported total? | What is a numeric regression? | Which policy change affects every total?
 - **Integration checkpoint:** Commit the review; DAY-020's gate uses it as evidence.

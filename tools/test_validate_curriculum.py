@@ -118,7 +118,7 @@ class CurriculumValidatorTests(unittest.TestCase):
     def test_delivery_audit_separates_authored_plans_from_complete_packages(self) -> None:
         code, output = self.run_validator("--delivery-audit")
         self.assertEqual(code, 0, output)
-        self.assertIn("Delivery:   authored day plans=25 | complete lesson packages=25", output)
+        self.assertIn("Delivery:   authored day plans=30 | complete lesson packages=30", output)
         self.assertNotIn("[AUTHORED_DAY_WITHOUT_PACKAGE]", output)
 
     def test_delivery_audit_rejects_incomplete_declared_package(self) -> None:
@@ -670,7 +670,7 @@ class CurriculumValidatorTests(unittest.TestCase):
 
     def test_rejects_planned_day_marked_approved(self) -> None:
         self.mutate_csv_row(
-            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-030",
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-031",
             review_status="APPROVED", reviewer="Human Reviewer", review_date="2026-12-16",
         )
         code, output = self.run_validator("--planned")

@@ -84,6 +84,12 @@ Record: command, expected result, actual result, and what the result tells you. 
 
 ## Independent challenge
 
+**Acceptance criteria**
+
+- Acceptance criteria: the trace names storage, OS, process, memory and CPU; the failure table distinguishes missing, empty and oversized input.
+- The learner records expected and actual results for all three cases.
+
+
 Write a short `trace.md` for a script that reads `transactions.csv` and prints a total. Predict the likely failure layer for:
 - The file does not exist.
 - The file exists but contains no rows.
@@ -112,3 +118,158 @@ Complete LAB-001 in this folder. Save your trace and failure table. DAY-007 will
 - [Python `os` module](https://docs.python.org/3/library/os.html)
 
 **Review state:** drafted; technical and pedagogical review still required.
+
+
+## Context — the problem
+
+Follow one Python script from its saved source to its visible output. The goal is to name which part of the computer is responsible at each step. This lesson is part of the sequenced foundation stage. Use the prerequisite work already completed; do not skip the small observations and jump straight to the reference solution.
+
+## Measurable learning outcomes
+
+- Trace one Python script from source file to running process, naming CPU, memory, storage and the operating-system boundary
+- Explain why two processes cannot read each other's memory without the operating system
+- Predict which layer fails when a data file is missing, empty or too large
+
+## Prerequisites
+
+- No earlier lesson is required. You need Python 3 and a terminal. Use PowerShell on Windows for general commands; use Git Bash or WSL only where the exercise explicitly requires Bash.
+
+## Key vocabulary
+
+| Term | Plain-language meaning | Precise meaning |
+|---|---|---|
+| CPU | The processor that carries out instructions. | The hardware unit that executes machine instructions. |
+| RAM | Fast working memory used while programs run. | Volatile memory where active code and data are held. |
+| storage | A place where files remain saved. | Persistent devices or services that store bytes. |
+| process | A program while it is running. | An operating-system-managed execution instance with memory and resources. |
+| operating system | The manager that controls computer resources. | System software that schedules processes and mediates access to hardware. |
+
+## First-principles explanation
+
+When a person runs a Python script, several different parts of the computer cooperate. The source file is stored as bytes on a persistent device. The shell asks the operating system to start the Python interpreter as a process. The interpreter reads the source and creates runtime objects in memory. The CPU executes machine instructions produced by the interpreter and runtime; it does not directly understand Python text. The operating system schedules the process and controls access to memory, files and devices. A process has its own virtual address space and protected resources. This is why one ordinary process cannot simply read another process's private memory. The model is intentionally simplified: caches, libraries, system calls, scheduling and storage hardware add more layers. Use it to locate a failure, not to claim that execution is only five steps.
+
+## Visual model
+
+The diagram shows the main idea in a small number of steps. It is a learning model, not a complete map of every internal operation.
+
+```mermaid
+flowchart TD
+    A["Source on storage"] --> B["OS starts interpreter process"]
+    B --> C["Python creates runtime objects in memory"]
+    C --> D["CPU executes instructions"]
+    D --> E["Output or file operation"]
+```
+
+## Small example
+
+Run this short example before attempting the larger exercise:
+
+```python
+from pathlib import Path
+print(Path("hello.py").name)
+# Expected output: hello.py
+```
+
+**Expected output**
+
+```text
+hello.py
+```
+
+## Learning plan
+
+| Time | Activity | Evidence |
+|---|---|---|
+| 30 min | Recall prerequisites and read the lesson | Three written predictions |
+| 60 min | Work through the small example | Command and observed output |
+| 90 min | Complete the guided implementation | Working code or documented workflow |
+| 90 min | Attempt the independent challenge | Tests and acceptance evidence |
+| 30 min | Review mistakes and explain the result | Short learning note |
+
+## Guided implementation
+
+1. Create hello.py and run it from the terminal.
+2. Record the file path, command and output.
+3. Rename the file, predict the failure, run it and restore the name.
+
+Use the lesson package's `starter/`, `solution/` and `tests/` folders. Run the reference tests from this day folder with:
+
+```bash
+PYTHONPATH=solution python -m unittest discover -s tests -v
+```
+
+## Independent challenge
+
+**Acceptance criteria**
+
+- Acceptance criteria: the trace names storage, OS, process, memory and CPU; the failure table distinguishes missing, empty and oversized input.
+- The learner records expected and actual results for all three cases.
+
+## Testing and debugging
+
+Test a normal case first so you know what success looks like. Then test an invalid case and a boundary case such as empty input, zero, a missing file or a value exactly at a threshold. If a result is wrong, reproduce it with the smallest input, record the actual output, state one hypothesis, and use a focused print or breakpoint to debug the responsible step. Change one thing at a time, rerun the failing case, and then run the regression tests. Keep the command and result in your notes.
+
+## Common mistakes
+
+| Symptom | Likely cause | Correction | Verification |
+|---|---|---|---|
+| The result differs from the prediction | An input or assumption was not recorded | Write down the exact input and expected output | Rerun the same case |
+| The program works only on one machine | A path, shell or environment assumption is hidden | Make the assumption explicit in setup or code | Repeat from a clean folder |
+| A test passes but the task is still wrong | The test covers only the happy path | Add invalid and boundary cases | Run the full test set |
+
+## Retrieval and explain-back
+
+- Which resources does a process use?
+- What does the operating system control?
+- Why is a Python source file not the same thing as a process?
+
+## Completion criteria
+
+- [ ] I can explain the main idea without reading the lesson aloud.
+- [ ] I completed the guided implementation and ran its command.
+- [ ] I attempted the independent challenge and met its acceptance criteria.
+- [ ] I tested normal, invalid and boundary cases.
+- [ ] I recorded one failure, my hypothesis, the correction and the regression result.
+
+## Assessment evidence
+
+**Pass rule:** the learner must provide observable artifacts for every listed outcome, and all required tests for normal, invalid and boundary cases must pass. A screenshot or a copied solution alone is not sufficient. The assessor may change the input and ask the learner to explain the result.
+
+## Project connection
+
+This foundation supports P-001 (Personal Finance Manager): Establishes the process and storage model P-001 (Personal Finance Manager) needs before it reads or writes any ledger file. The work is not yet a complete project milestone; it prepares the learner to build the project in the correct sequence.
+
+## References and verification
+
+| Source | Version / date | Use in this lesson |
+|---|---|---|
+| Python official documentation — https://docs.python.org/ | Python 3.13.7 compatibility target; reference snapshot 2026-12-16 | Confirm standard-library behaviour; runtime execution for this batch is not claimed. |
+| Python tutorial — https://docs.python.org/3/tutorial/ | Same reference baseline; not independently re-verified in this authoring pass | Read the concept-specific section after the lesson. |
+
+## Transfer to the next build
+
+**build_context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
+
+**project_application:** Establishes the process and storage model P-001 (Personal Finance Manager) needs before it reads or writes any ledger file.
+
+**transfer_from:** Entry point: no earlier build; establishes the baseline the rest of the curriculum carries forward.
+
+**transfer_to:** DAY-007 - Debugging routines and safe secret handling
+
+**recall_prompts:**
+- Name the four resources a running process owns.
+- Where does the operating system sit between a script and the CPU?
+- Which layer fails when a file is missing?
+
+**integration_checkpoint:** Commit trace.md and the failure table; the file, path and permission vocabulary returns tomorrow.
+
+**failure_experiment:** Rename the data file while the process is running and explain why the already-open handle still works but a fresh open fails.
+
+## Git checkpoint
+
+Save the work in a reviewable commit after tests and notes are complete:
+
+```bash
+git add .
+git commit -m "learn: complete DAY-001 practice"
+```

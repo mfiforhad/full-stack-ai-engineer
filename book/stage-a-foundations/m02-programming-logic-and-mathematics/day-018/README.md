@@ -68,7 +68,7 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart TD
     A[Transaction amounts] --> B[Check sample is not empty]
     B --> C[Sort values]
@@ -78,7 +78,7 @@ flowchart TD
     E --> G[Compare summaries]
     F --> G
     G --> H[Choose statistic for the question]
-~~~
+```
 
 Text equivalent: Check that observations exist, sort them, calculate centre and spread, compare summaries and choose the one that answers the question.
 
@@ -115,9 +115,9 @@ Expected output:
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 
 Compute mean and median for a small ledger by hand, then compare with code and a skewed dataset. Implement population variance and state what happens for empty input.
@@ -143,9 +143,9 @@ Acceptance criteria:
 Test a single value, all-equal values, a heavily skewed set and empty input. Divide by zero in a deliberately broken version, then replace the crash with an explicit empty-sample policy.
 
 Run:
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-and-mathematics/day-018/tests -v
-~~~
+```
 
 If a statistic is wrong, sort or list the values and recompute by hand. Check the denominator and the empty-data policy before changing the implementation.
 

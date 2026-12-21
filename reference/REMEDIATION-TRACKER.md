@@ -28,6 +28,16 @@
 
 Recompute this table from the repository before every release or major batch. Do not treat the figures as permanent.
 
+
+## Latest batch evidence — DAY-001…DAY-020
+
+- Replaced short placeholder-style lesson bodies with sequenced explanations, explicit learning outcomes, prerequisite notes, vocabulary tables, theme-neutral Mermaid models, runnable examples and expected output, guided steps, independent acceptance criteria, testing/debugging guidance, common mistakes, retrieval questions, completion checklists, assessment evidence and project/transfer mapping.
+- Added lesson-local `starter/`, `solution/` and `tests/` files for all 20 days, and curated day-specific `resources.md` references. The separate `labs/lab-001`…`lab-020` packages already exist and remain linked through the day map's practical activity IDs.
+- Strengthened four short M02 learning outcomes in `tools/generate_curriculum_plan.py` and synchronized the generated `reference/DAY-MAP.csv` values.
+- Adjusted the explanation quality gate to require at least 180 words and 80 distinct non-stopword terms, rather than 120 distinct terms; added a regression test to reject repetitive filler.
+- CI run `50701236478` on the preceding commit failed the validator unit-test step with 23 lesson-content errors. The source, day-map, validator and lesson corrections above were made after that run. **A fresh CI run is still required; no passing test result is claimed.**
+- All 20 lessons remain `NOT_REVIEWED`; technical verification and independent human review are outstanding.
+
 ## Workstream register
 
 | ID | Workstream | State | Closure evidence |
@@ -38,8 +48,8 @@ Recompute this table from the repository before every release or major batch. Do
 | R-04 | Source audit and requirement approval | OPEN | Every authoritative source and agent-spec document has extracted requirements, evidence-backed mappings, conflict disposition, named reviewer and date. |
 | R-05 | C-006 Kubernetes outcome | BLOCKED_OWNER_DECISION | OLD-221 maps to a dedicated, prerequisite-appropriate Kubernetes lesson and assessment, or a documented owner-approved substitute; conservation evidence and generator agree. |
 | R-06 | Full 430-day prerequisite and concept-depth audit | OPEN | All concepts have first-introduction, guided, independent and professional-application evidence; no hidden prerequisite or unjustified transfer. |
-| R-07 | Beginner-readiness and teaching-quality review | OPEN | Every lesson passes vocabulary, worked-example, command explanation, misconception, independent-practice and workload checks; pilot defects are closed. |
-| R-08 | Lesson authoring | IN_PROGRESS | DAY-001…DAY-020 now have complete lesson packages; DAY-021…DAY-025 M03 pilot remains. Total complete packages: 25/430, all NOT_REVIEWED. Closure still requires 430 complete packages, pedagogical/technical checks and human review. |
+| R-07 | Beginner-readiness and teaching-quality review | IN_PROGRESS | DAY-001…DAY-020 were expanded with first-principles explanations, vocabulary, Mermaid models, runnable examples, guided implementation, acceptance criteria, debugging, misconceptions, retrieval, completion criteria and assessment evidence. Automated structural checks still need a fresh passing run; independent pedagogical review remains open. |
+| R-08 | Lesson authoring | IN_PROGRESS | DAY-001…DAY-020 now have full structured lesson bodies plus lesson-local starter/solution/tests; each path remains linked by the generator-owned DAY-MAP.csv. DAY-021…DAY-025 M03 pilot remains. Total complete packages: 25/430, all NOT_REVIEWED. Closure still requires 430 complete packages, technical/pedagogical checks and human review. |
 | R-09 | Lab authoring | IN_PROGRESS | LAB-001…LAB-020 now have learner briefs, starter, separate solution and tests. Remaining labs and full reproducibility review are open. |
 | R-10 | Project specifications | OPEN | 12 complete project specs, including business requirements, domain model, architecture, milestones, security/privacy, test strategy and rubric. |
 | R-11 | Project implementation and operational evidence | OPEN | All 12 projects have staged implementations, tests, fixtures, runbooks, deployment/recovery evidence and project-defense artifacts. |

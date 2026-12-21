@@ -92,6 +92,8 @@ Complete LAB-007 with a breakpoint/debugging note, a redacted configuration repo
 
 ## Context — the problem
 
+**Canonical day-map title:** Debugging routines and safe secret handling
+
 Use a repeatable debugging routine and protect configuration values that should not be public. This lesson is part of the sequenced foundation stage. Use the prerequisite work already completed; do not skip the small observations and jump straight to the reference solution.
 
 ## Measurable learning outcomes

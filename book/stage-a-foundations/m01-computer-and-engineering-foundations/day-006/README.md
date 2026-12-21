@@ -124,6 +124,9 @@ Turn a vague request into a small problem brief that another person can test. Th
 
 A problem statement describes a need before choosing a solution. It identifies who is affected, the situation, the difficulty and the outcome that would help. Acceptance criteria translate that outcome into observable behaviour that a person can check. A criterion should be specific enough that two people can agree whether it passed. “Make the app better” is not testable because it does not define a result. “When a signed-in user submits a blank description, the transaction is not saved and a validation message appears” is testable because it identifies a condition and expected behaviour. Scope states what the task includes and excludes. Explicit exclusions prevent a small task from silently growing into a large one. A definition of done collects the checks that must pass before the work is accepted. Each acceptance criterion should have at least one example or test that demonstrates it.
 
+
+A useful brief names the stakeholder, the actor and the workflow where the problem occurs. It separates the user's pain point from the proposed solution and states the outcome that would improve the situation. Acceptance criteria provide a test oracle: an observable result that lets a reviewer decide pass or fail. Good criteria cover the normal path, an invalid path and an important boundary. Assumptions and constraints make hidden decisions visible; exclusions protect the task from scope creep. Traceability connects each criterion to an example, a test and later assessment evidence. Non-functional needs such as response time or accessibility must also be measurable rather than described with vague adjectives.
+
 ## Visual model
 
 The diagram shows the main idea in a small number of steps. It is a learning model, not a complete map of every internal operation.

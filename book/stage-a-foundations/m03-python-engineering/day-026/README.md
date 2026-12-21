@@ -14,16 +14,16 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "P-001 - Python engineering; module M03; milestone P-001:M-02."
-project_application: "Extends the P-001 validated Python module with functions, arguments and scope."
+build_context: "P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02"
+project_application: "Decomposes P-001 transaction validation and reporting into small reusable functions with explicit input and output contracts."
 transfer_from: "Prior build: DAY-025"
-transfer_to: "P-001:M-02"
+transfer_to: "DAY-031 - Review and integration - Python structure"
 recall_prompts:
-  - "What is the main contract or behaviour introduced in this lesson?"
-  - "Which failure case did your tests cover, and how did you diagnose it?"
-  - "How does this day's work improve the P-001 Python module?"
-integration_checkpoint: "Commit the DAY-026 implementation and tests; keep the public interface stable for DAY-027."
-failure_experiment: "Introduce one deliberate defect described in the lesson, observe the failing test or runtime behaviour, then restore the correct implementation."
+  - "What is the difference between a parameter and an argument?"
+  - "Why should mutable objects not be used as default arguments?"
+  - "How can a closure remember a value after its outer function returns?"
+integration_checkpoint: "Commit the function module and tests; DAY-027 separates reusable ledger and reporting functions into importable modules."
+failure_experiment: "Swap two same-typed positional arguments and observe the wrong result; restore a keyword call and verify the contract with tests."
 ---
 
 # DAY-026 — Functions, arguments and scope
@@ -36,9 +36,9 @@ Today you will take repeated ledger operations and turn them into small function
 
 ## 2. Measurable learning outcomes
 
-- Define a function with required positional parameters and a deliberate default argument.
-- Choose positional and keyword calls so that values cannot be confused.
-- Explain local scope and use a closure to create a reusable category-specific report function.
+- Create a function with required positional parameters and a deliberate default argument
+- Choose positional and keyword calls so that values cannot be confused
+- Explain local scope and use a closure to create a reusable category-specific report function
 
 ## 3. Prerequisites
 
@@ -140,33 +140,31 @@ Add `account_total(rows, account_id, *, include_pending=False)`. The asterisk ma
 
 Your challenge is independent work. Record the assumptions you made, the test cases you chose and one design alternative you rejected. The reference solution is evidence of one acceptable approach, not the only possible implementation.
 
+**Acceptance criteria**
+- The new function or module passes the documented tests for normal, invalid and boundary inputs.
+- The independent implementation preserves the public interface and does not mutate caller-owned data unexpectedly.
+
 ## 11. Testing and debugging
 
-Test a zero amount, a normal amount, a negative amount and a boolean passed as cents. Test missing and whitespace-only category names. Test default and explicit notes. Test the reporter with two categories and with an empty list. Add a test proving that a local variable in one call does not leak into the next call. Run the suite after changing one function signature and inspect the traceback if a caller still uses the old argument order.
+Test normal calls, invalid values, boundary amounts, missing text, default and explicit arguments, category totals, account filtering, empty inputs and two independent closures. Reproduce a failing case with the smallest input. State a hypothesis about which argument or local value is wrong, then debug the function boundary and rerun the test.
 
-Run:
-
-```bash
-python -m unittest discover -s book/stage-a-foundations/m03-python-engineering/day-026/tests -v
-```
-
-When a test fails, read the assertion and traceback, reproduce the smallest failing case, inspect the value at the function boundary and change one thing at a time. Never weaken a test simply to make the suite green.
+Use the tests as a debugging tool, not merely as a final checkbox. Record the failing input, expected result, actual result and the smallest correction.
 
 ## 12. Common mistakes
 
-- Confusing a parameter (the name in a definition) with an argument (the value in a call).
-- Passing several same-typed strings positionally and swapping their meaning.
-- Printing a result instead of returning it, making the function hard to test.
-- Using a mutable list or dictionary as a default parameter.
-- Relying on a global variable instead of making required data explicit.
-- Assuming a closure is the same as a global variable; the closure captures an enclosing binding.
+| Symptom | Likely cause | Repair | Verification |
+|---|---|---|---|
+| A call returns an unexpected value. | The caller supplied arguments in the wrong order or with the wrong type. | Check the function contract and prefer keyword arguments for ambiguous values. | Add a test for the exact call. |
+| Importing a helper starts the application. | Work runs at module top level. | Move work into main() and use the __main__ guard. | Import the module while capturing standard output. |
+| A file or iterator behaves differently on a second use. | The resource or iterator has already been consumed or closed. | Make lifetime and one-pass behaviour explicit. | Test exhaustion and reopen the source deliberately. |
+| An invalid row disappears without explanation. | A broad exception handler hides the failure. | Catch only expected domain errors and report rejected rows. | Assert the exception type and rejection details. |
 
 ## 13. Retrieval and explain-back
 
-1. Explain the central concept without reading the lesson.
-2. Trace one concrete input through the visual model.
-3. Name one incorrect approach and explain why it fails.
-4. Describe how this day's implementation is used by P-001.
+1. What is the key contract or protocol introduced in this lesson?
+2. Which normal, invalid and boundary case did your tests cover?
+3. What failure did you reproduce, what was your hypothesis, and how did you debug it?
+4. How does the result improve the P-001 module?
 
 ## 14. Completion criteria
 
@@ -181,17 +179,34 @@ When a test fails, read the assertion and traceback, reproduce the smallest fail
 
 Submit the function module, tests for normal and invalid inputs, two independent category reporters and a short explanation of local scope versus a closure. A reviewer should be able to call each function without reading its implementation and predict its output from the contract.
 
+**Observable pass rule:** Pass only when the implementation meets every stated acceptance criterion, all supplied tests pass, and the learner can explain one invalid-input path without reading the solution.
+
 ## 16. Project connection
 
 The work contributes to **P-001 Personal Finance Manager, milestone P-001:M-02 — Validated, tested, packaged Python module**. Keep the interface small and testable; later project work will reuse these functions rather than rewriting the same behaviour.
 
 ## 17. References and verification
 
-See `resources.md` for official Python documentation.
+Use the official references in `resources.md` before relying on third-party tutorials.
+
+| Source | Version or section | Why it is relevant |
+|---|---|---|
+| docs.python.org | Python 3.13.7 documentation | Defines the language and standard-library behaviour used in this lesson. |
+
+Reference baseline checked: Python 3.13.7 documentation, 2026-12-16.
 
 ## 18. Transfer to the Next Build
 
-The validated finance operations are now named functions with explicit arguments. DAY-027 moves these functions into importable modules so the application can reuse them without executing a whole script.
+
+
+**Canonical transfer metadata**
+- Build context: P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
+- Project application: Decomposes P-001 transaction validation and reporting into small reusable functions with explicit input and output contracts.
+- Transfer from: Prior build: DAY-025
+- Transfer to: DAY-031 - Review and integration - Python structure
+- Recall prompts: What is the difference between a parameter and an argument? | Why should mutable objects not be used as default arguments? | How can a closure remember a value after its outer function returns?
+- Integration checkpoint: Commit the function module and tests; DAY-027 separates reusable ledger and reporting functions into importable modules.
+- Failure experiment: Swap two same-typed positional arguments and observe the wrong result; restore a keyword call and verify the contract with tests.
 
 ## 19. Git checkpoint
 

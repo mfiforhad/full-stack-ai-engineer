@@ -1136,7 +1136,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Module:** M03 - Python engineering
 - **Authoring status:** AUTHORED
 - **Main learning objective:** Structure code into importable modules with clear boundaries.
-- **Specific learning outcomes:** Split related finance functions into modules with clear responsibilities | Import a public function without triggering the program's command-line entry point | Explain module search paths, package boundaries and how to avoid circular imports
+- **Specific learning outcomes:** Create separate modules for finance functions with clear responsibilities | Use a public function without triggering the program's command-line entry point | Explain module search paths, package boundaries and how to avoid circular imports
 - **Prerequisites:** DAY-026
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none
@@ -1174,7 +1174,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Module:** M03 - Python engineering
 - **Authoring status:** AUTHORED
 - **Main learning objective:** Handle failures precisely without swallowing errors.
-- **Specific learning outcomes:** Raise a specific exception when transaction input violates its contract | Catch only expected failures and preserve useful error context with exception chaining | Choose between fail-fast loading and collecting rejected input records
+- **Specific learning outcomes:** Handle invalid transaction input with a specific domain exception | Explain how exception chaining preserves useful conversion context | Choose between fail-fast loading and collecting rejected input records
 - **Prerequisites:** DAY-026, DAY-027
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none
@@ -1212,7 +1212,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Module:** M03 - Python engineering
 - **Authoring status:** AUTHORED
 - **Main learning objective:** Release files and connections reliably under failure.
-- **Specific learning outcomes:** Open text files with a context manager and an explicit encoding | Explain how the with statement guarantees cleanup when an exception occurs | Implement reliable read and write helpers without swallowing file errors
+- **Specific learning outcomes:** Use a context manager and explicit encoding to open text files | Explain how the with statement guarantees cleanup when an exception occurs | Implement reliable read and write helpers without swallowing file errors
 - **Prerequisites:** DAY-028
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none

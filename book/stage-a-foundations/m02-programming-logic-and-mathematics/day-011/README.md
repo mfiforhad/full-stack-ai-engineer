@@ -87,6 +87,8 @@ Complete LAB-011 with three pure functions, tests for valid and boundary input, 
 
 ## Context — the problem
 
+**Canonical day-map title:** Functions and decomposition
+
 This lesson advances the M02 programming-logic sequence. It reuses the earlier transaction model and prepares the next lesson or integration checkpoint. Work through the small example first; then implement the idea with your own tests.
 
 ## Measurable learning outcomes

@@ -177,6 +177,8 @@ When a test fails, reproduce the smallest failing input, state a hypothesis, deb
 
 Submit the parser, strict loader, safe loader, custom exception, tests for expected and unexpected failures, and a short decision note comparing fail-fast with collect-errors. The note must state when partial import is safe and how a user discovers rejected rows.
 
+This work contributes evidence to module assessment **A-003**.
+
 **Observable pass rule:** Pass only when the implementation meets every stated acceptance criterion, all supplied tests pass, and the learner can explain one invalid-input path without reading the solution.
 
 ## 16. Project connection

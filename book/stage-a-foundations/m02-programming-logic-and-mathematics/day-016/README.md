@@ -65,6 +65,8 @@ A rate must have a clear representation. Ten percent may be written as 10 when a
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
+### Visual model
+
 ~~~mermaid
 flowchart TD
     A[Base amount and rate] --> B[Check rate units]
@@ -105,6 +107,13 @@ Expected output:
 | 15 min | Commit the policy, code and tests. | Git checkpoint. |
 
 ## 9. Guided implementation
+
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 
 Compute a discount and a tax rate by hand, then compare float and Decimal results. Implement apply_rate and percent_of with an explicit rounding policy.
 
@@ -174,6 +183,9 @@ A-002: submit calculations, code, tests and the written policy. This is daily ev
 ## 16. Project connection
 
 Gives P-001 correct tax and discount math.
+Project ID(s): P-001
+Milestone: P-001:M-01
+
 
 ## 17. References and verification
 

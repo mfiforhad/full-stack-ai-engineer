@@ -54,7 +54,7 @@ A program changes every time you fix a bug, add a feature or update setup instru
 | Commit | A named snapshot of tracked content. | An immutable object referencing a tree, parent commit(s), author and message. |
 | Branch | A movable name for a line of work. | A reference to a commit, commonly advanced as new commits are made. |
 | Merge | Bring two lines of work together. | A resulting history that combines parent histories. |
-| Diff | A view of what changed. | A textual comparison between two states. |
+| Diff | A comparison showing which lines changed. | A textual comparison between two repository states. |
 
 ## 5. First-principles explanation
 
@@ -65,6 +65,8 @@ Git history is not a secret manager. If a credential is committed, deleting it i
 A commit is a snapshot, not a live backup of every file on the computer. Only tracked and staged content enters the commit. A branch is a reference to a commit, so switching branches changes which snapshot is checked out. A merge may combine independent changes or require a human to choose how overlapping edits should be reconciled. Ignore rules affect untracked files; they do not erase previously committed data. Repository history can be copied or cached, so a leaked credential must be revoked rather than merely deleted.
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
+
+### Visual model
 
 ~~~mermaid
 flowchart TD
@@ -110,6 +112,12 @@ edit -> stage -> commit
 
 ## 9. Guided implementation
 
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 1. Create a disposable repository and copy the DAY-004 setup files into it.
 2. Create a .gitignore containing .venv/, .env, __pycache__/ and *.pyc.
 3. Run git status and inspect the untracked files.
@@ -120,11 +128,16 @@ edit -> stage -> commit
 8. Create a second branch that changes the same line differently. Merge it and resolve the conflict.
 9. Delete a tracked file and restore it from the last commit. Confirm the final working tree is clean.
 
+
 ## 10. Independent challenge
 
 Recover a file deleted in an earlier commit without resetting the whole branch. Then explain the difference between restoring a file and resetting a branch.
 
-Acceptance criteria: your repository has a meaningful commit history; a branch and merge are visible; a deliberate conflict is resolved; the final tree passes its setup check; .gitignore covers local environment and secret files; no real credential is present.
+**Acceptance criteria**
+- The deleted file is restored from a prior commit without resetting the branch.
+- A branch and merge are visible in the commit graph.
+- The merge conflict is resolved and the final tests pass.
+- The .gitignore excludes the virtual environment and local secrets.
 
 ## 11. Testing and debugging
 
@@ -175,7 +188,8 @@ A-001: submit the commit graph, conflict-resolution diff, recovery note, .gitign
 **Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
-Makes P-001 changes reviewable and reversible before the finance logic lands. No project milestone is formally assigned to this day in the current day map.
+Makes P-001 changes reviewable and reversible before the finance logic lands.
+No project milestone is assigned to this day in the current day map.
 
 ## 17. References and verification
 

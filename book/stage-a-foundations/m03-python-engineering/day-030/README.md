@@ -175,6 +175,8 @@ When a test fails, reproduce the smallest failing input, state a hypothesis, deb
 
 Submit the valid-row generator, running totals generator and bounded consumer, with tests proving lazy consumption and correct exhaustion. Include a short comparison of list and generator memory behaviour and identify when a generator must be closed or fully consumed to release its resources.
 
+This work contributes evidence to module assessment **A-003**.
+
 **Observable pass rule:** Pass only when the implementation meets every stated acceptance criterion, all supplied tests pass, and the learner can explain one invalid-input path without reading the solution.
 
 ## 16. Project connection

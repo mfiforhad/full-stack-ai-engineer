@@ -2391,7 +2391,7 @@ def validate_lesson_body(
                          f"{day_id}: outcome does not start with an observable verb: {outcome!r}")
 
     explanation = section_text(sections, "first-principles explanation")
-    if len(word_set(explanation)) < 120:
+    if len(WORD_RE.findall(explanation)) < 180 or len(word_set(explanation)) < 80:
         report.error("LESSON_EXPLANATION_WEAK", path,
                      f"{day_id}: first-principles explanation needs substantive content")
     if contains_placeholder(explanation):

@@ -150,6 +150,9 @@ Prepare a Python project so another learner can recreate its interpreter and dep
 
 A Python project depends on an interpreter and may depend on third-party packages. Installing every package globally can cause projects to interfere with one another. A virtual environment gives a project an isolated package installation location and scripts that use the selected interpreter. It does not create a completely separate operating system or necessarily install a new Python version. Dependency declarations describe which packages are needed. A floating range allows more than one version; an exact pin asks for a particular version. A full lockfile usually records the resolved dependency graph and may include hashes and environment markers. A requirements file with only direct pins may still leave transitive versions or platform differences unresolved. Reproducible setup therefore requires a documented interpreter, dependency snapshot, clean installation command and test run.
 
+
+A virtual environment changes where Python looks for installed packages and which executable a shell finds first. The interpreter itself is selected when the environment is created. A package installer resolves direct requirements and their transitive dependencies, then installs distributions such as wheels or source archives. Platform tags and Python compatibility influence which distribution can be used. A robust lock captures resolved versions and may include hashes so downloaded artifacts can be checked. Environment markers can select dependencies for different platforms. The setup instructions should record the interpreter, installer, dependency snapshot and test command; activation alone is not proof that the environment is reproducible.
+
 ## Visual model
 
 The diagram shows the main idea in a small number of steps. It is a learning model, not a complete map of every internal operation.

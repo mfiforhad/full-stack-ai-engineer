@@ -84,7 +84,7 @@ Read the model from the first node to the final outcome. Each arrow means “the
 
 ## 7. Small example
 
-Run `printf 'ERROR: disk\nINFO: ready\nERROR: timeout\n' > sample.log`, then `grep ERROR sample.log | sort`. Save the result with `> errors.txt` and count it with `wc -l < errors.txt`. Check `$?` immediately after a command in Bash.
+Create transactions.csv with header id,amount,status and rows a,25,paid; b,10,pending; c,5,paid. Run bash solution/report.sh transactions.csv. The report retains the header and writes paid rows sorted by numeric amount: c,5,paid then a,25,paid. Inspect report.csv and the command's exit status.
 
 
 

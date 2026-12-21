@@ -2,8 +2,8 @@ import os
 import re
 
 SECRET_PATTERNS = {
-    "github_token": re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\\b"),
-    "api_key": re.compile(r"\bsk-[A-Za-z0-9]{20,}\\b"),
+    "github_token": re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b"),
+    "api_key": re.compile(r"\bsk-[A-Za-z0-9]{20,}\b"),
 }
 
 def required_setting(name, environ=None):
@@ -18,6 +18,10 @@ def add_amounts(values):
     for value in values:
         total += value
     return total
+
+def naive_round(amount):
+    """Intentionally demonstrates Python's binary-float rounding surprise."""
+    return round(amount, 2)
 
 def scan_text_for_secrets(text):
     """Return line numbers and pattern names, never the matched secret itself."""

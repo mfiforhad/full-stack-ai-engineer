@@ -450,7 +450,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Module:** M02 - Programming logic and mathematics
 - **Authoring status:** AUTHORED
 - **Main learning objective:** Use variables and expressions safely across common data types.
-- **Specific learning outcomes:** Choose correct types for money, counts and text | Predict the result type of an expression before running it | Explain assignment versus comparison
+- **Specific learning outcomes:** Choose correct types for money, counts and text | Predict the result type of an expression before running it | Explain how assignment binds a value while comparison checks equality between expressions
 - **Prerequisites:** DAY-008
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none
@@ -488,7 +488,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Module:** M02 - Programming logic and mathematics
 - **Authoring status:** AUTHORED
 - **Main learning objective:** Express decisions and repetition with clear termination conditions.
-- **Specific learning outcomes:** Write conditions that cover every branch | Write loops with a guaranteed termination condition | Use an accumulator correctly
+- **Specific learning outcomes:** Write conditions that cover every branch | Write loops with a guaranteed termination condition | Use an accumulator to update a running total across each loop iteration
 - **Prerequisites:** DAY-009
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none
@@ -678,7 +678,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Module:** M02 - Programming logic and mathematics
 - **Authoring status:** AUTHORED
 - **Main learning objective:** Describe and trace an algorithm before coding it.
-- **Specific learning outcomes:** Write pseudocode before code | Reason about an algorithm's steps and rough cost | Translate pseudocode into tested code
+- **Specific learning outcomes:** Write clear pseudocode that lists algorithm steps before implementation | Reason about an algorithm's steps and rough cost | Translate pseudocode into tested code
 - **Prerequisites:** DAY-014
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none
@@ -868,7 +868,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Module:** M02 - Programming logic and mathematics
 - **Authoring status:** AUTHORED
 - **Main learning objective:** Demonstrate independent competence at the M02 gate.
-- **Specific learning outcomes:** Demonstrate correct logic, edge cases, precision and statistics without assistance | Defend every numeric policy choice | Pass the M02 gate
+- **Specific learning outcomes:** Demonstrate correct logic, edge cases, precision and statistics without assistance | Defend every numeric policy choice | Pass the M02 gate by solving an unseen task and defending each result
 - **Prerequisites:** DAY-012, DAY-015, DAY-017, DAY-019
 - **Mandatory disciplines:** D-003, D-016
 - **Disciplines introduced:** none

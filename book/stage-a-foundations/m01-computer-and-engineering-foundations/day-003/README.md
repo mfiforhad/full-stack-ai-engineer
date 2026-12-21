@@ -124,7 +124,7 @@ python -m unittest discover -s tests -v
 **Goal:** Write a shell pipeline that keeps the CSV header, filters rows whose status is paid, sorts those rows by numeric amount and writes report.csv. Missing files and unexpected headers must return a non-zero status.
 
 1. Open the files in `starter/` and read every function or command before editing.
-2. Write down what each TODO is expected to return or do. Use the measurable outcomes above as your checklist.
+2. Write down the expected input, output and error behaviour for each starter command. Use the measurable outcomes above as your checklist.
 3. Implement one small step at a time. Run the smallest example after each step.
 4. Compare the result with the expected behaviour in the tests. If it fails, reproduce the issue with the smallest input.
 5. Move your completed work into a separate copy of the solution area only after you have attempted the exercise. The `solution/` directory is the reference answer, not the starting point.

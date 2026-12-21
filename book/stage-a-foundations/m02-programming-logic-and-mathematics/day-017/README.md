@@ -112,6 +112,9 @@ Complete DAY-016 before beginning. You need Python 3 and a terminal.
 
 Decimal is a Python type for decimal arithmetic. It is useful when the decimal representation of a value matters, as it often does for money. Construct Decimal values from strings such as "12.30"; constructing from a float carries the float's binary approximation into the Decimal value. A money amount also needs a currency code because the same numeric value in two currencies is not the same amount. Quantize reduces a Decimal to a specified exponent, often two decimal places for a currency that uses hundredths. The rounding mode determines how exact halfway cases are handled. ROUND_HALF_EVEN selects the nearest value and resolves ties toward an even final retained digit. Currency minor-unit rules vary, so two decimal places are only the explicit assumption for this exercise. A real financial system must define currency metadata and conversion rules too.
 
+
+Decimal arithmetic uses a context that controls precision, rounding and signal behaviour. A Decimal contains a sign, coefficient and exponent; quantize changes the exponent to a chosen scale. Money also needs a currency code and a minor-unit rule. This lesson uses two decimal places as a simple exercise assumption, not a universal currency rule. Constructing from text preserves the written decimal value; constructing from a float can import a binary approximation. Currency conversion is a separate operation requiring an exchange rate, timestamp, source and rounding policy. A production system must not add unlike currencies just because both values are represented by Decimal. Validate the currency and the amount at the boundary.
+
 ## Visual model
 
 ```mermaid

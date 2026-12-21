@@ -108,7 +108,7 @@ project-isolated
 2. Create an environment with `python -m venv .venv`.
 3. Activate it, check the interpreter and pip paths, then install the pinned test dependency in your own practice environment if needed.
 4. Capture the resolved packages with `python -m pip freeze --all > requirements.lock.txt`.
-5. Create a second environment and install from that snapshot with `python -m pip install -r requirements.lock.txt`.
+5. Create a second environment and install from that snapshot with `python -m pip install -r requirements.lock.txt`. Compare the result and record the commands in README.
 6. Compare the package lists and run the tests. Record any platform-specific differences.
 
 ## 10. Independent challenge
@@ -190,4 +190,4 @@ Suggested commit: `learn: complete DAY-004 reproducible setup`. Include setup sc
 Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-004"`.
 ## 20. Instructor solution
 
-Compare your work with `solution/environment_tools.py`. The reference solution validates exact `name==version` lines; it is deliberately a small teaching check, not a complete requirements-file parser.
+Compare your work with `solution/environment_tools.py`. The reference solution validates exact name==version lines; it is deliberately a small teaching check, not a complete requirements-file parser. Run the Makefile from the lesson root with `make -f solution/Makefile setup` and `make -f solution/Makefile test`. On Windows, use Git Bash or WSL with GNU Make installed.

@@ -106,6 +106,8 @@ Try adding an integer to a string and dividing by zero. Read the error type and 
 
 ## Context — the problem
 
+**Canonical day-map title:** Variables, types and expressions
+
 Represent transaction fields with types that match their meaning and predict what expressions produce. This lesson is part of the sequenced foundation stage. Use the prerequisite work already completed; do not skip the small observations and jump straight to the reference solution.
 
 ## Measurable learning outcomes

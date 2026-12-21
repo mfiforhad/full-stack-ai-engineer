@@ -3,12 +3,12 @@ day_id: DAY-008
 title: "Module gate - foundations"
 stage: A
 module: 1
-mandatory_disciplines: [D-012]
-prerequisites: [DAY-004, DAY-005, DAY-007]
+mandatory_disciplines: ["D-012"]
+prerequisites: ["DAY-004","DAY-005","DAY-007"]
 lesson_type: assessment
 related_projects: []
-practical_exercises: [LAB-008]
-assessment_ids: [A-001]
+practical_exercises: ["LAB-008"]
+assessment_ids: ["A-001"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -23,7 +23,7 @@ recall_prompts:
   - "How do you prove reproducibility?"
   - "What is the first thing to check when setup fails?"
 integration_checkpoint: "Commit the gate evidence; M02 begins with variables and types."
-failure_experiment: "Remove one foundation, such as the lock snapshot, and show which gate check fails."
+failure_experiment: "Remove one foundation (for example the lockfile) and show which later step breaks."
 ---
 
 # DAY-008 — Module gate - foundations
@@ -194,12 +194,13 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
 - **Project application:** Certifies the environment, version-control and secret baseline P-001 needs.
-
 - **Transfer from:** Prior build: DAY-004, DAY-005, DAY-007
+- **Transfer concept:** reproducibility
+- **Transfer reason:** The gate certifies the reproducible baseline P-001:M-01 builds on.
 - **Transfer to:** P-001:M-01 - CLI finance logic with decimal money and summary math
 - **Recall prompts:** Which four foundations does this gate check? | How do you prove reproducibility? | What is the first thing to check when setup fails?
 - **Integration checkpoint:** Commit the gate evidence; M02 begins with variables and types.
-- **Failure experiment:** Remove one foundation, such as the lock snapshot, and show which gate check fails.
+- **Failure experiment:** Remove one foundation (for example the lockfile) and show which later step breaks.
 
 ## 19. Git checkpoint
 

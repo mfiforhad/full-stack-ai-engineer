@@ -171,6 +171,8 @@ When a test fails, reproduce the smallest failing input, state a hypothesis, deb
 
 Submit the read/write helpers, tests for normal and exceptional exits, and a short explanation of the context-manager protocol. Your test evidence must show that errors remain visible and the helper does not leak file ownership to its caller.
 
+This work contributes evidence to module assessment **A-003**.
+
 **Observable pass rule:** Pass only when the implementation meets every stated acceptance criterion, all supplied tests pass, and the learner can explain one invalid-input path without reading the solution.
 
 ## 16. Project connection

@@ -100,7 +100,7 @@ This lesson advances the M02 programming-logic sequence and prepares the learner
 
 - Demonstrate correct logic, edge cases, precision and statistics without assistance
 - Defend every numeric policy choice
-- Pass the M02 gate
+- Pass the M02 gate by solving an unseen task and defending each result
 
 ## Prerequisites
 

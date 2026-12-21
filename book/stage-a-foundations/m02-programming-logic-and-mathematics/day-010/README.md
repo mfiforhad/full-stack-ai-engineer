@@ -116,7 +116,7 @@ This lesson advances the M02 programming-logic sequence. It reuses the earlier t
 
 - Write conditions that cover every branch
 - Write loops with a guaranteed termination condition
-- Use an accumulator correctly
+- Use an accumulator to update a running total across each loop iteration
 
 ## Prerequisites
 

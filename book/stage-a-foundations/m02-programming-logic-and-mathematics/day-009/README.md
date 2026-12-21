@@ -28,198 +28,71 @@ failure_experiment: "Divide by zero and concatenate a string with an int; explai
 
 # DAY-009 — Variables, types and expressions
 
-## 1. Context — the problem
+## A program needs names and values
 
-A finance record contains amounts, descriptions and counts. Choosing the wrong type can create invalid calculations or confusing data. Defines the typed transaction record P-001:M-01 needs before any money math.
+A variable is a name that refers to a value. A type describes what kind of value it is and which operations make sense. Choosing types deliberately prevents confusing results—for example, adding a number to a text label or accidentally treating a count as a price.
 
-## 2. Measurable learning outcomes
+## Outcomes
 
-- Choose correct types for money, counts and text.
-- Predict the result type of an expression before running it.
-- Explain assignment versus comparison using concrete Python expressions and their resulting values.
+You will choose types for a simple transaction record, predict expression results, and distinguish assignment (`=`) from comparison (`==`).
 
-## 3. Prerequisites
+## Core types
 
-- DAY-008: complete the lesson and keep its evidence.
-- A working Python 3 installation, editor and terminal.
-
-## 4. Key vocabulary
-
-| Term | Meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
-| --- | --- | --- |
-| variable | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
-| value | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
-| type | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
-| expression | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
-| assignment | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
-| comparison | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
-
-## 5. First-principles explanation
-
-A variable is a name that refers to a value. The value has a type, and that type controls which operations make sense. A count is usually an integer; a description is text; a true/false flag is a boolean. An expression combines values and operations to produce another value. Assignment stores a value under a name; comparison asks whether two values satisfy a relationship and produces a boolean. For this early finance model, store money as an integer number of cents so the value is exact at the cent level. Later lessons will introduce Decimal and explicit rounding rules for richer financial calculations.
-
-Work from observable behaviour. Predict what the program should do, run it, compare the result, and explain any difference before editing.
-
-A value's type determines which operations are valid and how the result behaves. Python's bool is a subclass of int, so a simple isinstance(value, int) check can accidentally accept True as a monetary amount. Field names should carry units: amount_cents is safer than amount when the stored value is an integer minor unit. Strings should be validated before trimming or formatting, and a missing field should not silently become a plausible default. Type decisions should follow domain meaning rather than whichever conversion happens to work.
-
-A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
-
-### Visual model
+| Type | Example | Use |
+|---|---|---|
+| `int` | `3` | Whole-number counts or integer minor currency units. |
+| `float` | `3.5` | Approximate real-number calculations; not a safe default for exact money. |
+| `str` | `"food"` | Text such as a description or category. |
+| `bool` | `True` | A yes/no condition. |
+| `None` | `None` | The absence of a value. |
 
 ```mermaid
 flowchart TD
-    A[Choose a field] --> B{What kind of information?}
-    B -->|Whole count or cents| C[Integer]
-    B -->|Description or label| D[String]
-    B -->|Yes or no state| E[Boolean]
-    C --> F[Build an expression]
-    D --> F
-    E --> F
-    F --> G[Inspect the result type]
+    A["Receive a value"] --> B["Identify its meaning"]
+    B --> C["Choose a type"]
+    C --> D["Apply an operation"]
+    D --> E["Check result and result type"]
 ```
 
-Text equivalent: Choose a type based on the meaning of the field, combine values in an expression, then inspect the result rather than guessing.
+Python is dynamically typed: a name can be rebound to a value of another type. That flexibility does not remove the need to choose and validate types carefully.
 
-## 7. Small example
+## Guided build
 
-Run a short interpreter session: set amount_cents = 1250, description = 'Coffee', count = 2, and active = True. Print type(amount_cents), type(description), and amount_cents * count. Compare assignment (=) with equality (==).
+A transaction record for this exercise has:
+- `description`: non-empty text.
+- `category`: non-empty text.
+- `amount_cents`: a whole number of cents.
 
+Use integer cents for this first record so that a value such as 1250 means 12 currency units and 50 minor units. DAY-016 and DAY-017 will teach percentage calculations and the `Decimal` type in more depth.
 
+Complete `starter/main.py` to validate a transaction dictionary. Reject booleans for `amount_cents`: in Python, `bool` is a subclass of `int`, so `isinstance(True, int)` is true. Check the exact intended type.
 
-Run this tiny Python example:
+## Predict before running
+
+For each expression, write the result and its type before checking it in Python:
 
 ```python
-amount_cents = 1250
-print(type(amount_cents).__name__)
+7 / 2
+7 // 2
+"7" + "2"
+7 == 2
+bool("")
 ```
 
-Expected output:
+Do not confuse `=` (assign a value) with `==` (compare two values).
 
-```text
-int
-```
-## 8. Five-hour learning plan
+## Independent challenge
 
-| Time | Activity | Evidence |
-|---|---|---|
-| 45 min | Read the explanation and run the small example. | Prediction and observation. |
-| 90 min | Complete the guided implementation. | Working code and command log. |
-| 75 min | Attempt the independent challenge. | Your own solution and acceptance checks. |
-| 45 min | Test normal, invalid and boundary cases. | Test output and defect note. |
-| 30 min | Recall and explain the model without notes. | Written answers. |
-| 15 min | Review and commit. | Focused Git checkpoint. |
+Add a transaction validation function that rejects missing descriptions, empty categories, negative cents and a text amount. Write one test for each invalid case and one valid case. Explain why validation belongs at the boundary where untrusted data enters the program.
 
-## 9. Guided implementation
+## Failure experiment and transfer
 
-Run the lesson checks from this lesson directory:
+Try adding an integer to a string and dividing by zero. Read the error type and message; do not memorize it without understanding which operation failed. Complete LAB-009 and commit your typed transaction model. DAY-010 will add decisions and loops over these records.
 
-```bash
-python -m unittest discover -s tests -v
-```
+## Official references
 
-Evaluate expressions by hand, then check them in the interpreter, including integer division and string concatenation. Create a typed transaction record and assert the expected type of each field.
+- [Python tutorial: An informal introduction](https://docs.python.org/3/tutorial/introduction.html)
+- [Python built-in types](https://docs.python.org/3/library/stdtypes.html)
+- [Python expressions](https://docs.python.org/3/reference/expressions.html)
 
-1. Read the starter and describe its inputs and outputs.
-2. Implement the smallest function first.
-3. Run one normal case, then one edge case.
-4. Run the full test suite and fix the first failing assertion.
-5. Compare with the reference solution only after your attempt.
-
-
-## 10. Independent challenge
-
-Find three expressions in a starter that rely on implicit coercion or unclear naming. Make the types explicit and explain the change.
-
-Acceptance criteria:
-- The expected normal case works.
-- Edge cases are handled deliberately.
-- At least one new test is added by you.
-- You can explain why the result is correct without reading the solution.
-
-## 11. Testing and debugging
-
-Test zero, negative and very large integer cents; empty and non-empty descriptions; and expression results. Divide by zero and concatenate text with an integer in a controlled example, then explain the exception.
-
-Run:
-```bash
-python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-and-mathematics/day-009/tests -v
-```
-
-When a test fails, reproduce the smallest case, inspect the input and output, state a hypothesis, change one thing and rerun the complete suite.
-
-
-
-Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
-## 12. Common mistakes
-
-| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Better approach |
-| --- | --- | --- | --- |
-| Skipping an edge case. | A normal example does not prove the boundary behaviour. | This makes behaviour harder to predict, reproduce or verify. | Test empty, one-item and boundary inputs. |
-| Relying on a vague result. | Another person cannot independently verify it. | This makes behaviour harder to predict, reproduce or verify. | Use observable outcomes and explicit assertions. |
-| Fixing only the visible symptom. | The same defect may remain in another path. | This makes behaviour harder to predict, reproduce or verify. | Add a regression test and rerun the full suite. |
-
-## 13. Retrieval and explain-back
-
-1. Why is a float a poor choice for money?
-2. What is the difference between assignment and comparison?
-3. How do you predict an expression's type?
-
-Explain the diagram to a beginner. Give one example that would cause the process to take a different branch.
-
-## 14. Completion criteria
-
-- [ ] I can explain the outcomes in my own words.
-- [ ] I completed the guided work.
-- [ ] I attempted the independent challenge.
-- [ ] I ran normal, invalid and boundary tests.
-- [ ] I completed the failure experiment.
-- [ ] I answered the recall prompts.
-- [ ] I committed the evidence.
-
-## 15. Assessment evidence
-
-A-002: submit the code, tests, observed results and explain-back. Daily work is preparation, not a human-approved gate pass.
-
-
-
-**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
-## 16. Project connection
-
-Defines the typed transaction record P-001:M-01 needs before any money math.
-Project ID(s): P-001
-Milestone: P-001:M-01
-
-
-## 17. References and verification
-
-See resources.md. Confirm version-specific behaviour against your installed Python version. Independent review is pending.
-
-
-
-| Reference | Runtime / snapshot | Verification note |
-|---|---|---|
-| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
-
-The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
-## 18. Transfer to the Next Build
-
-- **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
-- **Project application:** Defines the typed transaction record P-001:M-01 needs before any money math.
-- **Transfer from:** Prior build: DAY-008
-- **Transfer concept:** variable
-- **Transfer reason:** DAY-011 decomposes the same typed variables into functions.
-- **Transfer to:** DAY-011 - Functions and decomposition
-- **Recall prompts:** Why is a float a poor choice for money? | What is the difference between assignment and comparison? | How do you predict an expression's type?
-- **Integration checkpoint:** Commit the typed transaction model; DAY-010 adds decisions and loops over it.
-- **Failure experiment:** Divide by zero and concatenate a string with an int; explain each error and the correct fix.
-
-## 19. Git checkpoint
-
-Suggested commit: learn: complete DAY-009 variables, types and expressions. Commit source, tests and evidence; exclude local environment files and credentials.
-
-
-
-Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-009"`.
-## 20. Instructor solution
-
-The complete reference implementation is in solution/. It demonstrates one approach; explain any alternative that also meets the acceptance criteria.
+**Review state:** drafted; technical and pedagogical review still required.

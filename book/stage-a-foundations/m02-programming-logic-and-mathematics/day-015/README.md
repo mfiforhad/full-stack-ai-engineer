@@ -117,6 +117,9 @@ Complete DAY-014 before beginning. You need Python 3 and a terminal.
 
 An algorithm is a finite sequence of steps that solves a problem. Pseudocode describes those steps in ordinary language before the programmer commits to a particular syntax. A trace applies the steps to a small input and records the intermediate state. For ranking transactions, the task must define what happens when two records have the same amount, when n is zero, and when n is larger than the number of records. Sorting the records and selecting the first n is a clear approach. A stable sort preserves the original order of records that have equal keys, which makes tie behaviour predictable. Complexity intuition asks how the amount of work grows as the input becomes larger. A single timing measurement is not a proof because machine load, caching and input shape can affect the time.
 
+
+An algorithm must define its behaviour for every allowed input, including ties and empty data. Sorting orders records according to a key or comparator. A stable sort preserves the relative order of equal-key records. Selecting a slice after sorting gives a simple top-n result. Complexity describes how work or memory grows with input size: sorting comparison algorithms commonly scale around n log n, while repeatedly searching the remaining list for a maximum can require quadratic work. These are growth patterns, not a promise about exact seconds. Benchmarks are affected by hardware, caching, interpreter overhead and input distribution. Use pseudocode and a hand trace to establish correctness before comparing approaches.
+
 ## Visual model
 
 ```mermaid

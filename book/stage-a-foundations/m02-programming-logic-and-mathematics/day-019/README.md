@@ -68,7 +68,7 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart TD
     A[Input ledger] --> B[Apply explicit money policy]
     B --> C[Calculate rates and totals]
@@ -78,7 +78,7 @@ flowchart TD
     F -->|Yes| G[Record review evidence]
     F -->|No| H[Find first divergent calculation]
     H --> B
-~~~
+```
 
 Text equivalent: Apply one stated money policy, calculate totals and statistics, compare each result independently, then investigate the first divergence.
 
@@ -116,9 +116,9 @@ Expected output:
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 
 Recompute a monthly summary from the ledger by hand and compare with the program. Produce a review report covering precision, rates and statistics.
@@ -144,9 +144,9 @@ Acceptance criteria:
 Rerun all numeric tests after the fix and confirm no other figure changed. Change the rounding policy silently in a disposable branch and show which comparison catches it.
 
 Run:
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-and-mathematics/day-019/tests -v
-~~~
+```
 
 If a statistic is wrong, sort or list the values and recompute by hand. Check the denominator and the empty-data policy before changing the implementation.
 

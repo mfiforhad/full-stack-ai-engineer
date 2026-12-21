@@ -61,6 +61,8 @@ A virtual environment selects a project-specific interpreter context and package
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
+### Visual model
+
 ```mermaid
 flowchart TD
     A[Clone project] --> B[Choose Python interpreter]
@@ -104,6 +106,12 @@ project-isolated
 
 ## 9. Guided implementation
 
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 1. Inspect `starter/environment_tools.py` and complete the two functions.
 2. Create an environment with `python -m venv .venv`.
 3. Activate it, check the interpreter and pip paths, then install the pinned test dependency in your own practice environment if needed.
@@ -111,9 +119,16 @@ project-isolated
 5. Create a second environment and install from that snapshot with `python -m pip install -r requirements.lock.txt`. Compare the result and record the commands in README.
 6. Compare the package lists and run the tests. Record any platform-specific differences.
 
+
 ## 10. Independent challenge
 
-Break a dependency pin in a disposable copy. Decide whether to change the dependency or the code. Acceptance: a clean environment can be rebuilt from your committed files; the Python version is documented; your setup script fails clearly when a required command fails; you explain what the lock snapshot does not guarantee.
+Change a dependency pin in a disposable copy. Decide whether the code or dependency should change, then document the evidence behind the decision. Add a Makefile setup target and prove it works from a clean directory.
+
+**Acceptance criteria**
+- The Makefile setup target creates the virtual environment and installs from the committed lock snapshot.
+- The interpreter and package versions are recorded.
+- A second clean environment can be rebuilt from the same files.
+- The README explains platform-specific activation and Make requirements.
 
 ## 11. Testing and debugging
 
@@ -156,7 +171,8 @@ A-001: submit the setup script, lock snapshot, clean-room rebuild log and a shor
 **Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
-Gives P-001 a reproducible environment before its money logic is written. No project milestone is assigned to this day in the current day map.
+Gives P-001 a reproducible environment before its money logic is written.
+No project milestone is assigned to this day in the current day map.
 
 ## 17. References and verification
 

@@ -131,6 +131,9 @@ Represent transaction fields with types that match their meaning and predict wha
 
 A variable is a name bound to an object. The object's type determines which operations it supports and how those operations behave. An integer is useful for whole-number counts or integer minor currency units; a string represents text; a boolean represents a true-or-false value. A float represents a binary floating-point approximation, so it is not the safest default for exact money. Python is dynamically typed, meaning a name can later refer to a different kind of object, but a program should still validate values at its boundaries. An expression is code that produces a value. Assignment binds a name to a value, while comparison checks whether values satisfy a relation. The result of an expression also has a type. Predicting both the value and type before running an expression helps catch accidental conversions and invalid operations early.
 
+
+A Python name is a binding in a namespace; it refers to an object rather than containing a typed memory slot in the way some other languages do. Assignment changes the binding, while equality compares values. Two names can refer to the same mutable object, so changing a list through one alias is visible through the other. Explicit conversion makes a type change visible. None is a sentinel for no value, and bool is a subclass of int, which can surprise code that uses broad isinstance checks. Validate untrusted input at the boundary, distinguish missing from zero, and choose types according to meaning rather than convenience.
+
 ## Visual model
 
 The diagram shows the main idea in a small number of steps. It is a learning model, not a complete map of every internal operation.

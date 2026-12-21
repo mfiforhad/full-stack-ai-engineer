@@ -66,7 +66,7 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart TD
     A[Receive unseen finance task] --> B[Model types and rules]
     B --> C[Implement logic and algorithms]
@@ -77,7 +77,7 @@ flowchart TD
     G -->|Yes| H[Submit gate evidence]
     G -->|No| I[Record remediation targets]
     I --> J[Practise and retest with new data]
-~~~
+```
 
 Text equivalent: model the task, implement it, apply numeric rules, verify with tests and hand calculations, then either submit evidence or remediate and retest.
 
@@ -116,9 +116,9 @@ The assessment may take longer than the planning block if the learner needs reme
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 
 Run the gate checklist: invariants, edge cases, money precision and a statistical summary. Assemble the P-001:M-01 deliverable: CLI finance logic with decimal money and summary math.
@@ -149,9 +149,9 @@ Acceptance criteria:
 Run the full test suite from a clean checkout and confirm the gate checklist. Remove the rounding policy in a disposable copy and show which gate check fails.
 
 Run:
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-and-mathematics/day-020/tests -v
-~~~
+```
 
 The helper in this package checks for required evidence files. It does not grade the correctness of the complete finance application; that requires the independent A-002 rubric and assessor review.
 

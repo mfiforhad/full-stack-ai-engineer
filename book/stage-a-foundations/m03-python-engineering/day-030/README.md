@@ -22,8 +22,8 @@ recall_prompts:
   - "What does next() return when an iterator is exhausted?"
   - "When does a generator function execute its body?"
   - "Why can a one-pass iterator not be restarted?"
-integration_checkpoint: "Commit the streaming helpers and tests; DAY-031 integrates functions, modules, errors, files and generators into the Python structure review."
-failure_experiment: "Replace yield with a list-building implementation and compare peak memory behaviour conceptually; then make take consume one extra item and fix its stopping boundary."
+integration_checkpoint: "Commit the streaming helpers and tests; DAY-031 integrates functions, modules, errors, files and iteration into the Python structure review."
+failure_experiment: "Replace yield with a list-building implementation and observe the eager allocation; then make take consume one extra item, observe the extra source read and restore the stopping boundary."
 ---
 
 # DAY-030 — Iterators and generators
@@ -203,8 +203,8 @@ Reference baseline checked: Python 3.13.7 documentation, 2026-12-16.
 - Transfer from: Prior build: DAY-023 and DAY-029
 - Transfer to: DAY-031 - Review and integration - Python structure
 - Recall prompts: What does next() return when an iterator is exhausted? | When does a generator function execute its body? | Why can a one-pass iterator not be restarted?
-- Integration checkpoint: Commit the streaming helpers and tests; DAY-031 integrates functions, modules, errors, files and generators into the Python structure review.
-- Failure experiment: Replace yield with a list-building implementation and compare peak memory behaviour conceptually; then make take consume one extra item and fix its stopping boundary.
+- Integration checkpoint: Commit the streaming helpers and tests; DAY-031 integrates functions, modules, errors, files and iteration into the Python structure review.
+- Failure experiment: Replace yield with a list-building implementation and observe the eager allocation; then make take consume one extra item, observe the extra source read and restore the stopping boundary.
 
 ## 19. Git checkpoint
 

@@ -23,7 +23,7 @@ recall_prompts:
   - "Why should a file encoding be explicit?"
   - "Why is a missing file different from an empty file?"
 integration_checkpoint: "Commit file helpers and tests; DAY-030 streams records without materializing a complete input list."
-failure_experiment: "Return from inside a manually opened file operation before closing the handle; refactor to a with block and prove the file can be reopened."
+failure_experiment: "Remove the with block, observe the file remains open after an early return, then restore the context manager and verify the handle is released."
 ---
 
 # DAY-029 — Context managers and resources
@@ -200,7 +200,7 @@ Reference baseline checked: Python 3.13.7 documentation, 2026-12-16.
 - Transfer to: P-001:M-02 - Validated, tested, packaged Python module
 - Recall prompts: When does __exit__ run? | Why should a file encoding be explicit? | Why is a missing file different from an empty file?
 - Integration checkpoint: Commit file helpers and tests; DAY-030 streams records without materializing a complete input list.
-- Failure experiment: Return from inside a manually opened file operation before closing the handle; refactor to a with block and prove the file can be reopened.
+- Failure experiment: Remove the with block, observe the file remains open after an early return, then restore the context manager and verify the handle is released.
 
 ## 19. Git checkpoint
 

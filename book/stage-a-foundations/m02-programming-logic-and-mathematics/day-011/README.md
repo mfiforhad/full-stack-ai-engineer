@@ -69,7 +69,7 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart TD
     A[Transaction input] --> B[add_transaction]
     B --> C[Validated record]
@@ -77,7 +77,7 @@ flowchart TD
     D --> E[Summary values]
     E --> F[format_amount]
     F --> G[Display text]
-~~~
+```
 
 Text equivalent: Data moves through small functions. Each function accepts explicit inputs and returns a result for the next function.
 
@@ -115,9 +115,9 @@ Expected output:
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 
 Split a long transaction script into add_transaction, summarize and format_amount. Give each function typed parameters and return values. Test each function independently.
@@ -143,9 +143,9 @@ Acceptance criteria:
 Test each function with valid, boundary and invalid arguments. Add a test that calls the same function twice with the same input and verifies the same output. Introduce a shared global counter, demonstrate test interference, then remove it.
 
 Run:
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/undefined/day-011/tests -v
-~~~
+```
 
 When a test fails, reproduce it with the smallest input, inspect intermediate values, state a hypothesis and change one thing at a time.
 

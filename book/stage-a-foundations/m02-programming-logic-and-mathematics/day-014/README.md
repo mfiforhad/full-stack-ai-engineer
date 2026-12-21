@@ -4,11 +4,11 @@ title: "Review and integration - programming logic"
 stage: A
 module: 2
 mandatory_disciplines: []
-prerequisites: [DAY-012, DAY-013]
+prerequisites: ["DAY-012","DAY-013"]
 lesson_type: review
-related_projects: [P-001:M-01]
-practical_exercises: [LAB-014]
-assessment_ids: [A-002]
+related_projects: ["P-001","P-001:M-01"]
+practical_exercises: ["LAB-014"]
+assessment_ids: ["A-002"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -20,7 +20,7 @@ transfer_from: "Prior build: DAY-012, DAY-013"
 transfer_to: "DAY-015 - Algorithms and step-by-step reasoning"
 recall_prompts:
   - "Where do you look first when a total is wrong?"
-  - "What does a trace record at each function boundary?"
+  - "What does a trace record at each boundary?"
   - "How does decomposition affect testability?"
 integration_checkpoint: "Commit the integrated program; DAY-015 generalises the trace into an algorithm."
 failure_experiment: "Reverse two function calls and show how the trace reveals the wrong order."
@@ -192,10 +192,11 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
 - **Project application:** Proves the P-001 logic pipeline is correct before packaging.
-
 - **Transfer from:** Prior build: DAY-012, DAY-013
+- **Transfer concept:** trace
+- **Transfer reason:** DAY-015 uses the trace table to write pseudocode for a new algorithm.
 - **Transfer to:** DAY-015 - Algorithms and step-by-step reasoning
-- **Recall prompts:** Where do you look first when a total is wrong? | What does a trace record at each function boundary? | How does decomposition affect testability?
+- **Recall prompts:** Where do you look first when a total is wrong? | What does a trace record at each boundary? | How does decomposition affect testability?
 - **Integration checkpoint:** Commit the integrated program; DAY-015 generalises the trace into an algorithm.
 - **Failure experiment:** Reverse two function calls and show how the trace reveals the wrong order.
 

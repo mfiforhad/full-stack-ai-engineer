@@ -60,6 +60,12 @@ Do not alter the source list or its records. Run the tests against the reference
 
 ## Independent challenge
 
+**Acceptance criteria**
+
+- Acceptance criteria: repeated categories combine into one total and different categories remain separate.
+- The functions return new collections and leave the input list and records unchanged.
+
+
 Add a test for an empty list, one category, several categories, and a category that appears more than once. Explain why the output is a dictionary rather than a list. Then add a sorted display step without changing the underlying aggregation result.
 
 ## Common mistake: mutate while iterating
@@ -76,3 +82,155 @@ Create a small copy of a list and remove matching values during iteration. Recor
 - [Python dictionaries](https://docs.python.org/3/library/stdtypes.html#mapping-types-dict)
 
 **Review state:** drafted; technical and pedagogical review still required.
+
+
+## Context — the problem
+
+This lesson advances the M02 programming-logic sequence. It reuses the earlier transaction model and prepares the next lesson or integration checkpoint. Work through the small example first; then implement the idea with your own tests.
+
+## Measurable learning outcomes
+
+- Choose a list or dictionary for a task and justify it
+- Iterate and aggregate without mutating the source
+- Group records by a key
+
+## Prerequisites
+
+Complete DAY-010, DAY-011 before beginning. You need Python 3 and a terminal.
+
+## Key vocabulary
+
+| Term | Plain-language meaning | Precise meaning |
+|---|---|---|
+| list | An ordered group of items. | A mutable Python sequence indexed by position. |
+| dictionary | A collection that looks up values by key. | A mutable mapping from hashable keys to values. |
+| aggregation | Combining many records into a summary. | A computation that reduces a collection into totals or grouped results. |
+| grouping | Putting records with the same key together. | Partitioning records by a shared attribute such as category. |
+
+## First-principles explanation
+
+A list stores an ordered sequence of values. It is useful when the program must preserve order or process every item. A dictionary stores key-value pairs and is useful when a program needs to find a value by a key, such as a category name. Aggregation combines multiple records into a smaller summary. For example, a program can walk through transaction records and add each amount to the total for that record's category. The dictionary begins empty; when a category appears for the first time, its total begins at zero. Each matching record updates the total. Avoid changing a list while iterating over it because removing an item can shift later items and cause the loop to skip work. A safer approach is to build a new collection and leave the original input unchanged.
+
+## Visual model
+
+```mermaid
+flowchart TD
+    A["Transaction list"] --> B["Read next record"]
+    B --> C["Find its category key"]
+    C --> D["Add amount to category total"]
+    D --> E{"More records?"}
+    E -->|Yes| B
+    E -->|No| F["Return summary dictionary"]
+```
+
+## Small example
+
+```python
+totals = {}
+for category, amount in [("food", 500), ("food", 250)]:
+    totals[category] = totals.get(category, 0) + amount
+print(totals["food"])
+# Expected output: 750
+```
+
+**Expected output**
+
+```text
+750
+```
+
+## Learning plan
+
+| Time | Activity | Evidence |
+|---|---|---|
+| 30 min | Recall prerequisite concepts | Three written predictions |
+| 60 min | Work through the small example | Command and observed output |
+| 90 min | Guided implementation | Working functions |
+| 90 min | Independent challenge | Tests and acceptance evidence |
+| 30 min | Review and explain-back | Learning note |
+
+## Guided implementation
+
+1. Create a small list with repeated and different categories.
+2. Implement grouping and category totals using a dictionary.
+3. Test empty input and confirm the original records do not change.
+
+Run the lesson package tests from this folder:
+
+```bash
+PYTHONPATH=solution python -m unittest discover -s tests -v
+```
+
+## Independent challenge
+
+**Acceptance criteria**
+
+- Acceptance criteria: repeated categories combine into one total and different categories remain separate.
+- The functions return new collections and leave the input list and records unchanged.
+
+## Testing and debugging
+
+Test a normal case, an invalid case and a boundary case. If a result is wrong, reproduce it with the smallest input, record the output, state one hypothesis and use a focused print or breakpoint to debug the responsible step. Change one thing at a time, rerun the failing case and then run the regression tests.
+
+## Common mistakes
+
+| Symptom | Likely cause | Correction | Verification |
+|---|---|---|---|
+| Output differs from the hand trace | A step or assumption was skipped | Record intermediate values | Repeat the same input |
+| A test depends on a previous test | Shared mutable state | Pass values explicitly or return new values | Run tests in a different order |
+| Boundary input behaves unexpectedly | The rule was not defined precisely | State the inclusive/exclusive or empty-input rule | Add a boundary test |
+
+## Retrieval and explain-back
+
+- When is a dictionary more useful than a list?
+- Why can removing items during iteration skip values?
+- How does a grouping key decide which records belong together?
+
+## Completion criteria
+
+- [ ] I can explain the concept in my own words.
+- [ ] I completed the guided implementation.
+- [ ] I met the independent challenge acceptance criteria.
+- [ ] I tested normal, invalid and boundary inputs.
+- [ ] I recorded a failure, hypothesis, correction and regression result.
+
+## Assessment evidence
+
+**Pass rule:** all stated outcomes must have observable evidence, and the normal, invalid and boundary tests must pass. A copied solution or screenshot alone is not sufficient; the learner must explain the result and adapt it to a changed input.
+
+## Project connection
+
+P-001 and P-001:M-01 — Produces the per-category totals P-001 displays.
+
+## References and verification
+
+| Source | Version / date | Use |
+|---|---|---|
+| Python official documentation — https://docs.python.org/ | Python 3.13.7 compatibility target; reference snapshot 2026-12-16 | Confirm language and standard-library behaviour; this authoring pass does not claim runtime verification. |
+| Python tutorial — https://docs.python.org/3/tutorial/ | Same baseline; not independently re-verified in this authoring pass | Read the linked concept section after the lesson. |
+
+## Transfer to the next build
+
+**build_context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
+
+**project_application:** Produces the per-category totals P-001 displays.
+
+**transfer_from:** Prior build: DAY-010, DAY-011
+
+**transfer_to:** DAY-014 - Review and integration - programming logic
+
+**recall_prompts:**
+- When is a dictionary better than a list?
+- Why avoid mutating while iterating?
+- How do you group records by a key?
+
+**integration_checkpoint:** Commit the aggregation; DAY-014 reviews the logic end to end.
+
+**failure_experiment:** Mutate a list while iterating it and explain the skipped or repeated elements.
+
+## Git checkpoint
+
+```bash
+git add .
+git commit -m "learn: complete DAY-013 practice"
+```

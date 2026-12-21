@@ -70,7 +70,7 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart TD
     A[Transaction list] --> B[Read one transaction]
     B --> C[Get category key]
@@ -79,7 +79,7 @@ flowchart TD
     E --> F{More records?}
     F -->|Yes| B
     F -->|No| G[Return grouped totals]
-~~~
+```
 
 Text equivalent: Visit each record once, use its category as a dictionary key, add its amount to that category's total, and return the new mapping.
 
@@ -116,9 +116,9 @@ food=150, travel=250
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 
 Group transactions by category with a dictionary and compare the result with a list-based version. Implement functions that return new collections.
@@ -144,9 +144,9 @@ Acceptance criteria:
 Test empty input, one category and several categories. Assert that the original list and dictionaries are unchanged. Mutate a list while iterating in a disposable example and record the skipped or repeated elements.
 
 Run:
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-and-mathematics/day-013/tests -v
-~~~
+```
 
 For a wrong aggregate, inspect one group at a time. Compare the input rows, selected rows and calculated total. Do not debug only from the final number.
 

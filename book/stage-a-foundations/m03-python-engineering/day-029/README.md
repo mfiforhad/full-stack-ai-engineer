@@ -14,16 +14,16 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "P-001 - Python engineering; module M03; milestone P-001:M-02."
-project_application: "Extends the P-001 validated Python module with context managers and resources."
+build_context: "P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02"
+project_application: "Ensures P-001 ledger and report files are closed reliably and their encoding is explicit."
 transfer_from: "Prior build: DAY-028"
-transfer_to: "P-001:M-02"
+transfer_to: "P-001:M-02 - Validated, tested, packaged Python module"
 recall_prompts:
-  - "What is the main contract or behaviour introduced in this lesson?"
-  - "Which failure case did your tests cover, and how did you diagnose it?"
-  - "How does this day's work improve the P-001 Python module?"
-integration_checkpoint: "Commit the DAY-029 implementation and tests; keep the public interface stable for DAY-030."
-failure_experiment: "Introduce one deliberate defect described in the lesson, observe the failing test or runtime behaviour, then restore the correct implementation."
+  - "When does __exit__ run?"
+  - "Why should a file encoding be explicit?"
+  - "Why is a missing file different from an empty file?"
+integration_checkpoint: "Commit file helpers and tests; DAY-030 streams records without materializing a complete input list."
+failure_experiment: "Return from inside a manually opened file operation before closing the handle; refactor to a with block and prove the file can be reopened."
 ---
 
 # DAY-029 — Context managers and resources
@@ -36,9 +36,9 @@ A context manager gives a resource a clear lifetime. The `with` block marks wher
 
 ## 2. Measurable learning outcomes
 
-- Open text files with a context manager and an explicit encoding.
-- Explain how the with statement guarantees cleanup when an exception occurs.
-- Implement reliable read and write helpers without swallowing file errors.
+- Use a context manager and explicit encoding to open text files
+- Explain how the with statement guarantees cleanup when an exception occurs
+- Implement reliable read and write helpers without swallowing file errors
 
 ## 3. Prerequisites
 
@@ -128,33 +128,31 @@ Write `write_report_atomically(path, lines)`: write to a temporary file in the s
 
 Your challenge is independent work. Record the assumptions you made, the test cases you chose and one design alternative you rejected. The reference solution is evidence of one acceptable approach, not the only possible implementation.
 
+**Acceptance criteria**
+- The new function or module passes the documented tests for normal, invalid and boundary inputs.
+- The independent implementation preserves the public interface and does not mutate caller-owned data unexpectedly.
+
 ## 11. Testing and debugging
 
-Test UTF-8 content such as Café, an empty file, multiple lines, a missing file and a simulated exception during writing. Verify that the original report remains unchanged if the atomic-write operation fails before replacement. Do not assert operating-system-specific file-lock behavior. Confirm the helper does not return a live file object.
+Test normal reads and writes, invalid paths, boundary cases such as an empty file and a one-line file, UTF-8 content, missing files and exceptions during writing. Reproduce a failure with a temporary directory. State a hypothesis about the resource lifetime, then debug the with-block boundary and rerun the tests.
 
-Run:
-
-```bash
-python -m unittest discover -s book/stage-a-foundations/m03-python-engineering/day-029/tests -v
-```
-
-When a test fails, read the assertion and traceback, reproduce the smallest failing case, inspect the value at the function boundary and change one thing at a time. Never weaken a test simply to make the suite green.
+Use the tests as a debugging tool, not merely as a final checkbox. Record the failing input, expected result, actual result and the smallest correction.
 
 ## 12. Common mistakes
 
-- Opening a file and forgetting to close it on an early return.
-- Assuming a with block suppresses every exception; cleanup and suppression are separate behaviours.
-- Relying on a platform default encoding.
-- Returning a live handle when the caller only needs parsed rows.
-- Replacing a missing file with an empty result and hiding the difference between missing and empty.
-- Confusing atomic replacement with context-manager cleanup.
+| Symptom | Likely cause | Repair | Verification |
+|---|---|---|---|
+| A call returns an unexpected value. | The caller supplied arguments in the wrong order or with the wrong type. | Check the function contract and prefer keyword arguments for ambiguous values. | Add a test for the exact call. |
+| Importing a helper starts the application. | Work runs at module top level. | Move work into main() and use the __main__ guard. | Import the module while capturing standard output. |
+| A file or iterator behaves differently on a second use. | The resource or iterator has already been consumed or closed. | Make lifetime and one-pass behaviour explicit. | Test exhaustion and reopen the source deliberately. |
+| An invalid row disappears without explanation. | A broad exception handler hides the failure. | Catch only expected domain errors and report rejected rows. | Assert the exception type and rejection details. |
 
 ## 13. Retrieval and explain-back
 
-1. Explain the central concept without reading the lesson.
-2. Trace one concrete input through the visual model.
-3. Name one incorrect approach and explain why it fails.
-4. Describe how this day's implementation is used by P-001.
+1. What is the key contract or protocol introduced in this lesson?
+2. Which normal, invalid and boundary case did your tests cover?
+3. What failure did you reproduce, what was your hypothesis, and how did you debug it?
+4. How does the result improve the P-001 module?
 
 ## 14. Completion criteria
 
@@ -169,17 +167,34 @@ When a test fails, read the assertion and traceback, reproduce the smallest fail
 
 Submit the read/write helpers, tests for normal and exceptional exits, and a short explanation of the context-manager protocol. Your test evidence must show that errors remain visible and the helper does not leak file ownership to its caller.
 
+**Observable pass rule:** Pass only when the implementation meets every stated acceptance criterion, all supplied tests pass, and the learner can explain one invalid-input path without reading the solution.
+
 ## 16. Project connection
 
 The work contributes to **P-001 Personal Finance Manager, milestone P-001:M-02 — Validated, tested, packaged Python module**. Keep the interface small and testable; later project work will reuse these functions rather than rewriting the same behaviour.
 
 ## 17. References and verification
 
-See `resources.md` for official Python documentation.
+Use the official references in `resources.md` before relying on third-party tutorials.
+
+| Source | Version or section | Why it is relevant |
+|---|---|---|
+| docs.python.org | Python 3.13.7 documentation | Defines the language and standard-library behaviour used in this lesson. |
+
+Reference baseline checked: Python 3.13.7 documentation, 2026-12-16.
 
 ## 18. Transfer to the Next Build
 
-The file helpers now close resources predictably. DAY-030 replaces whole-file loading with iterators and generators so large transaction files can be processed one record at a time.
+
+
+**Canonical transfer metadata**
+- Build context: P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
+- Project application: Ensures P-001 ledger and report files are closed reliably and their encoding is explicit.
+- Transfer from: Prior build: DAY-028
+- Transfer to: P-001:M-02 - Validated, tested, packaged Python module
+- Recall prompts: When does __exit__ run? | Why should a file encoding be explicit? | Why is a missing file different from an empty file?
+- Integration checkpoint: Commit file helpers and tests; DAY-030 streams records without materializing a complete input list.
+- Failure experiment: Return from inside a manually opened file operation before closing the handle; refactor to a with block and prove the file can be reopened.
 
 ## 19. Git checkpoint
 

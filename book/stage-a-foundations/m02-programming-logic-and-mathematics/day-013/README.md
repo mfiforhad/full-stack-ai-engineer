@@ -4,11 +4,11 @@ title: "Collections, iteration and aggregation"
 stage: A
 module: 2
 mandatory_disciplines: []
-prerequisites: [DAY-010, DAY-011]
+prerequisites: ["DAY-010","DAY-011"]
 lesson_type: practice
-related_projects: [P-001:M-01]
-practical_exercises: [LAB-013]
-assessment_ids: [A-002]
+related_projects: ["P-001","P-001:M-01"]
+practical_exercises: ["LAB-013"]
+assessment_ids: ["A-002"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -23,7 +23,7 @@ recall_prompts:
   - "Why avoid mutating while iterating?"
   - "How do you group records by a key?"
 integration_checkpoint: "Commit the aggregation; DAY-014 reviews the logic end to end."
-failure_experiment: "Mutate a list while iterating it and explain why elements may be skipped or repeated."
+failure_experiment: "Mutate a list while iterating it and explain the skipped or repeated elements."
 ---
 
 # DAY-013 — Collections, iteration and aggregation
@@ -196,12 +196,13 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
 - **Project application:** Produces the per-category totals P-001 displays.
-
 - **Transfer from:** Prior build: DAY-010, DAY-011
+- **Transfer concept:** aggregation
+- **Transfer reason:** DAY-014's integration review traces the aggregation built here.
 - **Transfer to:** DAY-014 - Review and integration - programming logic
 - **Recall prompts:** When is a dictionary better than a list? | Why avoid mutating while iterating? | How do you group records by a key?
 - **Integration checkpoint:** Commit the aggregation; DAY-014 reviews the logic end to end.
-- **Failure experiment:** Mutate a list while iterating it and explain why elements may be skipped or repeated.
+- **Failure experiment:** Mutate a list while iterating it and explain the skipped or repeated elements.
 
 ## 19. Git checkpoint
 

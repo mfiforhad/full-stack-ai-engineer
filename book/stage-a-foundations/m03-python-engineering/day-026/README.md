@@ -179,6 +179,8 @@ Use the tests as a debugging tool, not merely as a final checkbox. Record the fa
 
 Submit the function module, tests for normal and invalid inputs, two independent category reporters and a short explanation of local scope versus a closure. A reviewer should be able to call each function without reading its implementation and predict its output from the contract.
 
+This work contributes evidence to module assessment **A-003**.
+
 **Observable pass rule:** Pass only when the implementation meets every stated acceptance criterion, all supplied tests pass, and the learner can explain one invalid-input path without reading the solution.
 
 ## 16. Project connection

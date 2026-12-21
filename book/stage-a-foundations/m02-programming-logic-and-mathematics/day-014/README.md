@@ -88,6 +88,8 @@ Complete LAB-014 with a hand trace, integrated program output, one located defec
 
 ## Context — the problem
 
+**Canonical day-map title:** Review and integration - programming logic
+
 This lesson advances the M02 programming-logic sequence. It reuses the earlier transaction model and prepares the next lesson or integration checkpoint. Work through the small example first; then implement the idea with your own tests.
 
 ## Measurable learning outcomes
@@ -107,6 +109,8 @@ Complete DAY-012, DAY-013 before beginning. You need Python 3 and a terminal.
 | algorithm | A repeatable set of steps for a problem. | A finite procedure that maps inputs to outputs. |
 | trace | A record of values as a program runs. | A stepwise account of execution and intermediate state. |
 | decomposition | Splitting a large task into smaller parts. | Separating a problem into components with clear responsibilities. |
+
+| integration | Combining several steps into one working flow. | A system-level check that validates components and their data contracts together. |
 
 ## First-principles explanation
 

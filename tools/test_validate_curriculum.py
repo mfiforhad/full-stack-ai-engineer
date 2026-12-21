@@ -469,8 +469,8 @@ class CurriculumValidatorTests(unittest.TestCase):
 
     def test_rejects_prev_day_fallback(self) -> None:
         fields, rows = self.read_csv("reference/DAY-MAP.csv")
-        target = next(row for row in rows if row["day_id"] == "DAY-026")
-        target["prerequisite_day_ids"] = "DAY-025"
+        target = next(row for row in rows if row["day_id"] == "DAY-031")
+        target["prerequisite_day_ids"] = "DAY-030"
         self.write_csv("reference/DAY-MAP.csv", fields, rows)
         code, output = self.run_validator("--planned")
         self.assertEqual(code, 1)

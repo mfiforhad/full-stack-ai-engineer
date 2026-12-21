@@ -101,6 +101,10 @@ with path.open("r", encoding="utf-8") as handle:
 
 Expected output: `Food,450,A1`. Both handles are closed when their blocks finish.
 
+
+```text
+Food,450,A1
+```
 ## 8. Five-hour learning plan
 
 | Time | Activity | Evidence |
@@ -136,7 +140,7 @@ Your challenge is independent work. Record the assumptions you made, the test ca
 
 Test normal reads and writes, invalid paths, boundary cases such as an empty file and a one-line file, UTF-8 content, missing files and exceptions during writing. Reproduce a failure with a temporary directory. State a hypothesis about the resource lifetime, then debug the with-block boundary and rerun the tests.
 
-Use the tests as a debugging tool, not merely as a final checkbox. Record the failing input, expected result, actual result and the smallest correction.
+When a test fails, reproduce the smallest failing input, state a hypothesis, debug the relevant boundary and rerun the test. Record expected and actual results.
 
 ## 12. Common mistakes
 

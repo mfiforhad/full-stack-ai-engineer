@@ -137,6 +137,8 @@ Complete LAB-003. Submit the input log, report, exact command, shell name and ex
 
 ## Context — the problem
 
+**Canonical day-map title:** Terminal and shell fundamentals
+
 Use a terminal to run commands, combine their output and detect failure without guessing. This lesson is part of the sequenced foundation stage. Use the prerequisite work already completed; do not skip the small observations and jump straight to the reference solution.
 
 ## Measurable learning outcomes

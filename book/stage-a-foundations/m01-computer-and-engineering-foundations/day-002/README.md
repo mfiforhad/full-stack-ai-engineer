@@ -114,9 +114,9 @@ The five hours are a planning budget, not a reason to rush. If you need longer, 
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 **Goal:** Build a project tree, move a sample file using both absolute and relative paths, and write a path helper that resolves a project data file without depending on the shell's current directory.
 

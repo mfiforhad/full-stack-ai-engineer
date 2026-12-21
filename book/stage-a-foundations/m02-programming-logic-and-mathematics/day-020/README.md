@@ -26,7 +26,7 @@ integration_checkpoint: "Commit the P-001:M-01 deliverable; M03 packages it."
 failure_experiment: "Remove the rounding policy and show which gate check fails."
 ---
 
-# DAY-020 — Module gate: programming logic and mathematics
+# DAY-020 — Module gate - programming logic and mathematics
 
 ## 1. Context — the problem
 
@@ -36,7 +36,7 @@ You have practised types, conditions, loops, functions, invariants, collections,
 
 - Demonstrate correct logic, edge cases, precision and statistics without assistance.
 - Defend every numeric policy choice.
-- Pass the M02 gate.
+- Demonstrate independent competence by passing the M02 practical gate.
 
 ## 3. Prerequisites
 
@@ -56,13 +56,15 @@ You have practised types, conditions, loops, functions, invariants, collections,
 
 ## 5. First-principles explanation
 
-A module gate checks whether you can transfer the ideas to a new problem. You should be able to read an unfamiliar input, identify its types, trace the logic, state invariants, choose an algorithm, calculate money under an explicit policy and summarize data without misleading the reader. Each claim needs evidence. A test result supports one behaviour; a hand calculation independently checks a numeric result; an explain-back shows that you understand why the implementation works. If a critical criterion fails, the correct outcome is remediation and a fresh retest, not a softened rubric.
+A module gate checks whether you can transfer the ideas to a new problem. The title of this lesson is Module gate - programming logic and mathematics, and the assessment uses an unseen task. You should be able to read an unfamiliar input, identify its types, trace the logic, state invariants, choose an algorithm, calculate money under an explicit policy and summarize data without misleading the reader. Each claim needs evidence. A test result supports one behaviour; a hand calculation independently checks a numeric result; an explain-back shows that you understand why the implementation works. If a critical criterion fails, the correct outcome is remediation and a fresh retest, not a softened rubric.
 
 
 
 The gate is a decision based on evidence, not on the number of hours spent. The learner should be able to explain the input model, identify invalid states, justify the algorithm, state the rounding and currency policy, and interpret the statistical output. A structural checker can confirm that evidence files exist, while an assessor checks whether the evidence is correct and independent. A failed criterion should lead to a focused practice plan and a new unseen task. Record the result, assessor and date only after a real human decision.
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
+
+### Visual model
 
 ~~~mermaid
 flowchart TD
@@ -111,6 +113,13 @@ True
 The assessment may take longer than the planning block if the learner needs remediation. Do not lower the pass standard to fit the clock.
 
 ## 9. Guided implementation
+
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 
 Run the gate checklist: invariants, edge cases, money precision and a statistical summary. Assemble the P-001:M-01 deliverable: CLI finance logic with decimal money and summary math.
 
@@ -185,7 +194,10 @@ A-002: submit the CLI finance logic, full tests, invariant table, pseudocode/tra
 **Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
-Completes P-001:M-01 (CLI finance logic with decimal money and summary math). The next milestone packages the validated logic into a reusable Python module.
+Completes P-001:M-01 (CLI finance logic with decimal money and summary math).
+Project ID(s): P-001
+Milestone: P-001:M-01
+
 
 ## 17. References and verification
 

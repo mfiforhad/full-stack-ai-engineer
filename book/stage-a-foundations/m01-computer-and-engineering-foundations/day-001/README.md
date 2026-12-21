@@ -148,6 +148,9 @@ Follow one Python script from its saved source to its visible output. The goal i
 
 When a person runs a Python script, several different parts of the computer cooperate. The source file is stored as bytes on a persistent device. The shell asks the operating system to start the Python interpreter as a process. The interpreter reads the source and creates runtime objects in memory. The CPU executes machine instructions produced by the interpreter and runtime; it does not directly understand Python text. The operating system schedules the process and controls access to memory, files and devices. A process has its own virtual address space and protected resources. This is why one ordinary process cannot simply read another process's private memory. The model is intentionally simplified: caches, libraries, system calls, scheduling and storage hardware add more layers. Use it to locate a failure, not to claim that execution is only five steps.
 
+
+A real execution also involves a scheduler choosing which process gets CPU time, a kernel mediating privileged operations, and system calls requesting services. Virtual addresses are translated through page tables; registers hold immediate working values; stacks hold call frames; heaps hold dynamically created objects. Caches keep recently used instructions and data close to the processor. File descriptors identify open streams, while buffers reduce repeated device access. A context switch saves one process's execution state and restores another's. These mechanisms explain why the five-part diagram is a useful map but not a literal hardware trace.
+
 ## Visual model
 
 The diagram shows the main idea in a small number of steps. It is a learning model, not a complete map of every internal operation.

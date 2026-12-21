@@ -17,9 +17,9 @@
 
 | Artifact layer | Baseline | Evidence / interpretation |
 |---|---:|---|
-| Day-plan rows with authored activity text | 25 / 430 | DAY-001…DAY-025. This is planning content, not 25 complete lesson folders. |
-| Planned day rows | 405 / 430 | DAY-026…DAY-430. |
-| Complete lesson folders | 25 / 430 | M01/M02 DAY-001…DAY-020 packages now exist and are linked in the generated day map; M03 pilot DAY-021…DAY-025 remains. All 25 are still NOT_REVIEWED. |
+| Day-plan rows with authored activity text | 30 / 430 | DAY-001…DAY-030. Planning content is counted separately from complete lesson folders. |
+| Planned day rows | 400 / 430 | DAY-031…DAY-430. |
+| Complete lesson folders | 30 / 430 | M01/M02 DAY-001…DAY-020 and M03 DAY-021…DAY-030 packages now exist and are linked in the day map. All 30 are still NOT_REVIEWED. |
 | Project specifications | 0 / 12 | Project IDs and milestone plan exist; project-spec packages are not delivered. |
 | Module assessment packages | 3 / 33 | A-001 (M01), A-002 (M02) and A-003 (M03) have draft packages; 30 module gates remain. |
 | Human-approved lesson packages | 0 | Pilot lesson review state is NOT_REVIEWED. |
@@ -38,18 +38,27 @@ Recompute this table from the repository before every release or major batch. Do
 - CI run `50702133475` on commit `8fb15797f533c58902796166ff5c4178064e6205` passed. Evidence: 113 validator unit tests; 25 authored lesson test suites; 25 lab test suites; generator plan-model check; generated-artifact synchronization; planned-artifact validation; authored metadata validation; and automatic curriculum validation. The preceding run had exposed and led to correction of the LAB-002 nested hidden-file expectation and stale generated outcomes.
 - All 20 lessons remain `NOT_REVIEWED`; technical verification and independent human review are outstanding.
 
+## Latest batch evidence — DAY-026…DAY-030
+
+- Authored five complete M03 lesson packages: function interfaces and scope; modules, packages and imports; exceptions and error handling; context managers and resources; iterators and generators.
+- Each package includes a learner-facing lesson, starter code, separate reference solution, unit tests and official Python documentation links.
+- Authored companion LAB-026…LAB-030 with task instructions, starter code, reference solutions and independent tests.
+- Added canonical DAY_CONTENT entries to `tools/generate_curriculum_plan.py` with learning outcomes, guided builds, practical activities, independent challenges, test plans, failure experiments, assessment evidence, project transfer, prerequisites and lesson paths.
+- Synchronized the five corresponding DAY-MAP rows. Prerequisite order now makes the M03 sequence explicit: DAY-025 → DAY-026 → DAY-027 → DAY-028 → DAY-029 → DAY-030, with DAY-030 also reusing DAY-023 sequence knowledge.
+- All five lessons remain `NOT_REVIEWED`. The code and lesson packages have not yet received independent technical or pedagogical approval.
+
 ## Workstream register
 
 | ID | Workstream | State | Closure evidence |
 |---|---|---|---|
 | R-01 | Milestone overlap validator defect (DEFECT-25) | FIXED — PR #1 | `MILESTONE_OVERLAP` validator check, negative regression test and 55-milestone registry audit. |
-| R-02 | Plan-authored vs lesson-package status reconciliation | IN_PROGRESS | Added `--delivery-audit` to count authored day plans separately from complete lesson packages; it errors when an AUTHORED day has no declared package or a declared package lacks README/resources/starter/solution/tests. DAY-001…DAY-020 are now authored as complete packages and linked by generator-owned `lesson_path`; remaining: reconcile all 430 day states. |
+| R-02 | Plan-authored vs lesson-package status reconciliation | IN_PROGRESS | Added `--delivery-audit` to count authored day plans separately from complete lesson packages; it errors when an AUTHORED day has no declared package or a declared package lacks README/resources/starter/solution/tests. DAY-001…DAY-030 are now authored as complete packages and linked by generator-owned `lesson_path`; remaining: reconcile all 430 day states. |
 | R-03 | Output-manifest reconciliation | IN_PROGRESS | Added `--manifest-audit` to check every explicit inline-code file deliverable, report missing paths, and compare complete lesson packages, project specs, assessment folders and lab packages against registry/traceability counts. Remaining: encode and verify wildcard/collection deliverables (project milestones and operational artifacts) and distinguish placeholders from completed artifacts. |
 | R-04 | Source audit and requirement approval | OPEN | Every authoritative source and agent-spec document has extracted requirements, evidence-backed mappings, conflict disposition, named reviewer and date. |
 | R-05 | C-006 Kubernetes outcome | BLOCKED_OWNER_DECISION | OLD-221 maps to a dedicated, prerequisite-appropriate Kubernetes lesson and assessment, or a documented owner-approved substitute; conservation evidence and generator agree. |
 | R-06 | Full 430-day prerequisite and concept-depth audit | OPEN | All concepts have first-introduction, guided, independent and professional-application evidence; no hidden prerequisite or unjustified transfer. |
 | R-07 | Beginner-readiness and teaching-quality review | IN_PROGRESS | DAY-001…DAY-020 were expanded with first-principles explanations, vocabulary, Mermaid models, runnable examples, guided implementation, acceptance criteria, debugging, misconceptions, retrieval, completion criteria and assessment evidence. Automated structural checks still need a fresh passing run; independent pedagogical review remains open. |
-| R-08 | Lesson authoring | IN_PROGRESS | DAY-001…DAY-020 now have full structured lesson bodies plus lesson-local starter/solution/tests; each path remains linked by the generator-owned DAY-MAP.csv. DAY-021…DAY-025 M03 pilot remains. Total complete packages: 25/430, all NOT_REVIEWED. Closure still requires 430 complete packages, technical/pedagogical checks and human review. |
+| R-08 | Lesson authoring | IN_PROGRESS | DAY-001…DAY-030 now have full structured lesson bodies plus lesson-local starter/solution/tests; each path remains linked by the generator-owned DAY-MAP.csv. Total complete packages: 30/430, all NOT_REVIEWED. Closure still requires 430 complete packages, technical/pedagogical checks and human review. |
 | R-09 | Lab authoring | IN_PROGRESS | LAB-001…LAB-020 now have learner briefs, starter, separate solution and tests. Remaining labs and full reproducibility review are open. |
 | R-10 | Project specifications | OPEN | 12 complete project specs, including business requirements, domain model, architecture, milestones, security/privacy, test strategy and rubric. |
 | R-11 | Project implementation and operational evidence | OPEN | All 12 projects have staged implementations, tests, fixtures, runbooks, deployment/recovery evidence and project-defense artifacts. |

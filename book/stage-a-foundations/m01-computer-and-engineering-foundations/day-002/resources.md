@@ -1,17 +1,19 @@
 # DAY-002 resources
 
-## Primary references
+## Primary reference
 
-- [Python command-line documentation](https://docs.python.org/3/library/pathlib.html): use the official documentation to understand the command or API used in this lesson.
-- [Python pathlib documentation](https://docs.python.org/3/library/pathlib.html): file paths and filesystem operations used by the exercises.
-- [Python unittest documentation](https://docs.python.org/3/library/unittest.html): run and understand the provided tests.
-- [Python venv documentation](https://docs.python.org/3/library/venv.html): isolated Python environments (relevant to the setup sequence).
+- [Python pathlib](https://docs.python.org/3/library/pathlib.html)
 
-## How to use these references
+## How to use this reference
 
-1. Read the lesson first so you know what question you are trying to answer.
-2. Use the official reference to confirm a command's exact behaviour.
-3. Try the smallest example in your own environment.
-4. Record the Python and shell versions you used with your test output.
+1. Read the lesson first and write down the question you need the reference to answer.
+2. Open the relevant section; do not try to read the entire documentation site.
+3. Run the smallest example from the lesson in your own environment.
+4. Record the exact command, version and observed result when behaviour can vary by operating system or runtime.
 
-No third-party package is required for the lesson's Python unit tests. The Bash exercise requires Bash; on Windows use Git Bash or WSL. These materials are not yet independently version-verified or human-reviewed.
+## Additional course material
+
+- [Python tutorial](https://docs.python.org/3/tutorial/index.html) — use the section linked from the lesson for the concept being practised.
+- [Python standard library reference](https://docs.python.org/3/library/) — confirm the exact behaviour of standard-library functions used in the starter and solution.
+
+These references support the lesson; they do not replace its explanations or guided practice. The package is drafted and has not yet received independent technical or pedagogical approval.

@@ -92,6 +92,8 @@ Commit the M02 deliverable: CLI finance logic with exact money handling and summ
 
 ## Context — the problem
 
+**Canonical day-map title:** Module gate - programming logic and mathematics
+
 This lesson advances the M02 programming-logic sequence and prepares the learner to apply numeric reasoning in P-001. Work through the small example first; then implement the idea with tests and a hand calculation.
 
 ## Measurable learning outcomes

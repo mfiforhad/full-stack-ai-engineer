@@ -36,7 +36,7 @@ You will create a ledger module for data operations, a reporting module for pres
 
 ## 2. Measurable learning outcomes
 
-- Organize related finance functions into modules with clear responsibilities
+- Create separate modules for finance functions with clear responsibilities
 - Use a public function without triggering the program's command-line entry point
 - Explain module search paths, package boundaries and how to avoid circular imports
 
@@ -174,6 +174,8 @@ When a test fails, reproduce the smallest failing input, state a hypothesis, deb
 ## 15. Assessment evidence
 
 Submit the three-module application, its dependency diagram, tests for imports and entry-point behavior, and a short note explaining the module search path. The program must run from the documented project root and importing its modules must not unexpectedly start the report.
+
+This work contributes evidence to module assessment **A-003**.
 
 **Observable pass rule:** Pass only when the implementation meets every stated acceptance criterion, all supplied tests pass, and the learner can explain one invalid-input path without reading the solution.
 

@@ -1098,7 +1098,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Module:** M03 - Python engineering
 - **Authoring status:** AUTHORED
 - **Main learning objective:** Design function interfaces and avoid scope pitfalls.
-- **Specific learning outcomes:** Define a function with required positional parameters and a deliberate default argument | Choose positional and keyword calls so that values cannot be confused | Explain local scope and use a closure to create a reusable category-specific report function
+- **Specific learning outcomes:** Create a function with required positional parameters and a deliberate default argument | Choose positional and keyword calls so that values cannot be confused | Explain local scope and use a closure to create a reusable category-specific report function
 - **Prerequisites:** DAY-025
 - **Mandatory disciplines:** none
 - **Disciplines introduced:** none
@@ -1242,7 +1242,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Transfer to:** P-001:M-02 - Validated, tested, packaged Python module
 - **Recall prompts:** When does __exit__ run? | Why should a file encoding be explicit? | Why is a missing file different from an empty file?
 - **Integration checkpoint:** Commit file helpers and tests; DAY-030 streams records without materializing a complete input list.
-- **Failure experiment:** Return from inside a manually opened file operation before closing the handle; refactor to a with block and prove the file can be reopened.
+- **Failure experiment:** Remove the with block, observe the file remains open after an early return, then restore the context manager and verify the handle is released.
 
 #### DAY-030 - Iterators and generators
 
@@ -1280,7 +1280,7 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Transfer to:** DAY-031 - Review and integration - Python structure
 - **Recall prompts:** What does next() return when an iterator is exhausted? | When does a generator function execute its body? | Why can a one-pass iterator not be restarted?
 - **Integration checkpoint:** Commit the streaming helpers and tests; DAY-031 integrates functions, modules, errors, files and iteration into the Python structure review.
-- **Failure experiment:** Replace yield with a list-building implementation and compare peak memory behaviour conceptually; then make take consume one extra item and fix its stopping boundary.
+- **Failure experiment:** Replace yield with a list-building implementation and observe the eager allocation; then make take consume one extra item, observe the extra source read and restore the stopping boundary.
 
 #### DAY-031 - Review and integration - Python structure
 

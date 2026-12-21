@@ -56,7 +56,7 @@ A monthly spending report needs summaries, but one unusual transaction can make 
 
 ## 5. First-principles explanation
 
-A dataset is a collection of observations. A sample is the subset you actually measured; it may not represent every possible transaction or every future month. The mean is the sum divided by the number of values. The median is the middle value after sorting; for an even count it is the average of the two middle values. Variance measures how spread out values are around the mean. This lesson calculates population variance for the values provided: sum of squared distances from the mean divided by N. Sample variance uses N-1 and answers a different estimation question. A large unusual value can pull the mean upward while the median remains closer to the middle observation.
+A dataset is a collection of observations. A distribution describes how those values are spread across the possible range, including clusters, gaps and unusually frequent values. A sample is the subset you actually measured; it may not represent every possible transaction or every future month. The mean is the sum divided by the number of values. The median is the middle value after sorting; for an even count it is the average of the two middle values. Variance measures how spread out values are around the mean. This lesson calculates population variance for the values provided: sum of squared distances from the mean divided by N. Sample variance uses N-1 and answers a different estimation question. A large unusual value can pull the mean upward while the median remains closer to the middle observation.
 
 A statistic is a summary of a dataset, not a replacement for the data. Always state what was measured, which records were included and what the statistic can or cannot tell you.
 
@@ -65,6 +65,8 @@ A statistic is a summary of a dataset, not a replacement for the data. Always st
 Statistics summarize a dataset, but each statistic answers a different question. The mean uses every value and is sensitive to unusually large or small observations. The median depends on sorted position and is more resistant to extreme values. Variance measures squared spread around the mean, so its unit is squared; standard deviation returns to the original unit. Population variance divides by N for the complete set being described; sample variance typically divides by N-1 when estimating a larger population. State which definition is used and describe missing or empty observations.
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
+
+### Visual model
 
 ~~~mermaid
 flowchart TD
@@ -110,6 +112,13 @@ Expected output:
 | 15 min | Commit code and the report. | Git checkpoint. |
 
 ## 9. Guided implementation
+
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 
 Compute mean and median for a small ledger by hand, then compare with code and a skewed dataset. Implement population variance and state what happens for empty input.
 
@@ -179,6 +188,9 @@ A-002: submit hand calculations, code, tests and a note choosing the statistic t
 ## 16. Project connection
 
 Adds spending summaries to P-001.
+Project ID(s): P-001
+Milestone: P-001:M-01
+
 
 ## 17. References and verification
 

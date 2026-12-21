@@ -36,7 +36,7 @@ A finance record contains amounts, descriptions and counts. Choosing the wrong t
 
 - Choose correct types for money, counts and text.
 - Predict the result type of an expression before running it.
-- Explain assignment versus comparison.
+- Explain assignment versus comparison using concrete Python expressions and their resulting values.
 
 ## 3. Prerequisites
 

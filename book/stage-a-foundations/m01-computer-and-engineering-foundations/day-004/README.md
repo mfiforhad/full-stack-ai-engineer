@@ -106,15 +106,16 @@ project-isolated
 
 ## 9. Guided implementation
 
-Run the lesson checks from this lesson directory:
+Run the reproducible setup target and lesson checks from this lesson directory:
 
 ~~~bash
+make -f solution/Makefile setup
 python -m unittest discover -s tests -v
 ~~~
 
 1. Inspect `starter/environment_tools.py` and complete the two functions.
-2. Create an environment with `python -m venv .venv`.
-3. Activate it, check the interpreter and pip paths, then install the pinned test dependency in your own practice environment if needed.
+2. From the lesson root, run `make -f solution/Makefile setup` to create the virtual environment and install from the lock snapshot.
+3. Check the interpreter and pip paths selected by the Makefile.
 4. Capture the resolved packages with `python -m pip freeze --all > requirements.lock.txt`.
 5. Create a second environment and install from that snapshot with `python -m pip install -r requirements.lock.txt`. Compare the result and record the commands in README.
 6. Compare the package lists and run the tests. Record any platform-specific differences.

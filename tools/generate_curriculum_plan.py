@@ -2173,8 +2173,8 @@ DAY_CONTENT.update({
     "DAY-027": {
         "learning_objective": "Structure code into importable modules with clear boundaries.",
         "outcomes": [
-            "Split related finance functions into modules with clear responsibilities",
-            "Import a public function without triggering the program's command-line entry point",
+            "Create separate modules for finance functions with clear responsibilities",
+            "Use a public function without triggering the program's command-line entry point",
             "Explain module search paths, package boundaries and how to avoid circular imports",
         ],
         "guided": "Create ledger.py for data operations, reporting.py for presentation and main.py as the entry point; add an __init__.py package boundary and inspect imports from the repository root.",
@@ -2197,8 +2197,8 @@ DAY_CONTENT.update({
     "DAY-028": {
         "learning_objective": "Handle failures precisely without swallowing errors.",
         "outcomes": [
-            "Raise a specific exception when transaction input violates its contract",
-            "Catch only expected failures and preserve useful error context with exception chaining",
+            "Handle invalid transaction input with a specific domain exception",
+            "Explain how exception chaining preserves useful conversion context",
             "Choose between fail-fast loading and collecting rejected input records",
         ],
         "guided": "Implement InvalidTransactionError and a parser for category, integer cents and account ID; compare a strict loader with a safe loader that records rejected line numbers.",
@@ -2221,7 +2221,7 @@ DAY_CONTENT.update({
     "DAY-029": {
         "learning_objective": "Release files and connections reliably under failure.",
         "outcomes": [
-            "Open text files with a context manager and an explicit encoding",
+            "Use a context manager and explicit encoding to open text files",
             "Explain how the with statement guarantees cleanup when an exception occurs",
             "Implement reliable read and write helpers without swallowing file errors",
         ],

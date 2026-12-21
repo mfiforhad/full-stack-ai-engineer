@@ -92,6 +92,8 @@ Complete LAB-015 with pseudocode, a hand trace, implementation and tests for tie
 
 ## Context — the problem
 
+**Canonical day-map title:** Algorithms and step-by-step reasoning
+
 This lesson advances the M02 programming-logic sequence. It reuses the earlier transaction model and prepares the next lesson or integration checkpoint. Work through the small example first; then implement the idea with your own tests.
 
 ## Measurable learning outcomes

@@ -1,7 +1,19 @@
 # DAY-011 resources
 
-- [Python tutorial: defining functions](https://docs.python.org/3/tutorial/controlflow.html#defining-functions): parameters, return values and local variables.
-- [Python data model](https://docs.python.org/3/reference/datamodel.html): object and value behaviour.
-- [Python unittest](https://docs.python.org/3/library/unittest.html): repeatable tests and assertions.
+## Primary reference
 
-Record your Python version and test output. These lessons are authored but not independently reviewed.
+- [Python defining functions](https://docs.python.org/3/tutorial/controlflow.html#defining-functions)
+
+## How to use this reference
+
+1. Read the lesson and identify the exact behaviour you need to confirm.
+2. Open the linked section rather than reading the whole documentation site.
+3. Run a small example and compare its result with your hand prediction.
+4. Record assumptions, edge cases and the exact test command.
+
+## Additional course material
+
+- [Python tutorial](https://docs.python.org/3/tutorial/index.html)
+- [Python standard library reference](https://docs.python.org/3/library/)
+
+These references support the lesson; they do not replace its explanations or guided practice. The package is drafted and has not yet received independent technical or pedagogical approval.

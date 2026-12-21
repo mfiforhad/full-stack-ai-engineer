@@ -112,6 +112,9 @@ Complete DAY-012, DAY-013 before beginning. You need Python 3 and a terminal.
 
 An integrated program is a sequence of smaller operations that pass data from one step to the next. Each function should have a clear input and output so that the result can be checked at each boundary. A trace records those intermediate values. When the final report is wrong, comparing the trace with a hand calculation helps find the first incorrect step. The first mismatch is usually more useful than staring at the final output because later functions may only be carrying an earlier mistake forward. The order of operations also matters. Filtering before aggregation produces a different result from aggregating every record and filtering the totals afterward. Integration review therefore checks both the correctness of each function and the order in which the functions are connected. Tests should include empty input and malformed records, not only a successful example.
 
+
+An integration pipeline connects components through data contracts. Each boundary should make clear what shape of data it receives and what it returns. Intermediate values let you trace how input becomes output. If a report is wrong, compare expected and actual values at each boundary and find the first mismatch. Later steps may simply propagate an earlier defect. The order of operations is part of the algorithm: filtering before aggregation is not always equivalent to filtering an already aggregated result. Fixtures make test inputs repeatable; regression tests protect a correction from being lost in a later change. Integration review therefore checks individual functions, their contracts, their order and the complete data flow.
+
 ## Visual model
 
 ```mermaid

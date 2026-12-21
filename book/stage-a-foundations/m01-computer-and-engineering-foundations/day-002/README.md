@@ -7,8 +7,8 @@ mandatory_disciplines: []
 prerequisites: ["DAY-001"]
 lesson_type: practice
 related_projects: []
-practical_exercises: [LAB-002]
-assessment_ids: [A-001]
+practical_exercises: ["LAB-002"]
+assessment_ids: ["A-001"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -19,11 +19,11 @@ project_application: "Keeps P-001 ledger files discoverable and protected as the
 transfer_from: "Prior build: DAY-001"
 transfer_to: "DAY-004 - Editors, environments and reproducible setup"
 recall_prompts:
-  - "Why can a relative path point somewhere else after `cd`?"
-  - "What is the difference between a file path and an open file handle?"
-  - "Why does a directory need execute/search permission on POSIX systems?"
-integration_checkpoint: "Commit the repaired tree and a command/working-directory/result table. DAY-004 uses the same project-relative path discipline for environments and lockfiles."
-failure_experiment: "Remove the execute/search permission bit from a directory on a POSIX system (or simulate the missing-access case in the exercise), observe the access failure, and restore the original permissions."
+  - "Why does a relative path break when the working directory changes?"
+  - "What does the execute bit mean on a directory?"
+  - "How do you see a hidden file?"
+integration_checkpoint: "Commit the repaired tree and table; DAY-004 setup will reuse these path rules."
+failure_experiment: "Remove the execute bit from a directory and explain the permission-denied result before restoring it."
 ---
 
 # DAY-002 — Files, paths and permissions
@@ -209,12 +209,13 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
 - **Project application:** Keeps P-001 ledger files discoverable and protected as the project tree grows.
-
 - **Transfer from:** Prior build: DAY-001
+- **Transfer concept:** relative path
+- **Transfer reason:** DAY-004 creates virtual environments and lockfiles using the same project-relative path discipline.
 - **Transfer to:** DAY-004 - Editors, environments and reproducible setup
-- **Recall prompts:** Why can a relative path point somewhere else after `cd`? | What is the difference between a file path and an open file handle? | Why does a directory need execute/search permission on POSIX systems?
-- **Integration checkpoint:** Commit the repaired tree and a command/working-directory/result table. DAY-004 uses the same project-relative path discipline for environments and lockfiles.
-- **Failure experiment:** Remove the execute/search permission bit from a directory on a POSIX system (or simulate the missing-access case in the exercise), observe the access failure, and restore the original permissions.
+- **Recall prompts:** Why does a relative path break when the working directory changes? | What does the execute bit mean on a directory? | How do you see a hidden file?
+- **Integration checkpoint:** Commit the repaired tree and table; DAY-004 setup will reuse these path rules.
+- **Failure experiment:** Remove the execute bit from a directory and explain the permission-denied result before restoring it.
 
 ## 19. Git checkpoint
 

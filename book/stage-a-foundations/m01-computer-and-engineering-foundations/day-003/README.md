@@ -69,6 +69,8 @@ A shell command is not the same thing as a shell builtin or a program installed 
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
+### Visual model
+
 ```mermaid
 flowchart LR
     A[log file] --> B[grep filters matching lines]
@@ -113,6 +115,12 @@ The five hours are a planning budget, not a reason to rush. If you need longer, 
 
 ## 9. Guided implementation
 
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 **Goal:** Write a shell pipeline that keeps the CSV header, filters rows whose status is paid, sorts those rows by numeric amount and writes report.csv. Missing files and unexpected headers must return a non-zero status.
 
 1. Open the files in `starter/` and read every function or command before editing.
@@ -122,6 +130,7 @@ The five hours are a planning budget, not a reason to rush. If you need longer, 
 5. Move your completed work into a separate copy of the solution area only after you have attempted the exercise. The `solution/` directory is the reference answer, not the starting point.
 
 **Guided activity:** Run `grep`, `sort` and `wc` against a sample log. Inspect standard output, standard error and the exit status after both a successful search and a search with no match.
+
 
 ## 10. Independent challenge
 
@@ -195,7 +204,8 @@ Explain the diagram to someone who has not read the lesson. Use one concrete exa
 **Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
-Gives P-001 a repeatable way to export and inspect ledger summaries. This day establishes a reusable foundation. No project milestone is formally assigned in the day map yet; do not claim that a project milestone is complete.
+Gives P-001 a repeatable way to export and inspect ledger summaries.
+No project milestone is assigned to this day in the current day map.
 
 ## 17. References and verification
 

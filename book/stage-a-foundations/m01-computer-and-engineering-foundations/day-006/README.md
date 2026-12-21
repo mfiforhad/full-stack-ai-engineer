@@ -64,14 +64,14 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart TD
     A[Vague request] --> B[Identify user and problem]
     B --> C[Write problem statement]
     C --> D[Define observable acceptance criteria]
     D --> E[Name exclusions]
     E --> F[Create matching test cases]
-~~~
+```
 
 In plain language: Start with the user's problem, write measurable conditions, state what is excluded, then create a test for each condition.
 
@@ -108,9 +108,9 @@ True
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 Rewrite the vague request “make the budget app better” as a problem statement, three measurable acceptance criteria and an explicit out-of-scope list. Use the starter helper to flag vague words.
 
@@ -136,9 +136,9 @@ Acceptance criteria:
 Check every criterion against a concrete input/output example. Reject a criterion that admits two different interpretations. Include one invalid input and one explicit exclusion.
 
 Run:
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/m01-computer-and-engineering-foundations/day-006/tests -v
-~~~
+```
 
 Reproduce a failing case with the smallest input, inspect the actual value and error, state a hypothesis, change one thing, then rerun all tests.
 

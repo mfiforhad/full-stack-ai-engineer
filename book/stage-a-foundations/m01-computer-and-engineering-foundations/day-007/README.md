@@ -65,6 +65,8 @@ A debugger reveals program state at a point in time; it does not explain the cau
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
+### Visual model
+
 ~~~mermaid
 flowchart TD
     A[Reproduce the bug] --> B[Set a breakpoint]
@@ -108,6 +110,12 @@ missing configuration
 
 ## 9. Guided implementation
 
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 Debug the deliberately surprising rounding call in naive_round(2.675). Set a breakpoint, inspect the input and returned value, and explain why the observed 2.67 differs from a hand expectation of 2.68. Then run solution/scan_staged.py against a file containing a clearly fake token, copy solution/pre-commit to .git/hooks/pre-commit in a disposable repository, and confirm the hook blocks the fake token.
 
 1. Read the starter and write down the expected inputs and outputs.
@@ -115,6 +123,7 @@ Debug the deliberately surprising rounding call in naive_round(2.675). Set a bre
 3. Run the tests after each behaviour.
 4. Explain any failure before changing the code.
 5. Compare with the separate solution only after your attempt.
+
 
 ## 10. Independent challenge
 
@@ -175,7 +184,8 @@ A-001: submit the artifact, test output and explain-back. Daily evidence prepare
 **Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
-Protects P-001 from committed credentials and makes its failures diagnosable. No project milestone is assigned unless a milestone ID appears in the metadata.
+Protects P-001 from committed credentials and makes its failures diagnosable.
+No project milestone is assigned to this day in the current day map.
 
 ## 17. References and verification
 

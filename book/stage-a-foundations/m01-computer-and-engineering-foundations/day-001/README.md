@@ -122,6 +122,8 @@ Complete LAB-001 in this folder. Save your trace and failure table. DAY-007 will
 
 ## Context — the problem
 
+**Canonical day-map title:** How a computer runs a program
+
 Follow one Python script from its saved source to its visible output. The goal is to name which part of the computer is responsible at each step. This lesson is part of the sequenced foundation stage. Use the prerequisite work already completed; do not skip the small observations and jump straight to the reference solution.
 
 ## Measurable learning outcomes

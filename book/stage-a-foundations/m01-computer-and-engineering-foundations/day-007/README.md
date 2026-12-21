@@ -57,7 +57,7 @@ A program may fail only in one terminal because its environment differs, or it m
 
 ## 5. First-principles explanation
 
-Debugging is a repeatable investigation. First reproduce the failure. A breakpoint pauses execution at a chosen line so you can inspect the current values and the call stack. Step over a function to run it as one unit; step into it to inspect its internal work. Environment variables are configuration values supplied to a process by its environment. They keep credentials out of source files, but they are not a complete secret-management system: they can still leak through logs, process inspection, crash reports or misconfigured deployment settings. A secret scan searches tracked files for patterns that resemble credentials. The supplied teaching helper recognizes two deliberately limited example shapes and returns only line numbers and pattern names, never the token text. It is not a substitute for a maintained scanner such as Gitleaks or an organization's secret-scanning service. A clean scan is useful evidence, not proof that no secret exists.
+Debugging is a repeatable investigation. First reproduce the failure. A breakpoint pauses execution at a chosen line so you can inspect the current values and the call stack. Step over a function to run it as one unit; step into it to inspect its internal work. Environment variables are configuration values supplied to a process by its environment. They keep credentials out of source files, but they are not a complete secret-management system: they can still leak through logs, process inspection, crash reports or misconfigured deployment settings. A secret scan searches tracked files for patterns that resemble credentials. The supplied teaching helper recognizes two deliberately limited example shapes and returns only line numbers and pattern names, never the token text. The sample pre-commit hook scans staged text files and blocks a detected match. It is not a substitute for a maintained scanner such as Gitleaks or an organization's secret-scanning service. Install the sample hook only in a disposable practice repository; copy it to .git/hooks/pre-commit and make it executable. A clean scan is useful evidence, not proof that no secret exists.
 
 Do not treat a vague description as proof. Convert each idea into an observable input, action and result. When something fails, record the exact condition that produced the failure.
 
@@ -79,7 +79,7 @@ In plain language: Reproduce, pause, inspect, form a hypothesis, make one change
 
 ## 7. Small example
 
-Set a breakpoint on the line that computes a total in a tiny Python script. Run it with the debugger, inspect the input and result, and step over the next function call. In a separate shell, set a harmless variable such as DEMO_MODE=1 and read it with os.environ.
+Run naive_round(2.675) and observe the surprising result. Use a debugger breakpoint inside the function to inspect the input and return value. In a separate shell, set a harmless variable such as DEMO_MODE=1 and read it with os.environ.
 
 
 
@@ -108,7 +108,7 @@ missing configuration
 
 ## 9. Guided implementation
 
-Debug a deliberately wrong total function. Add a breakpoint, inspect the input and intermediate result, correct the defect, then load a demo configuration value from an environment variable without printing it.
+Debug the deliberately surprising rounding call in naive_round(2.675). Set a breakpoint, inspect the input and returned value, and explain why the observed 2.67 differs from a hand expectation of 2.68. Then run solution/scan_staged.py against a file containing a clearly fake token, copy solution/pre-commit to .git/hooks/pre-commit in a disposable repository, and confirm the hook blocks the fake token.
 
 1. Read the starter and write down the expected inputs and outputs.
 2. Implement one small behaviour at a time.
@@ -118,7 +118,7 @@ Debug a deliberately wrong total function. Add a breakpoint, inspect the input a
 
 ## 10. Independent challenge
 
-Diagnose a script that works in one terminal but fails in another because a required environment variable is absent. Add a safe missing-configuration message and a repository scan that catches a fake credential.
+Diagnose a script that works in one terminal but fails in another because a required environment variable is absent. Add a safe missing-configuration message and prove the pre-commit hook rejects a fake credential without printing the token.
 
 Acceptance criteria:
 - The normal case works.

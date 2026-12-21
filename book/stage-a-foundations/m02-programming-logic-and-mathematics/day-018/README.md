@@ -85,6 +85,8 @@ Call each function with an empty list. Make the intended behaviour explicit and 
 
 ## Context — the problem
 
+**Canonical day-map title:** Basic probability and statistics
+
 This lesson advances the M02 programming-logic sequence and prepares the learner to apply numeric reasoning in P-001. Work through the small example first; then implement the idea with tests and a hand calculation.
 
 ## Measurable learning outcomes

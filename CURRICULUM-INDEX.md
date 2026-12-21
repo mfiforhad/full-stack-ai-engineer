@@ -1123,8 +1123,8 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Build context:** P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
 - **Project application:** Decomposes P-001 transaction validation and reporting into small reusable functions with explicit input and output contracts.
 - **Transfer from:** Prior build: DAY-025
-- **Transfer concept:** positional argument
-- **Transfer reason:** DAY-031 integrates the function interfaces into a coherent Python package and keeps their public contracts stable.
+- **Transfer concept:** closure
+- **Transfer reason:** DAY-031 revisits the closure created here while integrating Python structure and higher-order behaviour.
 - **Transfer to:** DAY-031 - Review and integration - Python structure
 - **Recall prompts:** What is the difference between a parameter and an argument? | Why should mutable objects not be used as default arguments? | How can a closure remember a value after its outer function returns?
 - **Integration checkpoint:** Commit the function module and tests; DAY-027 separates reusable ledger and reporting functions into importable modules.
@@ -1161,8 +1161,8 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Build context:** P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
 - **Project application:** Creates the first maintainable module boundary for P-001, separating ledger operations from report formatting.
 - **Transfer from:** Prior build: DAY-026
-- **Transfer concept:** module
-- **Transfer reason:** DAY-093 revisits module and package organization when the course builds more advanced Python application boundaries.
+- **Transfer concept:** import
+- **Transfer reason:** DAY-093 reuses import boundaries when the course introduces browser-side ES modules and bundling.
 - **Transfer to:** DAY-093 - Modules and bundling concepts
 - **Recall prompts:** What happens when Python imports a module for the first time? | Why use the __main__ guard? | How can a circular import be removed by changing dependency direction?
 - **Integration checkpoint:** Commit ledger.py, reporting.py and main.py; DAY-028 adds explicit domain errors at the module boundaries.
@@ -1275,8 +1275,8 @@ the ML/inference service (P-012) before the production AI platform (P-010).
 - **Build context:** P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
 - **Project application:** Prepares P-001 to process larger transaction imports without keeping every intermediate collection in memory.
 - **Transfer from:** Prior build: DAY-023 and DAY-029
-- **Transfer concept:** iterator
-- **Transfer reason:** DAY-031 combines the streaming data flow with the earlier module, validation and resource-management boundaries.
+- **Transfer concept:** generator
+- **Transfer reason:** DAY-031 reuses the generator pipeline while integrating Python structure, validation and resource management.
 - **Transfer to:** DAY-031 - Review and integration - Python structure
 - **Recall prompts:** What does next() return when an iterator is exhausted? | When does a generator function execute its body? | Why can a one-pass iterator not be restarted?
 - **Integration checkpoint:** Commit the streaming helpers and tests; DAY-031 integrates functions, modules, errors, files and iteration into the Python structure review.

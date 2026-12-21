@@ -67,7 +67,7 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart TD
     A[Receive balances and amount] --> B{Amount positive?}
     B -->|No| X[Reject input]
@@ -77,7 +77,7 @@ flowchart TD
     D --> E{Non-negative and total preserved?}
     E -->|No| F[Raise invariant failure]
     E -->|Yes| G[Return new balances]
-~~~
+```
 
 Text equivalent: Check the preconditions first, calculate new values, then verify the postconditions and the invariant before returning.
 
@@ -115,9 +115,9 @@ True
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 
 Annotate a transfer function with its precondition, postcondition and invariant. Add explicit validation and tests for each rule.
@@ -143,9 +143,9 @@ Acceptance criteria:
 Test a valid transfer, zero amount, negative amount, insufficient funds and a transfer that would create a negative balance. Confirm the total is preserved for every valid transfer.
 
 Run:
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/undefined/day-012/tests -v
-~~~
+```
 
 When a test fails, reproduce it with the smallest input, inspect intermediate values, state a hypothesis and change one thing at a time.
 

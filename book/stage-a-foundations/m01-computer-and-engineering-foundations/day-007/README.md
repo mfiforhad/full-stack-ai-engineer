@@ -117,6 +117,9 @@ Use a repeatable debugging routine and protect configuration values that should 
 
 Debugging begins when actual behaviour differs from expected behaviour. First reproduce the problem with a known input and record the command and output. A debugger can pause execution at a breakpoint so you can inspect variables and the call stack at that moment. Use the evidence to write one hypothesis about the cause, then make the smallest change that can test it. After the correction, rerun the original case and related regression tests. Configuration is another frequent source of failure: a program may work in one terminal because an environment variable is present and fail in another where it is absent. A secret such as an API token should not be placed in source code or printed in logs. Environment variables can supply runtime configuration, but access to process environments must still be controlled. Secret scanning helps find common patterns but cannot prove that a repository contains no secrets.
 
+
+A debugger exposes the call stack, stack frames and local variables at a chosen point. Step over runs the current line; step into enters a called function; continue resumes execution until the next breakpoint. A traceback shows where an unhandled exception travelled. Reproduction and isolation reduce the input until the defect is understandable. Instrumentation and logs can help, but they must redact credentials and personal data. Least privilege limits who can read secrets; a vault or secret manager controls storage and access; rotation replaces a credential; revocation disables one that may be exposed. Scanners have false positives and false negatives, so review findings and never treat a clean scan as proof of safety.
+
 ## Visual model
 
 The diagram shows the main idea in a small number of steps. It is a learning model, not a complete map of every internal operation.

@@ -86,6 +86,8 @@ Create a small copy of a list and remove matching values during iteration. Recor
 
 ## Context — the problem
 
+**Canonical day-map title:** Collections, iteration and aggregation
+
 This lesson advances the M02 programming-logic sequence. It reuses the earlier transaction model and prepares the next lesson or integration checkpoint. Work through the small example first; then implement the idea with your own tests.
 
 ## Measurable learning outcomes

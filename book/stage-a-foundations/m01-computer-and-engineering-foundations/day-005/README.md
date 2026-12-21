@@ -68,7 +68,7 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart TD
     A[Edit working tree] --> B[Inspect diff]
     B --> C[Stage intended files]
@@ -77,7 +77,7 @@ flowchart TD
     E --> F[Make isolated change]
     F --> G[Merge and resolve conflicts]
     G --> H[Verify final tree]
-~~~
+```
 
 The sequence is: edit, inspect, select, commit, branch, change, merge and verify. A commit records a chosen project state; a branch gives an experiment its own line of history.
 
@@ -114,9 +114,9 @@ edit -> stage -> commit
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 1. Create a disposable repository and copy the DAY-004 setup files into it.
 2. Create a .gitignore containing .venv/, .env, __pycache__/ and *.pyc.
@@ -143,9 +143,9 @@ Recover a file deleted in an earlier commit without resetting the whole branch. 
 
 Run the lesson checks:
 
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/m01-computer-and-engineering-foundations/day-005/tests -v
-~~~
+```
 
 Also run git status --short, git diff, git diff --cached and git log --oneline --graph --all. A clean status does not prove that the right files were committed; inspect the commit diff.
 

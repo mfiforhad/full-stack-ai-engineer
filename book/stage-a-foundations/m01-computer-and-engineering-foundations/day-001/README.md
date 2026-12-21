@@ -7,8 +7,8 @@ mandatory_disciplines: []
 prerequisites: []
 lesson_type: introduction
 related_projects: []
-practical_exercises: [LAB-001]
-assessment_ids: [A-001]
+practical_exercises: ["LAB-001"]
+assessment_ids: ["A-001"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -19,11 +19,11 @@ project_application: "Establishes the process and storage model P-001 (Personal 
 transfer_from: "Entry point: no earlier build; establishes the baseline the rest of the curriculum carries forward."
 transfer_to: "DAY-007 - Debugging routines and safe secret handling"
 recall_prompts:
-  - "Name the four resources involved when a program runs."
-  - "What does the operating system do between a program and the hardware?"
-  - "Why is an open file handle different from a path?"
-integration_checkpoint: "Commit `trace.md`, the diagnostic program and the three-case prediction table. DAY-002 reuses the file and path vocabulary."
-failure_experiment: "Open a file, rename it while the program is running, then compare reading through the already-open handle with opening the old path again. Explain why an open handle and a path name are different things."
+  - "Name the four resources a running process owns."
+  - "Where does the operating system sit between a script and the CPU?"
+  - "Which layer fails when a file is missing?"
+integration_checkpoint: "Commit trace.md and the failure table; the file, path and permission vocabulary returns tomorrow."
+failure_experiment: "Rename the data file while the process is running and explain why the already-open handle still works but a fresh open fails."
 ---
 
 # DAY-001 — How a computer runs a program
@@ -207,12 +207,13 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
 - **Project application:** Establishes the process and storage model P-001 (Personal Finance Manager) needs before it reads or writes any ledger file.
-
 - **Transfer from:** Entry point: no earlier build; establishes the baseline the rest of the curriculum carries forward.
+- **Transfer concept:** process
+- **Transfer reason:** Breakpoint debugging in DAY-007 inspects the same process and memory the learner maps here.
 - **Transfer to:** DAY-007 - Debugging routines and safe secret handling
-- **Recall prompts:** Name the four resources involved when a program runs. | What does the operating system do between a program and the hardware? | Why is an open file handle different from a path?
-- **Integration checkpoint:** Commit `trace.md`, the diagnostic program and the three-case prediction table. DAY-002 reuses the file and path vocabulary.
-- **Failure experiment:** Open a file, rename it while the program is running, then compare reading through the already-open handle with opening the old path again. Explain why an open handle and a path name are different things.
+- **Recall prompts:** Name the four resources a running process owns. | Where does the operating system sit between a script and the CPU? | Which layer fails when a file is missing?
+- **Integration checkpoint:** Commit trace.md and the failure table; the file, path and permission vocabulary returns tomorrow.
+- **Failure experiment:** Rename the data file while the process is running and explain why the already-open handle still works but a fresh open fails.
 
 ## 19. Git checkpoint
 

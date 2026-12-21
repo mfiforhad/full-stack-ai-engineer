@@ -4,11 +4,11 @@ title: "Variables, types and expressions"
 stage: A
 module: 2
 mandatory_disciplines: []
-prerequisites: [DAY-008]
+prerequisites: ["DAY-008"]
 lesson_type: introduction
-related_projects: [P-001:M-01]
-practical_exercises: [LAB-009]
-assessment_ids: [A-002]
+related_projects: ["P-001","P-001:M-01"]
+practical_exercises: ["LAB-009"]
+assessment_ids: ["A-002"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -193,8 +193,9 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
 - **Project application:** Defines the typed transaction record P-001:M-01 needs before any money math.
-
 - **Transfer from:** Prior build: DAY-008
+- **Transfer concept:** variable
+- **Transfer reason:** DAY-011 decomposes the same typed variables into functions.
 - **Transfer to:** DAY-011 - Functions and decomposition
 - **Recall prompts:** Why is a float a poor choice for money? | What is the difference between assignment and comparison? | How do you predict an expression's type?
 - **Integration checkpoint:** Commit the typed transaction model; DAY-010 adds decisions and loops over it.

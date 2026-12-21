@@ -65,6 +65,8 @@ A process is more than a file name: it has an identifier, memory mappings, open 
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
+### Visual model
+
 ```mermaid
 flowchart TD
     A[Source file on storage] --> B[Python interpreter reads source]
@@ -108,6 +110,12 @@ The five hours are a planning budget, not a reason to rush. If you need longer, 
 
 ## 9. Guided implementation
 
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 **Goal:** Create a four-stage execution trace and a small diagnostic program that distinguishes a missing file, an empty file, and a file that exceeds a chosen size limit.
 
 1. Open the files in `starter/` and read every function or command before editing.
@@ -117,6 +125,7 @@ The five hours are a planning budget, not a reason to rush. If you need longer, 
 5. Move your completed work into a separate copy of the solution area only after you have attempted the exercise. The `solution/` directory is the reference answer, not the starting point.
 
 **Guided activity:** Read the small `hello.py` program, run it from the terminal, and narrate when the operating system locates the file, starts the Python process, loads program data into memory, and the CPU executes instructions.
+
 
 ## 10. Independent challenge
 
@@ -190,7 +199,8 @@ Explain the diagram to someone who has not read the lesson. Use one concrete exa
 **Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
-Establishes the process and storage model P-001 (Personal Finance Manager) needs before it reads or writes any ledger file. This day establishes a reusable foundation. No project milestone is formally assigned in the day map yet; do not claim that a project milestone is complete.
+Establishes the process and storage model P-001 (Personal Finance Manager) needs before it reads or writes any ledger file.
+No project milestone is assigned to this day in the current day map.
 
 ## 17. References and verification
 

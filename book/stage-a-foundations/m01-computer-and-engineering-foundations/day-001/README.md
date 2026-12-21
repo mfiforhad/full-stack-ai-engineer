@@ -112,9 +112,9 @@ The five hours are a planning budget, not a reason to rush. If you need longer, 
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 **Goal:** Create a four-stage execution trace and a small diagnostic program that distinguishes a missing file, an empty file, and a file that exceeds a chosen size limit.
 

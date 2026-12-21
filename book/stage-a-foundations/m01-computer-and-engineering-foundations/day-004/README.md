@@ -108,10 +108,10 @@ project-isolated
 
 Run the reproducible setup target and lesson checks from this lesson directory:
 
-~~~bash
+```bash
 make -f solution/Makefile setup
 python -m unittest discover -s tests -v
-~~~
+```
 
 1. Inspect `starter/environment_tools.py` and complete the two functions.
 2. From the lesson root, run `make -f solution/Makefile setup` to create the virtual environment and install from the lock snapshot.

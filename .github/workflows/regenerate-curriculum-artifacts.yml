@@ -1,0 +1,34 @@
+name: Regenerate curriculum artifacts (one-time maintenance)
+
+on:
+  push:
+    branches:
+      - fix/curriculum-assurance-defect-25
+    paths:
+      - .github/workflows/regenerate-curriculum-artifacts.yml
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python tools/generate_curriculum_plan.py
+      - name: Commit generated artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CURRICULUM-INDEX.md reference/curriculum-registry.json reference/DAY-MAP.csv reference/MODULE-ALLOCATION.csv reference/topic-traceability.csv reference/new-topics-traceability.csv reference/project-traceability.csv reference/requirement-traceability.csv reference/requirement-evidence.csv reference/content-conservation.csv reference/duration-justification.csv reference/source-audit.csv reference/DEFECT-REGISTER.md reference/SOURCE-AUDIT.md
+          if git diff --cached --quiet; then
+            echo "Generated artifacts already match."
+            exit 0
+          fi
+          git commit -m "chore: regenerate canonical curriculum artifacts"
+          git push

@@ -4,11 +4,11 @@ title: "Functions and decomposition"
 stage: A
 module: 2
 mandatory_disciplines: []
-prerequisites: [DAY-009, DAY-010]
+prerequisites: ["DAY-009","DAY-010"]
 lesson_type: practice
-related_projects: [P-001:M-01]
-practical_exercises: [LAB-011]
-assessment_ids: [A-002]
+related_projects: ["P-001","P-001:M-01"]
+practical_exercises: ["LAB-011"]
+assessment_ids: ["A-002"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -195,8 +195,9 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
 - **Project application:** Gives P-001:M-01 a testable function layer.
-
 - **Transfer from:** Prior build: DAY-009, DAY-010
+- **Transfer concept:** function
+- **Transfer reason:** DAY-012 formalises the preconditions and postconditions of the functions written here.
 - **Transfer to:** DAY-012 - Logical reasoning and invariants
 - **Recall prompts:** What makes a function pure? | Why avoid hidden global state? | How do parameters and return values travel?
 - **Integration checkpoint:** Commit the functions; DAY-012 states their preconditions and postconditions.

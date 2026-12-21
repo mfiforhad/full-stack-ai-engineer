@@ -3,12 +3,12 @@ day_id: DAY-020
 title: "Module gate - programming logic and mathematics"
 stage: A
 module: 2
-mandatory_disciplines: [D-003, D-016]
-prerequisites: [DAY-012, DAY-015, DAY-017, DAY-019]
+mandatory_disciplines: ["D-003","D-016"]
+prerequisites: ["DAY-012","DAY-015","DAY-017","DAY-019"]
 lesson_type: assessment
-related_projects: [P-001:M-01]
-practical_exercises: [LAB-020]
-assessment_ids: [A-002]
+related_projects: ["P-001","P-001:M-01"]
+practical_exercises: ["LAB-020"]
+assessment_ids: ["A-002"]
 effort_hours: 5
 status: DRAFTED
 review_status: NOT_REVIEWED
@@ -202,10 +202,11 @@ The reference baseline is not a claim that this draft has been independently tes
 
 - **Build context:** P-001 - Foundations and problem understanding stage; module M02; milestone P-001:M-01
 - **Project application:** Completes P-001:M-01 (CLI finance logic with decimal money and summary math).
-
 - **Transfer from:** Prior build: DAY-012, DAY-015, DAY-017, DAY-019
+- **Transfer concept:** correctness
+- **Transfer reason:** P-001:M-02 packages the certified logic and must keep these correctness properties.
 - **Transfer to:** P-001:M-02 - Validated, tested, packaged Python module
-- **Recall prompts:** Which four checks does this gate run? How do you prove money precision? What is the first sign of a logic defect?
+- **Recall prompts:** Which four checks does this gate run? | How do you prove money precision? | What is the first sign of a logic defect?
 - **Integration checkpoint:** Commit the P-001:M-01 deliverable; M03 packages it.
 - **Failure experiment:** Remove the rounding policy and show which gate check fails.
 

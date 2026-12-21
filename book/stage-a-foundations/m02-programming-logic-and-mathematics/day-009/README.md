@@ -114,7 +114,7 @@ Represent transaction fields with types that match their meaning and predict wha
 
 - Choose correct types for money, counts and text
 - Predict the result type of an expression before running it
-- Explain assignment versus comparison
+- Explain how assignment binds a value while comparison checks equality between expressions
 
 ## Prerequisites
 

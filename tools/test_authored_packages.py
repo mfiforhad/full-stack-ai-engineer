@@ -7,6 +7,7 @@ unittest process so identically named test modules cannot collide.
 from __future__ import annotations
 
 import csv
+import os
 import re
 import subprocess
 import sys
@@ -22,7 +23,12 @@ def run_suite(label: str, start_dir: Path, pattern: str = "test*.py") -> bool:
         "-s", str(start_dir.relative_to(ROOT)), "-p", pattern, "-v",
     ]
     print(f"\n=== {label} ===", flush=True)
-    result = subprocess.run(command, cwd=ROOT)
+    env = os.environ.copy()
+    solution_dir = start_dir.parent / "solution"
+    if solution_dir.is_dir():
+        existing = env.get("PYTHONPATH", "")
+        env["PYTHONPATH"] = str(solution_dir) + (os.pathsep + existing if existing else "")
+    result = subprocess.run(command, cwd=ROOT, env=env)
     return result.returncode == 0
 
 

@@ -199,6 +199,9 @@ Test a normal case, an invalid case and a boundary case. If a result is wrong, r
 
 ## Assessment evidence
 
+**Assessment package:** A-002
+
+
 **Pass rule:** all stated outcomes must have observable evidence, and the normal, invalid and boundary tests must pass. A copied solution or screenshot alone is not sufficient; the learner must explain the result and adapt it to a changed input.
 
 ## Project connection

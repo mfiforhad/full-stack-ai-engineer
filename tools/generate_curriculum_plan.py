@@ -1688,7 +1688,7 @@ DAY_CONTENT: dict[str, dict[str, Any]] = {
         "outcomes": [
             "Choose correct types for money, counts and text",
             "Predict the result type of an expression before running it",
-            "Explain assignment versus comparison",
+            "Explain how assignment binds a value while comparison checks equality between expressions",
         ],
         "guided": "Evaluate a set of expressions by hand, then check them in the interpreter, including integer division and string concatenation.",
         "build": "LAB-009: write typed variable declarations and expressions for a P-001 transaction record and assert the expected types.",
@@ -1713,7 +1713,7 @@ DAY_CONTENT: dict[str, dict[str, Any]] = {
         "outcomes": [
             "Write conditions that cover every branch",
             "Write loops with a guaranteed termination condition",
-            "Use an accumulator correctly",
+            "Use an accumulator to update a running total across each loop iteration",
         ],
         "guided": "Trace a loop that sums transactions by hand, then run it and compare each step with the trace.",
         "build": "LAB-010: implement filter_transactions and running_balance with explicit termination and an accumulator.",
@@ -1836,7 +1836,7 @@ DAY_CONTENT: dict[str, dict[str, Any]] = {
     },
     "DAY-015": {
         "outcomes": [
-            "Write pseudocode before code",
+            "Write clear pseudocode that lists algorithm steps before implementation",
             "Reason about an algorithm's steps and rough cost",
             "Translate pseudocode into tested code",
         ],
@@ -1963,7 +1963,7 @@ DAY_CONTENT: dict[str, dict[str, Any]] = {
         "outcomes": [
             "Demonstrate correct logic, edge cases, precision and statistics without assistance",
             "Defend every numeric policy choice",
-            "Pass the M02 gate",
+            "Pass the M02 gate by solving an unseen task and defending each result",
         ],
         "guided": "Run the gate checklist: invariants, edge cases, money precision and a statistical summary.",
         "build": "LAB-020: assemble the P-001:M-01 deliverable: CLI finance logic with decimal money and summary math.",

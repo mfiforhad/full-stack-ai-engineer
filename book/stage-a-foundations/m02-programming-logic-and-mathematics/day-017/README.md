@@ -66,6 +66,8 @@ Decimal avoids the binary approximation that affects many base-two floating-poin
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
+### Visual model
+
 ~~~mermaid
 flowchart TD
     A[Read amount text] --> B[Create Decimal from text]
@@ -107,6 +109,13 @@ Expected output:
 | 15 min | Commit the policy, code and tests. | Git checkpoint. |
 
 ## 9. Guided implementation
+
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 
 Implement a money helper that accepts Decimal values and a three-letter currency code, applies the stated rounding policy and rejects float inputs. Test exact cents and half-cent boundaries.
 
@@ -176,6 +185,9 @@ A-002: submit calculations, code, tests and the written policy. This is daily ev
 ## 16. Project connection
 
 Makes P-001:M-01 totals exact to the cent.
+Project ID(s): P-001
+Milestone: P-001:M-01
+
 
 ## 17. References and verification
 

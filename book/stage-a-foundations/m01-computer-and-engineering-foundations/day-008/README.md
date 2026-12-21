@@ -26,199 +26,63 @@ integration_checkpoint: "Commit the gate evidence; M02 begins with variables and
 failure_experiment: "Remove one foundation (for example the lockfile) and show which later step breaks."
 ---
 
-# DAY-008 — Module gate - foundations
+# DAY-008 — Module gate: computer and engineering foundations
 
-## 1. Context — the problem
+## Purpose
 
-Before programming logic begins, you need to prove that your working environment, version-control habits, debugging routine and secret hygiene work together. Certifies the environment, version-control and secret baseline P-001 needs.
+This is an individual practical checkpoint. It checks whether you can set up a small project, inspect and change files safely, use Git, and debug a failure. Do not treat the gate as a race. Clear evidence matters more than speed.
 
-## 2. Measurable learning outcomes
+## Outcomes
 
-- Demonstrate a reproducible setup, version-control habit, debugging routine and secret hygiene in one project.
-- Explain each foundation choice and its failure mode.
-- Pass the module gate without assistance.
+You must demonstrate:
+- A correct high-level model of a running program.
+- Project-relative path handling and basic permission awareness.
+- A reproducible Python environment.
+- A clean Git history with a branch and merge.
+- A repeatable debugging routine and safe handling of configuration.
 
-## 3. Prerequisites
-
-- DAY-004: complete the lesson and keep its evidence.
-- DAY-005: complete the lesson and keep its evidence.
-- DAY-007: complete the lesson and keep its evidence.
-- A working Python 3 installation, editor and terminal.
-
-## 4. Key vocabulary
-
-| Term | Meaning | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
-| --- | --- | --- |
-| reproducibility | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
-| version control | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
-| debugging | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
-| secret hygiene | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
-| gate evidence | A basic word for one part of the task; use it precisely in your explanation. | In this lesson, it identifies a specific input, operation or state that can be inspected and tested. |
-
-## 5. First-principles explanation
-
-A gate is not a reading quiz. It asks you to perform the work without step-by-step instructions and show evidence. This gate checks four foundations: rebuild the environment, show a meaningful Git history, diagnose a planted bug and produce a clean secret-scan result. Each check has a pass condition. A checklist helps you remember the evidence, but it does not do the work for you. If one check fails, record the failure, fix the cause and repeat the entire affected check from a clean state.
-
-Work from observable behaviour. Predict what the program should do, run it, compare the result, and explain any difference before editing.
-
-A module gate checks the ability to reproduce work without relying on yesterday's shell session or a memorized command sequence. Each evidence item should be independently inspectable: setup log, commit history, debugging note and scan result. Presence checks are only structural checks; they cannot tell whether a learner's explanation is correct or whether a secret scanner is effective. An assessor must inspect the work and use the rubric. If a critical criterion fails, remediation should target that skill and a new task should be used for retesting.
-
-A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
-
-### Visual model
+## Gate sequence
 
 ```mermaid
 flowchart TD
-    A[Start from a clean checkout] --> B[Rebuild the environment]
-    B --> C[Inspect Git history and diff]
-    C --> D[Debug a planted defect]
-    D --> E[Run secret scan]
-    E --> F{All evidence passes?}
-    F -->|Yes| G[Submit gate evidence]
-    F -->|No| H[Record gap and remediate]
-    H --> B
+    A["Start from a clean project copy"] --> B["Explain process and file model"]
+    B --> C["Repair a project-relative path"]
+    C --> D["Rebuild the environment"]
+    D --> E["Inspect Git history and merge a branch"]
+    E --> F["Debug a planted defect"]
+    F --> G["Run a fake-secret scan"]
+    G --> H["Submit evidence and self-review"]
 ```
 
-Text equivalent: Start clean, prove setup, Git, debugging and secret hygiene. If any check fails, fix it and repeat the affected checks before submission.
+## Candidate task
 
-## 7. Small example
+Starting from a clean copy of your work:
+1. Draw the source → process → memory → CPU → output model and explain its limits.
+2. Repair a file path that fails when the current working directory changes.
+3. Recreate the virtual environment from the committed setup instructions.
+4. Create a branch, make one coherent change, merge it, and show the commit graph.
+5. Debug a planted defect. Record reproduction steps, hypothesis, correction and regression test.
+6. Use a fake secret marker only; demonstrate that your scan detects it and that the marker is not left in the final repository.
 
-Create a folder containing setup instructions, a lock snapshot, a Git log, a short debug note and a scan result. From a fresh clone, rebuild the environment and verify each artifact rather than trusting yesterday's terminal session.
+## Evidence checklist
 
+- [ ] Exact commands and observed outputs.
+- [ ] Path table showing working directory, requested path and resolved path.
+- [ ] Python version and clean environment rebuild record.
+- [ ] Git graph and merge diff.
+- [ ] Debugging note with a regression test.
+- [ ] Fake-secret scan result and clean Git status.
 
+## Assessment rules
 
-Run this tiny Python example:
+The module assessment A-001 defines the detailed rubric and pass threshold. A screenshot alone is not enough: the assessor must be able to repeat the commands or inspect the submitted files. Never submit real credentials. If a critical area fails, complete targeted practice and retake with a different defect or input set.
 
-```python
-checks = [True, True, True, True]
-print(all(checks))
-```
+## Independent challenge
 
-Expected output:
+Ask someone who has not watched you work to follow your setup instructions from a clean copy. Record every missing step they encounter and repair the instructions. This tests whether your process is reproducible for another person, not only familiar to you.
 
-```text
-True
-```
-## 8. Five-hour learning plan
+## Transfer to the next build
 
-| Time | Activity | Evidence |
-|---|---|---|
-| 45 min | Read the explanation and run the small example. | Prediction and observation. |
-| 90 min | Complete the guided implementation. | Working code and command log. |
-| 75 min | Attempt the independent challenge. | Your own solution and acceptance checks. |
-| 45 min | Test normal, invalid and boundary cases. | Test output and defect note. |
-| 30 min | Recall and explain the model without notes. | Written answers. |
-| 15 min | Review and commit. | Focused Git checkpoint. |
+Commit the gate evidence. The next module begins programming logic and uses this safe, reproducible environment as its foundation.
 
-## 9. Guided implementation
-
-Run the lesson checks from this lesson directory:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-Run the gate checklist against the P-001 starter: rebuild the environment, show the commit graph, debug one planted bug and clear the secret scan.
-
-1. Read the starter and describe its inputs and outputs.
-2. Implement the smallest function first.
-3. Run one normal case, then one edge case.
-4. Run the full test suite and fix the first failing assertion.
-5. Compare with the reference solution only after your attempt.
-
-
-## 10. Independent challenge
-
-Given a broken starter, find and fix setup, permission, Git and secret problems without a checklist. Write down the order you used and why.
-
-Acceptance criteria:
-- The expected normal case works.
-- Edge cases are handled deliberately.
-- At least one new test is added by you.
-- You can explain why the result is correct without reading the solution.
-
-## 11. Testing and debugging
-
-Verify the gate checklist end to end from a clean checkout. Remove one foundation, such as the lock snapshot, and confirm the correct check fails instead of reporting a false pass.
-
-Run:
-```bash
-python -m unittest discover -s book/stage-a-foundations/m01-computer-and-engineering-foundations/day-008/tests -v
-```
-
-When a test fails, reproduce the smallest case, inspect the input and output, state a hypothesis, change one thing and rerun the complete suite.
-
-
-
-Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
-## 12. Common mistakes
-
-| Mistake | Why it fails | This makes behaviour harder to predict, reproduce or verify. | Better approach |
-| --- | --- | --- | --- |
-| Skipping an edge case. | A normal example does not prove the boundary behaviour. | This makes behaviour harder to predict, reproduce or verify. | Test empty, one-item and boundary inputs. |
-| Relying on a vague result. | Another person cannot independently verify it. | This makes behaviour harder to predict, reproduce or verify. | Use observable outcomes and explicit assertions. |
-| Fixing only the visible symptom. | The same defect may remain in another path. | This makes behaviour harder to predict, reproduce or verify. | Add a regression test and rerun the full suite. |
-
-## 13. Retrieval and explain-back
-
-1. Which four foundations does this gate check?
-2. How do you prove reproducibility?
-3. What is the first thing to check when setup fails?
-
-Explain the diagram to a beginner. Give one example that would cause the process to take a different branch.
-
-## 14. Completion criteria
-
-- [ ] I can explain the outcomes in my own words.
-- [ ] I completed the guided work.
-- [ ] I attempted the independent challenge.
-- [ ] I ran normal, invalid and boundary tests.
-- [ ] I completed the failure experiment.
-- [ ] I answered the recall prompts.
-- [ ] I committed the evidence.
-
-## 15. Assessment evidence
-
-A-001: submit the code, tests, observed results and explain-back. Daily work is preparation, not a human-approved gate pass.
-
-
-
-**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
-## 16. Project connection
-
-Certifies the environment, version-control and secret baseline P-001 needs.
-No project milestone is assigned to this day in the current day map.
-
-## 17. References and verification
-
-See resources.md. Confirm version-specific behaviour against your installed Python version. Independent review is pending.
-
-
-
-| Reference | Runtime / snapshot | Verification note |
-|---|---|---|
-| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
-
-The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
-## 18. Transfer to the Next Build
-
-- **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
-- **Project application:** Certifies the environment, version-control and secret baseline P-001 needs.
-- **Transfer from:** Prior build: DAY-004, DAY-005, DAY-007
-- **Transfer concept:** reproducibility
-- **Transfer reason:** The gate certifies the reproducible baseline P-001:M-01 builds on.
-- **Transfer to:** P-001:M-01 - CLI finance logic with decimal money and summary math
-- **Recall prompts:** Which four foundations does this gate check? | How do you prove reproducibility? | What is the first thing to check when setup fails?
-- **Integration checkpoint:** Commit the gate evidence; M02 begins with variables and types.
-- **Failure experiment:** Remove one foundation (for example the lockfile) and show which later step breaks.
-
-## 19. Git checkpoint
-
-Suggested commit: learn: complete DAY-008 module gate - foundations. Commit source, tests and evidence; exclude local environment files and credentials.
-
-
-
-Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-008"`.
-## 20. Instructor solution
-
-The complete reference implementation is in solution/. It demonstrates one approach; explain any alternative that also meets the acceptance criteria.
+**Review state:** drafted; assessment and human review still required.

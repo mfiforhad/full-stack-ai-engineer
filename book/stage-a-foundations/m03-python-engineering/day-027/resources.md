@@ -15,7 +15,7 @@ python -m unittest discover -s book/stage-a-foundations/m03-python-engineering/d
 Run the example from its starter folder:
 
 ```bash
-python book/stage-a-foundations/m03-python-engineering/day-027/starter/main.py
+python book/stage-a-foundations/m03-python-engineering/day-027/solution/main.py
 ```
 
 The companion exercise is LAB-027.

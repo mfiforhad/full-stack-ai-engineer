@@ -36,7 +36,7 @@ A finance program must make decisions: include a transaction only when it meets 
 
 - Write conditions that cover every branch.
 - Write loops with a guaranteed termination condition.
-- Use an accumulator correctly.
+- Use an accumulator to calculate a transaction total across repeated loop iterations.
 
 ## 3. Prerequisites
 
@@ -56,11 +56,13 @@ A finance program must make decisions: include a transaction only when it meets 
 
 ## 5. First-principles explanation
 
-A condition asks a yes/no question. An if/elif/else structure chooses one branch based on that result. A loop repeats a block while a condition remains true or once for each item in a collection. A correct loop needs progress: something must change so that its stopping condition can eventually become true, or the iterator must eventually run out of items. An accumulator starts with an initial value and is updated during each iteration. For a sum, the initial value is usually zero and each accepted amount is added. Always consider the empty collection: a well-designed sum of no items is zero, and the loop should finish immediately.
+A condition asks a yes/no question. A conditional statement selects which branch runs when that condition is true or false. An if/elif/else structure chooses one branch based on that result. A loop repeats a block while a condition remains true or once for each item in a collection. A correct loop needs progress: something must change so that its stopping condition can eventually become true, or the iterator must eventually run out of items. An accumulator starts with an initial value and is updated during each iteration. For a sum, the initial value is usually zero and each accepted amount is added. Always consider the empty collection: a well-designed sum of no items is zero, and the loop should finish immediately.
 
 A condition divides execution into paths, so list each possible outcome before writing the if statement. A loop repeats work, and every repeated process needs a stopping rule. A for loop over a finite collection naturally stops when the iterator is exhausted. A while loop needs a progress operation that eventually changes its condition. An accumulator stores a running result, so its initial value and update rule determine correctness. Empty input is not an exceptional case for every task; a sum can naturally be zero while a required average may need a clear error.
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
+
+### Visual model
 
 ~~~mermaid
 flowchart TD
@@ -118,6 +120,13 @@ Expected output:
 | 15 min | Commit the working functions and tests. | Git checkpoint. |
 
 ## 9. Guided implementation
+
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 
 1. Open starter/transaction_logic.py.
 2. Implement filter_transactions so it returns a new list containing only transactions at or above the threshold.
@@ -186,7 +195,10 @@ A-002: submit the hand trace, filtering and total functions, and tests for empty
 **Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
 ## 16. Project connection
 
-P-001:M-01 uses this logic to filter and total transactions. The functions remain small so later lessons can group and test them independently.
+Lets P-001 filter and total transactions without silent infinite loops.
+Project ID(s): P-001
+Milestone: P-001:M-01
+
 
 ## 17. References and verification
 

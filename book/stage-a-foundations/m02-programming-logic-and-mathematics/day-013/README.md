@@ -68,6 +68,8 @@ A list is appropriate when order and repeated values matter. A dictionary is app
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
+### Visual model
+
 ~~~mermaid
 flowchart TD
     A[Transaction list] --> B[Read one transaction]
@@ -111,6 +113,13 @@ food=150, travel=250
 | 15 min | Review and commit. | Git checkpoint. |
 
 ## 9. Guided implementation
+
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 
 Group transactions by category with a dictionary and compare the result with a list-based version. Implement functions that return new collections.
 
@@ -180,6 +189,9 @@ A-002: submit the functions, tests and a short explanation of the chosen collect
 ## 16. Project connection
 
 Produces the per-category totals P-001 displays.
+Project ID(s): P-001
+Milestone: P-001:M-01
+
 
 ## 17. References and verification
 

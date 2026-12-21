@@ -28,210 +28,87 @@ failure_experiment: "Rename the data file while the process is running and expla
 
 # DAY-001 — How a computer runs a program
 
-## 1. Context — the problem
+## Why this matters
 
-Establishes the process and storage model P-001 (Personal Finance Manager) needs before it reads or writes any ledger file. This day turns an abstract computer or engineering idea into something you can observe, run and explain. The lesson is designed for a first-time learner: follow the commands in order, change one thing at a time, and keep a record of what happened.
+A program is not magic. A Python file is stored on disk; when you run it, the operating system starts a process; that process uses memory; and the CPU executes instructions. This small model helps you ask the right question when something fails: is the file missing, did the process start, did the program read the right data, or did the program calculate the wrong result?
 
-## 2. Measurable learning outcomes
+## What you will be able to do
 
-- Trace a Python script from source file to running process, naming CPU, memory, storage and the operating-system boundary.
-- Explain why two processes cannot read each other's memory without the operating system.
-- Predict which layer fails when a data file is missing, empty or too large.
+By the end, you can:
+- Trace `python hello.py` from a saved file to visible output.
+- Explain the different jobs of storage, RAM, the CPU, a process and the operating system.
+- Predict and then observe what changes when an input file is missing.
 
-## 3. Prerequisites
+## The five ideas
 
-- No earlier lesson is required. You need a computer, a text editor and access to a terminal.
-
-- Python 3 and a shell. On Windows, use PowerShell for general commands; for the Bash-specific exercise use Git Bash or WSL.
-- Create a working folder for this lesson. Do not use a folder containing private files or real credentials.
-
-## 4. Key vocabulary
-
-| Term | Plain-language meaning | Technical meaning |
+| Idea | In everyday words | What it does |
 |---|---|---|
-| CPU | A word used to describe one part of the process you are learning. | Use the definition in the explanation and official references; do not treat the term as a synonym for the whole system. |
-| RAM | A word used to describe one part of the process you are learning. | Use the definition in the explanation and official references; do not treat the term as a synonym for the whole system. |
-| storage | A word used to describe one part of the process you are learning. | Use the definition in the explanation and official references; do not treat the term as a synonym for the whole system. |
-| process | A word used to describe one part of the process you are learning. | Use the definition in the explanation and official references; do not treat the term as a synonym for the whole system. |
-| operating system | A word used to describe one part of the process you are learning. | Use the definition in the explanation and official references; do not treat the term as a synonym for the whole system. |
+| Storage | A shelf that keeps things when power is off | Keeps the source file and saved data. |
+| RAM (memory) | A work table | Holds the program's current instructions and data while it runs. |
+| CPU | The worker following instructions | Executes machine instructions. It does not directly execute Python text. |
+| Process | One running instance of a program | Has its own protected address space and operating-system-managed resources. |
+| Operating system (OS) | The manager of the computer | Starts processes and controls access to files, memory and devices. |
 
-## 5. First-principles explanation
+A process is not the same thing as a file. One file can be started more than once, creating separate processes. The OS and processor enforce memory protection; one ordinary process cannot simply read another process's private memory.
 
-A Python file is stored as bytes on a storage device. When you run `python hello.py`, the shell asks the operating system to start a process for the Python interpreter. The interpreter reads the source file, creates objects and asks the operating system for resources such as memory and file access. The CPU executes machine instructions; it does not directly understand Python source code. A process is a running program with its own virtual address space and operating-system-managed resources. Two ordinary processes cannot simply read each other's private memory: the operating system and processor memory-protection mechanisms enforce the boundary. The four-box model is a teaching simplification: real execution also involves caches, libraries, system calls, scheduling and many other layers.
+## Follow one program
 
-Start with a prediction, then run the smallest possible example. If the result differs from your prediction, write down the exact input and output before changing anything. That habit makes debugging a process of testing explanations rather than guessing.
+Create `hello.py`:
 
-A process is more than a file name: it has an identifier, memory mappings, open handles and an execution state managed by the operating system. The interpreter translates source into operations the runtime can perform, while the processor executes machine instructions. A file that exists on disk may still be unreadable because of path resolution, permissions or concurrent changes. Keep the model deliberately small, but remember that caches, libraries, system calls and scheduling add further layers.
+```python
+print("Hello from Python")
+```
 
-A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
-
-### Visual model
+Run `python hello.py` (on some systems use `python3 hello.py`). The shell asks the OS to start the Python interpreter. The interpreter reads the file, prepares the program to run, and the CPU executes the instructions. The output appears in your terminal.
 
 ```mermaid
 flowchart TD
-    A[Source file on storage] --> B[Python interpreter reads source]
-    B --> C[Operating system starts and manages a process]
-    C --> D[Process uses memory for code and objects]
-    D --> E[CPU executes instructions]
-    E --> F[Output or file operation]
+    A["hello.py saved on storage"] --> B["Shell asks the OS to start Python"]
+    B --> C["OS creates a process"]
+    C --> D["Python reads source and creates objects in memory"]
+    D --> E["CPU executes machine instructions"]
+    E --> F["Program writes output"]
 ```
 
-Read the model from the first node to the final outcome. Each arrow means “the next step depends on the previous step”; it does not mean that the computer has only these internal steps. In plain text:     A[Source file on storage] --> B[Python interpreter reads source];     B --> C[Operating system starts and manages a process];     C --> D[Process uses memory for code and objects];     D --> E[CPU executes instructions];     E --> F[Output or file operation].
+This is a teaching model, not every internal step. Real systems also use caches, libraries, system calls, scheduling and other layers.
 
-## 7. Small example
+## Guided investigation
 
-Create `hello.py` with `print("Hello from a process")`. Run `python hello.py`. Then run `python -c "print('same interpreter, new process')"`. The text is simple; the important observation is that each command asks the operating system to start a process.
+1. Save the file and note its location. That is the storage copy.
+2. Run it once. Record the exact command and output.
+3. Run it again. The same file can start a new process.
+4. Change the file name to `hello-moved.py`; run the old command again. Predict the result before running it.
+5. Restore the name and run it again.
 
+Record: command, expected result, actual result, and what the result tells you. Do not write “the computer is broken”; name the layer that failed.
 
+## Independent challenge
 
-Run this tiny Python example:
+Write a short `trace.md` for a script that reads `transactions.csv` and prints a total. Predict the likely failure layer for:
+- The file does not exist.
+- The file exists but contains no rows.
+- The file is much larger than the available memory.
 
-```python
-print("Hello from a process")
-```
+Do not guess the exact error message. Explain the distinction between a storage/path problem, an input/content problem and a resource problem.
 
-Expected output:
+## Check your understanding
 
-```text
-Hello from a process
-```
-## 8. Five-hour learning plan
+- Why can the same Python file create two separate processes?
+- Which component enforces the boundary between ordinary processes?
+- Does the CPU execute the text `print("hello")` directly?
 
-| Time | Activity | Evidence to save |
-|---|---|---|
-| 45 min | Read the context, vocabulary and explanation; run the small example. | A short prediction and observation note. |
-| 90 min | Complete the guided build in section 9. | Working starter implementation and a command log. |
-| 75 min | Attempt the independent challenge without copying the solution. | Your own implementation and acceptance checklist. |
-| 45 min | Run tests, debug one failure and repeat the checks. | Test output and a brief cause/fix note. |
-| 30 min | Answer the recall prompts from memory and explain the model aloud. | Three answers and a short explain-back. |
-| 15 min | Review the diff and make a meaningful Git checkpoint. | A commit with only the intended files. |
+## Failure experiment and debugging note
 
-The five hours are a planning budget, not a reason to rush. If you need longer, record which idea needs another example.
+Rename a data file after a program has opened it. An already-open file handle may continue to refer to the opened file object even if its directory name changes; a new attempt to open the old path can fail. Filesystem details differ by operating system. Record what your own system does—do not assume every OS behaves identically.
 
-## 9. Guided implementation
+## Deliverable and transfer
 
-Run the lesson checks from this lesson directory:
+Complete LAB-001 in this folder. Save your trace and failure table. DAY-007 will use the same process-and-memory model when you inspect a running program with a debugger.
 
-```bash
-python -m unittest discover -s tests -v
-```
+## Official references
 
-**Goal:** Create a four-stage execution trace and a small diagnostic program that distinguishes a missing file, an empty file, and a file that exceeds a chosen size limit.
+- [Python command-line usage](https://docs.python.org/3/using/cmdline.html)
+- [Python tutorial: input and output](https://docs.python.org/3/tutorial/inputoutput.html)
+- [Python `os` module](https://docs.python.org/3/library/os.html)
 
-1. Open the files in `starter/` and read every function or command before editing.
-2. Write down the expected input, output and error behaviour for each starter function. Use the measurable outcomes above as your checklist.
-3. Implement one small step at a time. Run the smallest example after each step.
-4. Compare the result with the expected behaviour in the tests. If it fails, reproduce the issue with the smallest input.
-5. Move your completed work into a separate copy of the solution area only after you have attempted the exercise. The `solution/` directory is the reference answer, not the starting point.
-
-**Guided activity:** Read the small `hello.py` program, run it from the terminal, and narrate when the operating system locates the file, starts the Python process, loads program data into memory, and the CPU executes instructions.
-
-
-## 10. Independent challenge
-
-Given a CSV-summing script, predict the failing layer for a missing file, an empty file and a file larger than the configured limit before running it.
-
-**Acceptance criteria**
-
-- The program or command works for the normal case.
-- Missing, invalid and boundary cases produce a deliberate result rather than an unexplained crash.
-- You can explain the result without reading the solution.
-- Your change does not rely on a personal absolute path, secret or undocumented local setting.
-- Add at least one test for a case not shown in the guided example.
-
-## 11. Testing and debugging
-
-Run all three cases in a temporary directory. Compare the observed result with your prediction and identify whether the failure is in storage/path access, input contents or an explicit application limit.
-
-Run the lesson tests from the repository root:
-
-```bash
-python -m unittest discover -s book/stage-a-foundations/m01-computer-and-engineering-foundations/day-001/tests -v
-```
-
-For the Bash pipeline lesson, run the test suite in Git Bash, WSL or another Bash environment. If Bash is not installed, run the commands manually in the shell specified by your course setup and record the equivalent exit-status behaviour.
-
-Debugging loop:
-
-1. Reproduce the issue with the smallest input.
-2. Read the complete error message and identify the command or line that failed.
-3. State one explanation that could be disproved.
-4. Inspect the relevant path, value, stream, environment or Git state.
-5. Change one thing, rerun the failing case, then rerun the full test suite.
-6. Save the cause and fix in your learning log.
-
-
-
-Debugging routine: reproduce the failure, record the exact input and output, state a hypothesis, inspect the smallest relevant value, change one thing, and rerun normal, invalid and boundary tests.
-## 12. Common mistakes
-
-| Symptom | Likely cause | This makes behaviour harder to predict, reproduce or verify. | Better response |
-| --- | --- | --- | --- |
-| A command works only from one folder. | It relies on the current working directory. | This makes behaviour harder to predict, reproduce or verify. | Anchor paths to a known project root and test from another folder. |
-| A pipeline hides the useful error. | Standard error and standard output are being confused. | This makes behaviour harder to predict, reproduce or verify. | Capture each stream separately and inspect the exit status. |
-| A setup works only on one computer. | Interpreter or dependency assumptions are undocumented. | This makes behaviour harder to predict, reproduce or verify. | Rebuild from a clean environment and record exact versions. |
-| A change is hard to undo. | It was made without a small commit or branch. | This makes behaviour harder to predict, reproduce or verify. | Inspect diffs, stage intentionally and commit coherent changes. |
-
-## 13. Retrieval and explain-back
-
-1. Name the four resources involved when a program runs.?
-2. What does the operating system do between a program and the hardware?
-3. Why is an open file handle different from a path?
-
-Explain the diagram to someone who has not read the lesson. Use one concrete example and name one limitation of the model.
-
-## 14. Completion criteria
-
-- [ ] I can explain each learning outcome in my own words.
-- [ ] I completed the guided build without copying the solution.
-- [ ] I attempted the independent challenge and checked every acceptance criterion.
-- [ ] I ran the normal, invalid and boundary tests.
-- [ ] I completed the failure experiment and recorded what changed.
-- [ ] I answered the recall prompts without looking.
-- [ ] I made a focused Git checkpoint.
-
-## 15. Assessment evidence
-
-**Assessment:** A-001. Submit the runnable code or command log, tests, prediction/observation table and explain-back. The module gate decides final competence; this daily evidence is preparation and is not itself a human-approved pass.
-
-
-
-**Pass rule:** observable evidence passes when the submitted artifact runs, every stated acceptance criterion is demonstrated by a test or inspection, and the learner can explain the result and its boundary behaviour without copying the solution.
-## 16. Project connection
-
-Establishes the process and storage model P-001 (Personal Finance Manager) needs before it reads or writes any ledger file.
-No project milestone is assigned to this day in the current day map.
-
-## 17. References and verification
-
-See [resources.md](resources.md). The references are official documentation. Version-specific commands must be checked against the learner's installed Python and shell. This lesson is authored but has not yet received independent technical or pedagogical review.
-
-
-
-| Reference | Runtime / snapshot | Verification note |
-|---|---|---|
-| [Official Python documentation](https://docs.python.org/) | Python 3.13.7 target baseline | Reference snapshot 2026-12-16; local execution and platform-specific commands must be confirmed before learner release. |
-
-The reference baseline is not a claim that this draft has been independently tested. CI package execution and human review remain required.
-## 18. Transfer to the Next Build
-
-- **Build context:** Module M01 (Foundations and problem understanding) - no project milestone assigned.
-- **Project application:** Establishes the process and storage model P-001 (Personal Finance Manager) needs before it reads or writes any ledger file.
-- **Transfer from:** Entry point: no earlier build; establishes the baseline the rest of the curriculum carries forward.
-- **Transfer concept:** process
-- **Transfer reason:** Breakpoint debugging in DAY-007 inspects the same process and memory the learner maps here.
-- **Transfer to:** DAY-007 - Debugging routines and safe secret handling
-- **Recall prompts:** Name the four resources a running process owns. | Where does the operating system sit between a script and the CPU? | Which layer fails when a file is missing?
-- **Integration checkpoint:** Commit trace.md and the failure table; the file, path and permission vocabulary returns tomorrow.
-- **Failure experiment:** Rename the data file while the process is running and explain why the already-open handle still works but a fresh open fails.
-
-## 19. Git checkpoint
-
-Suggested commit: `learn: complete DAY-001 how a computer runs a program`. Include your completed starter copy, test evidence and learning note; do not commit credentials or local virtual environments.
-
-
-
-Run: `git add README.md resources.md starter/ solution/ tests/ && git commit -m "learn: complete DAY-001"`.
-## 20. Instructor solution
-
-The complete reference implementation is in `solution/`. It demonstrates one acceptable approach, not the only possible approach. Read it after making your own attempt, compare the reasoning and add a regression test for any mistake you made.
+**Review state:** drafted; technical and pedagogical review still required.

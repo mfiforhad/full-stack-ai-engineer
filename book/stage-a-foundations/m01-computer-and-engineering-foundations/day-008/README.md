@@ -96,6 +96,8 @@ Commit the gate evidence. The next module begins programming logic and uses this
 
 ## Context — the problem
 
+**Canonical day-map title:** Module gate - foundations
+
 Demonstrate that the M01 foundations work together in a clean, independently repeatable task. This lesson is part of the sequenced foundation stage. Use the prerequisite work already completed; do not skip the small observations and jump straight to the reference solution.
 
 ## Measurable learning outcomes

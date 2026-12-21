@@ -67,13 +67,13 @@ A reliable explanation makes assumptions visible. Record the input shape, allowe
 
 ### Visual model
 
-~~~mermaid
+```mermaid
 flowchart TD
     A[Base amount and rate] --> B[Check rate units]
     B --> C[Calculate unrounded result]
     C --> D[Apply stated rounding rule]
     D --> E[Return amount with currency unit]
-~~~
+```
 
 Text equivalent: Check the rate representation, calculate first, apply one explicit rounding policy, then return a value with its unit.
 
@@ -110,9 +110,9 @@ Expected output:
 
 Run the lesson checks from this lesson directory:
 
-~~~bash
+```bash
 python -m unittest discover -s tests -v
-~~~
+```
 
 
 Compute a discount and a tax rate by hand, then compare float and Decimal results. Implement apply_rate and percent_of with an explicit rounding policy.
@@ -138,9 +138,9 @@ Acceptance criteria:
 Test 0%, 100%, a repeating fraction and a negative amount. Compare the result with a hand calculation and verify the documented rounding stage.
 
 Run:
-~~~bash
+```bash
 python -m unittest discover -s book/stage-a-foundations/m02-programming-logic-and-mathematics/day-016/tests -v
-~~~
+```
 
 If the output differs from the hand calculation, inspect the input representation and the exact rounding step. Do not change the expected value merely to make a test pass.
 

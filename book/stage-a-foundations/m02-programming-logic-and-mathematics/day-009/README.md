@@ -64,6 +64,8 @@ A value's type determines which operations are valid and how the result behaves.
 
 A reliable explanation makes assumptions visible. Record the input shape, allowed range, units, expected output and failure conditions before changing the program. Keep the demonstration small enough to calculate by hand. Compare the observed value with the predicted value at each function boundary, not only at the final screen. If two designs appear equivalent, compare their behaviour with missing data, unusual values, repeated calls, different working directories and a clean environment. Prefer an explicit rule over a hidden default. A test name should describe the condition and expected result. A debugging note should preserve the command, environment, actual output, hypothesis, correction and regression check so another learner can reproduce the reasoning.## 6. Visual model
 
+### Visual model
+
 ~~~mermaid
 flowchart TD
     A[Choose a field] --> B{What kind of information?}
@@ -109,6 +111,12 @@ int
 
 ## 9. Guided implementation
 
+Run the lesson checks from this lesson directory:
+
+~~~bash
+python -m unittest discover -s tests -v
+~~~
+
 Evaluate expressions by hand, then check them in the interpreter, including integer division and string concatenation. Create a typed transaction record and assert the expected type of each field.
 
 1. Read the starter and describe its inputs and outputs.
@@ -116,6 +124,7 @@ Evaluate expressions by hand, then check them in the interpreter, including inte
 3. Run one normal case, then one edge case.
 4. Run the full test suite and fix the first failing assertion.
 5. Compare with the reference solution only after your attempt.
+
 
 ## 10. Independent challenge
 
@@ -177,6 +186,9 @@ A-002: submit the code, tests, observed results and explain-back. Daily work is 
 ## 16. Project connection
 
 Defines the typed transaction record P-001:M-01 needs before any money math.
+Project ID(s): P-001
+Milestone: P-001:M-01
+
 
 ## 17. References and verification
 

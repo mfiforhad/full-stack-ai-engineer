@@ -14,15 +14,15 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "Builds reusable behaviour on top of the stable functions and module boundaries integrated in DAY-031."
+build_context: "P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02"
 project_application: "P-001 can add audit and validation behaviour around transaction functions without mixing those concerns into parsing and reporting logic."
 transfer_from: "DAY-031"
-transfer_to: "DAY-033 — Dataclasses and typing"
+transfer_to: "DAY-033 - Dataclasses and typing"
 recall_prompts:
   - "What makes a function higher-order?"
   - "Where does a closure keep its remembered value?"
   - "Why should a decorator use functools.wraps?"
-integration_checkpoint: "Decorate one pipeline function; callers still receive the same result and exceptions, while the wrapped function's metadata remains available."
+integration_checkpoint: "Apply the audit decorator to one pipeline function; existing callers receive the same return value and errors, and inspect.signature or __name__ exposes the wrapped function metadata."
 failure_experiment: "Remove functools.wraps, inspect the decorated function metadata, restore it and confirm exception propagation remains unchanged."
 ---
 
@@ -254,8 +254,10 @@ These are official Python documentation references. Verify the interpreter versi
 
 ## 18. Transfer to the Next Build
 
+- **Build context:** P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
+- **Project application:** Adds reusable audit and validation behaviour to P-001 transaction processing without mixing cross-cutting concerns into the core parsing and reporting functions.
 - **Transfer from:** DAY-031.
-- **Transfer to:** DAY-033 — Dataclasses and typing.
+- **Transfer to:** DAY-033 - Dataclasses and typing.
 - **Recall prompts:** What makes a function higher-order? Where does a closure keep its remembered value? Why should a decorator use functools.wraps?
 - **Integration checkpoint:** Apply the audit decorator to one pipeline function; existing callers receive the same return value and errors, and inspect.signature or __name__ exposes the wrapped function metadata.
 - **Failure experiment:** Remove functools.wraps and inspect the decorated function name and docstring; restore it and prove that exceptions still propagate unchanged.

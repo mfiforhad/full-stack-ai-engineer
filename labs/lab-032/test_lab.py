@@ -3,13 +3,13 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from solution import audit, make_label
+from solution import audit, make_threshold_checker
 
 
 class Lab032Tests(unittest.TestCase):
-    def test_independent_closures(self):
-        self.assertEqual(make_label("A")("item"), "A: item")
-        self.assertEqual(make_label("B")("item"), "B: item")
+    def test_independent_threshold_closures(self):
+        self.assertTrue(make_threshold_checker(10)(11))
+        self.assertFalse(make_threshold_checker(100)(11))
 
     def test_wrapper_contract(self):
         events = []

@@ -1,10 +1,10 @@
 from functools import wraps
 
 
-def make_label(prefix):
-    def add_prefix(message):
-        return f"{prefix}: {message}"
-    return add_prefix
+def make_threshold_checker(limit):
+    def is_over_limit(amount):
+        return amount > limit
+    return is_over_limit
 
 
 def audit(label, events):

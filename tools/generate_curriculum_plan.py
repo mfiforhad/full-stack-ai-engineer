@@ -2266,6 +2266,32 @@ DAY_CONTENT.update({
         "concepts_independent": ["iterator", "generator", "lazy evaluation"],
         "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-030/README.md",
     },
+
+    "DAY-031": {
+        "learning_objective": "Integrate Python functions, modules, exceptions, resources and iteration into a tested application.",
+        "outcomes": [
+            "Explain how a Python application is divided into modules with clear responsibilities",
+            "Trace validated transaction data through parsing, domain logic and reporting without hiding failures",
+            "Use context-managed file access and one-pass iteration safely",
+            "Run focused tests and explain one deliberate failure and its repair",
+        ],
+        "guided": "Assemble a small finance import pipeline from separate validation, parsing and reporting modules; use explicit domain errors, a context-managed CSV reader and a generator; then test the public entry point.",
+        "build": "LAB-031: integrate a multi-module transaction import pipeline with explicit errors, safe file handling, lazy processing and tests.",
+        "independent": "Add a new optional transaction field and a report filter without creating circular imports, leaking file handles or changing the behaviour of existing valid input.",
+        "testing": "Test valid and malformed CSV rows, missing files, empty files, invalid amounts, Unicode categories, one-pass input, import side effects and deterministic totals.",
+        "failure": "Move file opening to module import time and observe tests fail or resources remain open; move it into a function using with, then rerun the full suite.",
+        "assessment_evidence": "A runnable multi-module import pipeline, passing tests for normal/invalid/empty/missing-file cases, a dependency sketch and an explain-back of iteration and resource lifetime.",
+        "integration_checkpoint": "Run the lesson and LAB-031 tests from the repository root; show that importing modules has no output or file-system side effects and that the pipeline produces the same totals on repeated runs.",
+        "project_application": "Integrates the reusable transaction and reporting foundation for P-001 Personal Finance Manager before the next lessons add decorators, typed records and interfaces.",
+        "recall": ["Why should importing a module not start the application?", "What does a context manager guarantee when an exception occurs?", "Why should a one-pass iterator not be consumed twice?"],
+        "transfer_from": "Prior build: DAY-026, DAY-027, DAY-028, DAY-029 and DAY-030",
+        "transfer_to": "DAY-032",
+        "transfer_concept": "closure",
+        "transfer_reason": "DAY-032 builds on the functions and module boundaries integrated here by applying reusable higher-order behaviour through decorators.",
+        "prerequisites": ["DAY-026", "DAY-027", "DAY-028", "DAY-029", "DAY-030"],
+        "concepts_independent": ["module boundary", "exception propagation", "context manager", "generator", "integration test"],
+        "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-031/README.md",
+    },
 })
 
 

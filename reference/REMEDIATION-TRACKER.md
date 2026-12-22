@@ -41,6 +41,13 @@ Recompute this table from the repository before every release or major batch. Do
 ## Latest batch evidence — DAY-026…DAY-030
 
 - Authored five complete M03 lesson packages: function interfaces and scope; modules, packages and imports; exceptions and error handling; context managers and resources; iterators and generators.
+
+### Latest batch evidence — DAY-031
+
+- Added the DAY-031 canonical planning record to `tools/generate_curriculum_plan.py`, with explicit prerequisites DAY-026…DAY-030, integration outcomes, independent work, test/failure evidence, P-001 transfer and lesson path.
+- Added `book/stage-a-foundations/m03-python-engineering/day-031/` with learner lesson, resources, starter implementation, separate reference solution and tests. Added `labs/lab-031/` with learner brief, starter, solution and tests.
+- The lesson integrates module boundaries, domain errors, context-managed CSV reading, lazy iteration and deterministic reporting. Review state remains `NOT_REVIEWED`.
+- GitHub Actions validation run #224 (`50940274907`) was observed in progress at the time of this tracker update; no test or CI pass is claimed here. Generated planning-artifact synchronization and validator results must be checked from that run.
 - Each package includes a learner-facing lesson, starter code, separate reference solution, unit tests and official Python documentation links.
 - Authored companion LAB-026…LAB-030 with task instructions, starter code, reference solutions and independent tests.
 - Added canonical DAY_CONTENT entries to `tools/generate_curriculum_plan.py` with learning outcomes, guided builds, practical activities, independent challenges, test plans, failure experiments, assessment evidence, project transfer, prerequisites and lesson paths.

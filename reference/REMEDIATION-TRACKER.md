@@ -44,6 +44,14 @@ Recompute this table from the repository before every release or major batch. Do
 
 ### Latest batch evidence — DAY-031
 
+### Latest batch evidence — DAY-032
+
+- Added the DAY-032 canonical planning record to `tools/generate_curriculum_plan.py`, with DAY-031 prerequisite, measurable decorator/closure outcomes, guided and independent tasks, test/failure evidence, P-001 transfer and canonical lesson path.
+- Added `book/stage-a-foundations/m03-python-engineering/day-032/` with learner lesson, resources, starter, separate solution and tests. Added `labs/lab-032/` with learner brief, starter, solution and tests.
+- The lesson covers first-class and higher-order functions, closures, decorator factories, `*args`/`**kwargs`, `functools.wraps`, return-value preservation and exception propagation.
+- Review status remains `NOT_REVIEWED`. Automated validation and technical execution have not yet been confirmed for this latest commit.
+
+
 - Added the DAY-031 canonical planning record to `tools/generate_curriculum_plan.py`, with explicit prerequisites DAY-026…DAY-030, integration outcomes, independent work, test/failure evidence, P-001 transfer and lesson path.
 - Added `book/stage-a-foundations/m03-python-engineering/day-031/` with learner lesson, resources, starter implementation, separate reference solution and tests. Added `labs/lab-031/` with learner brief, starter, solution and tests.
 - The lesson integrates module boundaries, domain errors, context-managed CSV reading, lazy iteration and deterministic reporting. Review state remains `NOT_REVIEWED`.

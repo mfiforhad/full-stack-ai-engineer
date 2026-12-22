@@ -207,7 +207,7 @@ Do not copy the solution before attempting the task.
 
 ## 11. Testing and debugging
 
-Test a normal return, keyword-only argument, default argument, raised exception, repeated calls and two independent threshold-checking closures. Inspect `__name__`, `__doc__` and `__wrapped__`. If a keyword argument fails, check that the wrapper forwards `**kwargs`. If metadata changes, check the placement of `@wraps`. If an exception disappears, remove broad exception handling or re-raise it.
+Test normal returns, invalid inputs, boundary amounts equal to the threshold, keyword-only arguments, default arguments, raised exceptions, repeated calls and two independent threshold-checking closures. Reproduce a failure with the smallest input, state a hypothesis, then debug one layer at a time. Inspect `__name__`, `__doc__` and `__wrapped__`. If a keyword argument fails, check that the wrapper forwards `**kwargs`. If metadata changes, check the placement of `@wraps`. If an exception disappears, remove broad exception handling or re-raise it.
 
 ## 12. Common mistakes
 
@@ -244,13 +244,13 @@ Assessment A-003: submit the decorator, closure examples, test output and a shor
 
 P-001:M-02 (P-001) uses this tested Python module work to add audit behaviour around transaction functions without embedding audit code into parsing or reporting. This is a learning-stage implementation, not a claim that the full project is complete.
 
-## 17. References
+## 17. References and verification
 
-- [Python tutorial — functions](https://docs.python.org/3/tutorial/controlflow.html#defining-functions)
-- [Python glossary — closure](https://docs.python.org/3/glossary.html#term-closure)
-- [functools.wraps](https://docs.python.org/3/library/functools.html#functools.wraps)
-
-These are official Python documentation references. Verify the interpreter version in the repository environment before running exercises.
+| Official resource | Version/date checked | Claim/procedure supported |
+|---|---|---|
+| docs.python.org — function definitions | Python 3.13.7; 2026-12-16 | Function values, arguments and return values. |
+| docs.python.org — glossary: closure | Python 3.13.7; 2026-12-16 | Definition and scope behaviour of closures. |
+| docs.python.org — functools.wraps | Python 3.13.7; 2026-12-16 | Wrapped-function metadata and `__wrapped__`. |
 
 ## 18. Transfer to the Next Build
 

@@ -3,15 +3,16 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "solution"))
-from decorators import audit, make_label
+from decorators import audit, make_threshold_checker
 
 
 class DecoratorTests(unittest.TestCase):
-    def test_closures_keep_independent_prefixes(self):
-        warn = make_label("WARNING")
-        info = make_label("INFO")
-        self.assertEqual(warn("check"), "WARNING: check")
-        self.assertEqual(info("ready"), "INFO: ready")
+    def test_closures_keep_independent_thresholds(self):
+        low = make_threshold_checker(100)
+        high = make_threshold_checker(500)
+        self.assertTrue(low(150))
+        self.assertFalse(high(150))
+        self.assertFalse(low(100))
 
     def test_decorator_forwards_arguments_and_preserves_metadata(self):
         events = []

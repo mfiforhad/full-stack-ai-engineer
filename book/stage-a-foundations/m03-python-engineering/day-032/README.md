@@ -15,7 +15,7 @@ review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
 build_context: "P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02"
-project_application: "P-001 can add audit and validation behaviour around transaction functions without mixing those concerns into parsing and reporting logic."
+project_application: "Adds reusable audit and validation behaviour to P-001 transaction processing without mixing cross-cutting concerns into the core parsing and reporting functions."
 transfer_from: "DAY-031"
 transfer_to: "DAY-033 - Dataclasses and typing"
 recall_prompts:
@@ -23,7 +23,7 @@ recall_prompts:
   - "Where does a closure keep its remembered value?"
   - "Why should a decorator use functools.wraps?"
 integration_checkpoint: "Apply the audit decorator to one pipeline function; existing callers receive the same return value and errors, and inspect.signature or __name__ exposes the wrapped function metadata."
-failure_experiment: "Remove functools.wraps, inspect the decorated function metadata, restore it and confirm exception propagation remains unchanged."
+failure_experiment: "Remove functools.wraps and inspect the decorated function's name and docstring; then restore it and prove that exceptions still propagate unchanged."
 ---
 
 # DAY-032 — Decorators and higher-order functions
@@ -32,7 +32,7 @@ failure_experiment: "Remove functools.wraps, inspect the decorated function meta
 
 Your transaction pipeline now has clear functions for reading, validating and reporting. Soon, several functions may need the same extra behaviour: record that a function was called, measure how long it took, check a permission or validate an input. Copying the same code into every function creates repetition. Changing the behaviour later means editing many places.
 
-A decorator lets you wrap a function with another function. The wrapper can add behaviour before or after the original call while keeping the original function responsible for its main job. A closure lets the wrapper remember configuration, such as an audit label, without using a global variable.
+A decorator lets you wrap a function with another function. This wrapping step replaces the name used by callers with the returned wrapper while retaining the original callable for delegation. The wrapper can add behaviour before or after the original call while keeping the original function responsible for its main job. A closure lets the wrapper remember configuration, such as an audit label, without using a global variable.
 
 Decorators are powerful, but they can also hide what a function does. Today you will build small, transparent examples and test that the wrapper preserves arguments, return values, metadata and exceptions.
 

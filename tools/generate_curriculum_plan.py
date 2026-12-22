@@ -2313,7 +2313,7 @@ DAY_CONTENT.update({
         "recall": ["What makes a function higher-order?", "Where does a closure keep its remembered value?", "Why should a decorator use functools.wraps?"],
         "transfer_from": "DAY-031",
         "transfer_to": "DAY-033",
-        "transfer_concept": "function metadata and callable contracts",
+        "transfer_concept": "decorator",
         "transfer_reason": "DAY-033 introduces dataclasses and typing to make the records and callable contracts used by these reusable wrappers more explicit.",
         "prerequisites": ["DAY-031"],
         "concepts_independent": ["higher-order function", "closure", "decorator", "wrapper", "functools.wraps"],

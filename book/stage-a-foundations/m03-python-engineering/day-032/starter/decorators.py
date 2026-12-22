@@ -1,8 +1,8 @@
 from functools import wraps
 
 
-def make_label(prefix):
-    """Return a function that prefixes messages."""
+def make_threshold_checker(limit):
+    """Return a function that checks amounts against a remembered limit."""
     raise NotImplementedError
 
 

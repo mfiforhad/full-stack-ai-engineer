@@ -5,7 +5,7 @@ stage: A
 module: 3
 mandatory_disciplines: []
 prerequisites: [DAY-031]
-lesson_type: practice
+lesson_type: introduction
 related_projects: [P-001:M-02]
 practical_exercises: [LAB-032]
 assessment_ids: [A-003]
@@ -83,25 +83,28 @@ HELLO
 
 The function `apply_twice` is higher-order because it accepts another function.
 
-A closure is created when an inner function uses a value from an enclosing function after the enclosing function has returned. For example:
+A closure is created when an inner function uses a value from an enclosing function after the enclosing function has returned. It keeps that value available for later calls. For example:
 
 ```python
-def make_prefix(prefix):
-    def add_prefix(message):
-        return f"{prefix}: {message}"
-    return add_prefix
+def make_threshold_checker(limit):
+    def is_over_limit(amount):
+        return amount > limit
+    return is_over_limit
 
-warning = make_prefix("WARNING")
-print(warning("Check the amount"))
+small_limit = make_threshold_checker(100)
+large_limit = make_threshold_checker(500)
+print(small_limit(150))
+print(large_limit(150))
 ```
 
 Expected output:
 
 ```text
-WARNING: Check the amount
+True
+False
 ```
 
-The returned function remembers the value `"WARNING"`. Each call to `make_prefix` creates a separate closure with its own remembered value.
+Each returned function remembers its own limit. The two threshold checkers do not share configuration.
 
 A decorator is commonly written with an outer function that receives the original function, an inner wrapper that accepts `*args` and `**kwargs`, and a return statement that returns the wrapper. The wrapper calls the original function and returns its result. `*args` collects positional arguments; `**kwargs` collects named arguments. Passing both through means the wrapper can support many function signatures.
 
@@ -174,7 +177,7 @@ The outer `announce` function stores the label. The decorator receives `total`; 
 
 Use the starter files and build in this order:
 
-1. Write `make_label(prefix)`. It returns a function that adds the prefix to a message. Call it twice with different prefixes and prove the closures do not share configuration.
+1. Write `make_threshold_checker(limit)`. It returns a function that checks whether an amount is above the remembered limit. Create two checkers with different limits and prove they do not share configuration.
 2. Write `audit(label)`. It returns a decorator; the decorator receives a function and returns a wrapper.
 3. Give the wrapper `*args` and `**kwargs`. Call the original function with both and return the exact result.
 4. Add `@wraps(function)` to the wrapper. Check `__name__` and `__doc__`.
@@ -204,17 +207,16 @@ Do not copy the solution before attempting the task.
 
 ## 11. Testing and debugging
 
-Test a normal return, keyword-only argument, default argument, raised exception, repeated calls and two independent closures. Inspect `__name__`, `__doc__` and `__wrapped__`. If a keyword argument fails, check that the wrapper forwards `**kwargs`. If metadata changes, check the placement of `@wraps`. If an exception disappears, remove broad exception handling or re-raise it.
+Test a normal return, keyword-only argument, default argument, raised exception, repeated calls and two independent threshold-checking closures. Inspect `__name__`, `__doc__` and `__wrapped__`. If a keyword argument fails, check that the wrapper forwards `**kwargs`. If metadata changes, check the placement of `@wraps`. If an exception disappears, remove broad exception handling or re-raise it.
 
 ## 12. Common mistakes
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| Keyword arguments fail. | Wrapper accepts only `*args`. | Accept and forward `**kwargs`. |
-| Decorated function is named `wrapper`. | Missing `functools.wraps`. | Add `@wraps(function)`. |
-| Return value becomes `None`. | Wrapper calls but does not return the result. | Return the wrapped call's result. |
-| Errors appear to succeed. | Wrapper catches and suppresses exceptions. | Let the exception propagate or re-raise it. |
-| Two configured wrappers share state. | A mutable global is used. | Keep configuration in each closure or pass an explicit state object. |
+| Symptom | Cause | Diagnosis | Fix |
+|---|---|---|---|
+| Keyword arguments fail. | Wrapper accepts only `*args`. | Reproduce with a keyword-only parameter. | Accept and forward `**kwargs`. |
+| Decorated function is named `wrapper`. | Missing `functools.wraps`. | Inspect `__name__` and `__doc__`. | Add `@wraps(function)`. |
+| Return value becomes `None`. | Wrapper calls but does not return the result. | Compare original and decorated calls. | Return the wrapped call's result. |
+| Errors appear to succeed. | Wrapper catches and suppresses exceptions. | Reproduce with a function that raises. | Let the exception propagate or re-raise it. |
 
 ## 13. Retrieval and explain-back
 
@@ -236,11 +238,11 @@ Test a normal return, keyword-only argument, default argument, raised exception,
 
 ## 15. Assessment evidence
 
-Submit the decorator, closure examples, test output and a short explanation of the wrapper's contract. Pass when the wrapper preserves arguments, return values, metadata and exceptions, and the learner can explain the trade-off of adding an abstraction.
+Assessment A-003: submit the decorator, closure examples, test output and a short explanation of the wrapper's contract. **Observable pass rule:** all required normal, invalid and boundary tests pass; the wrapper preserves arguments, return values, metadata and exceptions; and the learner can explain one trade-off of adding an abstraction.
 
 ## 16. Project connection
 
-P-001 can add audit behaviour around transaction functions without embedding audit code into parsing or reporting. This is a learning-stage implementation, not a claim that the full project is complete.
+P-001:M-02 (P-001) uses this tested Python module work to add audit behaviour around transaction functions without embedding audit code into parsing or reporting. This is a learning-stage implementation, not a claim that the full project is complete.
 
 ## 17. References
 
@@ -252,7 +254,11 @@ These are official Python documentation references. Verify the interpreter versi
 
 ## 18. Transfer to the Next Build
 
-DAY-031 gave the transaction pipeline stable functions and module boundaries. This lesson adds reusable wrappers while keeping the wrapped functions' contracts intact. DAY-033 introduces dataclasses and typing so transaction records and interfaces can become more explicit. Recall: What makes a function higher-order? Where does a closure store its value? Why use `wraps`? Integration checkpoint: a decorated pipeline function returns the same result and exposes its original metadata. Failure experiment: remove `wraps`, inspect the metadata, restore it and confirm errors still propagate.
+- **Transfer from:** DAY-031.
+- **Transfer to:** DAY-033 — Dataclasses and typing.
+- **Recall prompts:** What makes a function higher-order? Where does a closure keep its remembered value? Why should a decorator use functools.wraps?
+- **Integration checkpoint:** Apply the audit decorator to one pipeline function; existing callers receive the same return value and errors, and inspect.signature or __name__ exposes the wrapped function metadata.
+- **Failure experiment:** Remove functools.wraps and inspect the decorated function name and docstring; restore it and prove that exceptions still propagate unchanged.
 
 ## 19. Git checkpoint
 

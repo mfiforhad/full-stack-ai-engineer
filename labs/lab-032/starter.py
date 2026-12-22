@@ -1,7 +1,7 @@
 from functools import wraps
 
 
-def make_label(prefix):
+def make_threshold_checker(limit):
     raise NotImplementedError
 
 

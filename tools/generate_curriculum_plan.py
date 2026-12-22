@@ -2292,6 +2292,33 @@ DAY_CONTENT.update({
         "concepts_independent": ["module boundary", "exception propagation", "context manager", "generator", "integration test"],
         "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-031/README.md",
     },
+
+    "DAY-032": {
+        "learning_objective": "Use higher-order functions, closures and decorators to add reusable behaviour without changing a function's core job.",
+        "outcomes": [
+            "Explain that functions are values that can be passed to and returned from other functions",
+            "Write a closure that remembers configuration without relying on global mutable state",
+            "Write a decorator that accepts arbitrary positional and keyword arguments and returns the wrapped result",
+            "Use functools.wraps to preserve the wrapped function's public metadata",
+            "Test decorated functions for return values, exceptions and call behaviour",
+        ],
+        "guided": "Build a configurable audit decorator for the transaction pipeline that records a call label and successful result while preserving the original function metadata and propagating errors.",
+        "build": "LAB-032: implement and test a configurable decorator and a closure-based category threshold checker.",
+        "independent": "Create a retry-free validation decorator that counts calls, preserves metadata, supports keyword arguments and never hides exceptions; apply it to a new transaction validation function.",
+        "testing": "Test positional and keyword arguments, return values, metadata, multiple decorator applications, closure independence, raised exceptions and side-effect boundaries.",
+        "failure": "Remove functools.wraps and inspect the decorated function's name and docstring; then restore it and prove that exceptions still propagate unchanged.",
+        "assessment_evidence": "A working decorator, a configured closure, tests for metadata and exception behaviour, and an explanation of when a decorator improves reuse versus obscures control flow.",
+        "integration_checkpoint": "Apply the audit decorator to one pipeline function; existing callers receive the same return value and errors, and inspect.signature or __name__ exposes the wrapped function metadata.",
+        "project_application": "Adds reusable audit and validation behaviour to P-001 transaction processing without mixing cross-cutting concerns into the core parsing and reporting functions.",
+        "recall": ["What makes a function higher-order?", "Where does a closure keep its remembered value?", "Why should a decorator use functools.wraps?"],
+        "transfer_from": "DAY-031",
+        "transfer_to": "DAY-033",
+        "transfer_concept": "function metadata and callable contracts",
+        "transfer_reason": "DAY-033 introduces dataclasses and typing to make the records and callable contracts used by these reusable wrappers more explicit.",
+        "prerequisites": ["DAY-031"],
+        "concepts_independent": ["higher-order function", "closure", "decorator", "wrapper", "functools.wraps"],
+        "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-032/README.md",
+    },
 })
 
 

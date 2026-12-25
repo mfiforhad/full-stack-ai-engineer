@@ -14,7 +14,7 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02"
+build_context: "P-001 - Stage A foundations stage; module M03; milestone P-001:M-02"
 project_application: "Adds reusable audit and validation behaviour to P-001 transaction processing without mixing cross-cutting concerns into the core parsing and reporting functions."
 transfer_from: "DAY-031"
 transfer_to: "DAY-033 - Dataclasses and typing"
@@ -242,7 +242,7 @@ Assessment A-003: submit the decorator, closure examples, test output and a shor
 
 ## 16. Project connection
 
-P-001:M-02 (P-001) uses this tested Python module work to add audit behaviour around transaction functions without embedding audit code into parsing or reporting. This is a learning-stage implementation, not a claim that the full project is complete.
+P-001:M-02 (P-001) uses this tested Python module work to add audit behaviour around transaction functions without embedding audit code into parsing or reporting. Adds reusable audit and validation behaviour to P-001 transaction processing without mixing cross-cutting concerns into the core parsing and reporting functions. This is a learning-stage implementation, not a claim that the full project is complete.
 
 ## 17. References and verification
 
@@ -254,7 +254,7 @@ P-001:M-02 (P-001) uses this tested Python module work to add audit behaviour ar
 
 ## 18. Transfer to the Next Build
 
-- **Build context:** P-001 - Foundations and problem understanding stage; module M03; milestone P-001:M-02
+- **Build context:** P-001 - Stage A foundations stage; module M03; milestone P-001:M-02
 - **Project application:** Adds reusable audit and validation behaviour to P-001 transaction processing without mixing cross-cutting concerns into the core parsing and reporting functions.
 - **Transfer from:** DAY-031.
 - **Transfer to:** DAY-033 - Dataclasses and typing.

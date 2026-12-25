@@ -31,6 +31,28 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Regenerate canonical planning artifacts
+        run: python tools/generate_curriculum_plan.py
+
+      - name: Preserve generated artifacts for repository synchronization
+        uses: actions/upload-artifact@v4
+        with:
+          name: regenerated-curriculum-artifacts
+          path: |
+            reference/curriculum-registry.json
+            reference/DAY-MAP.csv
+            reference/MODULE-ALLOCATION.csv
+            CURRICULUM-INDEX.md
+            reference/topic-traceability.csv
+            reference/new-topics-traceability.csv
+            reference/project-traceability.csv
+            reference/requirement-traceability.csv
+            reference/content-conservation.csv
+            reference/duration-justification.csv
+            reference/DEFECT-REGISTER.md
+            reference/SOURCE-AUDIT.md
+          if-no-files-found: error
+
       - name: Show repository status
         run: |
           python --version

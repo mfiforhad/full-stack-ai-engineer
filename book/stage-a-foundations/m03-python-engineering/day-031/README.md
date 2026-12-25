@@ -1,11 +1,11 @@
 ---
 day_id: DAY-031
-title: "Review and integration — Python structure"
+title: "Review and integration - Python structure"
 stage: A
 module: 3
 mandatory_disciplines: []
 prerequisites: [DAY-026, DAY-027, DAY-028, DAY-029, DAY-030]
-lesson_type: integration
+lesson_type: review
 related_projects: [P-001:M-02]
 practical_exercises: [LAB-031]
 assessment_ids: [A-003]
@@ -14,16 +14,16 @@ status: DRAFTED
 review_status: NOT_REVIEWED
 reviewer: ""
 review_date: ""
-build_context: "Integrates the Python engineering foundations from M03 into a small, testable transaction import pipeline for P-001."
-project_application: "P-001 uses the integrated pipeline to read transaction records, validate them, calculate totals and report errors without coupling file access to business rules."
-transfer_from: "Prior build: DAY-026 through DAY-030"
-transfer_to: "DAY-032 — Decorators and higher-order functions"
+build_context: "P-001 - Stage A foundations stage; module M03; milestone P-001:M-02"
+project_application: "Integrates the reusable transaction and reporting foundation for P-001 Personal Finance Manager before the next lessons add decorators, typed records and interfaces."
+transfer_from: "Prior build: DAY-026, DAY-027, DAY-028, DAY-029 and DAY-030"
+transfer_to: "DAY-032 - Decorators and higher-order functions"
 recall_prompts:
   - "Why should importing a module not start the application?"
   - "What does a context manager guarantee when an exception occurs?"
   - "Why should a one-pass iterator not be consumed twice?"
-integration_checkpoint: "Run the lesson and lab tests from the repository root; imports have no output or file-system side effects and repeated runs produce identical totals."
-failure_experiment: "Move file opening to module import time and observe the side effect; move it into a function under a with statement and rerun the tests."
+integration_checkpoint: "Run the lesson and LAB-031 tests from the repository root; show that importing modules has no output or file-system side effects and that the pipeline produces the same totals on repeated runs."
+failure_experiment: "Move file opening to module import time and observe tests fail or resources remain open; move it into a function using with, then rerun the full suite."
 ---
 
 # DAY-031 — Review and integration: Python structure
@@ -34,16 +34,16 @@ You have learned to write functions, divide code into modules, raise useful erro
 
 Imagine the Personal Finance Manager importing a CSV statement. The file can be missing, a row can be malformed, an amount can be invalid, or a report can receive thousands of records. If file reading, validation and reporting are mixed into one large function, each change becomes risky. If modules import each other in a circle, the program becomes difficult to load and test.
 
-Today you will connect the pieces into a small pipeline. The file-reading boundary owns the file. The parsing boundary turns text into validated records. The reporting boundary calculates totals. The command-line entry point coordinates them. Each part has one job and can be tested independently.
+Today is **Review and integration - Python structure**: you will connect the pieces into a small pipeline. The file-reading boundary owns the file. The parsing boundary turns text into validated records. The reporting boundary calculates totals. The command-line entry point coordinates them. Each part has one job and can be tested independently.
 
 ## 2. Measurable learning outcomes
 
 By the end, you can:
 - Explain the responsibility of each module and draw its import direction.
 - Trace a CSV row from text to a validated transaction and a category total.
-- Distinguish a missing file, malformed row and invalid amount without hiding the original cause.
+- **Distinguish** a missing file, malformed row and invalid amount without hiding the original cause.
 - Use a context manager and a generator so file and iteration lifetimes are clear.
-- Run tests for normal, invalid, empty and failure cases.
+- **Run** tests for normal, invalid, empty and failure cases.
 
 ## 3. Prerequisites
 
@@ -68,7 +68,7 @@ A useful dependency direction is one-way: parsing depends on the transaction mod
 
 Input arrives as text, not as trusted business data. Parse each row, check its fields and convert the amount deliberately. Raise a specific error when a row is invalid. Do not catch every exception and silently skip it: doing so can turn a broken import into a misleadingly successful report. When adding context to a lower-level error, use exception chaining with `raise ... from exc`.
 
-A context manager defines a resource lifetime. In `with path.open(...) as file`, the file is closed when the block exits, including when an exception occurs. A generator can yield one parsed record at a time while the file is open. The consumer must finish or close that generator so the context manager can exit; a `for` loop that consumes it fully does so naturally. Avoid keeping a generator around indefinitely when it owns a file.
+A closure is a function that retains access to a name from its enclosing scope after the outer function has returned. You met closures when learning function scope on DAY-026. For example, a configured threshold checker can remember its limit without a global variable:\n\n```python\ndef make_threshold_checker(limit):\n    def is_over_limit(amount):\n        return amount > limit\n    return is_over_limit\n\nlarge_purchase = make_threshold_checker(10_000)\nprint(large_purchase(12_500))\n```\n\nExpected output:\n\n```text\nTrue\n```\n\nThe returned function remembers `limit`; this is a **closure**. DAY-032 will use the same idea to configure a decorator.\n\nA context manager defines a resource lifetime. In `with path.open(...) as file`, the file is closed when the block exits, including when an exception occurs. A generator can yield one parsed record at a time while the file is open. The consumer must finish or close that generator so the context manager can exit; a `for` loop that consumes it fully does so naturally. Avoid keeping a generator around indefinitely when it owns a file.
 
 ## 6. Visual model
 
@@ -141,7 +141,7 @@ Do not copy the instructor solution before making an attempt.
 
 ## 11. Testing and debugging
 
-Test valid rows, blank files, malformed column counts, negative amounts, non-integer amounts, Unicode text and missing paths. If an import unexpectedly prints, inspect top-level statements. If a file remains open, inspect where it is opened and whether the generator was fully consumed or explicitly closed. If totals differ between runs, check for hidden mutation or state stored at module level.
+Test normal valid rows, blank files, malformed column counts, invalid negative amounts, non-integer amounts, Unicode text, boundary amounts and missing paths. Reproduce a failure with the smallest input, state a hypothesis about its cause, then debug one boundary at a time. If an import unexpectedly prints, inspect top-level statements. If an import unexpectedly prints, inspect top-level statements. If a file remains open, inspect where it is opened and whether the generator was fully consumed or explicitly closed. If totals differ between runs, check for hidden mutation or state stored at module level.
 
 ## 12. Common mistakes
 
@@ -171,24 +171,25 @@ Test valid rows, blank files, malformed column counts, negative amounts, non-int
 
 ## 15. Assessment evidence
 
-Submit the module dependency sketch, a test run and a short explanation of error propagation and resource lifetime. Pass when all required tests pass, no module performs application work during import, and the learner can trace one input row through the pipeline.
+**Assessment A-003 — observable pass rule:** submit the module dependency sketch, a test run and a short explanation of error propagation and resource lifetime. Pass when all required normal, invalid, empty and missing-file tests pass, no module performs application work during import, and the learner can trace one input row through the pipeline. The result must be reproducible from the repository root.
 
 ## 16. Project connection
 
-This integration consolidates the P-001 Personal Finance Manager transaction-import foundation. It is a learning-stage build, not a claim that the full project specification or production implementation is complete.
+This integration consolidates **P-001:M-02** in the **P-001 Personal Finance Manager** transaction-import foundation. It is a learning-stage build, not a claim that the full project specification or production implementation is complete.
 
-## 17. Verified references
+## 17. References and verification
 
-- [Python modules](https://docs.python.org/3/tutorial/modules.html)
-- [Python errors and exceptions](https://docs.python.org/3/tutorial/errors.html)
-- [The with statement](https://docs.python.org/3/reference/compound_stmts.html#the-with-statement)
-- [CSV module](https://docs.python.org/3/library/csv.html)
+| Official resource | Version/date checked | Claim/procedure supported |
+|---|---|---|
+| docs.python.org — modules and packages | Python 3.13.7; 2026-12-16 | Import execution and module boundaries. |
+| docs.python.org — errors and exceptions | Python 3.13.7; 2026-12-16 | Exception propagation and chaining. |
+| docs.python.org — context managers and CSV | Python 3.13.7; 2026-12-16 | Deterministic file cleanup and CSV parsing. |
 
-References are official Python documentation. Runtime-version verification and independent review remain outstanding for this lesson.
+Runtime-version verification and independent review remain outstanding for this lesson.
 
 ## 18. Transfer to the Next Build
 
-The functions, module boundaries and testable pipeline from DAY-026–DAY-030 are integrated here. DAY-032 adds decorators and higher-order functions on top of these stable interfaces. Recall: Why avoid import-time work? How does `with` release a file? Why is an iterator one-pass? Integration checkpoint: imports are side-effect free and the same input produces the same totals. Failure experiment: move file opening to import time, observe the side effect, then move it into a context-managed function.
+The functions, module boundaries and testable pipeline from DAY-026, DAY-027, DAY-028, DAY-029 and DAY-030 are integrated here. Integrates the reusable transaction and reporting foundation for P-001 Personal Finance Manager before the next lessons add decorators, typed records and interfaces. Prior build: DAY-026, DAY-027, DAY-028, DAY-029 and DAY-030. DAY-032 - Decorators and higher-order functions. Recall: Why should importing a module not start the application? What does a context manager guarantee when an exception occurs? Why should a one-pass iterator not be consumed twice? Run the lesson and LAB-031 tests from the repository root; show that importing modules has no output or file-system side effects and that the pipeline produces the same totals on repeated runs. Move file opening to module import time and observe tests fail or resources remain open; move it into a function using with, then rerun the full suite.
 
 ## 19. Git checkpoint
 

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+scanner="book/stage-a-foundations/m01-computer-and-engineering-foundations/day-007/solution/scan_staged.py"
+while IFS= read -r file; do
+  [[ -f "$file" ]] || continue
+  python "$scanner" "$file"
+done < <(git diff --cached --name-only --diff-filter=ACMR)

@@ -732,7 +732,7 @@ DEFECTS: list[dict[str, str]] = [
     {"id": "DEFECT-22", "defect": "Duration justification rows could be completed with generic categories and evidence not tied to a specific day, requirement or artifact.", "resolution": "Every added day row must name a known requirement, allowed category, competency, why-dedicated, why-not-existing, prerequisites, practical deliverable, independent practice, assessment method, project integration and artifact/assessment/topic evidence; day_id must equal block.", "status": "FIXED", "evidence": "reference/duration-justification.csv and validate_duration_justification in validate_curriculum.py."},
     {"id": "DEFECT-23", "defect": "The source audit was a single prose file without machine-readable per-source state, and milestones lacked global day bounds and transfer relevance checks.", "resolution": "reference/source-audit.csv records all eight authoritative sources plus ten agent-spec documents with sections, revision, requirements, evidence-backed mapped days, conflicts, review state and reviewer/date; milestones now validate start_day/end_day offsets, prerequisite chronology and day-range project/milestone transfer references.", "status": "FIXED", "evidence": "reference/source-audit.csv, reference/SOURCE-AUDIT.md, validate_source_audit and validate_milestones in validate_curriculum.py."},
     {"id": "DEFECT-24", "defect": "Milestones could schedule engineering or production work before an earlier learning-stage milestone within the same project.", "resolution": "Milestones for each project are ordered by start day and must progress learning then engineering then production; any phase regression is rejected.", "status": "FIXED", "evidence": "MILESTONE_PHASE_ORDER in validate_milestones and test_rejects_milestone_phase_regression."},
-    {"id": "DEFECT-25", "defect": "Phase-order validation does not reject two milestones in the same project whose day ranges overlap, even when their phase sequence is non-decreasing.", "resolution": "Recorded as an open defect for the next hardening batch; add an explicit overlap check and a negative test rather than inferring non-overlap from phase order.", "status": "OPEN", "evidence": "Discovered while adding the M03 pilot; validate_milestones currently checks phase order and prerequisite chronology, not pairwise day-range overlap."},
+    {"id": "DEFECT-25", "defect": "Phase-order validation does not reject two milestones in the same project whose day ranges overlap, even when their phase sequence is non-decreasing.", "resolution": "Added an inclusive pairwise global-day-range overlap check per project and a negative validator test; existing 55 milestone ranges are non-overlapping.", "status": "FIXED", "evidence": "validate_milestones emits MILESTONE_OVERLAP; test_rejects_overlapping_milestone_ranges; registry audit found zero current overlaps."},
 ]
 
 
@@ -1688,7 +1688,7 @@ DAY_CONTENT: dict[str, dict[str, Any]] = {
         "outcomes": [
             "Choose correct types for money, counts and text",
             "Predict the result type of an expression before running it",
-            "Explain assignment versus comparison",
+            "Explain how assignment binds a value while comparison checks equality between expressions",
         ],
         "guided": "Evaluate a set of expressions by hand, then check them in the interpreter, including integer division and string concatenation.",
         "build": "LAB-009: write typed variable declarations and expressions for a P-001 transaction record and assert the expected types.",
@@ -1713,7 +1713,7 @@ DAY_CONTENT: dict[str, dict[str, Any]] = {
         "outcomes": [
             "Write conditions that cover every branch",
             "Write loops with a guaranteed termination condition",
-            "Use an accumulator correctly",
+            "Use an accumulator to update a running total across each loop iteration",
         ],
         "guided": "Trace a loop that sums transactions by hand, then run it and compare each step with the trace.",
         "build": "LAB-010: implement filter_transactions and running_balance with explicit termination and an accumulator.",
@@ -1836,7 +1836,7 @@ DAY_CONTENT: dict[str, dict[str, Any]] = {
     },
     "DAY-015": {
         "outcomes": [
-            "Write pseudocode before code",
+            "Write clear pseudocode that lists algorithm steps before implementation",
             "Reason about an algorithm's steps and rough cost",
             "Translate pseudocode into tested code",
         ],
@@ -1963,7 +1963,7 @@ DAY_CONTENT: dict[str, dict[str, Any]] = {
         "outcomes": [
             "Demonstrate correct logic, edge cases, precision and statistics without assistance",
             "Defend every numeric policy choice",
-            "Pass the M02 gate",
+            "Pass the M02 gate by solving an unseen task and defending each result",
         ],
         "guided": "Run the gate checklist: invariants, edge cases, money precision and a statistical summary.",
         "build": "LAB-020: assemble the P-001:M-01 deliverable: CLI finance logic with decimal money and summary math.",
@@ -1985,6 +1985,22 @@ DAY_CONTENT: dict[str, dict[str, Any]] = {
         "concepts_independent": ["correctness", "precision", "statistics"],
     },
 }
+
+
+# Canonical package locations for the authored M01/M02 days. These paths are
+# generated into DAY-MAP.csv so lesson files cannot become disconnected from
+# the planning model.
+for _day_number in range(1, 21):
+    _day_id = f"DAY-{_day_number:03d}"
+    _module_slug = (
+        "m01-computer-and-engineering-foundations"
+        if _day_number <= 8
+        else "m02-programming-logic-and-mathematics"
+    )
+    DAY_CONTENT[_day_id]["lesson_path"] = (
+        f"book/stage-a-foundations/{_module_slug}/day-{_day_number:03d}/README.md"
+    )
+
 
 # Pilot lesson batch: DAY-021..DAY-025. These records are the canonical source
 # for the generated DAY-MAP rows and must stay in sync with the lesson files
@@ -2124,6 +2140,184 @@ DAY_CONTENT.update({
         "prerequisites": [],
         "concepts_independent": ["mutation", "aliasing", "immutability"],
         "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-025/README.md",
+    },
+})
+
+# Authored M03 Python engineering batch: DAY-026..DAY-030. These records
+# drive both the generated day map and the lesson-package inventory.
+DAY_CONTENT.update({
+    "DAY-026": {
+        "learning_objective": "Design function interfaces and avoid scope pitfalls.",
+        "outcomes": [
+            "Create a function with required positional parameters and a deliberate default argument",
+            "Choose positional and keyword calls so that values cannot be confused",
+            "Explain local scope and use a closure to create a reusable category-specific report function",
+        ],
+        "guided": "Build format_amount, make_transaction, category_total and only_account; then create two category reporters with closures and compare positional, keyword and default argument calls.",
+        "build": "LAB-026: implement explicit finance function contracts, non-mutating queries and a closure that remembers a selected category.",
+        "independent": "Add a keyword-only include_pending flag and a currency-aware formatter; explain why public function defaults are part of an interface contract.",
+        "testing": "Test zero, negative and boolean cents, missing text, default and explicit arguments, category totals, account filtering, empty inputs and two independent closures.",
+        "failure": "Swap two same-typed positional arguments and observe the wrong result; restore a keyword call and verify the contract with tests.",
+        "assessment_evidence": "A tested function module, tests for invalid and boundary inputs, two independent category reporters and an explain-back of local scope and closures.",
+        "integration_checkpoint": "Commit the function module and tests; DAY-027 separates reusable ledger and reporting functions into importable modules.",
+        "project_application": "Decomposes P-001 transaction validation and reporting into small reusable functions with explicit input and output contracts.",
+        "recall": ["What is the difference between a parameter and an argument?", "Why should mutable objects not be used as default arguments?", "How can a closure remember a value after its outer function returns?"],
+        "transfer_from": "Prior build: DAY-025",
+        "transfer_to": "DAY-031",
+        "transfer_concept": "closure",
+        "transfer_reason": "DAY-031 revisits the closure created here while integrating Python structure and higher-order behaviour.",
+        "prerequisites": ["DAY-025"],
+        "concepts_independent": ["positional argument", "keyword argument", "default argument", "scope", "closure"],
+        "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-026/README.md",
+    },
+    "DAY-027": {
+        "learning_objective": "Structure code into importable modules with clear boundaries.",
+        "outcomes": [
+            "Create separate modules for finance functions with clear responsibilities",
+            "Use a public function without triggering the program's command-line entry point",
+            "Explain module search paths, package boundaries and how to avoid circular imports",
+        ],
+        "guided": "Create ledger.py for data operations, reporting.py for presentation and main.py as the entry point; add an __init__.py package boundary and inspect imports from the repository root.",
+        "build": "LAB-027: split a finance script into ledger, reporting and entry-point modules with one-directional imports and stable public functions.",
+        "independent": "Add validation.py and a package-level public API; make both ledger and reporting depend on validation without importing each other.",
+        "testing": "Test module imports, stable public function results, non-mutating ledger updates and that importing main does not print or run the application.",
+        "failure": "Add a top-level print to main.py and import it from a test; observe the unexpected output and move application work behind the __main__ guard.",
+        "assessment_evidence": "A three-module application, dependency diagram, import and entry-point tests, and a note explaining the module search path.",
+        "integration_checkpoint": "Commit ledger.py, reporting.py and main.py; DAY-028 adds explicit domain errors at the module boundaries.",
+        "project_application": "Creates the first maintainable module boundary for P-001, separating ledger operations from report formatting.",
+        "recall": ["What happens when Python imports a module for the first time?", "Why use the __main__ guard?", "How can a circular import be removed by changing dependency direction?"],
+        "transfer_from": "Prior build: DAY-026",
+        "transfer_to": "DAY-093",
+        "transfer_concept": "import",
+        "transfer_reason": "DAY-093 reuses import boundaries when the course introduces browser-side ES modules and bundling.",
+        "prerequisites": ["DAY-026"],
+        "concepts_independent": ["module", "package", "import", "namespace"],
+        "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-027/README.md",
+    },
+    "DAY-028": {
+        "learning_objective": "Handle failures precisely without swallowing errors.",
+        "outcomes": [
+            "Handle invalid transaction input with a specific domain exception",
+            "Explain how exception chaining preserves useful conversion context",
+            "Choose between fail-fast loading and collecting rejected input records",
+        ],
+        "guided": "Implement InvalidTransactionError and a parser for category, integer cents and account ID; compare a strict loader with a safe loader that records rejected line numbers.",
+        "build": "LAB-028: parse transaction rows, raise a domain-specific error, chain conversion causes and implement strict and collect-errors loading policies.",
+        "independent": "Add optional line-number context and a batch rejection threshold while ensuring unexpected programming errors remain visible.",
+        "testing": "Test valid rows, missing and extra fields, empty values, non-integer and negative amounts, exception causes, strict failure and safe rejection reports.",
+        "failure": "Catch Exception around the entire loader and hide a seeded KeyError; replace the broad handler with the exact expected exception types.",
+        "assessment_evidence": "A parser, custom exception, strict and safe loaders, tests for expected and unexpected failures and a written policy comparison.",
+        "integration_checkpoint": "Commit the parser and loader tests; DAY-029 uses context managers to manage the files those loaders consume.",
+        "project_application": "Makes P-001 imports report invalid transactions precisely instead of silently corrupting or discarding ledger data.",
+        "recall": ["When should a function raise rather than return a sentinel?", "What information does exception chaining preserve?", "When is collecting invalid rows safer than stopping immediately?"],
+        "transfer_from": "Prior build: DAY-026 and DAY-027",
+        "transfer_to": "P-001:M-02",
+        "transfer_concept": "exception",
+        "transfer_reason": "The P-001 module needs explicit failure contracts before its file and persistence boundaries are expanded.",
+        "prerequisites": ["DAY-026", "DAY-027"],
+        "concepts_independent": ["exception", "try/except", "raise", "custom exception"],
+        "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-028/README.md",
+    },
+    "DAY-029": {
+        "learning_objective": "Release files and connections reliably under failure.",
+        "outcomes": [
+            "Use a context manager and explicit encoding to open text files",
+            "Explain how the with statement guarantees cleanup when an exception occurs",
+            "Implement reliable read and write helpers without swallowing file errors",
+        ],
+        "guided": "Use pathlib.Path.open inside with blocks to read UTF-8 transaction lines, write a report and count lines without retaining an open handle.",
+        "build": "LAB-029: implement UTF-8 file read and write helpers with context managers and tests for normal, empty, missing and exceptional paths.",
+        "independent": "Write a report to a temporary sibling file and replace the destination only after the write succeeds; explain resource cleanup versus atomic replacement.",
+        "testing": "Test UTF-8 text, empty files, multiple lines, missing files, exceptions during writing and preservation of the previous report on a failed atomic write.",
+        "failure": "Remove the with block, observe the file remains open after an early return, then restore the context manager and verify the handle is released.",
+        "assessment_evidence": "Tested read and write helpers, exceptional-exit evidence and a short explanation of the context-manager protocol.",
+        "integration_checkpoint": "Commit file helpers and tests; DAY-030 streams records without materializing a complete input list.",
+        "project_application": "Ensures P-001 ledger and report files are closed reliably and their encoding is explicit.",
+        "recall": ["When does __exit__ run?", "Why should a file encoding be explicit?", "Why is a missing file different from an empty file?"],
+        "transfer_from": "Prior build: DAY-028",
+        "transfer_to": "P-001:M-02",
+        "transfer_concept": "context manager",
+        "transfer_reason": "The P-001 module uses the same resource-lifetime rule for every file boundary.",
+        "prerequisites": ["DAY-028"],
+        "concepts_independent": ["context manager", "with statement", "resource leak"],
+        "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-029/README.md",
+    },
+    "DAY-030": {
+        "learning_objective": "Process large sequences without unnecessary memory use.",
+        "outcomes": [
+            "Explain the iterable and iterator protocols and recognize iterator exhaustion",
+            "Write a generator that yields valid transaction rows without building a second list",
+            "Use lazy iteration to calculate running totals and limit how much input is consumed",
+        ],
+        "guided": "Implement a valid-row generator, a running category-total generator and a take helper; pass a one-pass iterator and observe each yielded value.",
+        "build": "LAB-030: stream valid finance transactions and cumulative category totals while consuming only the requested number of source records.",
+        "independent": "Create iter_csv_transactions(path) that yields parsed rows under a context manager and can be closed safely when a consumer stops early.",
+        "testing": "Test empty and one-pass inputs, invalid rows, generator exhaustion, running totals, zero limit and exact source-consumption counts.",
+        "failure": "Replace yield with a list-building implementation and observe the eager allocation; then make take consume one extra item, observe the extra source read and restore the stopping boundary.",
+        "assessment_evidence": "A lazy transaction pipeline, tests proving bounded consumption and a comparison of list materialization with generator processing.",
+        "integration_checkpoint": "Commit the streaming helpers and tests; DAY-031 integrates functions, modules, errors, files and iteration into the Python structure review.",
+        "project_application": "Prepares P-001 to process larger transaction imports without keeping every intermediate collection in memory.",
+        "recall": ["What does next() return when an iterator is exhausted?", "When does a generator function execute its body?", "Why can a one-pass iterator not be restarted?"],
+        "transfer_from": "Prior build: DAY-023 and DAY-029",
+        "transfer_to": "DAY-031",
+        "transfer_concept": "generator",
+        "transfer_reason": "DAY-031 reuses the generator pipeline while integrating Python structure, validation and resource management.",
+        "prerequisites": ["DAY-023", "DAY-029"],
+        "concepts_independent": ["iterator", "generator", "lazy evaluation"],
+        "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-030/README.md",
+    },
+
+    "DAY-031": {
+        "learning_objective": "Integrate Python functions, modules, exceptions, resources and iteration into a tested application.",
+        "outcomes": [
+            "Explain how a Python application is divided into modules with clear responsibilities",
+            "Trace validated transaction data through parsing, domain logic and reporting without hiding failures",
+            "Use context-managed file access and one-pass iteration safely",
+            "Run focused tests and explain one deliberate failure and its repair",
+        ],
+        "guided": "Assemble a small finance import pipeline from separate validation, parsing and reporting modules; use explicit domain errors, a context-managed CSV reader and a generator; then test the public entry point.",
+        "build": "LAB-031: integrate a multi-module transaction import pipeline with explicit errors, safe file handling, lazy processing and tests.",
+        "independent": "Add a new optional transaction field and a report filter without creating circular imports, leaking file handles or changing the behaviour of existing valid input.",
+        "testing": "Test valid and malformed CSV rows, missing files, empty files, invalid amounts, Unicode categories, one-pass input, import side effects and deterministic totals.",
+        "failure": "Move file opening to module import time and observe tests fail or resources remain open; move it into a function using with, then rerun the full suite.",
+        "assessment_evidence": "A runnable multi-module import pipeline, passing tests for normal/invalid/empty/missing-file cases, a dependency sketch and an explain-back of iteration and resource lifetime.",
+        "integration_checkpoint": "Run the lesson and LAB-031 tests from the repository root; show that importing modules has no output or file-system side effects and that the pipeline produces the same totals on repeated runs.",
+        "project_application": "Integrates the reusable transaction and reporting foundation for P-001 Personal Finance Manager before the next lessons add decorators, typed records and interfaces.",
+        "recall": ["Why should importing a module not start the application?", "What does a context manager guarantee when an exception occurs?", "Why should a one-pass iterator not be consumed twice?"],
+        "transfer_from": "Prior build: DAY-026, DAY-027, DAY-028, DAY-029 and DAY-030",
+        "transfer_to": "DAY-032",
+        "transfer_concept": "closure",
+        "transfer_reason": "DAY-032 builds on the functions and module boundaries integrated here by applying reusable higher-order behaviour through decorators.",
+        "prerequisites": ["DAY-026", "DAY-027", "DAY-028", "DAY-029", "DAY-030"],
+        "concepts_independent": ["module boundary", "exception propagation", "context manager", "generator", "integration test"],
+        "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-031/README.md",
+    },
+
+    "DAY-032": {
+        "learning_objective": "Use higher-order functions, closures and decorators to add reusable behaviour without changing a function's core job.",
+        "outcomes": [
+            "Explain that functions are values that can be passed to and returned from other functions",
+            "Write a closure that remembers configuration without relying on global mutable state",
+            "Write a decorator that accepts arbitrary positional and keyword arguments and returns the wrapped result",
+            "Use functools.wraps to preserve the wrapped function's public metadata",
+            "Test decorated functions for return values, exceptions and call behaviour",
+        ],
+        "guided": "Build a configurable audit decorator for the transaction pipeline that records a call label and successful result while preserving the original function metadata and propagating errors.",
+        "build": "LAB-032: implement and test a configurable decorator and a closure-based category threshold checker.",
+        "independent": "Create a retry-free validation decorator that counts calls, preserves metadata, supports keyword arguments and never hides exceptions; apply it to a new transaction validation function.",
+        "testing": "Test positional and keyword arguments, return values, metadata, multiple decorator applications, closure independence, raised exceptions and side-effect boundaries.",
+        "failure": "Remove functools.wraps and inspect the decorated function's name and docstring; then restore it and prove that exceptions still propagate unchanged.",
+        "assessment_evidence": "A working decorator, a configured closure, tests for metadata and exception behaviour, and an explanation of when a decorator improves reuse versus obscures control flow.",
+        "integration_checkpoint": "Apply the audit decorator to one pipeline function; existing callers receive the same return value and errors, and inspect.signature or __name__ exposes the wrapped function metadata.",
+        "project_application": "Adds reusable audit and validation behaviour to P-001 transaction processing without mixing cross-cutting concerns into the core parsing and reporting functions.",
+        "recall": ["What makes a function higher-order?", "Where does a closure keep its remembered value?", "Why should a decorator use functools.wraps?"],
+        "transfer_from": "DAY-031",
+        "transfer_to": "DAY-033",
+        "transfer_concept": "decorator",
+        "transfer_reason": "DAY-033 introduces dataclasses and typing to make the records and callable contracts used by these reusable wrappers more explicit.",
+        "prerequisites": ["DAY-031"],
+        "concepts_independent": ["higher-order function", "closure", "decorator", "wrapper", "functools.wraps"],
+        "lesson_path": "book/stage-a-foundations/m03-python-engineering/day-032/README.md",
     },
 })
 

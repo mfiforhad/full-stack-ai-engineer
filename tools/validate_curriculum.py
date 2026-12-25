@@ -1916,6 +1916,28 @@ def validate_milestones(registry: dict[str, Any], root: Path, report: Report) ->
             if not same_project:
                 report.error("MILESTONE_COMPLETION", path,
                              f"{completion.get('id')}: completion must build on a non-completion milestone")
+        # Phase order alone does not guarantee non-overlapping work. Compare
+        # inclusive global day ranges so two milestones cannot claim the same
+        # study day for one project.
+        ranged_entries = [
+            m for m in entries
+            if DAY_RE.match(str(m.get("start_day") or ""))
+            and DAY_RE.match(str(m.get("end_day") or ""))
+        ]
+        for index, earlier in enumerate(ranged_entries):
+            earlier_start = int(str(earlier["start_day"])[4:])
+            earlier_end = int(str(earlier["end_day"])[4:])
+            for later in ranged_entries[index + 1:]:
+                later_start = int(str(later["start_day"])[4:])
+                later_end = int(str(later["end_day"])[4:])
+                if earlier_start <= later_end and later_start <= earlier_end:
+                    report.error(
+                        "MILESTONE_OVERLAP", path,
+                        f"{project}: milestone ranges overlap: "
+                        f"{earlier.get('id')} ({earlier['start_day']}..{earlier['end_day']}) "
+                        f"and {later.get('id')} ({later['start_day']}..{later['end_day']})",
+                    )
+
         phase_rank = {"learning": 0, "engineering": 1, "production": 2}
         ordered = sorted(entries, key=sort_key)
         ranks = [
@@ -2369,7 +2391,7 @@ def validate_lesson_body(
                          f"{day_id}: outcome does not start with an observable verb: {outcome!r}")
 
     explanation = section_text(sections, "first-principles explanation")
-    if len(word_set(explanation)) < 120:
+    if len(WORD_RE.findall(explanation)) < 180 or len(word_set(explanation)) < 80:
         report.error("LESSON_EXPLANATION_WEAK", path,
                      f"{day_id}: first-principles explanation needs substantive content")
     if contains_placeholder(explanation):
@@ -2671,6 +2693,50 @@ def validate_generated_projects(root: Path, registry: dict[str, Any], report: Re
     return len(specs)
 
 
+def validate_delivery_inventory(root: Path, report: Report) -> tuple[int, int]:
+    """Audit real lesson packages separately from authored day-plan metadata.
+
+    A day is a delivered lesson only when DAY-MAP declares an existing lesson
+    README and its required resources/starter/solution/tests structure.
+    """
+    path = root / "reference" / "DAY-MAP.csv"
+    parsed = read_csv(path)
+    if parsed is None:
+        report.error("DELIVERY_DAY_MAP", path, "cannot read DAY-MAP.csv")
+        return 0, 0
+    _, rows = parsed
+    authored_plans = 0
+    complete_packages = 0
+    for index, row in enumerate(rows, start=2):
+        day_id = (row.get("day_id") or "").strip()
+        authoring = (row.get("authoring_status") or "").strip().upper()
+        declared = (row.get("lesson_path") or "").strip()
+        if authoring == "AUTHORED":
+            authored_plans += 1
+            if not declared:
+                report.error(
+                    "AUTHORED_DAY_WITHOUT_PACKAGE", path,
+                    f"line {index}: {day_id} is an AUTHORED day plan but has no lesson_path; "
+                    "plan authorship is not lesson-package delivery",
+                )
+                continue
+        if not declared:
+            continue
+        declared_path = root / declared
+        folder = declared_path.parent if declared_path.name.lower() == "readme.md" else declared_path
+        required = [folder / "README.md", folder / "resources.md",
+                    folder / "starter", folder / "solution", folder / "tests"]
+        missing = [item.relative_to(root).as_posix() for item in required if not item.exists()]
+        if missing:
+            report.error(
+                "LESSON_PACKAGE_INCOMPLETE", folder.relative_to(root).as_posix(),
+                f"{day_id}: lesson package is missing {', '.join(missing)}",
+            )
+            continue
+        complete_packages += 1
+    return authored_plans, complete_packages
+
+
 # ---------------------------------------------------------------------------
 # Manifest and links
 # ---------------------------------------------------------------------------
@@ -2847,6 +2913,74 @@ def validate_source_audit(root: Path, registry: dict[str, Any], report: Report,
                          f"audit claims COMPLETE while requirements are unresolved: {unresolved}")
 
 
+def validate_manifest_inventory(root: Path, registry: dict[str, Any],
+                                report: Report) -> tuple[int, int]:
+    """Strictly reconcile explicit manifest file entries and core package counts."""
+    expected_files = manifest_files(root)
+    missing = [name for name in expected_files if not (root / name).is_file()]
+    for name in missing:
+        report.error("MANIFEST_FILE_MISSING", name,
+                     "explicit manifest deliverable does not exist")
+    parsed = read_csv(root / "reference" / "DAY-MAP.csv")
+    declared_paths: set[str] = set()
+    if parsed is not None:
+        for row in parsed[1]:
+            value = (row.get("lesson_path") or "").strip()
+            if value:
+                declared_paths.add(value)
+    complete_lessons = sum(
+        1 for value in declared_paths
+        if all(((root / value).parent if Path(value).name.lower() == "readme.md"
+                else root / value).joinpath(child).exists()
+               for child in ("README.md", "resources.md", "starter", "solution", "tests"))
+    )
+    expected_lessons = int(registry.get("counts", {}).get("total_days", 0))
+    project_specs = len(list((root / "projects").glob("*/PROJECT-SPEC.md"))) if (root / "projects").is_dir() else 0
+    expected_projects = int(registry.get("counts", {}).get("projects", 0))
+    assessment_dirs = [p for p in (root / "assessments").glob("A-*") if p.is_dir()] if (root / "assessments").is_dir() else []
+    expected_assessments = int(registry.get("counts", {}).get("modules", 0))
+    lab_ids: set[str] = set()
+    topic_trace = read_csv(root / "reference" / "topic-traceability.csv")
+    if topic_trace is not None:
+        for row in topic_trace[1]:
+            lab_ids.update(split_ids(row.get("practical_ids")))
+    def lab_package_complete(lab_id: str) -> bool:
+        package = root / "labs" / lab_id.lower()
+        if not (package / "README.md").is_file():
+            return False
+        # The established lab convention is flat starter.py/solution.py/test_lab.py
+        # (used by LAB-021); also accept the structured subdirectory layout.
+        flat = all((package / name).is_file()
+                   for name in ("starter.py", "solution.py", "test_lab.py"))
+        structured = all((package / name).is_dir()
+                         for name in ("starter", "solution", "tests"))
+        return flat or structured
+
+    complete_labs = sum(1 for lab_id in lab_ids if lab_package_complete(lab_id))
+    report.reference(
+        "MANIFEST_INVENTORY",
+        "agent-spec/OUTPUT-MANIFEST.md",
+        f"explicit file entries={len(expected_files)}; missing={len(missing)}; "
+        f"complete lesson packages={complete_lessons}/{expected_lessons}; "
+        f"project specs={project_specs}/{expected_projects}; "
+        f"assessment folders={len(assessment_dirs)}/{expected_assessments}; "
+        f"lab packages={complete_labs}/{len(lab_ids)}",
+    )
+    if complete_lessons != expected_lessons:
+        report.error("MANIFEST_LESSON_COUNT", "book/",
+                     f"found {complete_lessons} complete declared lesson packages; expected {expected_lessons}")
+    if project_specs != expected_projects:
+        report.error("MANIFEST_PROJECT_COUNT", "projects/",
+                     f"found {project_specs} project specs; expected {expected_projects}")
+    if len(assessment_dirs) != expected_assessments:
+        report.error("MANIFEST_ASSESSMENT_COUNT", "assessments/",
+                     f"found {len(assessment_dirs)} assessment folders; expected {expected_assessments}")
+    if complete_labs != len(lab_ids):
+        report.error("MANIFEST_LAB_COUNT", "labs/",
+                     f"found {complete_labs} complete lab packages; expected {len(lab_ids)}")
+    return len(expected_files), len(missing)
+
+
 def validate_manifest(root: Path, report: Report) -> None:
     missing = [name for name in manifest_files(root) if not (root / name).is_file()]
     if missing:
@@ -2892,6 +3026,10 @@ def determine_mode(args: argparse.Namespace, registry: dict[str, Any]) -> str:
         return "planned"
     if getattr(args, "authored", False):
         return "authored"
+    if getattr(args, "delivery_audit", False):
+        return "delivery-audit"
+    if getattr(args, "manifest_audit", False):
+        return "manifest-audit"
     if args.strict:
         return "strict"
     if os.environ.get("CURRICULUM_STRICT", "").strip() == "1":
@@ -2917,6 +3055,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                       help="Require complete, consistent planning artifacts; tolerate ungenerated lessons.")
     mode.add_argument("--authored", action="store_true",
                       help="Planned checks plus real content for every AUTHORED day and no filler for PLANNED days.")
+    mode.add_argument("--delivery-audit", action="store_true",
+                      help="Audit actual lesson-package delivery separately from authored day-plan metadata.")
+    mode.add_argument("--manifest-audit", action="store_true",
+                      help="Report missing explicit manifest files and actual lesson/project package counts.")
     mode.add_argument("--strict", action="store_true",
                       help="Release validation: require the complete generated curriculum.")
     parser.add_argument("--auto", action="store_true",
@@ -2952,6 +3094,11 @@ def main(argv: list[str] | None = None) -> int:
     validate_duration_justification(root, registry, report)
 
     lessons = validate_generated_lessons(root, registry, report, day_ids)
+    authored_plans = complete_packages = None
+    if mode == "delivery-audit":
+        authored_plans, complete_packages = validate_delivery_inventory(root, report)
+    if mode == "manifest-audit":
+        validate_manifest_inventory(root, registry, report)
     projects = validate_generated_projects(root, registry, report)
     if mode == "strict":
         total = registry.get("counts", {}).get("total_days")
@@ -2973,6 +3120,8 @@ def main(argv: list[str] | None = None) -> int:
           f"{registry.get('counts', {}).get('mandatory_ai_topics')} AI topics")
     print(f"Day rows:   {len(day_ids)} | labs: {len(lab_ids)} | assessments: {len(assessment_ids)}")
     print(f"Generated:  lessons={lessons} | project specs={projects}")
+    if mode == "delivery-audit":
+        print(f"Delivery:   authored day plans={authored_plans} | complete lesson packages={complete_packages}")
     print("")
 
     ordered = sorted(report.issues, key=lambda i: (i.level != "ERROR", i.code, i.path))

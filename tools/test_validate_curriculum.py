@@ -28,6 +28,8 @@ if str(REPO_ROOT) not in sys.path:
 import tools.validate_curriculum as validator  # noqa: E402
 
 COPY_DIRS = [
+    "book/stage-a-foundations/m01-computer-and-engineering-foundations",
+    "book/stage-a-foundations/m02-programming-logic-and-mathematics",
     "book/stage-a-foundations/m03-python-engineering",
     "labs",
     "assessments",
@@ -112,6 +114,37 @@ class CurriculumValidatorTests(unittest.TestCase):
         code, output = self.run_validator("--planned")
         self.assertEqual(code, 0, output)
         self.assertIn("0 error(s)", output)
+
+    def test_delivery_audit_separates_authored_plans_from_complete_packages(self) -> None:
+        code, output = self.run_validator("--delivery-audit")
+        self.assertEqual(code, 0, output)
+        self.assertIn("Delivery:   authored day plans=30 | complete lesson packages=30", output)
+        self.assertNotIn("[AUTHORED_DAY_WITHOUT_PACKAGE]", output)
+
+    def test_delivery_audit_rejects_incomplete_declared_package(self) -> None:
+        fields, rows = self.read_csv("reference/DAY-MAP.csv")
+        row = next(item for item in rows if item.get("day_id") == "DAY-021")
+        row["lesson_path"] = "book/stage-a-foundations/m03-python-engineering/day-021-missing"
+        self.write_csv("reference/DAY-MAP.csv", fields, rows)
+        code, output = self.run_validator("--delivery-audit")
+        self.assertEqual(code, 1, output)
+        self.assertIn("[LESSON_PACKAGE_INCOMPLETE]", output)
+
+    def test_manifest_audit_reports_missing_explicit_deliverable(self) -> None:
+        (self.root / "reference" / "SOURCE-AUDIT.md").unlink()
+        code, output = self.run_validator("--manifest-audit")
+        self.assertEqual(code, 1, output)
+        self.assertIn("[MANIFEST_FILE_MISSING]", output)
+        self.assertIn("reference/SOURCE-AUDIT.md", output)
+        self.assertIn("[MANIFEST_INVENTORY]", output)
+        self.assertIn("[MANIFEST_LESSON_COUNT]", output)
+        self.assertIn("[MANIFEST_PROJECT_COUNT]", output)
+        self.assertIn("[MANIFEST_ASSESSMENT_COUNT]", output)
+
+    def test_manifest_audit_accepts_flat_lab_package_layout(self) -> None:
+        code, output = self.run_validator("--manifest-audit")
+        self.assertIn("[MANIFEST_INVENTORY]", output)
+        self.assertRegex(output, r"lab packages=[1-9][0-9]*/")
 
     def test_auto_mode_uses_planned_for_planning_status(self) -> None:
         registry = self.read_registry()
@@ -334,6 +367,21 @@ class CurriculumValidatorTests(unittest.TestCase):
         row = self.first_row("reference/DAY-MAP.csv", lambda r: r["day_id"] == day_id)
         return self.root / row["lesson_path"]
 
+    def test_rejects_repetitive_first_principles_explanation(self) -> None:
+        lesson = self.lesson_file()
+        text = lesson.read_text(encoding="utf-8")
+        marker = "First-principles explanation"
+        marker_position = text.index(marker)
+        start = text.rfind("## ", 0, marker_position)
+        end = text.index("\n## ", marker_position)
+        heading = text[start:text.index("\n", start)]
+        repetitive = "A program uses a value and a function to make a result. " * 45
+        replacement = heading + "\n\n" + repetitive
+        lesson.write_text(text[:start] + replacement + text[end:], encoding="utf-8")
+        code, output = self.run_validator("--authored")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "LESSON_EXPLANATION_WEAK")
+
     def test_rejects_lesson_missing_review_status(self) -> None:
         lesson = self.lesson_file()
         text = lesson.read_text(encoding="utf-8")
@@ -421,8 +469,8 @@ class CurriculumValidatorTests(unittest.TestCase):
 
     def test_rejects_prev_day_fallback(self) -> None:
         fields, rows = self.read_csv("reference/DAY-MAP.csv")
-        target = next(row for row in rows if row["day_id"] == "DAY-026")
-        target["prerequisite_day_ids"] = "DAY-025"
+        target = next(row for row in rows if row["day_id"] == "DAY-033")
+        target["prerequisite_day_ids"] = "DAY-032"
         self.write_csv("reference/DAY-MAP.csv", fields, rows)
         code, output = self.run_validator("--planned")
         self.assertEqual(code, 1)
@@ -622,7 +670,7 @@ class CurriculumValidatorTests(unittest.TestCase):
 
     def test_rejects_planned_day_marked_approved(self) -> None:
         self.mutate_csv_row(
-            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-030",
+            "reference/DAY-MAP.csv", lambda r: r["day_id"] == "DAY-031",
             review_status="APPROVED", reviewer="Human Reviewer", review_date="2026-12-16",
         )
         code, output = self.run_validator("--planned")
@@ -1139,6 +1187,24 @@ class CurriculumValidatorTests(unittest.TestCase):
         code, output = self.run_validator("--planned")
         self.assertEqual(code, 1)
         self.assert_error(output, "MILESTONE_CHRONOLOGY")
+
+    def test_rejects_overlapping_milestone_ranges(self) -> None:
+        registry = self.read_registry()
+        first = next(
+            m for m in registry["project_milestones"]
+            if m["project"] == "P-001" and m["phase"] == "learning"
+        )
+        second = next(
+            m for m in registry["project_milestones"]
+            if m["project"] == "P-001" and m["phase"] == "engineering"
+        )
+        # Keep the non-decreasing phase sequence but make the declared global
+        # ranges intersect. The overlap gate must reject this independently.
+        second["start_day"] = first["end_day"]
+        self.write_registry(registry)
+        code, output = self.run_validator("--planned")
+        self.assertEqual(code, 1)
+        self.assert_error(output, "MILESTONE_OVERLAP")
 
     def test_rejects_milestone_phase_regression(self) -> None:
         registry = self.read_registry()

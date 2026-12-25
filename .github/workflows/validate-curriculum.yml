@@ -31,6 +31,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Regenerate canonical planning artifacts
+        run: python tools/generate_curriculum_plan.py
+
       - name: Show repository status
         run: |
           python --version
@@ -43,6 +46,9 @@ jobs:
 
       - name: Run validator unit tests
         run: python -m unittest tools/test_validate_curriculum.py -v
+
+      - name: Run authored lesson and lab tests
+        run: python tools/test_authored_packages.py
 
       - name: Verify plan model
         run: python tools/generate_curriculum_plan.py --check

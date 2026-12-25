@@ -1,0 +1,2 @@
+# This lesson uses only the Python standard library.
+# The file is intentionally empty of third-party packages.

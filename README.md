@@ -251,77 +251,58 @@ than silently resolved.
 
 ## Status
 
-This repository is intended to be a maintained learning resource. The
-integrated plan is complete; generated lessons, labs, assessments and
-project code are authored incrementally and checked against the
-registry. Technology-specific instructions must identify tested
-versions and a verification date. Foundational concepts should remain
-stable even as individual libraries and provider APIs change.
+The repository currently contains a **430-day curriculum plan**, not a
+finished 430-day course. Planning coverage, lesson-package delivery,
+project delivery, assessment delivery and human approval are separate
+states and must never be conflated.
 
-Current validated state (2026-12-16, `validate_curriculum.py --planned`
-and `--authored`: 0 errors, 2 expected pending-content warnings):
+### Verified delivery snapshot
 
-- **Days:** 25 authored days and 405 planned days in `DAY-MAP.csv`. All 25
-  authored days carry explicit `NOT_REVIEWED` status with blank reviewer
-  metadata; no day is `REVIEWED` or `APPROVED`.
-- **M03 pilot:** DAY-021 to DAY-025 are authored end to end with lesson
-  folders, resources, starter/solution code, runnable tests, labs
-  `LAB-021` to `LAB-025` and assessment `A-003`.
-- **Requirement evidence:** 44 of 45 requirements have day-level
-  evidence rows and `RD-01` is `NAVIGATION_ONLY`.
-  `reference/requirement-evidence.csv` has 228 rows: 192 `PLANNED`, 31
-  `AUTHORED`, 5 `ASSESSED`, 0 `VERIFIED`.
-- **Conservation:** 330 baseline outcomes are accounted for: 212
-  `REORDERED`, 74 `MERGED`, 40 `PRESERVED`, 2 `EXPANDED`, 1 `SPLIT`,
-  and 1 `NOT_YET_MAPPED` (`OLD-221`, Kubernetes). The split outcome
-  `OLD-251` maps to `DAY-322` and `DAY-323`.
-- **Source audit:** 18 documents are audited in
-  `reference/source-audit.csv` (8 authoritative sources plus 10
-  `agent-spec` documents): 10 `INSPECTED`, 7 `REQUIREMENTS_MAPPED`, and
-  1 `CONFLICTS_UNRESOLVED` (open decision `C-006` in
-  `reference/SOURCE-DECISIONS.md`). No source is `REVIEWED_APPROVED`,
-  so `SOURCE-AUDIT.md` remains `PARTIAL`.
-- **Not yet generated:** the remaining 405 lessons and all project
-  specifications under `projects/`; `--strict` is not yet expected to
-  pass. The pilot review in
-  [`reference/PILOT-REVIEW-M03.md`](reference/PILOT-REVIEW-M03.md) records
-  the first batch's defects and next steps.
+| Deliverable | Current state | Meaning |
+|---|---:|---|
+| Day-plan rows with authored activity text | 30 / 430 | DAY-001…DAY-030 contain authored day-map activity content. This is not proof that every planned day has a lesson folder. |
+| Planned day rows | 400 / 430 | DAY-031…DAY-430 remain planned. |
+| Complete lesson folders | 30 / 430 | DAY-001…DAY-020 have M01/M02 lesson packages; DAY-021…DAY-030 have M03 lesson packages. All 30 are linked from the generator-owned day map and remain `NOT_REVIEWED`. |
+| Project specifications | 0 / 12 | The 12 projects are planned and traced, but their complete `PROJECT-SPEC.md` packages have not been delivered. |
+| Assessment packages | 3 / 33 | A-001 (M01), A-002 (M02) and A-003 (M03) have draft packages; 30 module gates remain. |
+| Human-approved lessons | 0 | All 30 authored lesson packages are `NOT_REVIEWED`; automated validation is not human approval. |
+| Source audit | PARTIAL | The source map exists, but no source has a `REVIEWED_APPROVED` decision and C-006 remains open. |
+| Release readiness | NOT READY | Strict release validation is not expected to pass while required lessons, projects, assessments and reviews are missing. |
 
-Human review is required to move content or evidence to `REVIEWED`,
-`APPROVED` or `VERIFIED`; validator runs never approve content.
+These figures describe different artifact layers. In particular,
+`authoring_status=AUTHORED` in `DAY-MAP.csv` means the day-plan row
+contains authored instructional activity text; it does not by itself
+mean that the full lesson folder, lab, assessment, tests and human review
+are complete.
 
-## Mandatory engineering disciplines
+### Remaining release blockers
 
-The pathway explicitly requires all 25 disciplines below. They are
-integrated into the modules, all 12 projects and every assessment gate;
-none is an optional extra:
+- Author the remaining 405 lesson packages and continue reconciling every
+  declared lesson path against complete content, tests and review evidence.
+- Resolve C-006 by mapping the baseline Kubernetes outcome to a
+  dedicated, prerequisite-appropriate lesson or by recording an
+  explicit curriculum-owner-approved substitute.
+- Complete source-by-source human review and resolve all source
+  conflicts; generated traceability is not source approval.
+- Author and independently verify all 430 lesson packages, 12 project
+  specifications/implementations and 33 module assessment packages.
+- Demonstrate all 25 mandatory disciplines and 11 mandatory AI topics
+  through lessons, practical work, independent assessment and project
+  evidence.
+- Add verified technology/version evidence, runnable environment
+  instructions and technical review for all changing APIs and tools.
+- Pass structural, technical, pedagogical, assessment, project,
+  security and human-review release gates.
 
-- Product discovery and requirements engineering; domain modeling and
-  business rules.
-- Accounting and financial domain fundamentals.
-- Accessibility and inclusive design; internationalization and
-  localization.
-- Browser rendering and networking internals.
-- Data modeling and data governance; privacy engineering.
-- API contract design; contract and consumer-driven testing.
-- Feature flags; software supply-chain security; chaos engineering.
-- FinOps and cloud cost optimization.
-- Data engineering foundations; ML fundamentals and model evaluation;
-  data labeling and dataset quality.
-- AI governance and risk assessment; AI data provenance; model serving
-  and inference optimization; human-in-the-loop workflows; MLOps
-  fundamentals.
-- Model Context Protocol (MCP); AI observability and tracing; AI red
-  teaming.
+### Validation
 
-Read `MASTER-CURRICULUM.md` for the prerequisite-ordered placement,
-`PROJECT-MAP.md` for required project evidence, and
-`ASSESSMENT-STRATEGY.md` for mandatory pass criteria. Completion
-requires demonstrated evidence for every topic, not merely reading
-about it.
+The validator is an integrity aid, not proof of teaching quality or
+course completion. Run the commands above after each bounded batch and
+record actual output. Do not change `curriculum_status` to
+`"complete"`, mark a source approved, or promote a lesson to
+`REVIEWED`/`APPROVED` without the required evidence and human
+decision.
 
-### Mandatory-topic policy
-
-The 25 disciplines, the 11 AI engineering topics and all 12 projects
-are mandatory learning outcomes. Contributors must not downgrade them
-to optional topics; see `CONTRIBUTING.md`.
+Snapshot basis: repository artifacts inspected on 2026-12-21. The
+numbers above should be regenerated and rechecked whenever lesson,
+project or assessment packages are added.

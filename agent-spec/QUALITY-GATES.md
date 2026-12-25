@@ -1,5 +1,66 @@
 # Quality Gates
 
+## Artifact-state separation (mandatory)
+
+Never infer delivery from a plan row, traceability row, folder name,
+metadata flag or generated report. Track these dimensions independently:
+
+| Dimension | Allowed states | Minimum evidence |
+|---|---|---|
+| Plan content | PLANNED / PLAN_AUTHORED | Canonical day-map row and source-backed outcomes/activity. |
+| Lesson package | NOT_STARTED / DRAFTED / COMPLETE | Declared lesson path; README, resources, starter, solution, tests and all required lesson sections. |
+| Lab | NOT_STARTED / DRAFTED / COMPLETE | Learner brief, starter, solution, executable tests and acceptance criteria. |
+| Assessment | NOT_STARTED / DRAFTED / COMPLETE | Independent learner task, rubric, pass threshold, starter, solution and executable tests. |
+| Project | NOT_STARTED / DRAFTED / COMPLETE | Project spec, requirements, domain model, architecture, milestones, implementation, tests, runbooks and defense rubric. |
+| Technical verification | NOT_RUN / FAILED / PASSED | Exact command, environment/version, date, output and reviewer. |
+| Pedagogical review | NOT_REVIEWED / REVIEW_REQUIRED / REVIEWED / APPROVED | Human reviewer, date, learner-level review notes and disposition. |
+| Release | BLOCKED / READY | All required artifacts and gates verified; no unresolved critical blocker. |
+
+The day-map `authoring_status=AUTHORED` refers only to authored
+day-plan activity content. It is not a lesson-package status. Do not
+count a day as a delivered lesson unless its declared `lesson_path`
+exists and the complete lesson package passes the applicable checks.
+Do not count a project or assessment as delivered merely because its ID
+appears in traceability.
+
+## Required assurance passes
+
+Before scaling a module batch, complete and record each pass:
+
+1. **Source fidelity:** extract every requirement from the eight
+   authoritative documents and the operational agent specs; map it to
+   specific lesson, practical, project and assessment evidence. Keep
+   conflicts open until an authorized decision is recorded.
+2. **Prerequisite readiness:** audit first introduction, guided
+   competency, independent competency and production application
+   separately. Identify hidden prerequisites and forward references.
+3. **Beginner readiness:** define every new term before use; explain
+   required commands and environment assumptions; provide a worked
+   small example before a larger build; include expected output and
+   repairable mistakes.
+4. **Independent practice:** require a fresh problem that cannot be
+   passed by copying the guided example or its solution. Provide
+   instructor solutions separately.
+5. **Workload feasibility:** account for all five focused hours with
+   reading, guided work, independent work, testing, debugging, recall
+   and breaks. A time estimate is not evidence that the work fits.
+6. **Technical reproducibility:** run the setup and tests from a clean
+   environment on supported operating systems; record exact versions,
+   commands, output and known limitations.
+7. **Project transfer:** identify the exact feature/milestone receiving
+   the lesson's work, the prior artifact it extends, the test that
+   proves transfer and the later reuse point.
+8. **Assessment independence:** assess the stated outcomes using
+   unseen or materially changed tasks, explicit rubrics, measurable
+   pass thresholds and remediation/retest instructions.
+9. **Human approval:** a named reviewer inspects instructional clarity,
+   correctness, accessibility, workload and learner independence.
+   Automated checks never grant this approval.
+10. **Release reconciliation:** compare every manifest entry with the
+    actual repository tree and its verification evidence. Missing
+    artifacts remain blockers; placeholders do not satisfy the
+    manifest.
+
 ## Source fidelity
 
 - [ ] All eight sources read fully.
@@ -16,6 +77,14 @@
 - [ ] No silent source changes or scope loss; the 330→430 duration
       decision is recorded in `reference/SOURCE-DECISIONS.md`.
 - [ ] Every source conflict recorded in `reference/SOURCE-DECISIONS.md`.
+
+## Visual models and Mermaid compatibility
+
+- [ ] Useful visual models are authored as fenced Mermaid diagrams, using the diagram type best suited to the concept.
+- [ ] Mermaid uses theme-neutral source: no hard-coded colors/backgrounds, `style`/`classDef` overrides, `themeVariables`, or inline HTML/CSS. The host renderer controls theme colors so diagrams remain readable in light, dark and mixed environments.
+- [ ] Labels are concise and descriptive; layout is uncluttered, directional and readable; syntax uses portable Mermaid features.
+- [ ] Each diagram has a nearby plain-language explanation and text equivalent; meaning is not conveyed by color alone.
+- [ ] Mermaid rendering is checked in an available renderer when possible; if it cannot be checked, record that limitation rather than claiming verification.
 
 ## Lessons
 
